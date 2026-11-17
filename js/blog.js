@@ -78,14 +78,16 @@ function generateTableOfContents() {
     const article = document.querySelector('.blog-post-content');
     
     // 如果不存在文章内容或目录容器，则返回
-    if (!tocContainer || !article) return;
+    if (!tocContainer || !article || tocContainer.dataset.tocReady === '1') return;
+    tocContainer.dataset.tocReady = '1';
     
     // 获取文章中的所有标题元素
     const headings = article.querySelectorAll('h2, h3, h4');
     
     // 如果没有标题，则隐藏目录
     if (headings.length === 0) {
-        document.querySelector('#toc').style.display = 'none';
+        const tocWrapper = document.querySelector('#toc');
+        if (tocWrapper) tocWrapper.style.display = 'none';
         return;
     }
     

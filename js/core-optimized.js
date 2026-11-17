@@ -218,10 +218,857 @@ function updateDisplay() {
 /**
  * 闂佸湱鍘ч悺銊ヮ潖婵犳艾鏋侀柕鍫濇处婵ジ鏌熼鍡楁湰鏍″┑鐑囩到濞茬娀宕滃┑鍥ь嚤闁告稒娼欑粈鍡涙煟瑜忛崵?
  */
+let homeInteractiveBound = false;
+let homeHzLocked = false;
+let homeLastHz = 60;
+
+const OLAB_UI_I18N = {
+    en: {
+        live: 'Live',
+        canvasIdle: 'Canvas: Idle (0% CPU)',
+        canvasActive: 'Canvas: Active',
+        pointer: (x, y, px, py, hz) => `Pointer: ${x}, ${y} CSS (${px}×${py} phys) · ${hz} Hz`,
+        calibrated: n => `${n} / 5 Calibrated`,
+        sampling: 'Sampling...',
+        hzLocked: hz => `${hz} Hz Locked`,
+        hzRes: (hz, avg, dev) => `Locked ${hz} Hz · ${avg} ms/frame · ±${dev} ms jitter`,
+        subpixelActive: hex => `Active subpixel field: ${hex} (click swatch to cycle)`,
+        subpixelClean: 'Subpixel RGBW/Black inspection marked clean.',
+        hdrHigh: 'HDR High',
+        hdrSdr: 'SDR Standard',
+        gamutRes: (g, h, d) => `Detected Gamut: ${g} · Dynamic Range: ${h} · ${d}-bit`,
+        reflexRes: hz => `Measured peak pointer/touch polling: ${hz} Hz`,
+        reflexPeak: hz => `Peak ${hz} Hz`,
+        exportedPng: 'Exported 1200×675 PNG Spec Card',
+        copiedBadge: 'Copied Reddit/Discord Spec Badge',
+        copyFailed: 'Copy failed',
+        inUnit: 'in',
+        cmUnit: 'cm',
+        retinaTag: ' (Retina)',
+        scaleNote: (pctScale, dpr, pctW, cssW) => `At ${pctScale}% OS scaling (DPR ${dpr}), CSS viewport shrinks to ${pctW}% width (${cssW} px) while text renders sharper.`,
+        screenWord: 'Screen',
+        viewportWord: 'Viewport',
+        wide: 'Wide',
+        portrait: 'Portrait',
+        square: 'Square',
+        areaWord: 'area'
+    },
+    zh: {
+        live: '实时',
+        canvasIdle: '画布：休眠 (0% CPU)',
+        canvasActive: '画布：活动中',
+        pointer: (x, y, px, py, hz) => `指针：${x}, ${y} CSS (${px}×${py} 物理) · ${hz} Hz`,
+        calibrated: n => `已校准 ${n} / 5`,
+        sampling: '采样中...',
+        hzLocked: hz => `已锁定 ${hz} Hz`,
+        hzRes: (hz, avg, dev) => `已锁定 ${hz} Hz · ${avg} ms/帧 · ±${dev} ms 抖动`,
+        subpixelActive: hex => `当前子像素色场：${hex}（点击色块切换）`,
+        subpixelClean: 'RGBW/纯黑子像素均匀性检查已标记为正常。',
+        hdrHigh: 'HDR 高动态',
+        hdrSdr: 'SDR 标准',
+        gamutRes: (g, h, d) => `检测到色域：${g} · 动态范围：${h} · ${d}-bit`,
+        reflexRes: hz => `测得指针/触控峰值轮询率：${hz} Hz`,
+        reflexPeak: hz => `峰值 ${hz} Hz`,
+        exportedPng: '已导出 1200×675 PNG 规格卡',
+        copiedBadge: '已复制 Reddit/Discord 规格徽章',
+        copyFailed: '复制失败',
+        inUnit: '英寸',
+        cmUnit: 'cm',
+        retinaTag: ' (视网膜)',
+        scaleNote: (pctScale, dpr, pctW, cssW) => `在 ${pctScale}% 系统缩放（DPR ${dpr}）下，CSS 视口宽度缩至 ${pctW}%（${cssW} px），文字渲染更锐利。`,
+        screenWord: '屏幕',
+        viewportWord: '视口',
+        wide: '横屏',
+        portrait: '竖屏',
+        square: '方形',
+        areaWord: '面积占比'
+    },
+    de: {
+        live: 'Live',
+        canvasIdle: 'Canvas: Leerlauf (0% CPU)',
+        canvasActive: 'Canvas: Aktiv',
+        pointer: (x, y, px, py, hz) => `Zeiger: ${x}, ${y} CSS (${px}×${py} phys) · ${hz} Hz`,
+        calibrated: n => `${n} / 5 kalibriert`,
+        sampling: 'Messung...',
+        hzLocked: hz => `${hz} Hz fixiert`,
+        hzRes: (hz, avg, dev) => `${hz} Hz fixiert · ${avg} ms/Frame · ±${dev} ms Jitter`,
+        subpixelActive: hex => `Aktives Subpixel-Feld: ${hex} (Klicken zum Wechseln)`,
+        subpixelClean: 'Subpixel-RGBW/Schwarz-Prüfung als sauber markiert.',
+        hdrHigh: 'HDR Hoch',
+        hdrSdr: 'SDR Standard',
+        gamutRes: (g, h, d) => `Farbraum: ${g} · Dynamik: ${h} · ${d}-Bit`,
+        reflexRes: hz => `Gemessene Zeiger-/Touch-Abfragerate: ${hz} Hz`,
+        reflexPeak: hz => `Spitze ${hz} Hz`,
+        exportedPng: '1200×675 PNG-Spezifikationskarte exportiert',
+        copiedBadge: 'Reddit/Discord-Badge kopiert',
+        copyFailed: 'Kopieren fehlgeschlagen',
+        inUnit: 'Zoll',
+        cmUnit: 'cm',
+        retinaTag: ' (Retina)',
+        scaleNote: (pctScale, dpr, pctW, cssW) => `Bei ${pctScale}% OS-Skalierung (DPR ${dpr}) schrumpft der CSS-Viewport auf ${pctW}% Breite (${cssW} px), während Text schärfer wird.`,
+        screenWord: 'Bildschirm',
+        viewportWord: 'Viewport',
+        wide: 'Querformat',
+        portrait: 'Hochformat',
+        square: 'Quadratisch',
+        areaWord: 'Fläche'
+    },
+    es: {
+        live: 'En vivo',
+        canvasIdle: 'Canvas: Inactivo (0% CPU)',
+        canvasActive: 'Canvas: Activo',
+        pointer: (x, y, px, py, hz) => `Puntero: ${x}, ${y} CSS (${px}×${py} fís) · ${hz} Hz`,
+        calibrated: n => `${n} / 5 calibrado`,
+        sampling: 'Midiendo...',
+        hzLocked: hz => `${hz} Hz fijado`,
+        hzRes: (hz, avg, dev) => `${hz} Hz fijado · ${avg} ms/fotograma · ±${dev} ms jitter`,
+        subpixelActive: hex => `Campo de subpíxel activo: ${hex} (clic para cambiar)`,
+        subpixelClean: 'Inspección de subpíxeles RGBW/Negro marcada limpia.',
+        hdrHigh: 'HDR Alto',
+        hdrSdr: 'SDR Estándar',
+        gamutRes: (g, h, d) => `Gama detectada: ${g} · Rango dinámico: ${h} · ${d}-bit`,
+        reflexRes: hz => `Tasa pico de sondeo puntero/táctil: ${hz} Hz`,
+        reflexPeak: hz => `Pico ${hz} Hz`,
+        exportedPng: 'Tarjeta PNG de 1200×675 exportada',
+        copiedBadge: 'Insignia de Reddit/Discord copiada',
+        copyFailed: 'Error al copiar',
+        inUnit: 'pulg',
+        cmUnit: 'cm',
+        retinaTag: ' (Retina)',
+        scaleNote: (pctScale, dpr, pctW, cssW) => `Al ${pctScale}% de escala del sistema (DPR ${dpr}), el viewport CSS se reduce al ${pctW}% (${cssW} px) y el texto es más nítido.`,
+        screenWord: 'Pantalla',
+        viewportWord: 'Viewport',
+        wide: 'Horizontal',
+        portrait: 'Vertical',
+        square: 'Cuadrado',
+        areaWord: 'área'
+    },
+    pt: {
+        live: 'Ao vivo',
+        canvasIdle: 'Canvas: Ocioso (0% CPU)',
+        canvasActive: 'Canvas: Ativo',
+        pointer: (x, y, px, py, hz) => `Ponteiro: ${x}, ${y} CSS (${px}×${py} fís) · ${hz} Hz`,
+        calibrated: n => `${n} / 5 calibrado`,
+        sampling: 'Amostrando...',
+        hzLocked: hz => `${hz} Hz travado`,
+        hzRes: (hz, avg, dev) => `${hz} Hz travado · ${avg} ms/quadro · ±${dev} ms jitter`,
+        subpixelActive: hex => `Campo de subpixel ativo: ${hex} (clique para alternar)`,
+        subpixelClean: 'Inspeção de subpixels RGBW/Preto marcada como limpa.',
+        hdrHigh: 'HDR Alto',
+        hdrSdr: 'SDR Padrão',
+        gamutRes: (g, h, d) => `Gama detectada: ${g} · Faixa dinâmica: ${h} · ${d}-bit`,
+        reflexRes: hz => `Taxa de pico de ponteiro/toque: ${hz} Hz`,
+        reflexPeak: hz => `Pico ${hz} Hz`,
+        exportedPng: 'Cartão PNG 1200×675 exportado',
+        copiedBadge: 'Badge do Reddit/Discord copiado',
+        copyFailed: 'Falha ao copiar',
+        inUnit: 'pol',
+        cmUnit: 'cm',
+        retinaTag: ' (Retina)',
+        scaleNote: (pctScale, dpr, pctW, cssW) => `Em ${pctScale}% de escala do sistema (DPR ${dpr}), o viewport CSS reduz para ${pctW}% (${cssW} px) com texto mais nítido.`,
+        screenWord: 'Tela',
+        viewportWord: 'Viewport',
+        wide: 'Paisagem',
+        portrait: 'Retrato',
+        square: 'Quadrado',
+        areaWord: 'área'
+    },
+    fr: {
+        live: 'En direct',
+        canvasIdle: 'Canvas : Inactif (0% CPU)',
+        canvasActive: 'Canvas : Actif',
+        pointer: (x, y, px, py, hz) => `Pointeur : ${x}, ${y} CSS (${px}×${py} phys) · ${hz} Hz`,
+        calibrated: n => `${n} / 5 calibré`,
+        sampling: 'Mesure...',
+        hzLocked: hz => `${hz} Hz verrouillé`,
+        hzRes: (hz, avg, dev) => `${hz} Hz verrouillé · ${avg} ms/image · ±${dev} ms gigue`,
+        subpixelActive: hex => `Champ sous-pixel actif : ${hex} (cliquer pour changer)`,
+        subpixelClean: 'Inspection sous-pixels RGBW/Noir marquée conforme.',
+        hdrHigh: 'HDR Élevé',
+        hdrSdr: 'SDR Standard',
+        gamutRes: (g, h, d) => `Gamut détecté : ${g} · Plage dynamique : ${h} · ${d}-bit`,
+        reflexRes: hz => `Fréquence d'échantillonnage pointeur/tactile : ${hz} Hz`,
+        reflexPeak: hz => `Pic ${hz} Hz`,
+        exportedPng: 'Carte PNG 1200×675 exportée',
+        copiedBadge: 'Badge Reddit/Discord copié',
+        copyFailed: 'Échec de la copie',
+        inUnit: 'po',
+        cmUnit: 'cm',
+        retinaTag: ' (Retina)',
+        scaleNote: (pctScale, dpr, pctW, cssW) => `À ${pctScale}% de mise à l'échelle (DPR ${dpr}), le viewport CSS passe à ${pctW}% (${cssW} px) avec un texte plus net.`,
+        screenWord: 'Écran',
+        viewportWord: 'Viewport',
+        wide: 'Paysage',
+        portrait: 'Portrait',
+        square: 'Carré',
+        areaWord: 'surface'
+    }
+};
+
+function getOlabUi() {
+    const lang = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+    return OLAB_UI_I18N[lang] || OLAB_UI_I18N.en;
+}
+
+function initHomeInteractiveExtras() {
+    if (homeInteractiveBound) return;
+    homeInteractiveBound = true;
+    const ui = getOlabUi();
+
+    // 1. Lightweight VSync Refresh Rate Sampler (auto-stops once locked -> 0% idle CPU)
+    const hzEl = document.getElementById('bento-live-hz');
+    const hzPill = document.getElementById('olab-live-hz-pill');
+    const sampleHz = onDone => {
+        if (typeof window.requestAnimationFrame !== 'function') return;
+        const stamps = [];
+        const standardRates = [30, 50, 60, 75, 90, 100, 120, 144, 165, 180, 240, 300, 360, 480];
+        const step = ts => {
+            if (document.visibilityState === 'hidden') {
+                stamps.length = 0;
+                window.requestAnimationFrame(step);
+                return;
+            }
+            stamps.push(ts);
+            if (stamps.length < 70 && (stamps[stamps.length - 1] - stamps[0]) < 950) {
+                window.requestAnimationFrame(step);
+                return;
+            }
+            const span = stamps[stamps.length - 1] - stamps[0];
+            if (stamps.length >= 20 && span > 100) {
+                const rawHz = ((stamps.length - 1) * 1000) / span;
+                let best = Math.round(rawHz);
+                let minErr = 0.06;
+                for (const rate of standardRates) {
+                    const err = Math.abs(rawHz - rate) / rate;
+                    if (err <= minErr) {
+                        minErr = err;
+                        best = rate;
+                    }
+                }
+                const intervals = [];
+                for (let i = 1; i < stamps.length; i += 1) {
+                    intervals.push(stamps[i] - stamps[i - 1]);
+                }
+                const avgMs = intervals.reduce((a, b) => a + b, 0) / Math.max(1, intervals.length);
+                const maxDev = Math.max(...intervals.map(v => Math.abs(v - avgMs)));
+                homeLastHz = best;
+                if (hzEl) hzEl.textContent = `${best} Hz`;
+                if (hzPill) {
+                    hzPill.removeAttribute('data-i18n');
+                    hzPill.textContent = `${best} Hz ${ui.live}`;
+                }
+                const specPlateHz = document.getElementById('spec-plate-hz');
+                if (specPlateHz) specPlateHz.textContent = `${best} Hz`;
+                homeHzLocked = true;
+                if (typeof onDone === 'function') onDone({ best, rawHz, avgMs, maxDev });
+            }
+        };
+        window.requestAnimationFrame(step);
+    };
+
+    if ((hzEl || hzPill) && !homeHzLocked) {
+        sampleHz();
+    }
+
+    // 2. On-Demand Canvas 2D Optical Telemetry Overlay (0% CPU when idle or hidden)
+    const stage = document.getElementById('olab-viewfinder-stage');
+    const canvas = document.getElementById('optical-telemetry-canvas');
+    const pointerOut = document.getElementById('olab-pointer-readout');
+    const sleepBadge = document.getElementById('olab-canvas-sleep-badge');
+
+    if (stage && canvas && canvas.getContext) {
+        const ctx = canvas.getContext('2d');
+        let rafId = 0;
+        let idleTimer = 0;
+        let active = false;
+        let pointerX = -1;
+        let pointerY = -1;
+        let lastMoveTime = 0;
+        let pointerHz = 0;
+        let resizeGlow = 0;
+        const trail = [];
+        const particles = [];
+
+        const resizeCanvas = () => {
+            const rect = stage.getBoundingClientRect();
+            const dpr = Math.min(2, window.devicePixelRatio || 1);
+            const w = Math.max(1, Math.round(rect.width));
+            const h = Math.max(1, Math.round(rect.height));
+            if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+                canvas.width = Math.round(w * dpr);
+                canvas.height = Math.round(h * dpr);
+            }
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            return { w, h };
+        };
+
+        const sleepNow = () => {
+            active = false;
+            if (rafId) {
+                cancelAnimationFrame(rafId);
+                rafId = 0;
+            }
+            const { w, h } = resizeCanvas();
+            ctx.clearRect(0, 0, w, h);
+            if (sleepBadge) sleepBadge.textContent = ui.canvasIdle;
+        };
+
+        const renderFrame = () => {
+            if (!active || document.visibilityState === 'hidden') {
+                sleepNow();
+                return;
+            }
+            const { w, h } = resizeCanvas();
+            ctx.clearRect(0, 0, w, h);
+
+            const accent = '56, 189, 248';
+
+            if (resizeGlow > 0.02) {
+                ctx.save();
+                ctx.strokeStyle = `rgba(${accent}, ${resizeGlow.toFixed(2)})`;
+                ctx.lineWidth = 3;
+                ctx.strokeRect(4, 4, w - 8, h - 8);
+                ctx.restore();
+                resizeGlow *= 0.88;
+            }
+
+            if (trail.length > 1) {
+                ctx.save();
+                ctx.beginPath();
+                for (let i = 0; i < trail.length; i += 1) {
+                    const pt = trail[i];
+                    if (i === 0) ctx.moveTo(pt.x, pt.y);
+                    else ctx.lineTo(pt.x, pt.y);
+                }
+                ctx.strokeStyle = `rgba(${accent}, 0.42)`;
+                ctx.lineWidth = 1.6;
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            if (pointerX >= 0 && pointerY >= 0) {
+                ctx.save();
+                ctx.strokeStyle = `rgba(${accent}, 0.35)`;
+                ctx.setLineDash([4, 4]);
+                ctx.beginPath();
+                ctx.moveTo(pointerX, 0);
+                ctx.lineTo(pointerX, h);
+                ctx.moveTo(0, pointerY);
+                ctx.lineTo(w, pointerY);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                // RGB Subpixel Magnifier Ring (r = 22) + 3 vertical RGB subpixel bars at center
+                const ringColors = ['#ef4444', '#22c55e', '#3b82f6'];
+                ringColors.forEach((col, idx) => {
+                    ctx.beginPath();
+                    ctx.arc(pointerX + (idx - 1) * 2.5, pointerY, 22, idx * 2.1, idx * 2.1 + 1.8);
+                    ctx.strokeStyle = col;
+                    ctx.lineWidth = 1.8;
+                    ctx.stroke();
+
+                    ctx.fillStyle = col;
+                    ctx.fillRect(pointerX - 4.5 + idx * 3.5, pointerY - 5, 2.2, 10);
+                });
+                ctx.restore();
+            }
+
+            for (let i = particles.length - 1; i >= 0; i -= 1) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.life -= 0.04;
+                if (p.life <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+                ctx.fillStyle = `rgba(${p.rgb}, ${p.life.toFixed(2)})`;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            if (particles.length > 0 || resizeGlow > 0.04) {
+                rafId = requestAnimationFrame(renderFrame);
+            } else {
+                rafId = 0;
+            }
+        };
+
+        const wakeUp = () => {
+            if (document.visibilityState === 'hidden') return;
+            active = true;
+            if (sleepBadge) sleepBadge.textContent = ui.canvasActive;
+            if (!rafId) rafId = requestAnimationFrame(renderFrame);
+            clearTimeout(idleTimer);
+            idleTimer = setTimeout(sleepNow, 450);
+        };
+
+        stage.addEventListener('pointermove', e => {
+            const rect = stage.getBoundingClientRect();
+            pointerX = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
+            pointerY = Math.max(0, Math.min(rect.height, e.clientY - rect.top));
+            const now = performance.now();
+            if (lastMoveTime > 0) {
+                const dt = now - lastMoveTime;
+                if (dt > 1 && dt < 200) {
+                    pointerHz = Math.round(1000 / dt);
+                }
+            }
+            lastMoveTime = now;
+            trail.push({ x: pointerX, y: pointerY });
+            if (trail.length > 14) trail.shift();
+
+            if (pointerOut) {
+                const dpr = window.devicePixelRatio || 1;
+                const px = Math.round(pointerX * dpr);
+                const py = Math.round(pointerY * dpr);
+                pointerOut.textContent = ui.pointer(Math.round(pointerX), Math.round(pointerY), px, py, pointerHz);
+            }
+            wakeUp();
+        }, { passive: true });
+
+        stage.addEventListener('pointerleave', () => {
+            pointerX = -1;
+            pointerY = -1;
+            trail.length = 0;
+            sleepNow();
+        });
+
+        window.addEventListener('resize', () => {
+            resizeGlow = 0.75;
+            wakeUp();
+        }, { passive: true });
+
+        window.addEventListener('olab:copied', () => {
+            const { w, h } = resizeCanvas();
+            const cx = pointerX >= 0 ? pointerX : w / 2;
+            const cy = pointerY >= 0 ? pointerY : h / 2;
+            const rgbs = ['239,68,68', '34,197,94', '59,130,246'];
+            for (let i = 0; i < 18; i += 1) {
+                const angle = (Math.PI * 2 * i) / 18;
+                const speed = 1.6 + (i % 3) * 0.9;
+                particles.push({
+                    x: cx,
+                    y: cy,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    r: 2.4,
+                    life: 1,
+                    rgb: rgbs[i % 3]
+                });
+            }
+            wakeUp();
+        });
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'hidden') sleepNow();
+        });
+    }
+
+    // 3. Act 2: 60-Second 5D Display Pass
+    const passLab = document.getElementById('display-pass-lab');
+    if (passLab) {
+        const doneState = { 1: true, 2: false, 3: false, 4: false, 5: false };
+        const passMeta = {
+            hz: `${homeLastHz} Hz`,
+            gamut: 'sRGB',
+            hdr: 'SDR',
+            pointerHz: '-- Hz'
+        };
+
+        const updatePassScore = () => {
+            const count = Object.values(doneState).filter(Boolean).length;
+            const pct = count * 20;
+            const rank = count === 5 ? 'S+' : count === 4 ? 'S' : count >= 3 ? 'A' : 'B';
+            const ringFg = document.getElementById('pass-ring-fg');
+            const rankEl = document.getElementById('pass-rank-badge');
+            const pctEl = document.getElementById('pass-pct-text');
+            const pillEl = document.getElementById('pass-progress-pill');
+            if (ringFg) ringFg.setAttribute('stroke-dashoffset', String((314.16 * (1 - pct / 100)).toFixed(2)));
+            if (rankEl) rankEl.textContent = rank;
+            if (pctEl) pctEl.textContent = `${pct}%`;
+            if (pillEl) pillEl.textContent = ui.calibrated(count);
+
+            document.querySelectorAll('.olab-pass-energy-bar [data-energy-seg]').forEach(seg => {
+                const idx = Number(seg.getAttribute('data-energy-seg'));
+                seg.classList.toggle('is-lit', Boolean(doneState[idx]));
+            });
+
+            const specRes = document.getElementById('spec-plate-res');
+            const specVp = document.getElementById('spec-plate-vp');
+            const specHz = document.getElementById('spec-plate-hz');
+            const specColor = document.getElementById('spec-plate-color');
+            if (specRes) specRes.textContent = `${screen.width} × ${screen.height}`;
+            if (specVp) specVp.textContent = `${window.innerWidth} × ${window.innerHeight}`;
+            if (specHz) specHz.textContent = passMeta.hz || `${homeLastHz} Hz`;
+            if (specColor) specColor.textContent = `${screen.colorDepth}-bit · ${passMeta.gamut}`;
+        };
+
+        const markDone = num => {
+            doneState[num] = true;
+            const el = document.getElementById(`pass-stage-${num}`);
+            if (el) el.classList.add('is-done');
+            updatePassScore();
+        };
+
+        const runHzBtn = document.getElementById('pass-run-hz');
+        if (runHzBtn) {
+            runHzBtn.addEventListener('click', () => {
+                runHzBtn.textContent = ui.sampling;
+                sampleHz(({ best, avgMs, maxDev }) => {
+                    passMeta.hz = `${best} Hz`;
+                    const out = document.getElementById('pass-res-2');
+                    if (out) out.textContent = ui.hzRes(best, avgMs.toFixed(2), maxDev.toFixed(2));
+                    runHzBtn.textContent = ui.hzLocked(best);
+                    markDone(2);
+                });
+            });
+        }
+
+        const subBtn = document.getElementById('pass-subpixel-btn');
+        const confirmPixelBtn = document.getElementById('pass-confirm-pixel');
+        const colors = ['#ef4444', '#22c55e', '#3b82f6', '#ffffff', '#000000'];
+        let colorIdx = 0;
+        if (subBtn) {
+            subBtn.addEventListener('click', () => {
+                colorIdx = (colorIdx + 1) % colors.length;
+                subBtn.style.background = colors[colorIdx];
+                const out = document.getElementById('pass-res-3');
+                if (out) out.textContent = ui.subpixelActive(colors[colorIdx].toUpperCase());
+            });
+        }
+        if (confirmPixelBtn) {
+            confirmPixelBtn.addEventListener('click', () => {
+                const out = document.getElementById('pass-res-3');
+                if (out) out.textContent = ui.subpixelClean;
+                markDone(3);
+            });
+        }
+
+        const gamutBtn = document.getElementById('pass-run-gamut');
+        if (gamutBtn) {
+            gamutBtn.addEventListener('click', () => {
+                const mm = q => (window.matchMedia ? window.matchMedia(q).matches : false);
+                const gamut = mm('(color-gamut: rec2020)') ? 'Rec.2020'
+                    : mm('(color-gamut: p3)') ? 'Display-P3'
+                    : 'sRGB';
+                const hdr = mm('(dynamic-range: high)') ? ui.hdrHigh : ui.hdrSdr;
+                passMeta.gamut = gamut;
+                passMeta.hdr = hdr;
+                const out = document.getElementById('pass-res-4');
+                if (out) out.textContent = ui.gamutRes(gamut, hdr, screen.colorDepth);
+                gamutBtn.textContent = `${gamut} / ${hdr}`;
+                markDone(4);
+            });
+        }
+
+        const reflexPad = document.getElementById('pass-reflex-pad');
+        if (reflexPad) {
+            let lastT = 0;
+            let bestInputHz = 0;
+            const handleSample = () => {
+                const now = performance.now();
+                if (lastT > 0) {
+                    const dt = now - lastT;
+                    if (dt > 1 && dt < 250) {
+                        const hz = Math.round(1000 / dt);
+                        if (hz > bestInputHz) bestInputHz = hz;
+                        passMeta.pointerHz = `${bestInputHz} Hz`;
+                        const out = document.getElementById('pass-res-5');
+                        if (out) out.textContent = ui.reflexRes(bestInputHz);
+                        reflexPad.textContent = ui.reflexPeak(bestInputHz);
+                        markDone(5);
+                    }
+                }
+                lastT = now;
+            };
+            reflexPad.addEventListener('pointermove', handleSample, { passive: true });
+            reflexPad.addEventListener('pointerdown', handleSample, { passive: true });
+        }
+
+        const exportBtn = document.getElementById('olab-export-png-btn');
+        if (exportBtn) {
+            exportBtn.addEventListener('click', () => {
+                const c = document.createElement('canvas');
+                c.width = 1200;
+                c.height = 675;
+                const g = c.getContext('2d');
+                if (!g) return;
+                g.fillStyle = '#070a11';
+                g.fillRect(0, 0, 1200, 675);
+                g.strokeStyle = '#1e293b';
+                g.lineWidth = 2;
+                g.strokeRect(28, 28, 1144, 619);
+
+                // Corner registration ticks
+                g.strokeStyle = '#38bdf8';
+                g.lineWidth = 2;
+                g.beginPath();
+                g.moveTo(42, 62); g.lineTo(42, 42); g.lineTo(62, 42);
+                g.moveTo(1138, 42); g.lineTo(1158, 42); g.lineTo(1158, 62);
+                g.moveTo(42, 613); g.lineTo(42, 633); g.lineTo(62, 633);
+                g.moveTo(1138, 633); g.lineTo(1158, 633); g.lineTo(1158, 613);
+                g.stroke();
+
+                // RGB pip bars
+                ['#ef4444', '#22c55e', '#3b82f6'].forEach((col, idx) => {
+                    g.fillStyle = col;
+                    g.fillRect(64 + idx * 8, 68, 5, 18);
+                });
+
+                g.fillStyle = '#38bdf8';
+                g.font = '700 18px Inter, Segoe UI, sans-serif';
+                g.fillText('SCREENSIZECHECKER.COM · OPTICAL DISPLAY LAB 5D PASS', 98, 84);
+
+                g.fillStyle = '#f8fafc';
+                g.font = '800 46px Inter, Segoe UI, sans-serif';
+                g.fillText(`${screen.width} × ${screen.height}  (DPR ${formatDpr(window.devicePixelRatio || 1)})`, 64, 160);
+
+                const rank = document.getElementById('pass-rank-badge')?.textContent || 'B';
+                g.fillStyle = '#4ade80';
+                g.font = '800 32px Inter, Segoe UI, sans-serif';
+                g.fillText(`RANK ${rank}`, 960, 155);
+
+                const rows = [
+                    ['CSS Viewport', `${window.innerWidth} × ${window.innerHeight}`],
+                    ['Aspect Ratio', formatAspectRatioDisplay(window.innerWidth, window.innerHeight)],
+                    ['Refresh Rate', passMeta.hz],
+                    ['Color Gamut / HDR', `${passMeta.gamut} · ${passMeta.hdr} (${screen.colorDepth}-bit)`],
+                    ['Input Polling', passMeta.pointerHz],
+                    ['Platform', `${detectOperatingSystem()} · ${detectBrowser()}`]
+                ];
+                rows.forEach(([k, v], i) => {
+                    const y = 240 + i * 62;
+                    g.fillStyle = '#0e1422';
+                    g.fillRect(64, y - 34, 1072, 48);
+                    g.fillStyle = '#94a3b8';
+                    g.font = '600 19px Inter, Segoe UI, sans-serif';
+                    g.fillText(k, 84, y - 4);
+                    g.fillStyle = '#f8fafc';
+                    g.font = '700 21px Inter, Segoe UI, sans-serif';
+                    g.fillText(v, 420, y - 4);
+                });
+
+                const link = document.createElement('a');
+                link.download = `display-pass-${screen.width}x${screen.height}.png`;
+                link.href = c.toDataURL('image/png');
+                link.click();
+                showToast(ui.exportedPng);
+            });
+        }
+
+        const badgeBtn = document.getElementById('olab-copy-badge-btn');
+        if (badgeBtn) {
+            badgeBtn.addEventListener('click', async () => {
+                const rank = document.getElementById('pass-rank-badge')?.textContent || 'B';
+                const summary = `[Display Pass ${rank}] Screen ${screen.width}×${screen.height} | Viewport ${window.innerWidth}×${window.innerHeight} | DPR ${formatDpr(window.devicePixelRatio || 1)} | ${passMeta.hz} | ${passMeta.gamut} ${passMeta.hdr} — screensizechecker.com`;
+                const ok = await copyToClipboard(summary);
+                showToast(ok ? ui.copiedBadge : ui.copyFailed);
+            });
+        }
+
+        updatePassScore();
+    }
+
+    // 4. Act 3A: Retina Acuity Slider
+    const diagRange = document.getElementById('retina-diag-range');
+    const distRange = document.getElementById('retina-dist-range');
+    if (diagRange && distRange) {
+        let resW = 1920;
+        let resH = 1080;
+        const updateRetina = () => {
+            const diag = Number(diagRange.value) || 27;
+            const distCm = Number(distRange.value) || 65;
+            const ppi = Math.sqrt(resW * resW + resH * resH) / diag;
+            const distIn = distCm / 2.54;
+            const ppd = (2 * distIn * ppi * Math.tan(Math.PI / 360));
+            const minRetinaCm = Math.round((3438 / ppi) * 2.54);
+            const dv = document.getElementById('retina-diag-val');
+            const dtv = document.getElementById('retina-dist-val');
+            const ppiOut = document.getElementById('retina-ppi-out');
+            const ppdOut = document.getElementById('retina-ppd-out');
+            const minOut = document.getElementById('retina-min-dist-out');
+            if (dv) dv.textContent = `${diag} ${ui.inUnit}`;
+            if (dtv) dtv.textContent = `${distCm} ${ui.cmUnit}`;
+            if (ppiOut) ppiOut.textContent = `${Math.round(ppi)} PPI`;
+            if (ppdOut) ppdOut.textContent = `${Math.round(ppd)} PPD${ppd >= 60 ? ui.retinaTag : ''}`;
+            if (minOut) minOut.textContent = `${minRetinaCm} ${ui.cmUnit}`;
+        };
+        document.querySelectorAll('[data-retina-res]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const [w, h] = (btn.getAttribute('data-retina-res') || '1920x1080').split('x').map(Number);
+                resW = w || 1920;
+                resH = h || 1080;
+                document.querySelectorAll('[data-retina-res]').forEach(b => b.classList.toggle('is-active', b === btn));
+                updateRetina();
+            });
+        });
+        diagRange.addEventListener('input', updateRetina);
+        distRange.addEventListener('input', updateRetina);
+        updateRetina();
+    }
+
+    // 5. Act 3B: OS Scaling Live CSS Viewport Simulator
+    const scaleChips = document.querySelectorAll('[data-sim-scale]');
+    if (scaleChips.length > 0) {
+        const updateScaleSim = scale => {
+            const physW = Math.max(1280, (window.screen && window.screen.width ? window.screen.width : 1920) * (window.devicePixelRatio || 1));
+            const physH = Math.max(720, (window.screen && window.screen.height ? window.screen.height : 1080) * (window.devicePixelRatio || 1));
+            const cssW = Math.round(physW / scale);
+            const cssH = Math.round(physH / scale);
+            const pct = Math.round((1 / scale) * 100);
+            const physOut = document.getElementById('sim-phys-out');
+            const cssOut = document.getElementById('sim-css-out');
+            const fill = document.getElementById('sim-css-fill');
+            const note = document.getElementById('sim-note-out');
+            if (physOut) physOut.textContent = `${Math.round(physW)} × ${Math.round(physH)}`;
+            if (cssOut) cssOut.textContent = `${cssW} × ${cssH}`;
+            if (fill) fill.style.width = `${pct}%`;
+            if (note) note.textContent = ui.scaleNote(Math.round(scale * 100), scale, pct, cssW);
+        };
+        scaleChips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                const scale = Number(chip.getAttribute('data-sim-scale')) || 1;
+                scaleChips.forEach(c => c.classList.toggle('is-active', c === chip));
+                updateScaleSim(scale);
+            });
+        });
+        updateScaleSim(1);
+    }
+}
+
+function updateBentoDashboard(deviceInfo) {
+    initHomeInteractiveExtras();
+    const ui = getOlabUi();
+
+    const sw = Math.max(1, Number(deviceInfo.screenWidth) || 1920);
+    const sh = Math.max(1, Number(deviceInfo.screenHeight) || 1080);
+    const vw = Math.max(1, Number(deviceInfo.viewportWidth) || window.innerWidth || sw);
+    const vh = Math.max(1, Number(deviceInfo.viewportHeight) || window.innerHeight || sh);
+    const areaPct = Math.min(100, Math.max(1, Math.round((vw * vh) / Math.max(1, sw * sh) * 100)));
+
+    const screenRect = document.getElementById('bento-svg-screen');
+    const viewportRect = document.getElementById('bento-svg-viewport');
+    const screenLabel = document.getElementById('bento-svg-screen-label');
+    const viewportLabel = document.getElementById('bento-svg-viewport-label');
+
+    if (screenRect && viewportRect) {
+        const maxW = 440;
+        const maxH = 132;
+        const scale = Math.min(maxW / sw, maxH / sh);
+        const rw = Math.max(88, Math.round(sw * scale));
+        const rh = Math.max(52, Math.round(sh * scale));
+        const rx = Math.round((520 - rw) / 2);
+        const ry = Math.max(26, Math.round((186 - rh) / 2));
+
+        screenRect.setAttribute('x', rx);
+        screenRect.setAttribute('y', ry);
+        screenRect.setAttribute('width', rw);
+        screenRect.setAttribute('height', rh);
+
+        const rulerLeft = document.getElementById('bento-ruler-h-left');
+        const rulerRight = document.getElementById('bento-ruler-h-right');
+        const rulerY = Math.max(12, ry - 10);
+        if (rulerLeft) {
+            rulerLeft.setAttribute('x1', rx);
+            rulerLeft.setAttribute('x2', Math.max(rx, 195));
+            rulerLeft.setAttribute('y1', rulerY);
+            rulerLeft.setAttribute('y2', rulerY);
+        }
+        if (rulerRight) {
+            rulerRight.setAttribute('x1', Math.min(rx + rw, 325));
+            rulerRight.setAttribute('x2', rx + rw);
+            rulerRight.setAttribute('y1', rulerY);
+            rulerRight.setAttribute('y2', rulerY);
+        }
+
+        const innerMaxW = Math.max(40, rw - 8);
+        const innerMaxH = Math.max(24, rh - 8);
+        const vRatioW = Math.min(1, Math.max(0.08, vw / sw));
+        const vRatioH = Math.min(1, Math.max(0.08, vh / sh));
+        const vrw = Math.max(40, Math.round(innerMaxW * vRatioW));
+        const vrh = Math.max(22, Math.round(innerMaxH * vRatioH));
+        const vrx = rx + 4;
+        const vry = ry + 4;
+
+        viewportRect.setAttribute('x', vrx);
+        viewportRect.setAttribute('y', vry);
+        viewportRect.setAttribute('width', vrw);
+        viewportRect.setAttribute('height', vrh);
+
+        const d1 = document.getElementById('bento-svg-dot-1');
+        const d2 = document.getElementById('bento-svg-dot-2');
+        const d3 = document.getElementById('bento-svg-dot-3');
+        if (d1 && d2 && d3) {
+            d1.setAttribute('cx', vrx + 8); d1.setAttribute('cy', vry + 8);
+            d2.setAttribute('cx', vrx + 15); d2.setAttribute('cy', vry + 8);
+            d3.setAttribute('cx', vrx + 22); d3.setAttribute('cy', vry + 8);
+        }
+
+        if (screenLabel) {
+            screenLabel.setAttribute('x', 260);
+            screenLabel.setAttribute('y', Math.max(15, ry - 7));
+            screenLabel.textContent = `${ui.screenWord}: ${sw} × ${sh}`;
+        }
+        if (viewportLabel) {
+            viewportLabel.setAttribute('x', vrx + Math.round(vrw / 2));
+            viewportLabel.setAttribute('y', vry + Math.round(vrh / 2) + 4);
+            if (vrw >= 195 && vrh >= 40) {
+                viewportLabel.setAttribute('font-size', vrw >= 230 ? '13' : '12');
+                viewportLabel.textContent = `${ui.viewportWord}: ${vw} × ${vh} (${areaPct}%)`;
+            } else if (vrw >= 150) {
+                viewportLabel.setAttribute('font-size', '11.5');
+                viewportLabel.textContent = `${ui.viewportWord}: ${vw} × ${vh}`;
+            } else if (vrw >= 96 && vrh >= 32) {
+                viewportLabel.setAttribute('font-size', '10.5');
+                viewportLabel.textContent = `${vw}×${vh} (${areaPct}%)`;
+            } else {
+                viewportLabel.setAttribute('font-size', '10');
+                viewportLabel.textContent = `${vw}×${vh}`;
+            }
+        }
+    }
+
+    const orientationEl = document.getElementById('bento-orientation-pill');
+    if (orientationEl) {
+        orientationEl.removeAttribute('data-i18n');
+        orientationEl.textContent = sw > sh ? ui.wide : sw < sh ? ui.portrait : ui.square;
+    }
+
+    const maxEdge = Math.max(sw, sh);
+    const activeTier = maxEdge >= 5120 ? '5K+ Studio'
+        : maxEdge >= 3840 ? '4K UHD'
+        : maxEdge >= 2560 ? '1440p QHD'
+        : maxEdge >= 1920 ? '1080p FHD'
+        : 'HD Ready';
+
+    const resTierTag = document.getElementById('olab-res-tier-tag');
+    if (resTierTag) resTierTag.textContent = activeTier;
+
+    const areaPctTag = document.getElementById('olab-area-pct-tag');
+    if (areaPctTag) areaPctTag.textContent = `${areaPct}% ${ui.areaWord}`;
+
+    const totalPixelsEl = document.getElementById('olab-total-pixels');
+    if (totalPixelsEl) totalPixelsEl.textContent = (sw * sh).toLocaleString('en-US');
+
+    const passRes1 = document.getElementById('pass-res-1');
+    if (passRes1) {
+        passRes1.removeAttribute('data-i18n');
+        passRes1.textContent = `${ui.screenWord} ${sw} × ${sh} · ${ui.viewportWord} ${vw} × ${vh} · DPR ${formatDpr(deviceInfo.devicePixelRatio || 1)}`;
+    }
+
+    const specPlateRes = document.getElementById('spec-plate-res');
+    if (specPlateRes) specPlateRes.textContent = `${sw} × ${sh}`;
+    const specPlateVp = document.getElementById('spec-plate-vp');
+    if (specPlateVp) specPlateVp.textContent = `${vw} × ${vh}`;
+}
+
 function applyDeviceInfo(deviceInfo) {
     requestAnimationFrame(() => {
         updateScreenResolution(deviceInfo);
         updateViewportSize(deviceInfo);
+        updateBentoDashboard(deviceInfo);
         updateElementText('dpr', formatDpr(deviceInfo.devicePixelRatio));
         updateElementText('color-depth', `${deviceInfo.colorDepth}-bit`);
         updateElementText('os-info', deviceInfo.operatingSystem);
@@ -248,6 +1095,11 @@ function updateScreenResolution(deviceInfo) {
     const screenResolutionDisplay = document.getElementById('screen-resolution-display');
 
     if (screenResolutionDisplay) {
+        if (screenResolutionDisplay.dataset && screenResolutionDisplay.dataset.displayFormat === 'value') {
+            screenResolutionDisplay.removeAttribute('data-i18n');
+            screenResolutionDisplay.textContent = resolution;
+            return;
+        }
         const detectingSpan = screenResolutionDisplay.querySelector('span[data-i18n="detecting"]');
         if (detectingSpan) {
             detectingSpan.parentNode.removeChild(detectingSpan);
@@ -368,9 +1220,9 @@ function applyTheme(theme) {
  * 闂備礁鎼ú銈夋偤閵娾晛钃熷┑鐘插暟閳绘柨鈹戦悩鍐插毈闁哄棭鍨堕弻娑㈠Ψ瑜嶆禍楣冩煟?
  */
 function updateThemeIcon(theme) {
-    const themeIcon = document.querySelector('.theme-icon');
-    if (themeIcon) {
-        themeIcon.textContent = theme === 'light' ? '\uD83C\uDF19' : '\u2600\uFE0F';
+    const themeToggle = document.getElementById('theme-toggle');
+    if (themeToggle) {
+        themeToggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
     }
 }
 
@@ -493,6 +1345,9 @@ async function handleCopyClick(event) {
                 result_type: targetId || 'viewport'
             });
         }
+        if (success) {
+            window.dispatchEvent(new CustomEvent('olab:copied', { detail: { targetId } }));
+        }
         showToast(message, success ? 1800 : 3000);
     } catch (error) {
         console.error('Copy failed:', error);
@@ -557,6 +1412,7 @@ async function copyAllInfo() {
                     result_type: 'device_summary'
                 });
             }
+            window.dispatchEvent(new CustomEvent('olab:copied', { detail: { targetId: 'copy-all-info' } }));
             showToast(getCopyText('all_info_copied'));
         } else {
             showToast(getCopyText('copy_all_failed'), 3000);
@@ -632,9 +1488,23 @@ function navigateToLanguage(newLang) {
 
         if (currentLang === newLang) return;
 
-        if (newLang === 'en') {
+        let fallbackPath = '';
+        if (pagePath && typeof document !== 'undefined' && typeof document.querySelector === 'function') {
+            const hasAnyHreflang = Boolean(document.querySelector('link[rel="alternate"][hreflang]'));
+            const hasTargetHreflang = Boolean(document.querySelector(`link[rel="alternate"][hreflang="${newLang}"]`));
+            if (hasAnyHreflang && !hasTargetHreflang) {
+                if (pagePath.startsWith('blog/')) {
+                    fallbackPath = newLang === 'en' ? '/blog/' : `/${newLang}/blog/`;
+                } else {
+                    fallbackPath = newLang === 'en' ? '/' : `/${newLang}/`;
+                }
+            }
+        }
+
+        if (fallbackPath) {
+            newPath = fallbackPath;
+        } else if (newLang === 'en') {
             if (pagePath) {
-                // 闂備礁鍚嬪Σ鎺撱仈閹间礁鍑犻柛鎰靛枛绾偓濠殿喗锕╅崜锕傚触閸屾凹娓婚柕鍫濇处閺嗩剚绻涢梻鏉戝祮闁哄苯鐗撻幐濠冨緞鐎ｎ厼鎯堥梻浣告惈缁夋潙锕㈤崡鐏绘椽骞忕仦璁虫睏闂佸搫娲﹀銊╂偡閹剧粯鐓ユ繛鎴灻〃娆戠磼濡も偓椤﹂潧螞娓氣偓閸┾偓妞ゆ帒鍊归崯?/en/ 闂備礁鎲￠幐鍝ョ矓閸撲焦顫?
                 newPath = `/${pagePath}`;
             } else {
                 newPath = '/';
@@ -788,8 +1658,11 @@ function updateInitialDisplayValues() {
         if (screenResolutionDisplay) {
             const screenWidth = window.screen.width;
             const screenHeight = window.screen.height;
-
-            const detectingSpan = screenResolutionDisplay.querySelector('span[data-i18n="detecting"]');
+            if (screenResolutionDisplay.dataset && screenResolutionDisplay.dataset.displayFormat === 'value') {
+                screenResolutionDisplay.removeAttribute('data-i18n');
+                screenResolutionDisplay.textContent = screenWidth + ' × ' + screenHeight;
+            } else {
+                const detectingSpan = screenResolutionDisplay.querySelector('span[data-i18n="detecting"]');
             if (detectingSpan && detectingSpan.parentNode) {
                 detectingSpan.parentNode.removeChild(detectingSpan);
             }
@@ -828,6 +1701,7 @@ function updateInitialDisplayValues() {
 
             valueSpan.removeAttribute('data-i18n');
             valueSpan.textContent = screenWidth + ' × ' + screenHeight;
+            }
         }
     } catch (error) {
         console.error('Error updating initial display values:', error);
@@ -870,7 +1744,7 @@ function setupAdvancedEventListeners() {
     });
 
     // Copy all info button
-    const copyAllBtn = document.getElementById('copy-all-info');
+    const copyAllBtn = document.getElementById('copy-all-info') || document.getElementById('copy-all-btn');
     if (copyAllBtn) {
         copyAllBtn.addEventListener('click', async () => {
             try {
@@ -1407,23 +2281,36 @@ function setupBasicLanguageSelector() {
 function updateViewportDisplay() {
     const viewportDisplay = document.getElementById('viewport-display');
     const screenResolutionDisplay = document.getElementById('screen-resolution-display');
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    const screenWidth = window.screen.width;
+    const screenHeight = window.screen.height;
 
     if (viewportDisplay) {
-        const width = window.innerWidth;
-        const height = window.innerHeight;
-
         viewportDisplay.removeAttribute('data-i18n');
         viewportDisplay.textContent = width + ' × ' + height;
     }
 
     if (screenResolutionDisplay) {
-        const valueSpan = screenResolutionDisplay.querySelector('span:not([data-i18n])');
-        if (valueSpan) {
-            const screenWidth = window.screen.width;
-            const screenHeight = window.screen.height;
-            valueSpan.textContent = screenWidth + ' × ' + screenHeight;
+        if (screenResolutionDisplay.dataset && screenResolutionDisplay.dataset.displayFormat === 'value') {
+            screenResolutionDisplay.removeAttribute('data-i18n');
+            screenResolutionDisplay.textContent = screenWidth + ' × ' + screenHeight;
+        } else {
+            const valueSpan = screenResolutionDisplay.querySelector('span:not([data-i18n])');
+            if (valueSpan) {
+                valueSpan.textContent = screenWidth + ' × ' + screenHeight;
+            }
         }
     }
+
+    updateElementText('aspect-ratio', formatAspectRatioDisplay(width, height));
+    updateElementText('dpr', formatDpr(window.devicePixelRatio || 1));
+    updateBentoDashboard({
+        screenWidth,
+        screenHeight,
+        viewportWidth: width,
+        viewportHeight: height
+    });
 }
 
 /**

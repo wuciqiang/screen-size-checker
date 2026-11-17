@@ -220,6 +220,7 @@ class HubBuilder {
     <!-- Hero Section -->
     <header class="hub-hero">
         <div class="hub-hero-content">
+            <span class="olab-kicker"><span class="olab-rgb-pip" aria-hidden="true"></span>OPTICAL DISPLAY GUIDE</span>
             <h1 class="hub-title">${page.title}</h1>
             <p class="hub-description">${page.description}</p>
             <div class="hub-meta">
@@ -495,9 +496,9 @@ class HubBuilder {
                             show_breadcrumb: true,
                             current_key: page.slug,
                             current_name: page.title,
-                            parent_url: '../index.html',
-                            parent_key: 'hub',
-                            parent_name: 'Hub',
+                            parent_url: lang === 'en' ? '/hub/' : '',
+                            parent_key: lang === 'en' ? 'gaming_guides_hub' : '',
+                            parent_name: lang === 'en' ? 'Gaming Monitor Guides' : '',
                             hub_category: page.category,
                             hub_tags: page.tags,
                             hub_date: existingHubDate || page.date,

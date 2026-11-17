@@ -1,5 +1,5 @@
 ---
-title: "Best Monitor Size for FPS Gaming (2026): 24 vs 27 vs 32 Inch"
+title: "Best Monitor Size for FPS Gaming: 24 vs 27 vs 32 Inch"
 description: "Compare 24, 27 and 32 inch monitors for FPS gaming. Use screen dimensions, pixel density, desk distance and your PC's frame rate to choose a practical setup."
 slug: "best-monitor-size-fps"
 date: "2025-03-17"
@@ -99,7 +99,7 @@ Choose a refresh rate alongside the frame rate your PC can maintain. A higher re
 | 240 Hz | 4.17 ms |
 | 360 Hz | 2.78 ms |
 
-144 Hz can be a useful upgrade target; it is not a minimum needed to play FPS games. Consider 240 Hz or above when your system can deliver stable high frame rates and you value the difference. These intervals are not monitor response times or measured end-to-end input latency. See the [144 Hz vs 240 Hz guide](/hub/144hz-vs-240hz-gaming) for the tradeoffs.
+144 Hz can be a useful upgrade target; it is not a minimum needed to play FPS games. Consider 240 Hz or above when your system can deliver stable high frame rates and you value the difference. These intervals are not monitor response times or measured end-to-end input latency. See the [144 Hz vs 240 Hz guide](/hub/144hz-vs-240hz-gaming) for the tradeoffs, or [measure your current refresh rate](/devices/refresh-rate-test) to see what your setup actually runs.
 
 <div data-affiliate-product-component="best-monitor-size-fps"></div>
 <div data-manual-ad-position="best_monitor_size_fps_after_guidance"></div>

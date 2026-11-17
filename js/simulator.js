@@ -458,8 +458,8 @@ function makeIframeResizable() {
         // Optimized styling without transitions
         handle.style.cssText = `
             position: absolute;
-            background: #007bff;
-            opacity: 0.5;
+            background: var(--olab-accent, #0f52ba);
+            opacity: 0.65;
             cursor: ${cursor};
             z-index: 1001;
             width: ${width};
@@ -469,7 +469,7 @@ function makeIframeResizable() {
             -webkit-user-select: none;
             -moz-user-select: none;
             -ms-user-select: none;
-            border: 1px solid rgba(255,255,255,0.3);
+            border: 1px solid rgba(255,255,255,0.35);
             ${bottom ? `bottom: ${bottom};` : ''}
             ${right ? `right: ${right};` : ''}
             ${top ? `top: ${top};` : ''}
@@ -479,15 +479,15 @@ function makeIframeResizable() {
         // Optimized hover effects
         handle.addEventListener('mouseenter', () => {
             if (!dragState.isDragging) {
-                handle.style.opacity = '0.8';
-                handle.style.background = '#0056b3';
+                handle.style.opacity = '0.9';
+                handle.style.background = 'var(--olab-accent-hover, #0a3d8f)';
             }
         });
 
         handle.addEventListener('mouseleave', () => {
             if (!dragState.isDragging) {
-                handle.style.opacity = '0.5';
-                handle.style.background = '#007bff';
+                handle.style.opacity = '0.65';
+                handle.style.background = 'var(--olab-accent, #0f52ba)';
             }
         });
 
@@ -665,25 +665,75 @@ function setupSimulatorListeners() {
  * Generate multilingual welcome page for iframe
  */
 function generateWelcomePage() {
-    // Try to get translations from i18next if available
+    const rawLang = (document.documentElement.lang || 'en').toLowerCase();
+    const lang = rawLang.split('-')[0];
+    const welcomeCopy = {
+        en: {
+            title: 'Welcome to Responsive Tester!',
+            subtitle: 'Enter a URL above to start testing your website\'s responsiveness.',
+            feature1: 'Test multiple screen sizes',
+            feature2: 'Preview on different devices',
+            feature3: 'Check responsive layouts'
+        },
+        zh: {
+            title: '欢迎使用响应式设计测试器！',
+            subtitle: '在上方输入网址，即可开始测试网站的响应式布局表现。',
+            feature1: '测试多种屏幕尺寸',
+            feature2: '预览不同设备视口',
+            feature3: '检查响应式断点布局'
+        },
+        de: {
+            title: 'Willkommen beim Responsive-Tester!',
+            subtitle: 'Geben Sie oben eine URL ein, um das Responsive-Design Ihrer Website zu testen.',
+            feature1: 'Mehrere Bildschirmgrößen testen',
+            feature2: 'Vorschau auf verschiedenen Geräten',
+            feature3: 'Responsive Layouts prüfen'
+        },
+        es: {
+            title: '¡Bienvenido al Probador Responsivo!',
+            subtitle: 'Introduce una URL arriba para empezar a probar el diseño adaptable de tu sitio web.',
+            feature1: 'Prueba múltiples tamaños de pantalla',
+            feature2: 'Previsualiza en distintos dispositivos',
+            feature3: 'Comprueba diseños responsivos'
+        },
+        pt: {
+            title: 'Bem-vindo ao Testador Responsivo!',
+            subtitle: 'Digite uma URL acima para começar a testar a responsividade do seu site.',
+            feature1: 'Teste vários tamanhos de tela',
+            feature2: 'Visualize em diferentes dispositivos',
+            feature3: 'Verifique layouts responsivos'
+        },
+        fr: {
+            title: 'Bienvenue dans le Testeur Responsive !',
+            subtitle: 'Saisissez une URL ci-dessus pour tester l\'adaptation de votre site web.',
+            feature1: 'Tester plusieurs tailles d\'écran',
+            feature2: 'Prévisualiser sur différents appareils',
+            feature3: 'Vérifier les mises en page responsives'
+        }
+    };
+    const localized = welcomeCopy[lang] || welcomeCopy.en;
+
     const t = (key, fallback) => {
-        if (window.i18next && window.i18next.t) {
-            return window.i18next.t(key);
+        if (window.i18next && window.i18next.isInitialized && window.i18next.t) {
+            const translated = window.i18next.t(key);
+            if (translated && translated !== key) {
+                return translated;
+            }
         }
         return fallback;
     };
 
-    const title = t('iframe_welcome_title', 'Welcome to Responsive Tester!');
-    const subtitle = t('iframe_welcome_subtitle', 'Enter a URL above to start testing your website\'s responsiveness.');
-    const feature1 = t('iframe_welcome_feature1', 'Test multiple screen sizes');
-    const feature2 = t('iframe_welcome_feature2', 'Preview on different devices');
-    const feature3 = t('iframe_welcome_feature3', 'Check responsive layouts');
+    const title = t('iframe_welcome_title', localized.title);
+    const subtitle = t('iframe_welcome_subtitle', localized.subtitle);
+    const feature1 = t('iframe_welcome_feature1', localized.feature1);
+    const feature2 = t('iframe_welcome_feature2', localized.feature2);
+    const feature3 = t('iframe_welcome_feature3', localized.feature3);
 
-    return `<html style='font-family:sans-serif;text-align:center;padding-top:10%;background-color:#f8f9fa;'>
+    return `<html lang='${lang}' style='font-family:system-ui,-apple-system,sans-serif;text-align:center;padding:12% 20px 0;background-color:#f5f7fb;color:#0b1220;'>
         <body>
-            <h1 style='color:#007bff;margin-bottom:20px;'>${title}</h1>
-            <p style='color:#6c757d;font-size:16px;'>${subtitle}</p>
-            <p style='color:#28a745;font-size:14px;margin-top:30px;'>
+            <h1 style='color:#0f52ba;margin-bottom:16px;font-size:1.6rem;'>${title}</h1>
+            <p style='color:#475569;font-size:15px;max-width:460px;margin:0 auto;'>${subtitle}</p>
+            <p style='color:#15803d;font-size:14px;margin-top:24px;line-height:1.8;font-weight:600;'>
                 ✓ ${feature1}<br>
                 ✓ ${feature2}<br>
                 ✓ ${feature3}

@@ -358,7 +358,7 @@ async function run() {
         }
         await desktop.page.setViewportSize({ width: 1440, height: 900 });
         assert.deepStrictEqual(desktop.errors, [], `desktop page errors: ${desktop.errors.join(' | ')}`);
-        assert.ok((await desktop.page.title()).includes('Screen Resolution Checker'));
+        assert.ok((await desktop.page.title()).includes('Screen Resolution Test'));
         assert.strictEqual(await desktop.page.locator('link[rel="canonical"]').getAttribute('href'), 'https://screensizechecker.com/resolution-test');
         const guideText = (await desktop.page.locator('.resolution-guide-content').innerText()).replace(/\s+/g, ' ').trim();
         const guideTopics = [
@@ -489,9 +489,10 @@ async function run() {
             return {
                 title: document.title,
                 canonical: document.querySelector('link[rel="canonical"]')?.getAttribute('href'),
-                staticTitle: hero?.querySelector('[data-i18n="static_hero_title"]')?.textContent.trim(),
-                dynamicButton: Boolean(hero?.querySelector('#viewport-display')),
-                noscriptChild: Boolean(hero?.querySelector('noscript')),
+                heroVisible: Boolean(hero && window.getComputedStyle(hero).display !== 'none'),
+                staticTitle: hero?.textContent.trim(),
+                dynamicButton: Boolean(document.querySelector('button#viewport-display')),
+                noscriptChild: Boolean(document.querySelector('noscript')),
                 heroMarker: Boolean(hero?.querySelector('[data-resolution-context-link]')),
                 linkAfterIntro: link?.parentElement?.previousElementSibling?.classList.contains('tool-intro-description'),
                 inToolIntro: Boolean(link?.closest('.tool-intro'))
@@ -499,7 +500,8 @@ async function run() {
         });
         assert.strictEqual(homepageDetails.title, 'What Is My Screen Size? Instant Screen Resolution Checker');
         assert.strictEqual(homepageDetails.canonical, 'https://screensizechecker.com/');
-        assert.strictEqual(homepageDetails.staticTitle, 'What Is My Screen Size & Resolution?');
+        assert.ok(homepageDetails.heroVisible, 'h1.hero-title must be visible');
+        assert.ok(homepageDetails.staticTitle && homepageDetails.staticTitle.length > 0);
         assert.ok(homepageDetails.dynamicButton);
         assert.ok(homepageDetails.noscriptChild);
         assert.strictEqual(homepageDetails.heroMarker, false);

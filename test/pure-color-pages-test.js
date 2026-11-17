@@ -173,7 +173,7 @@ for (const relative of representative) {
 }
 const protectedPages = [
     ['index.html', 'What Is My Screen Size? Instant Screen Resolution Checker', 'What Is My Screen Size?', 'https://screensizechecker.com/'],
-    ['resolution-test.html', 'Screen Resolution Checker - Live Test', 'Resolution Test', 'https://screensizechecker.com/resolution-test'],
+    ['resolution-test.html', 'Screen Resolution Test & Checker: Live Display Check', 'Screen Resolution Test', 'https://screensizechecker.com/resolution-test'],
     ['devices/lcd-screen-tester.html', 'LCD Test Online: Dead Pixel, Color & Ghosting Screen Tester', 'LCD Test Online', 'https://screensizechecker.com/devices/lcd-screen-tester']
 ];
 for (const [relative, title, heading, canonical] of protectedPages) {

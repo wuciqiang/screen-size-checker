@@ -31,9 +31,10 @@
         }
     </style>
 </head>
-<body data-theme="light" class="blog-mobile-optimized">
+<body class="blog-mobile-optimized bento-v2">
     <!-- 头部导航 -->
     {{component:header-mega-menu}}
+    <div data-manual-ad-position="ssc_top_leaderboard"></div>
     
     <!-- 面包屑导航 -->
     {{#if show_breadcrumb}}
@@ -41,10 +42,15 @@
     {{/if}}
     
     <main class="main-content blog-main">
+        <div class="reading-progress-container" aria-hidden="true">
+            <div class="reading-progress-bar" id="reading-progress"></div>
+        </div>
         <div class="blog-container">
             <!-- 文章内容区域 -->
             <div class="blog-content-area blog-content-mobile">
                 {{page_content}}
+
+                <div data-manual-ad-position="ssc_content_bottom"></div>
                 
                 <!-- 文章导航 -->
                 <div class="post-navigation">
@@ -59,10 +65,17 @@
             
             <!-- 目录和侧边栏 -->
             <div class="blog-sidebar-area">
+                <aside id="toc" class="toc-sidebar sidebar-section" aria-label="Table of Contents">
+                    <h3 class="toc-title">On This Page</h3>
+                    <div class="toc-container"></div>
+                </aside>
                 <!-- 博客侧边栏 -->
                 {{component:blog_sidebar}}
             </div>
         </div>
+
+        <!-- 相关链接 -->
+        {{component:internal-links}}
     </main>
     
     <!-- 页脚 -->
@@ -108,9 +121,9 @@
 
     <!-- Core Optimized JavaScript - Phase 1.1 Performance Optimization -->
     <!-- Merged core functionality modules, reduced HTTP requests, maintaining all business logic -->
-    <script src="{{js_path}}/core-optimized.js" defer></script>
+    <script src="{{js_path}}/core-optimized.js?v=20261117-v4" defer></script>
     
     <!-- Phase 0.2 JavaScript - Mega Menu Navigation -->
-    <script src="{{js_path}}/mega-menu.js" defer></script>
+    <script src="{{js_path}}/mega-menu.js?v=20261117-v4" defer></script>
 </body>
 </html>

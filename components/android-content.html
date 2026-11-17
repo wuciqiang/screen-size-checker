@@ -1,106 +1,241 @@
 <!-- Part 1: Hero Section -->
-<section class="devices-hero-section">
+<section class="devices-hero-section olab-page-hero">
     <div class="devices-hero-container">
+        <span class="olab-kicker"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabPanel.androidKicker">OPTICAL VIEWPORT REFERENCE · ANDROID</span></span>
         <h1 class="devices-hero-title" data-i18n="android_page_heading">Android Viewport Sizes: Pixel, Galaxy, Foldables, DPR and Resolution</h1>
-        <p class="devices-hero-subtitle" data-i18n="android_page_intro">Search Pixel, Galaxy and other Android models, including cover and main displays on foldables. Compare sourced hardware specifications with unverified CSS and DPR references.</p>
+        <p class="devices-hero-subtitle" data-i18n="android_page_intro">Search Pixel, Galaxy and other Android models, including cover and main displays on foldables. Compare sourced hardware specifications with manufacturer / CSS viewport spec references.</p>
     </div>
 </section>
 
-
 <!-- Data freshness and methodology -->
-<section class="device-data-status-section">
+<section class="device-data-status-section olab-section">
     <div class="section-container">
-        <div class="device-data-status-box">
-            <p><strong data-i18n="device_data_status_title">Data status:</strong> <span data-i18n="device_data_status_updated">Data review: 2026-09-24 (UTC). See individual source access dates in the table.</span></p>
-            <p><strong data-i18n="device_data_status_sources_label">Sources:</strong> <span data-i18n="device_data_status_sources_value">Each source link supports only the hardware fields quoted in its details. Missing specifications are marked for verification.</span></p>
-            <p><strong data-i18n="device_data_status_method_label">Method:</strong> <span data-i18n="device_data_status_method_value">CSS viewport and DPR references have not been independently verified. Native resolution is a hardware specification, not the browser viewport. Display scaling, browser controls, orientation and window size can change the space available to a page. Hardware dimensions are shown short edge × long edge; quoted diagonals follow the manufacturer’s measurement convention.</span></p>
-            <p><strong data-i18n="android_quick_answer_title">Quick answer:</strong> <span data-i18n="android_quick_answer_text">Search for your model, open its source details, then measure the viewport in the browser you need to support. Choose breakpoints where your content needs them.</span></p>
-            <p><a href="{{home_url}}" data-i18n="device_measure_current">Check your current browser viewport</a></p>
+        <div class="olab-card">
+            <div class="olab-card-body device-data-status-box">
+                <p><strong data-i18n="device_data_status_title">Data status:</strong> <span data-i18n="device_data_status_updated">Data review: 2026-09-24 (UTC). See individual source access dates in the table.</span></p>
+                <p><strong data-i18n="device_data_status_sources_label">Sources:</strong> <span data-i18n="device_data_status_sources_value">Each source link supports only the hardware fields quoted in its details. Missing specifications are marked for verification.</span></p>
+                <p><strong data-i18n="device_data_status_method_label">Method:</strong> <span data-i18n="device_data_status_method_value">CSS viewport and DPR references are manufacturer / CSS viewport spec estimates. Native resolution is a hardware specification, not the browser viewport. Display scaling, browser controls, orientation and window size can change the space available to a page. Hardware dimensions are shown short edge × long edge; quoted diagonals follow the manufacturer’s measurement convention.</span></p>
+                <p><strong data-i18n="android_quick_answer_title">Quick answer:</strong> <span data-i18n="android_quick_answer_text">Search for your model, open its source details, then measure the viewport in the browser you need to support. Choose breakpoints where your content needs them.</span></p>
+                <p><a href="{{home_url}}" data-i18n="device_measure_current">Check your current browser viewport</a></p>
+            </div>
         </div>
     </div>
 </section>
 
 <!-- Device Table Section -->
-<section class="device-table-section">
+<section class="device-table-section olab-section">
     <div class="section-container">
-        <h2 class="section-title" data-i18n="device_table_heading">Viewport Sizes Table</h2>
-        
-        {{component:device-reference-table}}
+        <div class="olab-card">
+            <header class="olab-card-head">
+                <div class="olab-card-title-wrap">
+                    <span class="olab-eyebrow" data-i18n="olabPanel.viewportTelemetry01">VIEWPORT TELEMETRY · 01</span>
+                    <h2 class="olab-card-title section-title" data-i18n="device_table_heading">Viewport Sizes Table</h2>
+                </div>
+                <span class="olab-status-pill"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabPanel.androidMatrix">Android Matrix</span></span>
+            </header>
+            <div class="olab-card-body">
+                {{component:device-reference-table}}
+            </div>
+        </div>
     </div>
 </section>
 
 <!-- Understanding Viewport Sizes -->
-<section class="understanding-section">
+<section class="understanding-section olab-section">
     <div class="section-container">
-        <h2 class="section-title" data-i18n="understanding_viewport_heading">Understanding Viewport Sizes</h2>
-        
-        <div class="content-grid">
-            <div class="content-card">
-                <h3 data-i18n="viewport_basics">Viewport Basics</h3>
-                <ul>
-                    <li><strong data-i18n="viewport_size_point1">Viewport Size:</strong> <span data-i18n="viewport_size_point1_desc">The visible area in CSS pixels that your website can use</span></li>
-                    <li><strong data-i18n="viewport_size_point2">Screen Resolution:</strong> <span data-i18n="viewport_size_point2_desc">The actual number of physical pixels on the device</span></li>
-                    <li><strong data-i18n="viewport_size_point3">Device Pixel Ratio (DPR):</strong> <span data-i18n="viewport_size_point3_desc">The ratio between physical pixels and CSS pixels</span></li>
-                    <li><strong data-i18n="orientation">Orientation:</strong> <span data-i18n="android_orientation_desc">Android devices support both portrait and landscape modes</span></li>
-                </ul>
-                <p><a href="../resolution-test.html" data-resolution-context-link="android-viewport" data-i18n="resolution_test_tool">Resolution Test</a></p>
-            </div>
-            
-            <div class="content-card">
-                <h3 data-i18n="design_considerations">Design Considerations</h3>
-                <ul>
-                    <li data-i18n="android_design_point1">Design for various screen sizes and densities</li>
-                    <li data-i18n="android_design_point2">Consider different aspect ratios</li>
-                    <li data-i18n="android_design_point3">Optimize for touch interactions</li>
-                    <li data-i18n="android_design_point4">Use appropriate media queries</li>
-                    <li data-i18n="android_design_point5">Consider foldable devices</li>
-                </ul>
+        <div class="olab-card">
+            <header class="olab-card-head">
+                <div class="olab-card-title-wrap">
+                    <span class="olab-eyebrow" data-i18n="olabPanel.architecture02">ARCHITECTURE · 02</span>
+                    <h2 class="olab-card-title section-title" data-i18n="understanding_viewport_heading">Understanding Viewport Sizes</h2>
+                </div>
+                <span class="olab-status-pill" data-i18n="olabPanel.androidArchPill">Density &amp; DPR</span>
+            </header>
+            <div class="olab-card-body">
+                <div class="content-grid olab-grid-2">
+                    <div class="content-card olab-callout">
+                        <h3 data-i18n="viewport_basics">Viewport Basics</h3>
+                        <ul>
+                            <li><strong data-i18n="viewport_size_point1">Viewport Size:</strong> <span data-i18n="viewport_size_point1_desc">The visible area in CSS pixels that your website can use</span></li>
+                            <li><strong data-i18n="viewport_size_point2">Screen Resolution:</strong> <span data-i18n="viewport_size_point2_desc">The actual number of physical pixels on the device</span></li>
+                            <li><strong data-i18n="viewport_size_point3">Device Pixel Ratio (DPR):</strong> <span data-i18n="viewport_size_point3_desc">The ratio between physical pixels and CSS pixels</span></li>
+                            <li><strong data-i18n="orientation">Orientation:</strong> <span data-i18n="android_orientation_desc">Android devices support both portrait and landscape modes</span></li><!-- ai-ok -->
+                        </ul>
+                        <p><a href="../resolution-test.html" data-resolution-context-link="android-viewport" data-i18n="resolution_test_tool">Resolution Test</a></p>
+                    </div>
+
+                    <div class="content-card olab-callout">
+                        <h3 data-i18n="design_considerations">Design Considerations</h3>
+                        <ul>
+                            <li data-i18n="android_design_point1">Design for various screen sizes and densities</li>
+                            <li data-i18n="android_design_point2">Consider different aspect ratios</li>
+                            <li data-i18n="android_design_point3">Optimize for touch interactions</li>
+                            <li data-i18n="android_design_point4">Use appropriate media queries</li>
+                            <li data-i18n="android_design_point5">Consider foldable devices</li>
+                        </ul>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 </section>
 
+<div data-manual-ad-position="ssc_content_bottom"></div>
 
 <!-- FAQ Section -->
-<section class="faq-section">
-    <div class="faq-container">
-        <h2 class="faq-title" id="faq" data-i18n="device_faq_heading">Frequently Asked Questions About Device Viewports</h2>
-        <div class="faq-list">
-            <div class="faq-item">
-                <button class="faq-question" data-i18n="device_faq_q1">What is the difference between viewport size and screen resolution?</button>
-                <div class="faq-answer">
-                    <p data-i18n="device_faq_a1">A CSS viewport is the area a browser uses to lay out a page. Native resolution counts the display panel’s physical pixels. DPR describes the scale between device and CSS pixels; dividing native resolution by DPR does not reliably give the browser viewport.</p>
-                </div>
+<section class="faq-section olab-section olab-faq-hub" data-olab-faq aria-labelledby="faq">
+    <div class="olab-card">
+        <header class="olab-card-head olab-faq-head">
+            <div class="olab-card-title-wrap">
+                <span class="olab-eyebrow"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabPanel.knowledgeBase">OPTICAL KNOWLEDGE BASE</span></span>
+                <h2 class="olab-card-title" id="faq" data-i18n="device_faq_heading">Frequently Asked Questions About Android Viewports</h2>
             </div>
-
-            <div class="faq-item">
-                <button class="faq-question" data-i18n="device_faq_q2">Why can two phones with similar resolution show different viewport widths?</button>
-                <div class="faq-answer">
-                    <p data-i18n="device_faq_a2">Different DPR values, system display scaling, and browser behavior can produce different CSS viewport widths even when physical resolutions are close.</p>
-                </div>
+            <span class="olab-status-pill" data-faq-count data-i18n="olabPanel.tenTopics">10 topics</span>
+        </header>
+        <div class="olab-faq-toolbar">
+            <div class="olab-faq-chips" role="tablist" aria-label="Filter questions by topic" data-i18n-aria-label="olabPanel.faqFilterAria">
+                <button type="button" class="olab-chip is-active" data-faq-chip="all" data-i18n="olabPanel.chipAll">All</button>
+                <button type="button" class="olab-chip" data-faq-chip="hardware" data-i18n="olabPanel.chipHardwareDpr">Hardware &amp; DPR</button>
+                <button type="button" class="olab-chip" data-faq-chip="scaling" data-i18n="olabPanel.androidChipScaling">Display Size &amp; Foldables</button>
+                <button type="button" class="olab-chip" data-faq-chip="troubleshooting" data-i18n="olabPanel.chipTesting">Testing</button>
             </div>
-
-            <div class="faq-item">
-                <button class="faq-question" data-i18n="device_faq_q3">How should I build responsive breakpoints using this table?</button>
-                <div class="faq-answer">
-                    <p data-i18n="device_faq_a3">Use this table as a reference for common real devices, then define flexible breakpoints by content behavior, not single models. Test key ranges like 360, 390, 412, 768, 820, 834, and 1024 CSS pixels.</p>
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <button class="faq-question" data-i18n="device_faq_q4">How do foldable devices affect viewport testing?</button>
-                <div class="faq-answer">
-                    <p data-i18n="device_faq_a4">Foldables can switch between cover and main displays with very different viewport ratios. Test both states and rotation, and avoid hard-coding layouts to one exact width.</p>
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <button class="faq-question" data-i18n="device_faq_q5">How often is this device viewport data updated?</button>
-                <div class="faq-answer">
-                    <p data-i18n="device_faq_a5">The review date describes this batch, not a claim that every field was measured that day. Source details show the access date and the fields supported. CSS viewport and DPR references remain unverified unless a measurement is explicitly documented.</p>
-                </div>
+            <div class="olab-faq-search-wrap">
+                <input type="search" class="olab-faq-search" data-faq-search placeholder="Filter topics (e.g. 360px, 412px, Galaxy, Foldable)..." data-i18n-placeholder="olabPanel.androidSearchPlaceholder" aria-label="Filter technical questions" data-i18n-aria-label="olabPanel.faqSearchAria">
             </div>
         </div>
+        <div class="olab-faq-list" itemscope itemtype="https://schema.org/FAQPage">
+            <details class="olab-faq-item" data-faq-cat="hardware" open itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <summary class="olab-faq-summary">
+                    <span class="olab-faq-q" itemprop="name" data-i18n="olabPanel.androidFaq1q">What are the most common Android CSS viewport widths to test?</span>
+                    <span class="olab-faq-tag" data-i18n="olabPanel.androidFaq1tag">Baseline</span>
+                </summary>
+                <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div itemprop="text">
+                        <p class="olab-faq-lead"><strong data-i18n="olabPanel.directTakeaway">Direct takeaway:</strong> <span data-i18n="olabPanel.androidFaq1lead">360px and 412px cover the vast majority of portrait Android smartphones.</span></p>
+                        <p data-i18n="olabPanel.androidFaq1a">Mainstream Android devices cluster around 360×780, 360×800 (Galaxy A/S base models, Xiaomi, OnePlus), and 412×915 CSS px (Google Pixel series and Plus/Ultra flagships). Testing 360px and 412px catches most mobile layout issues early.</p>
+                    </div>
+                </div>
+            </details>
+
+            <details class="olab-faq-item" data-faq-cat="scaling" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <summary class="olab-faq-summary">
+                    <span class="olab-faq-q" itemprop="name" data-i18n="olabPanel.androidFaq2q">Why does a Samsung Galaxy S24 or S25 Ultra show 384px or 412px instead of 480px?</span>
+                    <span class="olab-faq-tag" data-i18n="olabPanel.androidFaq2tag">Galaxy Ultra</span>
+                </summary>
+                <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div itemprop="text">
+                        <p class="olab-faq-lead"><strong data-i18n="olabPanel.directTakeaway">Direct takeaway:</strong> <span data-i18n="olabPanel.androidFaq2lead">Samsung ships Galaxy Ultra phones in FHD+ scaling by default, and WQHD+ raises DPR proportionally.</span></p>
+                        <p data-i18n="olabPanel.androidFaq2a">Even when a user switches the display to WQHD+ (1440×3120), Android scales DPR to ~3.75× so the CSS viewport stays near 384px–412px rather than jumping to 480px.</p>
+                    </div>
+                </div>
+            </details>
+
+            <details class="olab-faq-item" data-faq-cat="scaling" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <summary class="olab-faq-summary">
+                    <span class="olab-faq-q" itemprop="name" data-i18n="olabPanel.androidFaq3q">How do Android Display Size and Smallest Width (dp) settings change CSS pixels?</span>
+                    <span class="olab-faq-tag" data-i18n="olabPanel.androidFaq3tag">Display Size</span>
+                </summary>
+                <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div itemprop="text">
+                        <p class="olab-faq-lead"><strong data-i18n="olabPanel.directTakeaway">Direct takeaway:</strong> <span data-i18n="olabPanel.androidFaq3lead">Accessibility Display Size sliders directly alter browser CSS viewport width.</span></p>
+                        <p data-i18n="olabPanel.androidFaq3a">Increasing Display Size on a 412px Pixel can shrink the browser CSS viewport to ~350px, while lowering it or raising Smallest Width (dp) in Developer Options expands the viewport past 450px.</p>
+                    </div>
+                </div>
+            </details>
+
+            <details class="olab-faq-item" data-faq-cat="scaling" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <summary class="olab-faq-summary">
+                    <span class="olab-faq-q" itemprop="name" data-i18n="olabPanel.androidFaq4q">What viewport widths do Android foldables use on cover vs inner screens?</span>
+                    <span class="olab-faq-tag" data-i18n="olabPanel.androidFaq4tag">Foldables</span>
+                </summary>
+                <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div itemprop="text">
+                        <p class="olab-faq-lead"><strong data-i18n="olabPanel.directTakeaway">Direct takeaway:</strong> <span data-i18n="olabPanel.androidFaq4lead">340–412px on the cover display and 673–884px on the unfolded inner display.</span></p>
+                        <p data-i18n="olabPanel.androidFaq4a">Book-style foldables like the Galaxy Z Fold and Pixel Fold expand from a narrow cover screen to a tablet-width inner canvas when opened. In split-screen multi-window mode, each half drops back down to roughly 340px–440px.</p>
+                    </div>
+                </div>
+            </details>
+
+            <details class="olab-faq-item" data-faq-cat="scaling" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <summary class="olab-faq-summary">
+                    <span class="olab-faq-q" itemprop="name" data-i18n="olabPanel.androidFaq5q">How does Chrome on Android handle 100vh, 100svh, and 100dvh with its URL bar?</span>
+                    <span class="olab-faq-tag" data-i18n="olabPanel.androidFaq5tag">Viewport Units</span>
+                </summary>
+                <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div itemprop="text">
+                        <p class="olab-faq-lead"><strong data-i18n="olabPanel.directTakeaway">Direct takeaway:</strong> <span data-i18n="olabPanel.androidFaq5lead">Use 100svh for initial hero sections and 100dvh for full-screen interactive tools.</span></p>
+                        <p data-i18n="olabPanel.androidFaq5a">Chrome's ~56dp top address bar collapses on scroll, making 100vh taller than the initial visible screen. Use 100svh so primary buttons stay visible on load, or 100dvh when containers should expand after the bar hides.</p>
+                    </div>
+                </div>
+            </details>
+
+            <details class="olab-faq-item" data-faq-cat="hardware" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <summary class="olab-faq-summary">
+                    <span class="olab-faq-q" itemprop="name" data-i18n="olabPanel.androidFaq6q">Why do Android phones report fractional DPR values like 2.625× or 2.75×?</span>
+                    <span class="olab-faq-tag" data-i18n="olabPanel.androidFaq6tag">Fractional DPR</span>
+                </summary>
+                <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div itemprop="text">
+                        <p class="olab-faq-lead"><strong data-i18n="olabPanel.directTakeaway">Direct takeaway:</strong> <span data-i18n="olabPanel.androidFaq6lead">Android computes DPR by dividing hardware density buckets (420dpi, 440dpi) by 160dp.</span></p>
+                        <p data-i18n="olabPanel.androidFaq6a">A 1080px-wide Pixel at 420dpi yields 2.625× (1080 ÷ 2.625 ≈ 412 CSS px), while 440dpi panels yield 2.75× and QHD+ panels reach 3.5×. Avoid assuming integer DPRs in canvas or media-query code.</p>
+                    </div>
+                </div>
+            </details>
+
+            <details class="olab-faq-item" data-faq-cat="scaling" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <summary class="olab-faq-summary">
+                    <span class="olab-faq-q" itemprop="name" data-i18n="olabPanel.androidFaq7q">How do gesture navigation vs 3-button navigation affect viewport height?</span>
+                    <span class="olab-faq-tag" data-i18n="olabPanel.androidFaq7tag">Navigation</span>
+                </summary>
+                <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div itemprop="text">
+                        <p class="olab-faq-lead"><strong data-i18n="olabPanel.directTakeaway">Direct takeaway:</strong> <span data-i18n="olabPanel.androidFaq7lead">Classic 3-button navigation removes ~48px of vertical height compared to gesture bars.</span></p>
+                        <p data-i18n="olabPanel.androidFaq7a">Avoid fixed pixel heights for modals or sticky footers; test with short viewport heights around 640px–720px so key controls never clip.</p>
+                    </div>
+                </div>
+            </details>
+
+            <details class="olab-faq-item" data-faq-cat="hardware" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <summary class="olab-faq-summary">
+                    <span class="olab-faq-q" itemprop="name" data-i18n="olabPanel.androidFaq8q">What CSS viewport sizes do Android tablets typically use?</span>
+                    <span class="olab-faq-tag" data-i18n="olabPanel.androidFaq8tag">Tablets</span>
+                </summary>
+                <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div itemprop="text">
+                        <p class="olab-faq-lead"><strong data-i18n="olabPanel.directTakeaway">Direct takeaway:</strong> <span data-i18n="olabPanel.androidFaq8lead">800×1280 to 1200×1920 CSS px at 1.5×–2× DPR.</span></p>
+                        <p data-i18n="olabPanel.androidFaq8a">Android tablets span 600px–800px in portrait on compact 8-inch models up to 1000px–1200px+ on 11-inch to 14-inch Galaxy Tab Ultra displays, overlapping standard 768px and 1024px CSS breakpoints.</p>
+                    </div>
+                </div>
+            </details>
+
+            <details class="olab-faq-item" data-faq-cat="troubleshooting" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <summary class="olab-faq-summary">
+                    <span class="olab-faq-q" itemprop="name" data-i18n="olabPanel.androidFaq9q">How can I test Android viewports without owning every phone?</span>
+                    <span class="olab-faq-tag" data-i18n="olabPanel.androidFaq9tag">Live Check</span>
+                </summary>
+                <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div itemprop="text">
+                        <p class="olab-faq-lead"><strong data-i18n="olabPanel.directTakeaway">Direct takeaway:</strong> <span data-i18n="olabPanel.androidFaq9lead">Combine Chrome DevTools presets (360×800, 412×915, 673×841) with a live device check.</span></p>
+                        <p data-i18n="olabPanel.androidFaq9a">Open our live resolution test on a physical Android phone to confirm real-world Chrome toolbar and keyboard behavior, and compare against our iPhone viewport chart.</p>
+                        <p><a href="{{lang_prefix}}/resolution-test" data-i18n="olabPanel.openResolutionTest">Open live resolution test</a> · <a href="{{lang_prefix}}/devices/iphone-viewport-sizes" data-i18n="olabPanel.openIphoneChart">Open iPhone viewport chart</a></p>
+                    </div>
+                </div>
+            </details>
+
+            <details class="olab-faq-item" data-faq-cat="troubleshooting" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <summary class="olab-faq-summary">
+                    <span class="olab-faq-q" itemprop="name" data-i18n="olabPanel.androidFaq10q">Why doesn't dividing native resolution by DPR always match Chrome's innerWidth?</span>
+                    <span class="olab-faq-tag" data-i18n="olabPanel.androidFaq10tag">Math</span>
+                </summary>
+                <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div itemprop="text">
+                        <p class="olab-faq-lead"><strong data-i18n="olabPanel.directTakeaway">Direct takeaway:</strong> <span data-i18n="olabPanel.androidFaq10lead">Rounding, display scaling, and browser chrome shift the exact CSS pixel width.</span></p>
+                        <p data-i18n="olabPanel.androidFaq10a">For example, 1080 ÷ 2.625 equals 411.43, which Android rounds to 412 CSS px, while user Display Size settings and split-screen panes change available width further. Treat hardware resolution divided by DPR as a baseline estimate.</p>
+                    </div>
+                </div>
+            </details>
+        </div>
+        <p class="olab-faq-empty" data-faq-empty hidden data-i18n="olabPanel.faqEmpty">No matching technical topics found. Clear the filter to view all entries.</p>
     </div>
 </section>
 

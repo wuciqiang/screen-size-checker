@@ -1,5 +1,5 @@
 ---
-title: "Welche Auflösung hat mein Monitor?"
+title: "Bildschirmauflösung unter Windows 11 & Mac prüfen"
 description: "Finden Sie heraus, welche Auflösung Ihr Monitor hat. Anleitung für Windows, Mac, Linux und Browser-Test mit Erklärung zu 1920×1080, 1440p und 4K."
 slug: "how-to-check-screen-resolution"
 date: "2025-01-19"
@@ -9,8 +9,6 @@ tags: ["bildschirmauflösung", "anzeigeeinstellungen", "anleitung", "grundlagen"
 featuredImage: "how-to-check-screen-resolution.jpg"
 keywords: "welche Auflösung hat mein Monitor, Bildschirmauflösung prüfen, Monitor Auflösung anzeigen, Display Auflösung, Auflösung herausfinden"
 ---
-
-# Welche Auflösung hat mein Monitor?
 
 Wenn Sie sich fragen, welche Auflösung Ihr Monitor hat, finden Sie die Antwort in den Anzeigeeinstellungen von Windows, macOS oder Linux. Die Auflösung wird als Breite × Höhe in Pixeln angezeigt, zum Beispiel 1920×1080, 2560×1440 oder 3840×2160.
 

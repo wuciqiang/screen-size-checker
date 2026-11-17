@@ -2,6 +2,9 @@
   "version": 1,
   "client": "ca-pub-9212629010224868",
   "slots": {
+    "ssc_top_leaderboard": "9628050259",
+    "ssc_below_workspace": "8314968580",
+    "ssc_content_bottom": "5688805245",
     "compare_results_after": "4384333605",
     "best_monitor_size_fps_after_guidance": "8343759915"
   },

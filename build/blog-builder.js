@@ -99,12 +99,6 @@ class BlogBuilder {
     getTagMapping() {
         return {
             // Format: canonical_key: { en: 'slug', zh: 'slug', de: 'slug', es: 'slug' }
-            'black-myth': {
-                en: 'black-myth',
-                zh: '黑神话',
-                de: 'black-myth',
-                es: 'black-myth'
-            },
             'gaming': {
                 en: 'gaming',
                 zh: '游戏',
@@ -133,10 +127,23 @@ class BlogBuilder {
     }
 
     /**
-     * Get hreflang URLs for a tag across all languages
+     * Check whether a language actually has a tag matching the sanitized slug
+     */
+    langHasTagSlug(lang, targetSlug) {
+        if (!this.tags.has(lang)) return false;
+        for (const tag of this.tags.get(lang).keys()) {
+            if (this.sanitizeSlug(tag) === targetSlug) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Get hreflang URLs for a tag across languages that actually contain the tag
      * @param {string} tag - The tag in any language
      * @param {string} currentLang - Current language code
-     * @returns {Object} hreflang URLs for en, zh, de, es, pt, fr
+     * @returns {Object} hreflang URLs keyed by language code
      */
     getTagHreflangUrls(tag, currentLang) {
         const tagMapping = this.getTagMapping();
@@ -156,28 +163,26 @@ class BlogBuilder {
             }
         }
 
-        // If no mapping found, use the same slug for all languages
+        const urls = {};
         if (!canonicalKey) {
-            return {
-                en: `${baseUrl}/blog/tag/${tagSlug}`,
-                zh: `${baseUrl}/zh/blog/tag/${tagSlug}`,
-                de: `${baseUrl}/de/blog/tag/${tagSlug}`,
-                es: `${baseUrl}/es/blog/tag/${tagSlug}`,
-                pt: `${baseUrl}/pt/blog/tag/${tagSlug}`,
-                fr: `${baseUrl}/fr/blog/tag/${tagSlug}`
-            };
+            this.languages.forEach(lang => {
+                if (lang === currentLang || this.langHasTagSlug(lang, tagSlug)) {
+                    const langPrefix = lang === 'en' ? '' : `/${lang}`;
+                    urls[lang] = `${baseUrl}${langPrefix}/blog/tag/${tagSlug}`;
+                }
+            });
+            return urls;
         }
 
-        // Build hreflang URLs using the mapping
         const mapping = tagMapping[canonicalKey];
-        return {
-            en: `${baseUrl}/blog/tag/${this.sanitizeSlug(mapping.en)}`,
-            zh: `${baseUrl}/zh/blog/tag/${this.sanitizeSlug(mapping.zh)}`,
-            de: `${baseUrl}/de/blog/tag/${this.sanitizeSlug(mapping.de)}`,
-            es: `${baseUrl}/es/blog/tag/${this.sanitizeSlug(mapping.es)}`,
-            pt: `${baseUrl}/pt/blog/tag/${this.sanitizeSlug(mapping.pt || mapping.en)}`,
-            fr: `${baseUrl}/fr/blog/tag/${this.sanitizeSlug(mapping.fr || mapping.en)}`
-        };
+        this.languages.forEach(lang => {
+            const mappedSlug = this.sanitizeSlug(mapping[lang] || mapping.en);
+            if (lang === currentLang || this.langHasTagSlug(lang, mappedSlug)) {
+                const langPrefix = lang === 'en' ? '' : `/${lang}`;
+                urls[lang] = `${baseUrl}${langPrefix}/blog/tag/${mappedSlug}`;
+            }
+        });
+        return urls;
     }
 
     /**
@@ -601,6 +606,7 @@ class BlogBuilder {
         return `<!-- Blog Post: ${post.title} -->
 <article class="blog-post">
     <header class="blog-post-header">
+        <span class="olab-kicker"><span class="olab-rgb-pip" aria-hidden="true"></span>DISPLAY LAB JOURNAL</span>
         <h1 class="blog-post-title">${post.title}</h1>
         <div class="blog-post-meta">
             <span class="blog-post-date">${post.date.toLocaleDateString(post.lang === 'zh' ? 'zh-CN' : 'en-US', { 
@@ -647,9 +653,8 @@ class BlogBuilder {
         const displayPosts = posts.slice(startIndex, startIndex + postsPerPage);
 
         // 语言相关文本
-        let texts;
-        if (lang === 'zh') {
-            texts = {
+        const textMap = {
+            zh: {
                 title: '博客',
                 subtitle: '探索屏幕尺寸与响应式设计的知识库',
                 latest: '最新文章',
@@ -658,10 +663,11 @@ class BlogBuilder {
                 viewAll: '查看全部',
                 prev: '上一页',
                 next: '下一页',
-                pageInfo: `第 ${page} 页，共 ${totalPages} 页`
-            };
-        } else if (lang === 'pt') {
-            texts = {
+                pageInfo: `第 ${page} 页，共 ${totalPages} 页`,
+                dateLocale: 'zh-CN',
+                minRead: '分钟阅读'
+            },
+            pt: {
                 title: 'Blog',
                 subtitle: 'Explore nossa base de conhecimento sobre tamanhos de tela e design responsivo',
                 latest: 'Últimos Artigos',
@@ -670,10 +676,50 @@ class BlogBuilder {
                 viewAll: 'Ver Tudo',
                 prev: 'Anterior',
                 next: 'Próximo',
-                pageInfo: `Página ${page} de ${totalPages}`
-            };
-        } else {
-            texts = {
+                pageInfo: `Página ${page} de ${totalPages}`,
+                dateLocale: 'pt-BR',
+                minRead: 'min de leitura'
+            },
+            de: {
+                title: 'Blog',
+                subtitle: 'Entdecken Sie unsere Wissensdatenbank zu Bildschirmgrößen und Responsive Design',
+                latest: 'Neueste Artikel',
+                readMore: 'Weiterlesen',
+                allCategories: 'Alle Kategorien',
+                viewAll: 'Alle ansehen',
+                prev: 'Zurück',
+                next: 'Weiter',
+                pageInfo: `Seite ${page} von ${totalPages}`,
+                dateLocale: 'de-DE',
+                minRead: 'Min. Lesezeit'
+            },
+            es: {
+                title: 'Blog',
+                subtitle: 'Explora nuestra base de conocimientos sobre tamaños de pantalla y diseño responsivo',
+                latest: 'Últimos Artículos',
+                readMore: 'Leer Más',
+                allCategories: 'Todas las Categorías',
+                viewAll: 'Ver Todo',
+                prev: 'Anterior',
+                next: 'Siguiente',
+                pageInfo: `Página ${page} de ${totalPages}`,
+                dateLocale: 'es-ES',
+                minRead: 'min de lectura'
+            },
+            fr: {
+                title: 'Blog',
+                subtitle: 'Explorez notre base de connaissances sur les tailles d’écran et le design responsive',
+                latest: 'Derniers Articles',
+                readMore: 'Lire la suite',
+                allCategories: 'Toutes les Catégories',
+                viewAll: 'Tout Voir',
+                prev: 'Précédent',
+                next: 'Suivant',
+                pageInfo: `Page ${page} sur ${totalPages}`,
+                dateLocale: 'fr-FR',
+                minRead: 'min de lecture'
+            },
+            en: {
                 title: 'Blog',
                 subtitle: 'Explore our knowledge base on screen sizes and responsive design',
                 latest: 'Latest Articles',
@@ -682,9 +728,12 @@ class BlogBuilder {
                 viewAll: 'View All',
                 prev: 'Previous',
                 next: 'Next',
-                pageInfo: `Page ${page} of ${totalPages}`
-            };
-        }
+                pageInfo: `Page ${page} of ${totalPages}`,
+                dateLocale: 'en-US',
+                minRead: 'min read'
+            }
+        };
+        const texts = textMap[lang] || textMap.en;
 
         // 获取所有分类
         const categories = this.categories.has(lang) ?
@@ -745,7 +794,8 @@ class BlogBuilder {
         return `<!-- Blog Index Page -->
 <section class="blog-hero">
     <div class="blog-hero-content">
-        <div class="blog-hero-title" data-i18n="blog_title">${texts.title}</div>
+        <span class="olab-kicker"><span class="olab-rgb-pip" aria-hidden="true"></span>DISPLAY LAB JOURNAL</span>
+        <h1 class="blog-hero-title" data-i18n="blog_title">${texts.title}</h1>
         <p class="blog-hero-subtitle" data-i18n="blog_subtitle">${texts.subtitle}</p>
     </div>
 </section>
@@ -760,12 +810,12 @@ class BlogBuilder {
                 <!-- Card image temporarily disabled until images are created -->
                 <div class="blog-card-content">
                     <div class="blog-card-meta">
-                        <span class="blog-card-date">${post.date.toLocaleDateString(lang === 'zh' ? 'zh-CN' : (lang === 'pt' ? 'pt-BR' : 'en-US'), {
+                        <span class="blog-card-date">${post.date.toLocaleDateString(texts.dateLocale, {
                             year: 'numeric',
                             month: 'long',
                             day: 'numeric'
                         })}</span>
-                        <span class="blog-card-reading-time">${post.readingTime} ${lang === 'zh' ? '分钟阅读' : (lang === 'pt' ? 'min de leitura' : 'min read')}</span>
+                        <span class="blog-card-reading-time">${post.readingTime} ${texts.minRead}</span>
                     </div>
                     <h3 class="blog-card-title">${post.title}</h3>
                     <p class="blog-card-excerpt">${post.description}</p>
@@ -985,8 +1035,8 @@ class BlogBuilder {
                 });
             });
         
-        // 根据是否为子页面决定路径前缀
-        const pathPrefix = isSubPage ? '../' : '';
+        // 统一使用根相对语言路径前缀，彻底消除 /blog/、/blog/<slug>、/blog/tag/* 与 /blog/page/2/ 之间的层级偏差
+        const pathPrefix = `${lang === 'en' ? '' : '/' + lang}/blog/`;
         
         return `<!-- Blog Sidebar -->
 <aside class="blog-sidebar">
@@ -1091,6 +1141,7 @@ class BlogBuilder {
                             page_heading_key: 'blog_page_heading',
                             page_intro_key: 'blog_page_intro',
                             page_keywords: 'blog, responsive design, viewport, screen resolution, web development',
+                            robots_directives: 'index, follow',
                             canonical_url: `https://screensizechecker.com/${lang === 'en' ? '' : lang + '/'}blog/`,
                             og_title: lang === 'zh' ? '屏幕尺寸检查器博客' : (lang === 'pt' ? 'Blog Screen Size Checker' : 'Screen Size Checker Blog'),
                             og_description: lang === 'zh' ? 
@@ -1132,6 +1183,7 @@ class BlogBuilder {
                                 page_heading_key: 'blog_page_heading',
                                 page_intro_key: 'blog_page_intro',
                                 page_keywords: 'blog, responsive design, viewport, screen resolution, web development',
+                                robots_directives: 'noindex, follow',
                                 canonical_url: `https://screensizechecker.com/${lang === 'en' ? '' : lang + '/'}blog/page/${page}/`,
                                 og_title_key: 'blog_og_title',
                                 og_description_key: 'blog_og_description',
@@ -1171,6 +1223,7 @@ class BlogBuilder {
                                     page_title: `${post.title} | Screen Size Checker Blog`,
                                     page_description: post.description,
                                     page_keywords: post.tags.join(', '),
+                                    robots_directives: 'index, follow',
                                     canonical_url: `https://screensizechecker.com/${lang === 'en' ? '' : lang + '/'}blog/${post.slug}`,
                                     og_title: post.title,
                                     og_description: post.description,
@@ -1235,6 +1288,7 @@ class BlogBuilder {
                                         (lang === 'pt' ? `Navegue por todos os artigos na categoria ${category} com guias detalhados e tutoriais práticos` :
                                         `Browse all articles in the ${category} category with detailed guides and practical tutorials`),
                                     page_keywords: `blog, ${category}, ${lang === 'zh' ? '分类' : (lang === 'pt' ? 'categoria' : 'category')}`,
+                                    robots_directives: 'noindex, follow',
                                     canonical_url: `https://screensizechecker.com/${lang === 'en' ? '' : lang + '/'}blog/category/${category}`,
                                     og_title: lang === 'zh' ? `分类: ${category}` : (lang === 'pt' ? `Categoria: ${category}` : `Category: ${category}`),
                                     og_description: lang === 'zh' ? 
@@ -1282,13 +1336,14 @@ class BlogBuilder {
                                         (lang === 'pt' ? `Navegue por todos os artigos com a tag ${tag}, explore técnicas e melhores práticas relacionadas` :
                                         `Browse all articles tagged with ${tag}, explore related techniques and best practices`),
                                     page_keywords: `blog, ${tag}, ${lang === 'zh' ? '标签' : (lang === 'pt' ? 'tag' : 'tag')}`,
+                                    robots_directives: 'noindex, follow',
                                     canonical_url: `https://screensizechecker.com/${lang === 'en' ? '' : lang + '/'}blog/tag/${tagSlug}`,
-                                    hreflang_en_url: hreflangUrls.en,
-                                    hreflang_zh_url: hreflangUrls.zh,
-                                    hreflang_de_url: hreflangUrls.de,
-                                    hreflang_es_url: hreflangUrls.es,
-                                    hreflang_pt_url: hreflangUrls.pt,
-                                    hreflang_fr_url: hreflangUrls.fr,
+                                    ...(hreflangUrls.en ? { hreflang_en_url: hreflangUrls.en } : {}),
+                                    ...(hreflangUrls.zh ? { hreflang_zh_url: hreflangUrls.zh } : {}),
+                                    ...(hreflangUrls.de ? { hreflang_de_url: hreflangUrls.de } : {}),
+                                    ...(hreflangUrls.es ? { hreflang_es_url: hreflangUrls.es } : {}),
+                                    ...(hreflangUrls.pt ? { hreflang_pt_url: hreflangUrls.pt } : {}),
+                                    ...(hreflangUrls.fr ? { hreflang_fr_url: hreflangUrls.fr } : {}),
                                     og_title: lang === 'zh' ? `标签: ${tag}` : (lang === 'pt' ? `Tag: ${tag}` : `Tag: ${tag}`),
                                     og_description: lang === 'zh' ?
                                         `浏览${tag}标签下的所有文章` :

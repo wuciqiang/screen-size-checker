@@ -1,108 +1,244 @@
 <!-- Part 1: Hero Section -->
-<section class="devices-hero-section">
+<section class="devices-hero-section olab-page-hero">
     <div class="devices-hero-container">
+        <span class="olab-kicker"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabPanel.ipadKicker">OPTICAL VIEWPORT REFERENCE · iPadOS</span></span>
         <h1 class="devices-hero-title" data-i18n="ipad_page_heading">iPad Viewport Reference: Resolution, Screen Size &amp; PPI</h1>
-        <p class="devices-hero-subtitle" data-i18n="ipad_page_intro">Find selected iPad Pro, Air, mini and iPad models. Compare sourced display specifications; CSS viewport and DPR references are marked where unverified.</p>
+        <p class="devices-hero-subtitle" data-i18n="ipad_page_intro">Find selected iPad Pro, Air, mini and iPad models. Compare sourced display specifications; CSS viewport and DPR references are marked with manufacturer / CSS viewport spec notes.</p>
     </div>
 </section>
 
-
 <!-- Data freshness and methodology -->
-<section class="device-data-status-section">
+<section class="device-data-status-section olab-section">
     <div class="section-container">
-        <div class="device-data-status-box">
-            <p><strong data-i18n="device_data_status_title">Data status:</strong> <span data-i18n="device_data_status_updated">Data review: 2026-09-24 (UTC). See individual source access dates in the table.</span></p>
-            <p><strong data-i18n="device_data_status_sources_label">Sources:</strong> <span data-i18n="device_data_status_sources_value">Each source link supports only the hardware fields quoted in its details. Missing specifications are marked for verification.</span></p>
-            <p><strong data-i18n="device_data_status_method_label">Method:</strong> <span data-i18n="device_data_status_method_value">CSS viewport and DPR references have not been independently verified. Native resolution is a hardware specification, not the browser viewport. Display scaling, browser controls, orientation and window size can change the space available to a page. Hardware dimensions are shown short edge × long edge; quoted diagonals follow the manufacturer’s measurement convention.</span></p>
-            <p><strong data-i18n="ipad_quick_answer_title">Quick answer:</strong> <span data-i18n="ipad_quick_answer_text">Search for your model, open its source details, then measure the viewport in the browser you need to support. Choose breakpoints where your content needs them.</span></p>
-            <p><a href="{{home_url}}" data-i18n="device_measure_current">Check your current browser viewport</a></p>
+        <div class="olab-card">
+            <div class="olab-card-body device-data-status-box">
+                <p><strong data-i18n="device_data_status_title">Data status:</strong> <span data-i18n="device_data_status_updated">Data review: 2026-09-24 (UTC). See individual source access dates in the table.</span></p>
+                <p><strong data-i18n="device_data_status_sources_label">Sources:</strong> <span data-i18n="device_data_status_sources_value">Each source link supports only the hardware fields quoted in its details. Missing specifications are marked for verification.</span></p>
+                <p><strong data-i18n="device_data_status_method_label">Method:</strong> <span data-i18n="device_data_status_method_value">CSS viewport and DPR references are manufacturer / CSS viewport spec estimates. Native resolution is a hardware specification, not the browser viewport. Display scaling, browser controls, orientation and window size can change the space available to a page. Hardware dimensions are shown short edge × long edge; quoted diagonals follow the manufacturer’s measurement convention.</span></p>
+                <p><strong data-i18n="ipad_quick_answer_title">Quick answer:</strong> <span data-i18n="ipad_quick_answer_text">Search for your model, open its source details, then measure the viewport in the browser you need to support. Choose breakpoints where your content needs them.</span></p>
+                <p><a href="{{home_url}}" data-i18n="device_measure_current">Check your current browser viewport</a></p>
+            </div>
         </div>
     </div>
 </section>
 
 <!-- Device Table Section -->
-<section class="device-table-section">
+<section class="device-table-section olab-section">
     <div class="section-container">
-        <h2 class="section-title" data-i18n="device_table_heading">Viewport Sizes Table</h2>
-        
-        {{component:device-reference-table}}
+        <div class="olab-card">
+            <header class="olab-card-head">
+                <div class="olab-card-title-wrap">
+                    <span class="olab-eyebrow" data-i18n="olabPanel.viewportTelemetry01">VIEWPORT TELEMETRY · 01</span>
+                    <h2 class="olab-card-title section-title" data-i18n="device_table_heading">Viewport Sizes Table</h2>
+                </div>
+                <span class="olab-status-pill"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabPanel.ipadMatrix">iPad Matrix</span></span>
+            </header>
+            <div class="olab-card-body">
+                {{component:device-reference-table}}
+            </div>
+        </div>
     </div>
 </section>
 
 <!-- Understanding Viewport Sizes -->
-<section class="understanding-section">
+<section class="understanding-section olab-section">
     <div class="section-container">
-        <h2 class="section-title" data-i18n="understanding_viewport_heading">Understanding Viewport Sizes</h2>
-        
-        <div class="content-grid">
-            <div class="content-card">
-                <h3 data-i18n="viewport_basics">Viewport Basics</h3>
-                <ul>
-                    <li><strong data-i18n="viewport_size_point1">Viewport Size:</strong> <span data-i18n="viewport_size_point1_desc">The visible area in CSS pixels that your website can use</span></li>
-                    <li><strong data-i18n="viewport_size_point2">Screen Resolution:</strong> <span data-i18n="viewport_size_point2_desc">The actual number of physical pixels on the device</span></li>
-                    <li><strong data-i18n="viewport_size_point3">Device Pixel Ratio (DPR):</strong> <span data-i18n="viewport_size_point3_desc">The ratio between physical pixels and CSS pixels</span></li>
-                    <li><strong data-i18n="orientation">Orientation:</strong> <span data-i18n="orientation_desc">iPad supports both portrait and landscape modes</span></li>
-                </ul>
-                <p><a href="../resolution-test.html" data-resolution-context-link="ipad-viewport" data-i18n="resolution_test_tool">Resolution Test</a></p>
-            </div>
-            
-            <div class="content-card">
-                <h3 data-i18n="design_considerations">Design Considerations</h3>
-                <ul>
-                    <li data-i18n="ipad_design_point1">Design for both portrait and landscape orientations</li>
-                    <li data-i18n="ipad_design_point2">Consider the iPad's larger screen real estate</li>
-                    <li data-i18n="ipad_design_point3">Optimize for touch interactions</li>
-                    <li data-i18n="ipad_design_point4">Use appropriate media queries for different iPad models</li>
-                    <li data-i18n="ipad_design_point5">Test resized windows and multitasking layouts on iPad</li>
-                </ul>
+        <div class="olab-card">
+            <header class="olab-card-head">
+                <div class="olab-card-title-wrap">
+                    <span class="olab-eyebrow" data-i18n="olabPanel.architecture02">ARCHITECTURE · 02</span>
+                    <h2 class="olab-card-title section-title" data-i18n="understanding_viewport_heading">Understanding Viewport Sizes</h2>
+                </div>
+                <span class="olab-status-pill" data-i18n="olabPanel.ipadArchPill">Split View &amp; DPR</span>
+            </header>
+            <div class="olab-card-body">
+                <div class="content-grid olab-grid-2">
+                    <div class="content-card olab-callout">
+                        <h3 data-i18n="viewport_basics">Viewport Basics</h3>
+                        <ul>
+                            <li><strong data-i18n="viewport_size_point1">Viewport Size:</strong> <span data-i18n="viewport_size_point1_desc">The visible area in CSS pixels that your website can use</span></li>
+                            <li><strong data-i18n="viewport_size_point2">Screen Resolution:</strong> <span data-i18n="viewport_size_point2_desc">The actual number of physical pixels on the device</span></li>
+                            <li><strong data-i18n="viewport_size_point3">Device Pixel Ratio (DPR):</strong> <span data-i18n="viewport_size_point3_desc">The ratio between physical pixels and CSS pixels</span></li>
+                            <li><strong data-i18n="orientation">Orientation:</strong> <span data-i18n="orientation_desc">iPad supports both portrait and landscape modes</span></li><!-- ai-ok -->
+                        </ul>
+                        <p><a href="../resolution-test.html" data-resolution-context-link="ipad-viewport" data-i18n="resolution_test_tool">Resolution Test</a></p>
+                    </div>
+
+                    <div class="content-card olab-callout">
+                        <h3 data-i18n="design_considerations">Design Considerations</h3>
+                        <ul>
+                            <li data-i18n="ipad_design_point1">Design for both portrait and landscape orientations</li><!-- ai-ok -->
+                            <li data-i18n="ipad_design_point2">Consider the iPad's larger screen real estate</li>
+                            <li data-i18n="ipad_design_point3">Optimize for touch interactions</li>
+                            <li data-i18n="ipad_design_point4">Use appropriate media queries for different iPad models</li>
+                            <li data-i18n="ipad_design_point5">Test resized windows and multitasking layouts on iPad</li>
+                        </ul>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 </section>
 
+<div data-manual-ad-position="ssc_content_bottom"></div>
 
 <!-- FAQ Section -->
-<section class="faq-section">
-    <div class="faq-container">
-        <h2 class="faq-title" id="faq" data-i18n="device_faq_heading">Frequently Asked Questions About Device Viewports</h2>
-        <div class="faq-list">
-            <div class="faq-item">
-                <button class="faq-question" data-i18n="device_faq_q1">What is the difference between viewport size and screen resolution?</button>
-                <div class="faq-answer">
-                    <p data-i18n="device_faq_a1">A CSS viewport is the area a browser uses to lay out a page. Native resolution counts the display panel’s physical pixels. DPR describes the scale between device and CSS pixels; dividing native resolution by DPR does not reliably give the browser viewport.</p>
-                </div>
+<section class="faq-section olab-section olab-faq-hub" data-olab-faq aria-labelledby="faq">
+    <div class="olab-card">
+        <header class="olab-card-head olab-faq-head">
+            <div class="olab-card-title-wrap">
+                <span class="olab-eyebrow"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabPanel.knowledgeBase">OPTICAL KNOWLEDGE BASE</span></span>
+                <h2 class="olab-card-title" id="faq" data-i18n="device_faq_heading">Frequently Asked Questions About iPad Viewports</h2>
             </div>
-
-            <div class="faq-item">
-                <button class="faq-question" data-i18n="device_faq_q2">Why can two phones with similar resolution show different viewport widths?</button>
-                <div class="faq-answer">
-                    <p data-i18n="device_faq_a2">Different DPR values, system display scaling, and browser behavior can produce different CSS viewport widths even when physical resolutions are close.</p>
-                </div>
+            <span class="olab-status-pill" data-faq-count data-i18n="olabPanel.tenTopics">10 topics</span>
+        </header>
+        <div class="olab-faq-toolbar">
+            <div class="olab-faq-chips" role="tablist" aria-label="Filter questions by topic" data-i18n-aria-label="olabPanel.faqFilterAria">
+                <button type="button" class="olab-chip is-active" data-faq-chip="all" data-i18n="olabPanel.chipAll">All</button>
+                <button type="button" class="olab-chip" data-faq-chip="hardware" data-i18n="olabPanel.chipHardwareDpr">Hardware &amp; DPR</button>
+                <button type="button" class="olab-chip" data-faq-chip="scaling" data-i18n="olabPanel.ipadChipScaling">Multitasking &amp; CSS</button>
+                <button type="button" class="olab-chip" data-faq-chip="troubleshooting" data-i18n="olabPanel.chipTesting">Testing</button>
             </div>
-
-            <div class="faq-item">
-                <button class="faq-question" data-i18n="device_faq_q3">How should I build responsive breakpoints using this table?</button>
-                <div class="faq-answer">
-                    <p data-i18n="device_faq_a3">Use this table as a reference for common real devices, then define flexible breakpoints by content behavior, not single models. Test key ranges like 360, 390, 412, 768, 820, 834, and 1024 CSS pixels.</p>
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <button class="faq-question" data-i18n="device_faq_q4">How do foldable devices affect viewport testing?</button>
-                <div class="faq-answer">
-                    <p data-i18n="device_faq_a4">Foldables can switch between cover and main displays with very different viewport ratios. Test both states and rotation, and avoid hard-coding layouts to one exact width.</p>
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <button class="faq-question" data-i18n="device_faq_q5">How often is this device viewport data updated?</button>
-                <div class="faq-answer">
-                    <p data-i18n="device_faq_a5">The review date describes this batch, not a claim that every field was measured that day. Source details show the access date and the fields supported. CSS viewport and DPR references remain unverified unless a measurement is explicitly documented.</p>
-                </div>
+            <div class="olab-faq-search-wrap">
+                <input type="search" class="olab-faq-search" data-faq-search placeholder="Filter topics (e.g. Split View, Stage Manager, 2x DPR)..." data-i18n-placeholder="olabPanel.ipadSearchPlaceholder" aria-label="Filter technical questions" data-i18n-aria-label="olabPanel.faqSearchAria">
             </div>
         </div>
+        <div class="olab-faq-list" itemscope itemtype="https://schema.org/FAQPage">
+            <details class="olab-faq-item" data-faq-cat="hardware" open itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <summary class="olab-faq-summary">
+                    <span class="olab-faq-q" itemprop="name" data-i18n="olabPanel.ipadFaq1q">What are the CSS viewport sizes for current iPad Pro, Air, and mini models?</span>
+                    <span class="olab-faq-tag" data-i18n="olabPanel.ipadFaq1tag">2× DPR</span>
+                </summary>
+                <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div itemprop="text">
+                        <p class="olab-faq-lead"><strong data-i18n="olabPanel.directTakeaway">Direct takeaway:</strong> <span data-i18n="olabPanel.ipadFaq1lead">All modern iPads run at 2× DPR, mapping from 744×1133 up to 1032×1376 CSS px in portrait.</span></p>
+                        <p data-i18n="olabPanel.ipadFaq1a">In portrait orientation, the iPad Pro 13-inch (M4) measures 1032×1376 CSS px, the iPad Air 11-inch and standard iPad (10th gen) measure 820×1180 CSS px, and the iPad mini (6th/7th gen) measures 744×1133 CSS px. Rotating sideways swaps width and height.</p>
+                    </div>
+                </div>
+            </details>
+
+            <details class="olab-faq-item" data-faq-cat="scaling" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <summary class="olab-faq-summary">
+                    <span class="olab-faq-q" itemprop="name" data-i18n="olabPanel.ipadFaq2q">How narrow does an iPad viewport get in Split View and Slide Over?</span>
+                    <span class="olab-faq-tag" data-i18n="olabPanel.ipadFaq2tag">Split View</span>
+                </summary>
+                <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div itemprop="text">
+                        <p class="olab-faq-lead"><strong data-i18n="olabPanel.directTakeaway">Direct takeaway:</strong> <span data-i18n="olabPanel.ipadFaq2lead">1/3 Split View and Slide Over drop Safari's viewport down to 320px–375px.</span></p>
+                        <p data-i18n="olabPanel.ipadFaq2a">When a user snaps Safari into a 1/3 Split View column or Slide Over pane, the CSS viewport narrows to phone widths. A 50/50 Split View on an 11-inch iPad held horizontally gives each app roughly 590px (or 507px in portrait), so tablet layouts still need mobile breakpoints.</p>
+                    </div>
+                </div>
+            </details>
+
+            <details class="olab-faq-item" data-faq-cat="scaling" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <summary class="olab-faq-summary">
+                    <span class="olab-faq-q" itemprop="name" data-i18n="olabPanel.ipadFaq3q">How does Stage Manager affect iPad CSS breakpoints?</span>
+                    <span class="olab-faq-tag" data-i18n="olabPanel.ipadFaq3tag">Stage Manager</span>
+                </summary>
+                <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div itemprop="text">
+                        <p class="olab-faq-lead"><strong data-i18n="olabPanel.directTakeaway">Direct takeaway:</strong> <span data-i18n="olabPanel.ipadFaq3lead">Stage Manager allows arbitrary browser window widths from 320px up to 1376px+.</span></p>
+                        <p data-i18n="olabPanel.ipadFaq3a">Instead of fixed Split View ratios, M-series and Pro iPads let users resize windows freely. Use fluid CSS Grid, Flexbox, and container queries rather than targeting only 768px or 1024px.</p>
+                    </div>
+                </div>
+            </details>
+
+            <details class="olab-faq-item" data-faq-cat="scaling" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <summary class="olab-faq-summary">
+                    <span class="olab-faq-q" itemprop="name" data-i18n="olabPanel.ipadFaq4q">How should I handle touch vs Magic Keyboard trackpad hover states on iPad?</span>
+                    <span class="olab-faq-tag" data-i18n="olabPanel.ipadFaq4tag">Input</span>
+                </summary>
+                <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div itemprop="text">
+                        <p class="olab-faq-lead"><strong data-i18n="olabPanel.directTakeaway">Direct takeaway:</strong> <span data-i18n="olabPanel.ipadFaq4lead">Combine pointer: coarse with any-hover: hover rather than hiding controls behind hover.</span></p>
+                        <p data-i18n="olabPanel.ipadFaq4a">An iPad with a Magic Keyboard or mouse supports fine hover while keeping a coarse touch screen. Use @media (any-hover: hover) for optional hover polish and keep tap targets at least 44×44 CSS pixels.</p>
+                    </div>
+                </div>
+            </details>
+
+            <details class="olab-faq-item" data-faq-cat="scaling" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <summary class="olab-faq-summary">
+                    <span class="olab-faq-q" itemprop="name" data-i18n="olabPanel.ipadFaq5q">Which CSS breakpoints separate portrait and horizontal iPads?</span>
+                    <span class="olab-faq-tag" data-i18n="olabPanel.ipadFaq5tag">Breakpoints</span>
+                </summary>
+                <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div itemprop="text">
+                        <p class="olab-faq-lead"><strong data-i18n="olabPanel.directTakeaway">Direct takeaway:</strong> <span data-i18n="olabPanel.ipadFaq5lead">768px splits tablet portrait from mobile, and 1024px splits horizontal tablets and the 13-inch Pro.</span></p>
+                        <p data-i18n="olabPanel.ipadFaq5a">11-inch iPads (820px–834px) use tablet layouts in portrait and desktop layouts (1180px–1194px) when rotated horizontally. Note that the iPad mini at 744px wide falls just under 768px in portrait.</p>
+                    </div>
+                </div>
+            </details>
+
+            <details class="olab-faq-item" data-faq-cat="hardware" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <summary class="olab-faq-summary">
+                    <span class="olab-faq-q" itemprop="name" data-i18n="olabPanel.ipadFaq6q">Why do iPads use 2× DPR while iPhones use 3× DPR?</span>
+                    <span class="olab-faq-tag" data-i18n="olabPanel.ipadFaq6tag">PPI &amp; DPR</span>
+                </summary>
+                <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div itemprop="text">
+                        <p class="olab-faq-lead"><strong data-i18n="olabPanel.directTakeaway">Direct takeaway:</strong> <span data-i18n="olabPanel.ipadFaq6lead">264 PPI (326 PPI on iPad mini) at 2× matches normal tablet viewing distance.</span></p>
+                        <p data-i18n="olabPanel.ipadFaq6a">Because tablets are held farther from the eyes than phones, Apple targets 264 PPI on full-size iPads, which renders cleanly at a 2× Device Pixel Ratio without the GPU overhead of 3× supersampling.</p>
+                    </div>
+                </div>
+            </details>
+
+            <details class="olab-faq-item" data-faq-cat="troubleshooting" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <summary class="olab-faq-summary">
+                    <span class="olab-faq-q" itemprop="name" data-i18n="olabPanel.ipadFaq7q">Why does Safari on iPadOS report a macOS desktop User-Agent?</span>
+                    <span class="olab-faq-tag" data-i18n="olabPanel.ipadFaq7tag">User-Agent</span>
+                </summary>
+                <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div itemprop="text">
+                        <p class="olab-faq-lead"><strong data-i18n="olabPanel.directTakeaway">Direct takeaway:</strong> <span data-i18n="olabPanel.ipadFaq7lead">Since iPadOS 13, Safari sends a Macintosh User-Agent string so sites serve desktop layouts.</span></p>
+                        <p data-i18n="olabPanel.ipadFaq7a">Detect capabilities with CSS media queries, navigator.maxTouchPoints, and live viewport dimensions rather than User-Agent sniffing.</p>
+                    </div>
+                </div>
+            </details>
+
+            <details class="olab-faq-item" data-faq-cat="scaling" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <summary class="olab-faq-summary">
+                    <span class="olab-faq-q" itemprop="name" data-i18n="olabPanel.ipadFaq8q">What safe-area insets do Face ID and USB-C iPads use?</span>
+                    <span class="olab-faq-tag" data-i18n="olabPanel.ipadFaq8tag">Safe Area</span>
+                </summary>
+                <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div itemprop="text">
+                        <p class="olab-faq-lead"><strong data-i18n="olabPanel.directTakeaway">Direct takeaway:</strong> <span data-i18n="olabPanel.ipadFaq8lead">Top inset is 0px; bottom Home bar inset is roughly 20px–24px.</span></p>
+                        <p data-i18n="olabPanel.ipadFaq8a">iPads have no display notch or Dynamic Island, so env(safe-area-inset-top) is 0px in fullscreen web apps. Bottom-pinned bars still need env(safe-area-inset-bottom) padding so controls stay clear of the Home Indicator strip.</p>
+                    </div>
+                </div>
+            </details>
+
+            <details class="olab-faq-item" data-faq-cat="hardware" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <summary class="olab-faq-summary">
+                    <span class="olab-faq-q" itemprop="name" data-i18n="olabPanel.ipadFaq9q">What CSS viewport width does an iPad output on an external 4K or 6K monitor?</span>
+                    <span class="olab-faq-tag" data-i18n="olabPanel.ipadFaq9tag">External Display</span>
+                </summary>
+                <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div itemprop="text">
+                        <p class="olab-faq-lead"><strong data-i18n="olabPanel.directTakeaway">Direct takeaway:</strong> <span data-i18n="olabPanel.ipadFaq9lead">Up to 1920px–3008px CSS width at 2× HiDPI under Stage Manager.</span></p>
+                        <p data-i18n="olabPanel.ipadFaq9a">M-series iPads drive external monitors up to 6K (6016×3384 physical, 3008×1692 CSS px at 2×). Cap line length with max-width containers so wide windows stay readable, and compare phone vs tablet layouts against our iPhone viewport chart.</p>
+                        <p><a href="{{lang_prefix}}/devices/iphone-viewport-sizes" data-i18n="olabPanel.openIphoneChart">Open iPhone viewport chart</a></p>
+                    </div>
+                </div>
+            </details>
+
+            <details class="olab-faq-item" data-faq-cat="troubleshooting" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <summary class="olab-faq-summary">
+                    <span class="olab-faq-q" itemprop="name" data-i18n="olabPanel.ipadFaq10q">How can I check my iPad's exact live Split View or Safari viewport?</span>
+                    <span class="olab-faq-tag" data-i18n="olabPanel.ipadFaq10tag">Live Check</span>
+                </summary>
+                <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div itemprop="text">
+                        <p class="olab-faq-lead"><strong data-i18n="olabPanel.directTakeaway">Direct takeaway:</strong> <span data-i18n="olabPanel.ipadFaq10lead">Open the Resolution Test inside your active iPad window and drag the Split View divider.</span></p>
+                        <p data-i18n="olabPanel.ipadFaq10a">Visit the live resolution test on your iPad and resize the pane. The readout updates window.innerWidth and DPR immediately so you can verify exact breakpoints.</p>
+                        <p><a href="{{lang_prefix}}/resolution-test" data-i18n="olabPanel.openResolutionTest">Open live resolution test</a></p>
+                    </div>
+                </div>
+            </details>
+        </div>
+        <p class="olab-faq-empty" data-faq-empty hidden data-i18n="olabPanel.faqEmpty">No matching technical topics found. Clear the filter to view all entries.</p>
     </div>
 </section>
 
 <!-- Related Resources -->
-{{component:internal-links}} 
+{{component:internal-links}}

@@ -191,9 +191,9 @@ Se quiser começar rápido, crie no [Responsive Tester](https://screensizechecke
 - [Screen Size Checker: reproduzir layouts no Responsive Tester](https://screensizechecker.com/pt/devices/responsive-tester)
 - [Entendendo os fundamentos do viewport](https://screensizechecker.com/pt/blog/viewport-basics)
 - [Proporção de Pixels do Dispositivo (DPR) explicada](https://screensizechecker.com/pt/blog/device-pixel-ratio)
-- [Fundamentos de Media Queries para Design Responsivo](https://screensizechecker.com/pt/blog/media-queries-essentials)
-- [Guia de CSS Container Queries](https://screensizechecker.com/pt/blog/container-queries-guide)
-- [Checklist de depuração responsiva](https://screensizechecker.com/pt/blog/responsive-debugging-checklist)
+- [Resoluções padrão de tela](https://screensizechecker.com/pt/devices/standard-resolutions)
+- [Calculadora de proporção de tela](https://screensizechecker.com/pt/devices/aspect-ratio-calculator)
+- [Comparador de tamanhos de tela](https://screensizechecker.com/pt/devices/compare)
 
 ## FAQ
 

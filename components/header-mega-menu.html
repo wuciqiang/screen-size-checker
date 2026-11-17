@@ -1,5 +1,5 @@
 <header class="header-v2">
-    <!-- Mobile Menu Toggle (Outside container for proper layering) -->
+    <!-- Mobile Menu Toggle -->
     <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle mobile menu">
         <span></span>
         <span></span>
@@ -15,197 +15,233 @@
             </a>
         </div>
 
-        <!-- Main Navigation -->
-        <nav class="main-nav" id="main-nav">
+        <!-- Main Navigation + Asymmetric 2-Zone Optical Studio Drawer -->
+        <nav class="main-nav" id="main-nav" aria-label="Main navigation">
             <ul class="nav-menu">
-                <!-- Home -->
                 <li class="nav-item">
-                    <a href="{{home_url}}" class="nav-link{{#if is_home}} active{{/if}}" data-i18n="nav_home">Home</a>
+                    <a href="{{home_url}}" class="nav-link{{#if is_home}} active{{/if}}" data-i18n="nav_resolution">Resolution</a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{lang_prefix}}/devices/compare" class="nav-link" data-i18n="nav_compare">Compare</a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{lang_prefix}}/devices/ppi-calculator" class="nav-link" data-i18n="nav_ppi">PPI</a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{lang_prefix}}/devices/lcd-screen-tester" class="nav-link" data-i18n="nav_lcd_test">LCD Test</a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{lang_prefix}}/devices/aspect-ratio-calculator" class="nav-link" data-i18n="nav_aspect_ratio">Aspect Ratio</a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{lang_prefix}}/devices/standard-resolutions" class="nav-link" data-i18n="nav_standard_sizes">Standard Sizes</a>
                 </li>
 
-                <!-- Tools Mega Menu -->
+                <!-- Optical Studio Visual Drawer -->
                 <li class="nav-item has-megamenu">
-                    <a href="#" class="nav-link{{#if is_tools}} active{{/if}}" data-i18n="nav_tools">Tools</a>
-                    <div class="mega-menu mega-menu-tools">
-                        <div class="mega-menu-content">
-                            <!-- Column 1: Calculators -->
-                            <div class="mega-menu-column">
-                                <h4 class="column-title">
-                                    <span class="column-icon">🧮</span>
-                                    <span data-i18n="tools_calculators">Calculators</span>
-                                </h4>
-                                <ul class="column-links">
-                                    <li><a href="{{lang_prefix}}/devices/ppi-calculator" data-i18n="tool_ppi">PPI Calculator</a></li>
-                                    <li><a href="{{lang_prefix}}/devices/aspect-ratio-calculator" data-i18n="tool_aspect">Aspect Ratio Calculator</a></li>
-                                    <li><a href="{{lang_prefix}}/devices/projection-calculator" data-i18n="tool_projection">Projector Calculator</a></li>
-                                    <li><a href="{{lang_prefix}}/devices/lcd-screen-tester" data-i18n="tool_lcd_tester">LCD Screen Tester</a></li>
-                                </ul>
-                            </div>
+                    <a href="#" class="nav-link nav-link-dropdown" aria-haspopup="true" aria-expanded="false">
+                        <span class="olab-rgb-pip" aria-hidden="true"></span>
+                        <span data-i18n="nav_all_tools">All Tools</span>
+                        <svg class="nav-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </a>
 
-                            <!-- Column 2: Testing & Comparison -->
-                            <div class="mega-menu-column">
-                                <h4 class="column-title">
-                                    <span class="column-icon">🔍</span>
-                                    <span data-i18n="tools_testing">Testing & Comparison</span>
-                                </h4>
-                                <ul class="column-links">
-                                    <li><a href="{{lang_prefix}}/devices/compare" data-i18n="tool_compare">Compare Screens</a></li>
-                                    <li><a href="{{lang_prefix}}/devices/responsive-tester" data-i18n="tool_responsive">Responsive Tester</a></li>
-                                    <li><a href="{{lang_prefix}}/resolution-test" data-resolution-global-link="header" data-i18n="resolution_test_tool">Screen Resolution Checker</a></li>
-                                    {{color_screens_header_link}}
-                                </ul>
-                            </div>
+                    <div class="mega-menu mega-menu-all-tools">
+                        <div class="olab-drawer-layout">
+                            <!-- Left Featured Rail: Live Telemetry & 60s Display Pass -->
+                            <aside class="olab-drawer-rail" aria-label="Optical Lab quick status">
+                                <div class="olab-drawer-rail-head">
+                                    <span class="olab-eyebrow"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabShell.drawerEyebrow">OPTICAL STUDIO</span></span>
+                                    <strong class="olab-drawer-rail-title" data-i18n="olabShell.drawerTitle">60s Display Pass</strong>
+                                    <p class="olab-drawer-rail-desc" data-i18n="olabShell.drawerDesc">Run 5 hardware probes (viewport, Hz, subpixels, P3/HDR, pointer) and export a spec card.</p>
+                                </div>
+                                <div class="olab-drawer-telemetry">
+                                    <div class="olab-drawer-metric">
+                                        <span data-i18n="olabShell.screenLabel">Screen</span>
+                                        <code id="mm-live-res">--</code>
+                                    </div>
+                                    <div class="olab-drawer-metric">
+                                        <span data-i18n="olabShell.viewportLabel">Viewport</span>
+                                        <code id="mm-live-vp">--</code>
+                                    </div>
+                                    <div class="olab-drawer-metric">
+                                        <span>DPR</span>
+                                        <code id="mm-live-dpr">--</code>
+                                    </div>
+                                </div>
+                                <div class="olab-drawer-rail-actions">
+                                    <a href="{{home_url}}#display-pass-lab" class="olab-drawer-cta" data-i18n="olabShell.startPass">Start 5D Pass</a>
+                                    <button type="button" class="olab-drawer-cmd-btn" data-open-cmd-palette>
+                                        <span data-i18n="olabShell.quickJump">Quick Jump</span>
+                                        <kbd>Ctrl K</kbd>
+                                    </button>
+                                </div>
+                            </aside>
 
-                            <!-- Column 3: Reference -->
-                            <div class="mega-menu-column">
-                                <h4 class="column-title">
-                                    <span class="column-icon">📖</span>
-                                    <span data-i18n="tools_reference">Reference</span>
-                                </h4>
-                                <ul class="column-links">
-                                    <li><a href="{{lang_prefix}}/devices/standard-resolutions" data-i18n="standard_resolutions">Standard Resolutions</a></li>
-                                </ul>
-                            </div>
+                            <!-- Right 3 Instrument Category Tracks -->
+                            <div class="olab-drawer-tracks">
+                                <!-- Track 1: Panel & Motion Diagnostics -->
+                                <div class="mega-menu-column olab-track">
+                                    <h4 class="column-title" data-i18n="olabShell.trackPanelTitle">Panel &amp; Motion Tests</h4>
+                                    <ul class="column-links mm-icon-list">
+                                        <li>
+                                            <a href="{{lang_prefix}}/devices/lcd-screen-tester">
+                                                <span class="mm-tile" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5" fill="currentColor"/></svg></span>
+                                                <span class="mm-label" data-i18n="tool_lcd_tester">Dead Pixels &amp; Color</span>
+                                            </a>
+                                        </li>
+                                        {{#if is_en}}
+                                        <li>
+                                            <a href="/devices/oled-tester">
+                                                <span class="mm-tile" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 9h5v4H7z"/><line x1="9" y1="21" x2="15" y2="21"/></svg></span>
+                                                <span class="mm-label">OLED &amp; Burn-In</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="/devices/backlight-bleed-test">
+                                                <span class="mm-tile" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8l4-4M21 8l-4-4M3 16l4 4M21 16l-4 4"/></svg></span>
+                                                <span class="mm-label">Backlight Bleed</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="/devices/refresh-rate-test">
+                                                <span class="mm-tile" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 12 6 12 9 5 13 19 16 10 18 12 22 12"/></svg></span>
+                                                <span class="mm-label">Refresh Rate (Hz)</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="/devices/touch-screen-test">
+                                                <span class="mm-tile" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></span>
+                                                <span class="mm-label">Touch Screen Test</span>
+                                            </a>
+                                        </li>
+                                        {{/if}}
+                                    </ul>
+                                </div>
 
-                            <!-- Column 4: Featured -->
-                            <div class="mega-menu-column featured-column">
-                                <h4 class="column-title">
-                                    <span class="column-icon">⭐</span>
-                                    <span data-i18n="popular_tools">Most Popular</span>
-                                </h4>
-                                <div class="featured-tools">
-                                    <a href="{{lang_prefix}}/devices/compare" class="featured-tool">
-                                        <div class="tool-badge">⚖️</div>
-                                        <div class="tool-info">
-                                            <div class="tool-name" data-i18n="compare_screens">Compare Screens</div>
-                                            <div class="tool-stats" data-i18n="most_used">Most Used</div>
-                                        </div>
-                                    </a>
-                                    <a href="{{lang_prefix}}/devices/ppi-calculator" class="featured-tool">
-                                        <div class="tool-badge">🔢</div>
-                                        <div class="tool-info">
-                                            <div class="tool-name" data-i18n="ppi_calculator">PPI Calculator</div>
-                                            <div class="tool-stats" data-i18n="essential">Essential</div>
-                                        </div>
-                                    </a>
+                                <!-- Track 2: Optical Calculators -->
+                                <div class="mega-menu-column olab-track">
+                                    <h4 class="column-title" data-i18n="tools_calculators">Optical Calculators</h4>
+                                    <ul class="column-links mm-icon-list">
+                                        <li>
+                                            <a href="{{lang_prefix}}/resolution-test" data-resolution-global-link="header">
+                                                <span class="mm-tile" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10V8h2M17 14v2h-2"/></svg></span>
+                                                <span class="mm-label" data-i18n="resolution_test_tool">Resolution Checker</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="{{lang_prefix}}/devices/compare">
+                                                <span class="mm-tile" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="11" height="9" rx="1.5"/><rect x="11" y="9" width="11" height="9" rx="1.5"/></svg></span>
+                                                <span class="mm-label" data-i18n="tool_compare">Compare Screens</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="{{lang_prefix}}/devices/ppi-calculator">
+                                                <span class="mm-tile" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><path d="M8 11h6M11 8v6"/></svg></span>
+                                                <span class="mm-label" data-i18n="tool_ppi">PPI Calculator</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="{{lang_prefix}}/devices/aspect-ratio-calculator">
+                                                <span class="mm-tile" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h3M6 9v3M18 15h-3M18 15v-3"/></svg></span>
+                                                <span class="mm-label" data-i18n="tool_aspect">Aspect Ratio</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="{{lang_prefix}}/devices/projection-calculator">
+                                                <span class="mm-tile" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="3"/><path d="M9 10.5L21 5v14L9 13.5"/></svg></span>
+                                                <span class="mm-label" data-i18n="tool_projection">Projector Throw</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="{{lang_prefix}}/devices/responsive-tester">
+                                                <span class="mm-tile" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="13" height="12" rx="1.5"/><rect x="15" y="9" width="6" height="11" rx="1.5"/></svg></span>
+                                                <span class="mm-label" data-i18n="tool_responsive">Responsive Tester</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <!-- Track 3: Viewport Tables & Guides -->
+                                <div class="mega-menu-column olab-track">
+                                    <h4 class="column-title" data-i18n="nav_devices">Viewport Tables</h4>
+                                    <ul class="column-links mm-icon-list">
+                                        <li>
+                                            <a href="{{lang_prefix}}/devices/standard-resolutions">
+                                                <span class="mm-tile" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></span>
+                                                <span class="mm-label" data-i18n="standard_resolutions">Standard Resolutions</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="{{lang_prefix}}/devices/iphone-viewport-sizes">
+                                                <span class="mm-tile" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="10" y1="5" x2="14" y2="5"/></svg></span>
+                                                <span class="mm-label" data-i18n="devices_iphone">iPhone Viewports</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="{{lang_prefix}}/devices/ipad-viewport-sizes">
+                                                <span class="mm-tile" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2.5"/><circle cx="12" cy="18.5" r="0.8" fill="currentColor"/></svg></span>
+                                                <span class="mm-label" data-i18n="devices_ipad">iPad Viewports</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="{{lang_prefix}}/devices/android-viewport-sizes">
+                                                <span class="mm-tile" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2"/><circle cx="12" cy="6" r="0.7" fill="currentColor"/></svg></span>
+                                                <span class="mm-label" data-i18n="devices_android">Android &amp; Foldables</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="{{lang_prefix}}/devices/laptop-screen-size-checker">
+                                                <span class="mm-tile" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg></span>
+                                                <span class="mm-label" data-i18n="devices_laptop">Laptop Screen Sizes</span>
+                                            </a>
+                                        </li>
+                                    </ul>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                </li>
 
-                <!-- Devices Mega Menu -->
-                <li class="nav-item has-megamenu">
-                    <a href="#" class="nav-link{{#if is_devices}} active{{/if}}" data-i18n="nav_devices">Devices</a>
-                    <div class="mega-menu mega-menu-devices">
-                        <div class="mega-menu-content">
-                            <!-- Column 1: Smartphones -->
-                            <div class="mega-menu-column">
-                                <h4 class="column-title">
-                                    <span class="column-icon">📱</span>
-                                    <span data-i18n="devices_phones">Smartphones</span>
-                                </h4>
-                                <ul class="column-links">
-                                    <li><a href="{{lang_prefix}}/devices/iphone-viewport-sizes" data-i18n="devices_iphone">iPhone</a></li>
-                                    <li><a href="{{lang_prefix}}/devices/android-viewport-sizes" data-i18n="devices_android">Android</a></li>
-                                </ul>
-                            </div>
-
-                            <!-- Column 2: Tablets -->
-                            <div class="mega-menu-column">
-                                <h4 class="column-title">
-                                    <span class="column-icon">💻</span>
-                                    <span data-i18n="devices_tablets">Tablets</span>
-                                </h4>
-                                <ul class="column-links">
-                                    <li><a href="{{lang_prefix}}/devices/ipad-viewport-sizes" data-i18n="devices_ipad">iPad</a></li>
-                                </ul>
-                            </div>
-
-                            <!-- Column 3: Laptops -->
-                            <div class="mega-menu-column">
-                                <h4 class="column-title">
-                                    <span class="column-icon">💻</span>
-                                    <span data-i18n="devices_laptops">Laptops</span>
-                                </h4>
-                                <ul class="column-links">
-                                    <li><a href="{{lang_prefix}}/devices/laptop-screen-size-checker" data-i18n="devices_laptop">Laptop Screen Size Checker</a></li>
-                                </ul>
-                            </div>
+                        <!-- Bottom Chromatic Strip -->
+                        <div class="mm-studio-dock olab-chromatic-strip">
+                            <ul class="mm-dock-list">
+                                <li class="mm-dock-home">
+                                    <a href="{{home_url}}" data-i18n="olabShell.liveScreenDetector">Live Screen Detector</a>
+                                    <span class="mm-dock-count">{{#if is_en}}16{{else}}12{{/if}}</span>
+                                </li>
+                                {{color_screens_header_link}}
+                                {{#if is_en}}
+                                <li class="mm-dock-hub">
+                                    <a href="/hub/">Gaming Monitor Guides</a>
+                                    <span class="mm-dock-count">12 guides</span>
+                                </li>
+                                {{/if}}
+                                <li class="mm-dock-blog">
+                                    <a href="{{blog_url}}" data-i18n="nav_blog">Blog</a>
+                                    <span class="mm-dock-count" data-i18n="olabShell.articlesCount">10 articles</span>
+                                </li>
+                            </ul>
                         </div>
                     </div>
-                </li>
-
-                <!-- Gaming Hub Mega Menu -->
-                <li class="nav-item has-megamenu">
-                    <a href="#" class="nav-link{{#if is_gaming}} active{{/if}}" data-i18n="nav_gaming">Gaming</a>
-                    <div class="mega-menu mega-menu-gaming">
-                        <div class="mega-menu-content">
-                            <!-- Column 1: Gaming Guides -->
-                            <div class="mega-menu-column">
-                                <h4 class="column-title">
-                                    <span class="column-icon">🎮</span>
-                                    <span data-i18n="gaming_guides">Gaming Guides</span>
-                                </h4>
-                                <ul class="column-links">
-                                    <li><a href="{{lang_prefix}}/hub/best-gaming-resolution" data-i18n="gaming_resolution">Gaming Resolution Guide</a></li>
-                                    <li><a href="{{lang_prefix}}/hub/hdr-gaming-monitor-guide" data-i18n="gaming_hdr_guide">HDR Gaming Monitor Guide</a></li>
-                                </ul>
-                            </div>
-
-                            <!-- Column 2: Comparisons -->
-                            <div class="mega-menu-column">
-                                <h4 class="column-title">
-                                    <span class="column-icon">📊</span>
-                                    <span data-i18n="gaming_comparisons">Comparisons</span>
-                                </h4>
-                                <ul class="column-links">
-                                    <li><a href="{{lang_prefix}}/hub/1080p-vs-1440p-gaming" data-i18n="gaming_1080p_vs_1440p">1080p vs 1440p Gaming</a></li>
-                                    <li><a href="{{lang_prefix}}/hub/1440p-vs-4k-gaming" data-i18n="gaming_1440p_vs_4k">1440p vs 4K Gaming</a></li>
-                                    <li><a href="{{lang_prefix}}/hub/144hz-vs-240hz-gaming" data-i18n="gaming_144hz_240hz">144Hz vs 240Hz Gaming</a></li>
-                                    <li><a href="{{lang_prefix}}/hub/ultrawide-vs-dual-monitor-gaming" data-i18n="gaming_ultrawide_dual">Ultrawide vs Dual Monitor</a></li>
-                                    <li><a href="{{lang_prefix}}/hub/ips-vs-tn-vs-va-gaming" data-i18n="gaming_panel_types">IPS vs TN vs VA</a></li>
-                                    <li><a href="{{lang_prefix}}/hub/gaming-monitor-vs-tv" data-i18n="gaming_monitor_tv">Gaming Monitor vs TV</a></li>
-                                    <li><a href="{{lang_prefix}}/hub/curved-vs-flat-monitor-gaming" data-i18n="gaming_curved_flat">Curved vs Flat Monitor</a></li>
-                                    <li><a href="{{lang_prefix}}/hub/g-sync-vs-freesync-gaming" data-i18n="gaming_sync_tech">G-Sync vs FreeSync</a></li>
-                                    <li><a href="{{lang_prefix}}/hub/best-monitor-size-fps" data-i18n="gaming_monitor_fps">Best Monitor Size for FPS</a></li>
-                                    <li><a href="{{lang_prefix}}/hub/gaming-monitor-size-guide" data-i18n="gaming_monitor_size">Gaming Monitor Size Guide</a></li>
-                                </ul>
-                            </div>
-
-                            <!-- Column 3: Featured -->
-                            <div class="mega-menu-column featured-column">
-                                <h4 class="column-title">
-                                    <span class="column-icon">⭐</span>
-                                    <span data-i18n="gaming_featured">Featured</span>
-                                </h4>
-                                <div class="featured-tools">
-                                    <a href="{{lang_prefix}}/hub/best-gaming-resolution" class="featured-tool">
-                                        <div class="tool-badge">🎯</div>
-                                        <div class="tool-info">
-                                            <div class="tool-name" data-i18n="gaming_resolution">Gaming Resolution Guide</div>
-                                            <div class="tool-stats">Complete Guide</div>
-                                        </div>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </li>
-
-                <!-- Blog Link -->
-                <li class="nav-item">
-                    <a href="{{blog_url}}" class="nav-link{{#if is_blog}} active{{/if}}" data-i18n="nav_blog">Blog</a>
                 </li>
             </ul>
 
             <!-- Right Side Actions -->
             <div class="nav-actions">
-                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
-                    <span class="theme-icon">🌙</span>
+                <span class="header-live-vp" id="header-live-vp" title="Current CSS Viewport">-- × --</span>
+                <button type="button" class="olab-cmd-trigger" id="olab-cmd-trigger" aria-label="Open quick command palette (Ctrl+K)" title="Search tools &amp; guides (Ctrl+K)">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <span class="olab-cmd-label" data-i18n="olabShell.searchLabel">Search</span>
+                    <kbd>Ctrl K</kbd>
                 </button>
-                <button class="language-selector" id="language-modal-trigger" aria-label="Select language">
-                    <span class="flag-icon">🌐</span>
+                <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon" aria-hidden="true">
+                        <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                        <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    </span>
+                </button>
+                <button type="button" class="language-selector" id="language-modal-trigger" aria-label="Select language">
+                    <span class="flag-icon" aria-hidden="true">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                    </span>
                     <span class="current-language">{{lang_code}}</span>
                 </button>
             </div>

@@ -22,6 +22,30 @@ let deviceDetectorModule = null;
 let clipboardModule = null;
 let languageModalModule = null;
 
+let languageChangedBound = false;
+function bindLanguageChangeListener() {
+    if (languageChangedBound || typeof i18next === 'undefined' || typeof i18next.on !== 'function') {
+        return;
+    }
+    languageChangedBound = true;
+    i18next.on('languageChanged', async (lng) => {
+        console.log('i18next language changed event triggered for:', lng);
+        try {
+            if (i18nModule) {
+                i18nModule.updateUIElements();
+            }
+
+            if (deviceDetectorModule && !isResolutionTestPage()) {
+                await deviceDetectorModule.updateDisplay();
+            }
+
+            if (!isResolutionTestPage()) updateViewportDisplay();
+        } catch (error) {
+            console.warn('Error updating UI after language change:', error);
+        }
+    });
+}
+
 // Global initialization flag
 let isInitialized = false;
 
@@ -145,53 +169,41 @@ async function initializeNonCriticalModules() {
         i18nModule = moduleLoadingOptimizer.moduleRegistry.get('i18n');
         deviceDetectorModule = moduleLoadingOptimizer.moduleRegistry.get('device-detector');
 
-        // 闂佸憡甯楃换鍌烇綖閹版澘绀岄柡宓啫娈ラ梺鍛婃⒒婵儳霉閸ヮ剚鍎嶉柛?8n濠碘槅鍨埀顒冩珪閸嬨儵鏌ㄥ☉妯煎缂侀硸鍙冨畷鐘诲冀椤愩埄鏆梺鍝勭墱閸撱劎妲?
-        if (i18nModule) {
-            const i18nStartTime = performance.now();
-            await i18nModule.initializeI18next();
-            i18nModule.setupLanguageSelector();
-            i18nModule.updateUIElements();
+        // Load page-specific modules & event listeners immediately without blocking on CDN i18n
+        setupAdvancedEventListeners();
+        loadPageSpecificModulesOptimized();
 
-            // NOTE: cleaned malformed mojibake comment.
-            if (i18nModule.preloadTranslations) {
-                i18nModule.preloadTranslations(['en', 'zh']).catch(error => {
-                    console.warn('Translation preloading failed:', error);
-                });
-            }
-
-            // Record i18n load time
-            const i18nLoadTime = performance.now() - i18nStartTime;
-            performanceMonitor.recordCustomMetric('translationLoadTime', i18nLoadTime);
-
-            // 闁荤姳鐒﹀妯肩礊瀹ュ鐐婂ù鐘差儐椤庡酣鏌涢弽銊у闁逞屽劯閸℃骞嬮梺鍦焾濞诧箓鎮?
-            if (i18nModule.getI18nPerformanceMetrics) {
-                const i18nMetrics = i18nModule.getI18nPerformanceMetrics();
-                console.log('I18n performance metrics:', i18nMetrics);
-            }
-        }
-
-        // 闂佸憡甯楃换鍌烇綖閹版澘绀岄柡宓啫娈ラ梺鍛婃⒒婵儳霉閸ヮ剚鍎嶉柛鏇ㄥ櫘閸熷骸顭跨捄鐑樺妞ゃ儱鎳庨湁閻庯綆浜濋悵銈嗕繆椤栨せ鍋撻搹顐淮闂佹寧绋戦悧鍛椤撱垹绀岄柡宥庡亜椤ｅジ鏌￠崼顐㈠⒕缂?
         if (deviceDetectorModule && !isResolutionTestPage()) {
             const deviceDetectorStartTime = performance.now();
-            await deviceDetectorModule.updateDisplay();
-
-            // 闁荤姳绀佹晶浠嬫偪閸℃ê顕辨俊顖氭惈椤曆囨煟閵娿儱顏い顐㈩儔瀹曪綁鏁愰崨顔筋潊闁诲酣娼ч幉鈥趁洪崸妤€妫橀柟娈垮枟绾狙囨煕濮樼厧澧繛?
+            deviceDetectorModule.updateDisplay().catch(error => {
+                console.warn('Device detector update failed:', error);
+            });
             window.addEventListener('resize', deviceDetectorModule.updateViewportSize);
-
-            // Record device detection time
             const deviceDetectionTime = performance.now() - deviceDetectorStartTime;
             performanceMonitor.recordCustomMetric('deviceDetectionTime', deviceDetectionTime);
-
-            // 闁荤姳鐒﹀妯肩礊瀹ュ洦濯奸柟顖嗗本校濠碘槅鍋€閸嬫挻绻涢弶鎴剱闁逞屽劯閸℃骞嬮梺鍦焾濞诧箓鎮?
-            const deviceMetrics = deviceDetectorModule.getPerformanceMetrics();
-            console.log('Device detection performance:', deviceMetrics);
         }
 
-        // Setup advanced event listeners
-        setupAdvancedEventListeners();
-
-        // Load page-specific modules (now handled by ModuleLoadingOptimizer)
-        loadPageSpecificModulesOptimized();
+        if (i18nModule) {
+            (async () => {
+                try {
+                    const i18nStartTime = performance.now();
+                    await i18nModule.initializeI18next();
+                    i18nModule.setupLanguageSelector();
+                    i18nModule.updateUIElements();
+                    bindLanguageChangeListener();
+                    document.dispatchEvent(new CustomEvent('i18nextInitialized'));
+                    if (i18nModule.preloadTranslations) {
+                        i18nModule.preloadTranslations(['en', 'zh']).catch(error => {
+                            console.warn('Translation preloading failed:', error);
+                        });
+                    }
+                    const i18nLoadTime = performance.now() - i18nStartTime;
+                    performanceMonitor.recordCustomMetric('translationLoadTime', i18nLoadTime);
+                } catch (error) {
+                    console.warn('I18n initialization failed or timed out (offline fallback active):', error);
+                }
+            })();
+        }
 
         console.log('Non-critical modules loaded successfully with optimization!');
 
@@ -302,6 +314,10 @@ function loadPageSpecificModulesOptimized() {
 
     // NOTE: cleaned malformed mojibake comment.
     setTimeout(() => {
+        const ilContainer = document.getElementById('internal-links-container');
+        if (ilContainer && ilContainer.getAttribute('data-ssr-rendered') === 'true' && ilContainer.querySelector('.internal-link-card')) {
+            return;
+        }
         moduleLoadingOptimizer.loadOnDemand('internal-links').then(module => {
             if (module && module.initializeInternalLinks) {
                 module.initializeInternalLinks();
@@ -353,6 +369,10 @@ function loadPageSpecificModules() {
 
     // Internal Links (load for all pages but with low priority)
     setTimeout(() => {
+        const ilContainer = document.getElementById('internal-links-container');
+        if (ilContainer && ilContainer.getAttribute('data-ssr-rendered') === 'true' && ilContainer.querySelector('.internal-link-card')) {
+            return;
+        }
         import('./internal-links.js').then(module => {
             module.initializeInternalLinks();
         }).catch(error => {
@@ -607,15 +627,20 @@ function hasDirectAlternateLanguage(lang) {
 }
 
 function getMissingTranslationFallbackPath(pagePath, targetLang) {
-    if (!pagePath || !pagePath.startsWith('blog/')) {
+    if (!pagePath) {
         return '';
     }
 
-    if (hasDirectAlternateLanguage(targetLang)) {
+    const hasAnyHreflang = Boolean(document.querySelector('link[rel="alternate"][hreflang]'));
+    if (!hasAnyHreflang || hasDirectAlternateLanguage(targetLang)) {
         return '';
     }
 
-    return targetLang === 'en' ? '/blog/' : `/${targetLang}/blog/`;
+    if (pagePath.startsWith('blog/')) {
+        return targetLang === 'en' ? '/blog/' : `/${targetLang}/blog/`;
+    }
+
+    return targetLang === 'en' ? '/' : `/${targetLang}/`;
 }
 
 /**
@@ -814,27 +839,7 @@ function setupAdvancedEventListeners() {
         });
     }
 
-    // Language change listener
-    if (typeof i18next !== 'undefined') {
-        i18next.on('languageChanged', async (lng) => {
-            console.log('i18next language changed event triggered for:', lng);
-            try {
-                if (i18nModule) {
-                    i18nModule.updateUIElements();
-                }
-
-                if (deviceDetectorModule && !isResolutionTestPage()) {
-                    await deviceDetectorModule.updateDisplay();
-                }
-
-                if (!isResolutionTestPage()) updateViewportDisplay();
-
-                console.log('UI updated after language change');
-            } catch (error) {
-                console.error('Error updating UI after language change:', error);
-            }
-        });
-    }
+    bindLanguageChangeListener();
 
     // Listen for optimized resize events emitted by the event manager
     window.addEventListener('optimizedResize', (event) => {
@@ -1057,9 +1062,9 @@ function applyTheme(theme) {
  * Update theme toggle icon
  */
 function updateThemeIcon(theme) {
-    const themeIcon = document.querySelector('.theme-icon');
-    if (themeIcon) {
-        themeIcon.textContent = theme === 'light' ? '\uD83C\uDF19' : '\u2600\uFE0F';
+    const themeToggle = document.getElementById('theme-toggle');
+    if (themeToggle) {
+        themeToggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
     }
 }
 

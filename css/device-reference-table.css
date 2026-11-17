@@ -1,22 +1,32 @@
+/* ==========================================================================
+   Optical Display Lab — Device Viewport Reference Data Grid
+   ========================================================================== */
+
 .device-reference {
-    --drt-text: var(--text-primary, #17212b);
-    --drt-muted: var(--text-secondary, #536273);
-    --drt-border: var(--border-color, #d8e0e8);
-    --drt-surface: var(--background-primary, #fff);
-    --drt-subtle: var(--background-secondary, #f4f7f9);
-    --drt-link: var(--primary-color, #075ec8);
+    --drt-text: var(--olab-text, var(--text-primary, #0b1220));
+    --drt-text-secondary: var(--olab-text-secondary, var(--text-secondary, #475569));
+    --drt-muted: var(--olab-text-muted, #526075);
+    --drt-border: var(--olab-border, var(--border-color, #d8e1ee));
+    --drt-border-strong: var(--olab-border-strong, #b9c7dc);
+    --drt-surface: var(--olab-surface, var(--background-primary, #ffffff));
+    --drt-subtle: var(--olab-well, var(--background-secondary, #eef2f8));
+    --drt-subtle-strong: var(--olab-well-strong, #e4ebf5);
+    --drt-link: var(--olab-accent, var(--primary-color, #0f52ba));
     color: var(--drt-text);
     max-width: 100%;
     min-width: 0;
 }
 
 [data-theme="dark"] .device-reference {
-    --drt-text: var(--text-primary, #e5edf5);
-    --drt-muted: var(--text-secondary, #aab6c3);
-    --drt-border: var(--border-color, #46525f);
-    --drt-surface: var(--background-primary, #17212b);
-    --drt-subtle: var(--background-secondary, #202c38);
-    --drt-link: var(--primary-color, #8bb8ff);
+    --drt-text: var(--olab-text, var(--text-primary, #f1f5f9));
+    --drt-text-secondary: var(--olab-text-secondary, var(--text-secondary, #cbd5e1));
+    --drt-muted: var(--olab-text-muted, #94a3b8);
+    --drt-border: var(--olab-border, var(--border-color, #1e293b));
+    --drt-border-strong: var(--olab-border-strong, #334155);
+    --drt-surface: var(--olab-surface, var(--background-primary, #0e1422));
+    --drt-subtle: var(--olab-well, var(--background-secondary, #090d17));
+    --drt-subtle-strong: var(--olab-well-strong, #162036);
+    --drt-link: var(--olab-accent, var(--primary-color, #60a5fa));
 }
 
 .device-reference .drt-controls {
@@ -25,6 +35,10 @@
     flex-wrap: wrap;
     gap: 0.75rem;
     margin-block: 1rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--drt-border);
+    border-radius: var(--olab-radius-md, 12px);
+    background: var(--drt-subtle);
 }
 
 .device-reference .drt-controls[hidden],
@@ -36,29 +50,43 @@
     display: grid;
     gap: 0.35rem;
     min-width: min(13rem, 100%);
+    flex: 1 1 13rem;
     color: var(--drt-muted);
-    font-size: 0.9rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
 }
 
 .device-reference .drt-controls input,
 .device-reference .drt-controls select,
 .device-reference .drt-controls button {
-    min-height: 2.65rem;
+    min-height: 2.75rem;
     max-width: 100%;
-    border: 1px solid var(--drt-border);
-    border-radius: 4px;
-    padding: 0.45rem 0.65rem;
+    border: 1px solid var(--drt-border-strong);
+    border-radius: var(--olab-radius-sm, 8px);
+    padding: 0.45rem 0.75rem;
     background: var(--drt-surface);
     color: var(--drt-text);
     font: inherit;
+    font-size: 0.92rem;
+    font-weight: 500;
 }
 
 .device-reference .drt-controls input {
-    width: min(23rem, 100%);
+    width: 100%;
 }
 
 .device-reference .drt-controls button {
+    flex: 0 0 auto;
     cursor: pointer;
+    font-weight: 600;
+    padding-inline: 1rem;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.device-reference .drt-controls button:hover {
+    border-color: var(--drt-link);
+    color: var(--drt-link);
 }
 
 .device-reference .drt-controls :focus-visible,
@@ -70,28 +98,37 @@
 }
 
 .device-reference .drt-count,
+.device-reference .drt-data-as-of,
 .device-reference .drt-scroll-hint {
-    margin: 0.5rem 0;
+    margin: 0.4rem 0;
     color: var(--drt-muted);
-    font-size: 0.92rem;
+    font-size: 0.88rem;
+}
+
+.device-reference .drt-count {
+    font-weight: 600;
+    color: var(--drt-text-secondary);
 }
 
 .device-reference .drt-scroll {
     position: relative;
     width: 100%;
     max-width: 100%;
-    overflow-x: auto;
+    max-height: 72vh;
+    overflow: auto;
     overscroll-behavior-inline: contain;
+    margin-top: 0.75rem;
     border: 1px solid var(--drt-border);
-    border-radius: 5px;
+    border-radius: var(--olab-radius-md, 12px);
     background: var(--drt-surface);
+    box-shadow: var(--olab-shadow, 0 12px 32px -12px rgba(15, 23, 42, 0.08));
     -webkit-overflow-scrolling: touch;
 }
 
 .device-reference .drt-table {
     display: table;
     width: 100%;
-    min-width: 860px;
+    min-width: 820px;
     overflow: visible;
     border-collapse: collapse;
     text-align: left;
@@ -99,15 +136,31 @@
 
 .device-reference .drt-table th,
 .device-reference .drt-table td {
-    padding: 0.8rem 0.85rem;
+    padding: 0.85rem 0.9rem;
     border-bottom: 1px solid var(--drt-border);
     vertical-align: top;
 }
 
 .device-reference .drt-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
     background: var(--drt-subtle);
-    font-size: 0.88rem;
+    border-bottom: 1px solid var(--drt-border-strong);
+    color: var(--drt-text);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     white-space: nowrap;
+}
+
+.device-reference .drt-table tbody tr {
+    transition: background-color 0.12s ease;
+}
+
+.device-reference .drt-table tbody tr:hover {
+    background: var(--drt-subtle);
 }
 
 .device-reference .drt-table tbody th {
@@ -122,30 +175,51 @@
     display: block;
 }
 
+.device-reference .drt-model {
+    color: var(--drt-text);
+    font-weight: 700;
+}
+
 .device-reference .drt-manufacturer,
 .device-reference .drt-state,
 .device-reference .drt-legacy-year {
-    margin-top: 0.22rem;
+    margin-top: 0.2rem;
     color: var(--drt-muted);
-    font-size: 0.82rem;
-    font-weight: 400;
+    font-size: 0.8rem;
+    font-weight: 500;
 }
 
 .device-reference .drt-status,
 .device-reference .drt-pending {
-    display: block;
-    margin-top: 0.18rem;
+    display: inline-block;
+    margin-top: 0.25rem;
+    padding: 0.12rem 0.45rem;
+    border-radius: 999px;
+    border: 1px solid var(--drt-border);
+    background: var(--drt-subtle);
     color: var(--drt-muted);
-    font-size: 0.78rem;
+    font-size: 0.72rem;
+    font-weight: 600;
 }
 
 .device-reference .drt-value {
+    display: block;
+    font-family: var(--olab-font-sans, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--drt-text);
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
 }
 
 .device-reference a {
     color: var(--drt-link);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.device-reference a:hover {
+    text-decoration: underline;
 }
 
 .device-reference .drt-details {
@@ -159,12 +233,18 @@
 .device-reference .drt-details summary {
     cursor: pointer;
     color: var(--drt-link);
+    font-weight: 600;
 }
 
 .device-reference .drt-details dl {
     display: grid;
     grid-template-columns: max-content minmax(0, 1fr);
     gap: 0.25rem 0.55rem;
+    margin-top: 0.45rem;
+    padding: 0.55rem 0.7rem;
+    border-radius: var(--olab-radius-sm, 8px);
+    background: var(--drt-subtle);
+    border: 1px solid var(--drt-border);
     overflow-wrap: anywhere;
 }
 
@@ -177,6 +257,17 @@
     overflow-wrap: anywhere;
 }
 
+.device-reference .drt-no-results {
+    margin-top: 0.85rem;
+    padding: 1rem;
+    border-radius: var(--olab-radius-md, 12px);
+    border: 1px solid var(--drt-border);
+    background: var(--drt-subtle);
+    color: var(--drt-text-secondary);
+    text-align: center;
+    font-weight: 600;
+}
+
 .device-reference .drt-sr-only {
     position: absolute !important;
     width: 1px !important;
@@ -187,4 +278,23 @@
     clip: rect(0, 0, 0, 0) !important;
     white-space: nowrap !important;
     border: 0 !important;
+}
+
+@media (max-width: 640px) {
+    .device-reference .drt-controls {
+        padding: 0.75rem;
+        gap: 0.6rem;
+    }
+
+    .device-reference .drt-controls label {
+        min-width: 100%;
+    }
+
+    .device-reference .drt-controls button {
+        width: 100%;
+    }
+
+    .device-reference .drt-scroll {
+        max-height: none;
+    }
 }

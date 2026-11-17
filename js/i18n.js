@@ -83,83 +83,94 @@ async function waitForI18next() {
     throw new Error('i18next libraries failed to load after 5 seconds');
 }
 
+let i18nInitPromise = null;
+
 /**
  * Initialize i18next with optimized configuration
  * @returns {Promise} i18next instance
  */
-export async function initializeI18next() {
-    try {
-        // First, wait for i18next library to be loaded
-        await waitForI18next();
-        
-        // Get language from URL path first, then saved language, then detect from browser
-        const pathLng = getLanguageFromPath();
-        const savedLng = localStorage.getItem('i18nextLng');
-        const detectedLng = detectBrowserLanguage();
-        
-        // 如果URL路径明确指定了语言，优先使用路径语言，忽略localStorage
-        const defaultLng = pathLng || savedLng || detectedLng || 'en';
-        
-        // 如果是从路径检测到的语言，强制使用该语言
-        if (pathLng && pathLng !== savedLng) {
-            console.log(`Path language (${pathLng}) overrides saved language (${savedLng})`);
-        }
-        
-        console.log('Initializing i18next with:', {
-            savedLng,
-            detectedLng,
-            defaultLng,
-            path: getLocalesPath()
-        });
-        
-        // Initialize with default language first
-        await i18next
-            .use(i18nextHttpBackend)
-            .use(i18nextBrowserLanguageDetector)
-            .init({
-                lng: defaultLng,
-                fallbackLng: 'en',
-                supportedLngs: ['en', 'zh', 'de', 'es', 'pt', 'fr'],
-                backend: {
-                    loadPath: getLocalesPath(),
-                    allowMultiLoading: true,
-                    reloadInterval: false,
-                    customHeaders: {
-                        'Accept': 'application/json',
-                        'Content-Type': 'application/json; charset=utf-8'
-                    }
-                },
-                detection: {
-                    order: ['querystring', 'localStorage', 'navigator', 'htmlTag'],
-                    lookupQuerystring: 'lng',
-                    lookupLocalStorage: 'i18nextLng',
-                    caches: ['localStorage'],
-                    checkWhitelist: true
-                },
-                initImmediate: false,
-                appendNamespaceToCIMode: false,
-                keySeparator: '.',
-                nsSeparator: ':',
-                debug: false, // 关闭调试模式减少日志输出
-                interpolation: {
-                    escapeValue: false
-                },
-                compatibilityJSON: 'v4'
-            });
-
-        // Wait for the initial language to be loaded
-        await i18next.loadNamespaces(i18next.language);
-        
-        // Update html lang attribute
-        document.documentElement.lang = i18next.language.split('-')[0];
-        
-        console.log('i18next initialized with language:', i18next.language);
-        
-        return i18next;
-    } catch (error) {
-        console.error('Failed to initialize i18next:', error);
-        throw error;
+export function initializeI18next() {
+    if (i18nInitPromise) {
+        return i18nInitPromise;
     }
+
+    i18nInitPromise = (async () => {
+        try {
+            // First, wait for i18next library to be loaded
+            await waitForI18next();
+            
+            // Get language from URL path first, then saved language, then detect from browser
+            const pathLng = getLanguageFromPath();
+            const savedLng = localStorage.getItem('i18nextLng');
+            const detectedLng = detectBrowserLanguage();
+            
+            // 如果URL路径明确指定了语言，优先使用路径语言，忽略localStorage
+            const defaultLng = pathLng || savedLng || detectedLng || 'en';
+            
+            // 如果是从路径检测到的语言，强制使用该语言
+            if (pathLng && pathLng !== savedLng) {
+                console.log(`Path language (${pathLng}) overrides saved language (${savedLng})`);
+            }
+            
+            console.log('Initializing i18next with:', {
+                savedLng,
+                detectedLng,
+                defaultLng,
+                path: getLocalesPath()
+            });
+            
+            // Initialize with default language first
+            await i18next
+                .use(i18nextHttpBackend)
+                .use(i18nextBrowserLanguageDetector)
+                .init({
+                    lng: defaultLng,
+                    fallbackLng: 'en',
+                    supportedLngs: ['en', 'zh', 'de', 'es', 'pt', 'fr'],
+                    backend: {
+                        loadPath: getLocalesPath(),
+                        allowMultiLoading: true,
+                        reloadInterval: false,
+                        customHeaders: {
+                            'Accept': 'application/json',
+                            'Content-Type': 'application/json; charset=utf-8'
+                        }
+                    },
+                    detection: {
+                        order: ['querystring', 'localStorage', 'navigator', 'htmlTag'],
+                        lookupQuerystring: 'lng',
+                        lookupLocalStorage: 'i18nextLng',
+                        caches: ['localStorage'],
+                        checkWhitelist: true
+                    },
+                    initImmediate: false,
+                    appendNamespaceToCIMode: false,
+                    keySeparator: '.',
+                    nsSeparator: ':',
+                    debug: false, // 关闭调试模式减少日志输出
+                    interpolation: {
+                        escapeValue: false
+                    },
+                    compatibilityJSON: 'v4'
+                });
+
+            // Wait for the initial language to be loaded
+            await i18next.loadNamespaces(i18next.language);
+            
+            // Update html lang attribute
+            document.documentElement.lang = i18next.language.split('-')[0];
+            
+            console.log('i18next initialized with language:', i18next.language);
+            
+            return i18next;
+        } catch (error) {
+            i18nInitPromise = null;
+            console.error('Failed to initialize i18next:', error);
+            throw error;
+        }
+    })();
+
+    return i18nInitPromise;
 }
 
 /**

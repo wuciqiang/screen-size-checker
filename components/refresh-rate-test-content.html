@@ -1,0 +1,623 @@
+<div class="rrt-page" data-refresh-rate-test data-state="measuring">
+    <section class="devices-hero-section olab-page-hero rrt-hero" aria-labelledby="rrt-title">
+        <div class="devices-hero-container">
+            <span class="olab-kicker"><span class="olab-rgb-pip" aria-hidden="true"></span>OPTICAL FRAME-PACING &amp; VSYNC LAB</span>
+            <h1 id="rrt-title" class="devices-hero-title">Refresh Rate Test: Check Your Screen's Hz Online</h1>
+            <p class="devices-hero-subtitle">Measure how often your browser draws new frames on this screen. The Hz value below is an estimate from frame timing, and the FPS numbers update every frame.</p>
+            <div class="olab-hero-pills">
+                <span class="olab-pill">requestAnimationFrame Telemetry</span>
+                <span class="olab-pill">Median Frame-Interval Lock</span>
+                <span class="olab-pill">1-Second Rolling FPS</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="rrt-panel olab-card" aria-label="Refresh rate readout">
+        <div class="rrt-readout-box" aria-live="polite">
+            <div class="rrt-readout-top">
+                <span class="rrt-readout-label">Estimated Refresh Rate</span>
+                <span class="rrt-status"><span class="rrt-dot" aria-hidden="true"></span><span data-rrt="status">Measuring</span></span>
+            </div>
+            <div class="rrt-main-reading">
+                <span class="rrt-hz" data-rrt="hz">--</span>
+                <span class="rrt-hz-note" data-rrt="note">Hz (estimated)</span>
+            </div>
+        </div>
+
+        <div class="rrt-throttle" data-rrt="throttle" role="alert" hidden>
+            Your browser may be throttling animation. Power saving mode, a background tab, or low battery can slow frames down. Plug in your device, keep this tab in the foreground, and run the test again.
+        </div>
+
+        <dl class="rrt-stats">
+            <div class="rrt-stat olab-metric-well">
+                <dt class="olab-metric-label">Current FPS</dt>
+                <dd class="olab-metric-value" data-rrt="current">--</dd>
+            </div>
+            <div class="rrt-stat olab-metric-well">
+                <dt class="olab-metric-label">Min FPS</dt>
+                <dd class="olab-metric-value" data-rrt="min">--</dd>
+            </div>
+            <div class="rrt-stat olab-metric-well">
+                <dt class="olab-metric-label">Average FPS</dt>
+                <dd class="olab-metric-value" data-rrt="avg">--</dd>
+            </div>
+            <div class="rrt-stat olab-metric-well">
+                <dt class="olab-metric-label">Median frame time</dt>
+                <dd class="olab-metric-value" data-rrt="interval">--</dd>
+            </div>
+            <div class="rrt-stat olab-metric-well">
+                <dt class="olab-metric-label">Frames sampled</dt>
+                <dd class="olab-metric-value" data-rrt="samples">0</dd>
+            </div>
+        </dl>
+
+        <div class="rrt-mprt-strip" aria-label="Frame interval and persistence MPRT reference">
+            <div class="rrt-mprt-head">
+                <span class="olab-eyebrow">FRAME-INTERVAL &amp; PERSISTENCE MPRT REFERENCE</span>
+                <span class="rrt-mprt-readout" data-rrt-mprt-readout>144 Hz = 6.94 ms frame time (6.94 ms sample-and-hold persistence)</span>
+            </div>
+            <div class="olab-chip-row" role="group" aria-label="Select target refresh rate">
+                <button type="button" class="olab-chip" data-mprt-hz="60" data-mprt-ms="16.67" data-mprt-note="60 Hz = 16.67 ms frame time — 16.7 px persistence blur at 1000 px/s scroll">60Hz · 16.67ms</button>
+                <button type="button" class="olab-chip" data-mprt-hz="120" data-mprt-ms="8.33" data-mprt-note="120 Hz = 8.33 ms frame time — cuts sample-and-hold blur by 50% vs 60 Hz">120Hz · 8.33ms</button>
+                <button type="button" class="olab-chip is-active" data-mprt-hz="144" data-mprt-ms="6.94" data-mprt-note="144 Hz = 6.94 ms frame time — 58% shorter persistence than 60 Hz">144Hz · 6.94ms</button>
+                <button type="button" class="olab-chip" data-mprt-hz="240" data-mprt-ms="4.17" data-mprt-note="240 Hz = 4.17 ms frame time — 4.0× sharper motion tracking than 60 Hz">240Hz · 4.17ms</button>
+                <button type="button" class="olab-chip" data-mprt-hz="360" data-mprt-ms="2.78" data-mprt-note="360 Hz = 2.78 ms frame time — esports sample-and-hold baseline">360Hz · 2.78ms</button>
+                <button type="button" class="olab-chip" data-mprt-hz="480" data-mprt-ms="2.08" data-mprt-note="480 Hz = 2.08 ms frame time — near-CRT motion clarity on OLED">480Hz · 2.08ms</button>
+            </div>
+        </div>
+
+        <div class="rrt-actions">
+            <button class="rrt-button" type="button" data-rrt="reset">Restart test</button>
+            <p class="rrt-hint">FPS uses a rolling 1-second window. Sampling pauses while this tab is in the background.</p>
+        </div>
+    </section>
+
+    <div data-manual-ad-position="ssc_below_workspace"></div>
+
+    <section class="olab-section rrt-section" aria-labelledby="rrt-how-title">
+        <div class="olab-card">
+            <header class="olab-card-head">
+                <div class="olab-card-title-wrap">
+                    <span class="olab-eyebrow">OPTICAL TELEMETRY · 01</span>
+                    <h2 id="rrt-how-title" class="olab-card-title">How This Refresh Rate Test Works</h2>
+                </div>
+                <span class="olab-status-pill"><span class="olab-rgb-pip" aria-hidden="true"></span>Methodology</span>
+            </header>
+            <div class="olab-card-body">
+                <p>The page asks your browser for a new animation frame with <code>requestAnimationFrame</code> and records the time between frames. The median of those intervals is converted to Hz (1000 divided by the interval in milliseconds). The median is used because a few slow or early frames would distort an average.</p>
+                <p>If the result is within about 3% of a common rate such as 60, 75, 90, 120, 144, 165, 240 or 360 Hz, the page shows that rate. Otherwise it shows the unrounded value. Either way the number is an estimate of what this browser delivers, not a measurement of the panel itself.</p>
+                <div class="olab-callout">
+                    <strong>Current vs Min vs Average FPS:</strong> Current FPS counts frames drawn in the last 1,000 ms window. Min FPS tracks the lowest 1-second window since start, and switching tabs pauses sampling so background throttling never skews your result.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="olab-section rrt-section" aria-labelledby="rrt-differ-title">
+        <div class="olab-card">
+            <header class="olab-card-head">
+                <div class="olab-card-title-wrap">
+                    <span class="olab-eyebrow">SIGNAL CHAIN · 02</span>
+                    <h2 id="rrt-differ-title" class="olab-card-title">Why Browser Results May Differ From Your Monitor Spec</h2>
+                </div>
+                <span class="olab-status-pill">Troubleshooting</span>
+            </header>
+            <div class="olab-card-body">
+                <div class="olab-grid-2">
+                    <div class="olab-callout">
+                        <strong>OS &amp; Cable Limits</strong>
+                        <p>A 144 Hz monitor often boots at 60 Hz until changed in OS settings. Older HDMI 1.4 cables and unpowered USB-C hubs also cap bandwidth at 60 Hz for 1440p and 4K resolutions.</p>
+                    </div>
+                    <div class="olab-callout">
+                        <strong>Browser &amp; Compositor Throttling</strong>
+                        <p>Battery Saver, macOS Safari's 60 fps flag, and mixed-Hz dual-monitor compositors can lock <code>requestAnimationFrame</code> below your panel's hardware rate.</p>
+                    </div>
+                </div>
+                <ul>
+                    <li><strong>Variable refresh rate (VRR):</strong> With G-Sync, FreeSync or Adaptive-Sync active, the display rate shifts with compositor cadence, so the live Hz estimate may fluctuate slightly.</li>
+                    <li><strong>CPU or GPU load:</strong> Heavy background tabs can delay frame submission and lower Min FPS.</li>
+                </ul>
+                <p>Your game's frame rate is a separate number. FPS is how many frames the GPU renders, while refresh rate is how often the screen updates. For panel comparison data, see the <a href="/hub/144hz-vs-240hz-gaming">144Hz vs 240Hz gaming guide</a>.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="olab-section rrt-section" aria-labelledby="rrt-set-title">
+        <div class="olab-card">
+            <header class="olab-card-head">
+                <div class="olab-card-title-wrap">
+                    <span class="olab-eyebrow">CALIBRATION · 03</span>
+                    <h2 id="rrt-set-title" class="olab-card-title">How to Set Your Monitor's Refresh Rate on Windows and macOS</h2>
+                </div>
+                <span class="olab-status-pill">OS Setup</span>
+            </header>
+            <div class="olab-card-body">
+                <div class="olab-grid-2">
+                    <div>
+                        <h3>Windows 11 and Windows 10</h3>
+                        <ol class="olab-steps">
+                            <li>Open Settings, then System, then Display.</li>
+                            <li>Select Advanced display and pick the target monitor.</li>
+                            <li>Under Choose a refresh rate, pick the highest rate your monitor supports and keep the change.</li>
+                        </ol>
+                    </div>
+                    <div>
+                        <h3>macOS</h3>
+                        <ol class="olab-steps">
+                            <li>Open System Settings and choose Displays.</li>
+                            <li>Select the display you want to configure.</li>
+                            <li>Open the Refresh Rate menu and choose your rate or ProMotion.</li>
+                        </ol>
+                    </div>
+                </div>
+                <p>If your expected rate is missing, verify that you are using DisplayPort 1.4 or HDMI 2.0/2.1, update your GPU driver, and click Restart test above after saving.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="olab-section olab-faq-hub rrt-section" data-olab-faq aria-labelledby="rrt-faq-title">
+        <div class="olab-card">
+            <header class="olab-card-head olab-faq-head">
+                <div class="olab-card-title-wrap">
+                    <span class="olab-eyebrow"><span class="olab-rgb-pip" aria-hidden="true"></span>OPTICAL KNOWLEDGE BASE</span>
+                    <h2 id="rrt-faq-title" class="olab-card-title">Refresh Rate Test FAQ</h2>
+                </div>
+                <span class="olab-status-pill" data-faq-count>11 topics</span>
+            </header>
+            <div class="olab-faq-toolbar">
+                <div class="olab-faq-chips" role="tablist" aria-label="Filter questions by topic">
+                    <button type="button" class="olab-chip is-active" data-faq-chip="all">All</button>
+                    <button type="button" class="olab-chip" data-faq-chip="hardware">Hardware &amp; Cables</button>
+                    <button type="button" class="olab-chip" data-faq-chip="scaling">Browsers &amp; OS</button>
+                    <button type="button" class="olab-chip" data-faq-chip="troubleshooting">Troubleshooting</button>
+                </div>
+                <div class="olab-faq-search-wrap">
+                    <input type="search" class="olab-faq-search" data-faq-search placeholder="Filter topics (e.g. Safari, VRR, HDMI 2.1, MPRT)..." aria-label="Filter technical questions">
+                </div>
+            </div>
+            <div class="olab-faq-list" itemscope itemtype="https://schema.org/FAQPage">
+                <details class="olab-faq-item" data-faq-cat="scaling" open itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">Why does the test show 60 Hz on my 144 Hz or 240 Hz monitor?</span>
+                        <span class="olab-faq-tag">OS</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> Windows defaults new monitors to 60 Hz until you raise the rate in Advanced display settings.</p>
+                            <p>Open Windows Settings &gt; System &gt; Display &gt; Advanced display and select 144 Hz or 240 Hz. If the OS already shows 144 Hz+, check whether Battery Saver, a low-bandwidth HDMI cable, or a browser power-saving flag is capping animation cadence.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="scaling" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">Why does Safari cap my MacBook Pro ProMotion screen at 60 fps?</span>
+                        <span class="olab-faq-tag">Browser</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> Safari locks requestAnimationFrame to 60 Hz by default to conserve battery.</p>
+                            <p>macOS Safari enables the "Prefer Page Rendering Updates near 60fps" feature flag. Disable it under Safari Settings &gt; Feature Flags (or Develop &gt; Feature Flags) to run 120 Hz ProMotion, or test in Chrome or Edge where 120 Hz runs immediately.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="troubleshooting" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">Why does the browser throttle to 30 Hz or 60 Hz on battery power?</span>
+                        <span class="olab-faq-tag">Power</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> Low Power Mode and Windows Battery Saver halve compositor frame rates.</p>
+                            <p>Laptops and phones running on battery saver cut compositor output from 120 Hz down to 60 Hz or 30 Hz. Plug in your charger, disable power saving, keep this tab in the foreground, and click Restart test.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="hardware" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">Can an HDMI 1.4 cable or USB-C dock limit my refresh rate?</span>
+                        <span class="olab-faq-tag">Cables</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> Yes — use DisplayPort 1.4 or HDMI 2.0/2.1 for 144 Hz+ at 1440p and 4K.</p>
+                            <p>HDMI 1.4 tops out around 1080p at 120–144 Hz and drops to 60 Hz at 1440p or 4K. Many budget USB-C hubs also cap external output at 4K 30 Hz or 60 Hz. Connect directly with DisplayPort 1.4 or a certified Ultra High Speed HDMI 2.1 cable.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="hardware" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">What is the real frame-time and MPRT difference between 60 Hz, 144 Hz, and 240 Hz?</span>
+                        <span class="olab-faq-tag">Physics</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> Frame intervals drop from 16.67 ms (60 Hz) to 6.94 ms (144 Hz) and 4.17 ms (240 Hz).</p>
+                            <p>On sample-and-hold LCD and OLED panels, each frame stays lit for the full interval, so halving frame time cuts eye-tracking motion blur in half. Moving from 60 Hz to 144 Hz saves 9.73 ms per frame; moving from 144 Hz to 240 Hz trims another 2.77 ms. See our <a href="/hub/144hz-vs-240hz-gaming">144Hz vs 240Hz gaming guide</a> for pixel response requirements.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="troubleshooting" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">Why does my 144 Hz monitor drop to 60 Hz in a dual-monitor setup?</span>
+                        <span class="olab-faq-tag">Multi-Display</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> Mixed-Hz windows or video playback on a 60 Hz screen can lock VSync to the slower monitor.</p>
+                            <p>When a browser window spans two displays or hardware-accelerated video runs on a secondary 60 Hz screen, desktop compositors may sync browser frames to 60 Hz. Move the window fully onto the primary high-Hz display and restart the test.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="hardware" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">How do G-Sync, FreeSync, and VRR affect browser refresh rate readouts?</span>
+                        <span class="olab-faq-tag">VRR</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> Variable refresh shifts Hz dynamically to match whatever cadence the compositor submits.</p>
+                            <p>When windowed VRR is enabled, GPU power states or background tab activity can make the readout fluctuate slightly around your target rate instead of locking flat at 144 Hz.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="scaling" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">How accurate is a browser-based refresh rate test?</span>
+                        <span class="olab-faq-tag">Accuracy</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> Within 1–3% of actual browser compositor output once 60+ frames are sampled.</p>
+                            <p>Taking the median frame interval filters out occasional JavaScript garbage-collection spikes, giving a steady readout of the refresh cadence your browser receives from the OS compositor.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="hardware" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">Why is my in-game FPS different from my screen's refresh rate?</span>
+                        <span class="olab-faq-tag">FPS vs Hz</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> FPS is how many frames your GPU renders; Hz is how many times your monitor updates per second.</p>
+                            <p>A GPU can render 90 FPS or 300 FPS while your screen refreshes at 144 Hz. To check whether your panel's pixel transitions keep up with high Hz without dark trails, run the motion check in our <a href="/devices/lcd-screen-tester">LCD screen tester</a>.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="troubleshooting" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">Does Display Stream Compression (DSC) affect refresh rate or input lag?</span>
+                        <span class="olab-faq-tag">DSC</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> No — VESA DSC 1.2 is visually lossless and adds less than 1 microsecond of latency.</p>
+                            <p>High-bandwidth modes like 4K 240 Hz over DisplayPort 1.4 require DSC to fit within 25.92 Gbps data rates. DSC does not reduce your browser's refresh rate or introduce perceptible lag.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="scaling" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">Why do some Android and iOS browsers cap WebGL or canvas pages at 60 Hz?</span>
+                        <span class="olab-faq-tag">Mobile</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> Mobile browsers often throttle 120 Hz LTPO panels to 60 Hz unless touch scrolling or high-rate mode is active.</p>
+                            <p>iOS Safari and some Android OEM browsers save power on static pages by dropping LTPO screens to 60 Hz or 80 Hz during idle animations. Chrome on Android typically runs 120 Hz when battery saver is off and Smooth Display is forced in Developer Options.</p>
+                        </div>
+                    </div>
+                </details>
+            </div>
+            <p class="olab-faq-empty" data-faq-empty hidden>No matching technical topics found. Clear the filter to view all entries.</p>
+        </div>
+    </section>
+
+    {{component:internal-links}}
+</div>
+
+<style>
+.rrt-page {
+    --rrt-accent: var(--olab-accent, #0f52ba);
+    --rrt-panel: var(--olab-surface, var(--background-card, #ffffff));
+    --rrt-muted: var(--olab-well, var(--background-secondary, #eef2f8));
+    --rrt-border: var(--olab-border, var(--border-color, #d8e1ee));
+    --rrt-text: var(--olab-text, var(--text-primary, #0b1220));
+    --rrt-text-secondary: var(--olab-text-secondary, var(--text-secondary, #475569));
+    --rrt-text-muted: var(--olab-text-muted, #526075);
+    max-width: 1280px;
+    margin: 0 auto;
+    color: var(--rrt-text);
+}
+
+[data-theme="dark"] .rrt-page {
+    --rrt-accent: var(--olab-accent, #60a5fa);
+    --rrt-panel: var(--olab-surface, var(--background-card, #0e1422));
+    --rrt-muted: var(--olab-well, var(--background-secondary, #090d17));
+    --rrt-border: var(--olab-border, var(--border-color, #1e293b));
+    --rrt-text: var(--olab-text, var(--text-primary, #f1f5f9));
+    --rrt-text-secondary: var(--olab-text-secondary, var(--text-secondary, #cbd5e1));
+    --rrt-text-muted: var(--olab-text-muted, #94a3b8);
+}
+
+.rrt-page *,
+.rrt-page *::before,
+.rrt-page *::after {
+    box-sizing: border-box;
+}
+
+.rrt-hero {
+    padding: 6px 0 14px;
+}
+
+.rrt-panel {
+    padding: 20px;
+    border: 1px solid var(--rrt-border);
+    border-radius: var(--olab-radius-lg, 18px);
+    background: var(--rrt-panel);
+    box-shadow: var(--olab-shadow, 0 12px 32px -12px rgba(15, 23, 42, 0.08));
+}
+
+.rrt-readout-box {
+    padding: 20px 24px;
+    border-radius: var(--olab-radius-md, 12px);
+    background: var(--rrt-muted);
+    color: var(--rrt-text);
+    border: 1px solid var(--rrt-border);
+}
+
+.rrt-readout-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.rrt-readout-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--rrt-text-muted);
+}
+
+.rrt-main-reading {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+
+.rrt-hz {
+    color: var(--rrt-accent);
+    font-family: var(--olab-font-sans, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif);
+    font-size: clamp(3rem, 8vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.rrt-hz-note {
+    color: var(--rrt-text-secondary);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.rrt-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--rrt-panel);
+    border: 1px solid var(--rrt-border);
+    color: var(--rrt-text);
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.rrt-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--olab-emerald, #15803d);
+}
+
+[data-state="paused"] .rrt-dot {
+    background: var(--olab-amber, #b45309);
+}
+
+.rrt-throttle {
+    margin: 14px 0 0;
+    padding: 12px 16px;
+    border: 1px solid var(--olab-amber, #b45309);
+    border-radius: 10px;
+    background: rgba(180, 83, 9, 0.1);
+    color: var(--rrt-text);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.rrt-throttle[hidden] {
+    display: none;
+}
+
+.rrt-stats {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    margin: 16px 0 0;
+}
+
+.rrt-stat {
+    padding: 14px 12px;
+    border: 1px solid var(--rrt-border);
+    border-radius: var(--olab-radius-md, 12px);
+    background: var(--rrt-muted);
+    min-width: 0;
+}
+
+.rrt-stat dt {
+    color: var(--rrt-text-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.rrt-stat dd {
+    margin: 4px 0 0;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--rrt-text);
+    font-variant-numeric: tabular-nums;
+}
+
+.rrt-mprt-strip {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border: 1px solid var(--rrt-border);
+    border-radius: var(--olab-radius-md, 12px);
+    background: var(--rrt-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.rrt-mprt-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.rrt-mprt-readout {
+    font-family: var(--olab-font-sans, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--rrt-accent);
+}
+
+.rrt-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+}
+
+.rrt-button {
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 1px solid var(--rrt-accent);
+    border-radius: 10px;
+    background: var(--rrt-accent);
+    color: #ffffff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+[data-theme="dark"] .rrt-button {
+    color: #070a11;
+}
+
+.rrt-button:hover {
+    background: var(--olab-accent-hover, #0a3d8f);
+    border-color: var(--olab-accent-hover, #0a3d8f);
+}
+
+.rrt-button:focus-visible {
+    outline: 3px solid rgba(15, 82, 186, 0.35);
+    outline-offset: 2px;
+}
+
+.rrt-hint {
+    margin: 0;
+    color: var(--rrt-text-secondary);
+    font-size: 0.85rem;
+}
+
+.rrt-section {
+    margin-top: 24px;
+    line-height: 1.65;
+}
+
+.rrt-section h3 {
+    margin: 12px 0 6px;
+    font-size: 1.05rem;
+    color: var(--rrt-text);
+}
+
+.rrt-section p,
+.rrt-section li {
+    color: var(--rrt-text-secondary);
+}
+
+.rrt-section ul,
+.rrt-section ol {
+    padding-left: 1.4rem;
+}
+
+.rrt-section a {
+    color: var(--rrt-accent);
+}
+
+.rrt-section code {
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--rrt-muted);
+    font-size: 0.9em;
+}
+
+@media (max-width: 900px) {
+    .rrt-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .rrt-panel {
+        padding: 14px;
+    }
+
+    .rrt-readout-box {
+        padding: 14px 16px;
+    }
+
+    .rrt-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+</style>
+
+<script>
+(function () {
+    const chips = document.querySelectorAll('[data-mprt-hz]');
+    const readout = document.querySelector('[data-rrt-mprt-readout]');
+    if (!chips.length || !readout) return;
+    chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+            chips.forEach((btn) => btn.classList.remove('is-active'));
+            chip.classList.add('is-active');
+            readout.textContent = chip.getAttribute('data-mprt-note') || '';
+        });
+    });
+}());
+</script>
+
+<script src="{{js_path}}/refresh-rate-test.js?v=20261116" defer></script>

@@ -217,6 +217,12 @@ export class AspectRatioCalculator {
                 // the original size recomputes the resized output
                 if (this.lastChangedField === 'newWidth' || this.lastChangedField === 'newHeight') {
                     this.lastNewField = this.lastChangedField;
+                } else if (this.lastNewField === null) {
+                    if (newWidthValid && this.newWidth > 0) {
+                        this.lastNewField = 'newWidth';
+                    } else if (newHeightValid && this.newHeight > 0) {
+                        this.lastNewField = 'newHeight';
+                    }
                 }
                 
                 if (this.lastNewField === 'newWidth') {
@@ -224,7 +230,7 @@ export class AspectRatioCalculator {
                         // Calculate new height based on new width
                         const calculatedHeight = (this.originalHeight / this.originalWidth) * this.newWidth;
                         this.newHeight = calculatedHeight;
-                        this.elements.newHeightInput.value = calculatedHeight.toFixed(2);
+                        this.elements.newHeightInput.value = this.formatDimension(calculatedHeight);
                     } else if (!newWidthValid) {
                         // Invalid new width: no computed result
                         this.newWidth = 0;
@@ -236,7 +242,7 @@ export class AspectRatioCalculator {
                         // Calculate new width based on new height
                         const calculatedWidth = (this.originalWidth / this.originalHeight) * this.newHeight;
                         this.newWidth = calculatedWidth;
-                        this.elements.newWidthInput.value = calculatedWidth.toFixed(2);
+                        this.elements.newWidthInput.value = this.formatDimension(calculatedWidth);
                     } else if (!newHeightValid) {
                         // Invalid new height: no computed result
                         this.newWidth = 0;
@@ -421,15 +427,31 @@ export class AspectRatioCalculator {
     }
     
     /**
+     * Format dimension cleanly without trailing .0
+     * @param {number} n - Dimension value
+     * @returns {string} - Cleanly formatted number
+     */
+    formatDimension(n) {
+        const rounded = Number(Number(n).toFixed(2));
+        return Number.isInteger(rounded) ? String(rounded) : String(rounded);
+    }
+
+    /**
      * Update visual aspect ratio representation
      */
     updateVisualizer() {
+        const ratioTextEl = document.getElementById('aspect-preview-ratio');
         if (!this.aspectRatio || !this.isValid) {
             // Reset to default state
             this.elements.aspectPreview.style.width = '100px';
             this.elements.aspectPreview.style.height = '100px';
             this.elements.aspectPreview.style.aspectRatio = 'unset';
+            if (ratioTextEl) ratioTextEl.textContent = '--';
             return;
+        }
+
+        if (ratioTextEl && this.originalWidth > 0 && this.originalHeight > 0) {
+            ratioTextEl.textContent = `${this.aspectRatio.formatted} · ${this.formatDimension(this.originalWidth)} × ${this.formatDimension(this.originalHeight)}`;
         }
         
         const ratio = this.aspectRatio.ratio;
@@ -439,7 +461,7 @@ export class AspectRatioCalculator {
         let width, height;
         
         if (ratio >= 1) {
-            // Landscape or square
+            // Wide or square (aspect >= 1)
             width = Math.min(maxWidth, maxHeight * ratio);
             height = width / ratio;
         } else {
@@ -459,6 +481,10 @@ export class AspectRatioCalculator {
         if (CSS.supports('aspect-ratio', '1')) {
             this.elements.aspectPreview.style.aspectRatio = `${this.aspectRatio.width} / ${this.aspectRatio.height}`;
         }
+
+        window.dispatchEvent(new CustomEvent('arVisualizerUpdated', {
+            detail: { width: this.originalWidth, height: this.originalHeight, ratio }
+        }));
     }
     
     /**
@@ -499,7 +525,7 @@ export class AspectRatioCalculator {
         if (this.elements.originalSizeDisplay) {
             if (this.originalWidth > 0 && this.originalHeight > 0) {
                 this.elements.originalSizeDisplay.textContent = 
-                    `${this.originalWidth.toFixed(1)} × ${this.originalHeight.toFixed(1)}`;
+                    `${this.formatDimension(this.originalWidth)} × ${this.formatDimension(this.originalHeight)}`;
             } else {
                 this.elements.originalSizeDisplay.textContent = '--';
             }
@@ -509,7 +535,7 @@ export class AspectRatioCalculator {
         if (this.elements.newSizeDisplay) {
             if (this.newWidth > 0 && this.newHeight > 0) {
                 this.elements.newSizeDisplay.textContent = 
-                    `${this.newWidth.toFixed(1)} × ${this.newHeight.toFixed(1)}`;
+                    `${this.formatDimension(this.newWidth)} × ${this.formatDimension(this.newHeight)}`;
             } else {
                 this.elements.newSizeDisplay.textContent = '--';
             }
@@ -712,7 +738,9 @@ export class AspectRatioCalculator {
         // Create and show success feedback
         const feedback = document.createElement('div');
         feedback.className = 'selection-feedback';
-        feedback.textContent = '✓ 已应用';
+        feedback.textContent = (window.i18next && window.i18next.t)
+            ? window.i18next.t('aspectRatioCalculator.applied', { defaultValue: '✓ Applied' })
+            : '✓ Applied';
         
         // Position feedback relative to button
         button.style.position = 'relative';
@@ -1019,11 +1047,11 @@ export class AspectRatioCalculator {
     getLinkPreviewContent(linkId, linkType) {
         const previewData = {
             'responsive-design': {
-                title: 'Media Queries Essentials',
-                type: '技术博客',
-                description: '深入了解响应式设计中的媒体查询技术，学习如何创建适应不同设备的网页布局。包含实用示例和最佳实践。',
-                url: '/blog/media-queries-essentials/',
-                readTime: '5分钟阅读'
+                title: 'CSS Viewport Basics',
+                type: 'Display Guide',
+                description: 'Understand CSS viewport dimensions, device pixel ratio, and responsive layout sizing across phones, tablets, and desktop monitors.',
+                url: '/blog/viewport-basics',
+                readTime: '7 min read'
             }
         };
         

@@ -1,5 +1,5 @@
 ---
-title: "如何查看屏幕分辨率：完整指南（2025）"
+title: "如何在 Windows 11 与 Mac 上查看屏幕分辨率"
 description: "学习如何在Windows、Mac、Linux和移动设备上查看屏幕分辨率。包含简单方法、分辨率说明和最佳显示设置优化技巧。"
 slug: "how-to-check-screen-resolution"
 date: "2025-01-19"
@@ -9,8 +9,6 @@ tags: ["屏幕分辨率", "显示设置", "使用教程", "基础知识"]
 featuredImage: "how-to-check-screen-resolution.jpg"
 keywords: "如何查看屏幕分辨率, 查看显示器分辨率, 电脑分辨率怎么看, 屏幕分辨率检测, 显示器分辨率设置, 分辨率查询"
 ---
-
-# 如何查看屏幕分辨率：完整指南（2025）
 
 了解屏幕分辨率对于优化显示设置、选择合适的壁纸、设置双显示器和确保软件正常显示至关重要。无论您使用Windows、Mac、Linux还是移动设备，都有多种方法快速简单地查看屏幕分辨率。
 

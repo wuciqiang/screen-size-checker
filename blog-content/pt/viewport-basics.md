@@ -1,66 +1,56 @@
 ---
-title: "Entendendo os Fundamentos do Viewport"
-description: "Aprenda o que é viewport, como ele difere da resolução de tela e por que é essencial para criar sites responsivos. Guia completo com exemplos práticos."
-date: "2023-10-15"
-author: "Equipe Screen Size Checker"
+title: "Fundamentos do Viewport: Pixels CSS, Resolução Física e DPR (2026)"
+description: "O que é o viewport do navegador, como pixels CSS diferem da resolução física e tabela de referência 2026 para celulares, tablets, notebooks e monitores."
+date: "2026-04-10"
+author: "Screen Size Checker Team"
 category: "basics"
 tags: ["viewport", "design-responsivo", "desenvolvimento-web"]
 featuredImage: "viewport-basics.jpg"
-slug: "fundamentos-viewport"
-keywords: "viewport, meta viewport, largura viewport, design responsivo, mobile, viewport css"
 ---
 
-# Entendendo os Fundamentos do Viewport
+**Resposta rápida**: O viewport é a área visível de uma página web dentro da janela do navegador, medida em **pixels CSS** e não em pixels físicos do painel. Em telas de alta densidade, o navegador divide a resolução física pelo Device Pixel Ratio (DPR): um iPhone 16 Pro de `1206 × 2622` pixels físicos renderiza layouts em um viewport CSS de `402 × 874` a `3x` DPR.
 
-O viewport é um dos conceitos mais fundamentais em design e desenvolvimento web, mas muitas vezes é mal compreendido. Este artigo explica o que é o viewport, como ele difere da resolução da tela e por que ele é importante para criar sites responsivos.
+Verifique seu viewport atual, resolução e DPR ao vivo com o [Screen Size Checker](/pt/) ou teste layouts no [Responsive Tester](/pt/devices/responsive-tester).
 
-## O Que é um Viewport?
-
-O viewport é a área visível de uma página web na janela do seu navegador. Pense nele como a "janela" através da qual você visualiza um site. O tamanho dessa janela pode variar dependendo do dispositivo que você está usando — desde pequenas telas de smartphones até grandes monitores de desktop.
+## Como a tag Meta Viewport controla a escala mobile
 
 ```html
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 ```
 
-Esta meta tag é essencial para o design web responsivo, pois instrui o navegador sobre como controlar as dimensões e a escala da página.
+- `width=device-width` define a largura do viewport de layout para a largura lógica em pixels CSS do dispositivo.
+- `initial-scale=1.0` mantém a proporção 1:1 no carregamento inicial.
+- Evite `user-scalable=no` ou `maximum-scale=1.0` para manter a acessibilidade (WCAG 2.2).
 
-## Viewport vs. Resolução da Tela
+## Tabela de referência 2026: Viewport CSS vs. Resolução Física
 
-Muitos desenvolvedores confundem o tamanho do viewport com a resolução da tela, mas são conceitos diferentes:
+| Dispositivo / Tela | Pixels físicos | DPR / Escala SO | Viewport CSS | Notas |
+|---|---|---|---|---|
+| iPhone 16 / 17 | 1179 × 2556 | 3x | 393 × 852 | Referência padrão iOS |
+| iPhone 16 Pro / 17 Pro | 1206 × 2622 | 3x | 402 × 874 | Tela Pro de 6,3" |
+| iPhone 16 Pro Max / 17 Pro Max | 1320 × 2868 | 3x | 440 × 956 | Maior largura padrão de iPhone |
+| Samsung Galaxy S25 | 1080 × 2340 | 3x | 360 × 780 | Base Android compacta |
+| iPad Pro 13" (M4) | 2064 × 2752 | 2x | 1032 × 1376 | Ativa breakpoints de desktop na vertical |
+| MacBook Air 13" (Apple Silicon) | 2560 × 1664 | 2x | 1280 × 832 | Subtrair ~80–110px das barras do navegador |
+| MacBook Air 15" (Apple Silicon) | 2880 × 1864 | 2x | 1440 × 932 | Largura padrão de notebook |
+| Monitor 24" 1080p (Windows 100%) | 1920 × 1080 | 1.0x | 1920 × 1080 | ~950px de altura útil no navegador |
+| Monitor 27" 1440p (Windows 125%) | 2560 × 1440 | 1.25x | 2048 × 1152 | Escala comum no Windows QHD |
+| Monitor 27" / 32" 4K (Windows 150%) | 3840 × 2160 | 1.5x | 2560 × 1440 lógico | Equivale a espaço CSS 1440p |
 
-| Conceito | Definição | Exemplo |
-|---------|------------|---------|
-| Tamanho do Viewport | A área visível em pixels CSS | 375 × 812 no iPhone 13 |
-| Resolução da Tela | Pixels físicos no dispositivo | 1170 × 2532 no iPhone 13 |
-| Proporção de Pixels do Dispositivo (DPR) | Pixels físicos ÷ Pixels CSS | 3.0 no iPhone 13 |
+Consulte tabelas completas em [Tamanhos de Viewport iPhone](/pt/devices/iphone-viewport-sizes) e [Tamanhos de Viewport Android](/pt/devices/android-viewport-sizes).
 
-## Por Que o Viewport Importa para Desenvolvedores
+## Unidades dinâmicas de viewport: `dvh`, `svh` e `lvh`
 
-Entender o viewport é crítico por várias razões:
+| Unidade CSS | Significado | Melhor uso |
+|---|---|---|
+| `100svh` | Altura com barras do navegador **visíveis** | CTAs e modais sem corte ao carregar |
+| `100lvh` | Altura com barras **recolhidas** | Fundos em tela cheia |
+| `100dvh` | Atualiza dinamicamente ao rolar | Shells de app fixos e gavetas |
 
-1. **Design Responsivo**: Dispositivos diferentes têm tamanhos de viewport diferentes, exigindo layouts adaptáveis.
-2. **Otimização Móvel**: Viewports móveis exigem consideração especial para interações de toque e legibilidade.
-3. **Desempenho**: Conhecer o viewport ajuda a otimizar imagens e ativos para diferentes tamanhos de tela.
-4. **Experiência do Usuário**: Um design responsivo bem implementado fornece uma experiência consistente em todos os dispositivos.
+## Perguntas frequentes
 
-## Como Verificar o Tamanho do Seu Viewport
+### Qual é a diferença entre tamanho de viewport e resolução de tela?
+A resolução de tela conta os pixels físicos do painel (por exemplo, `2560 × 1440`). O tamanho do viewport é a área visível do navegador em pixels CSS, que muda ao redimensionar a janela ou alterar a escala do sistema.
 
-Você pode verificar facilmente o tamanho do seu viewport atual usando nossa ferramenta [Verificador de Tamanho de Tela]({{lang_prefix}}/). Isso exibirá suas dimensões de viewport atuais em pixels CSS, juntamente com outras informações úteis como proporção de pixels do dispositivo e resolução da tela.
-
-## Tamanhos de Viewport Comuns a Considerar
-
-Ao projetar sites responsivos, considere estas larguras de viewport comuns:
-
-- **Móvel Pequeno**: 320px - 375px
-- **Móvel Grande**: 376px - 428px
-- **Tablet**: 768px - 1024px
-- **Desktop**: 1025px - 1440px
-- **Desktop Grande**: 1441px+
-
-## Conclusão
-
-Entender o conceito de viewport é fundamental para o desenvolvimento web moderno. Ao implementar adequadamente técnicas de design responsivo com base no tamanho do viewport em vez de detecção de dispositivo, você pode criar sites que parecem ótimos e funcionam bem em todos os dispositivos.
-
-Lembre-se de que o tamanho do viewport pode mudar quando os usuários giram seus dispositivos ou redimensionam as janelas do navegador, então seus designs devem ser flexíveis o suficiente para acomodar essas mudanças.
-
-Para informações mais detalhadas sobre viewports de dispositivos específicos, confira nossos guias de [Tamanhos de Viewport iPhone]({{lang_prefix}}/devices/iphone-viewport-sizes) e [Tamanhos de Viewport Android]({{lang_prefix}}/devices/android-viewport-sizes).
+### Por que um celular 1080p informa largura de viewport de 360px?
+O navegador divide os pixels físicos pelo DPR (`1080 ÷ 3 = 360px`) para manter texto e botões legíveis.

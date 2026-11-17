@@ -1,134 +1,52 @@
 ---
-title: "Gerätepixelverhältnis (DPR) erklärt"
-description: "Vollständiger Leitfaden zum Verständnis und zur Arbeit mit dem Gerätepixelverhältnis in der Webentwicklung"
-date: "2023-10-20"
-author: "Alex Chen"
+title: "Gerätepixelverhältnis (DPR) erklärt: 2026 Referenztabelle & CSS-Guide"
+description: "Was Device Pixel Ratio (DPR) ist, 2026 DPR-Werte für iPhone 16/17, Galaxy S25, MacBook Retina und Windows 125%/150% Skalierung sowie srcset- und Canvas-Code."
+date: "2026-04-10"
+author: "Screen Size Checker Team"
 category: "technical"
 tags: ["dpr", "pixel-density", "retina-display", "responsive-design"]
 featuredImage: "device-pixel-ratio.jpg"
 ---
 
-> **注意**: 此文章的德语翻译版本正在准备中。以下是英文原文，翻译工作将很快完成。
+**Kurzantwort**: Die Device Pixel Ratio (DPR) ist das Verhältnis von physischen Hardware-Pixeln zu logischen CSS-Pixeln (`Physische Pixel ÷ CSS-Pixel`). Ein `2x`-Display nutzt 4 physische Pixel pro CSS-Pixel, ein `3x`-Smartphone-Display 9 physische Pixel.
 
-## Device Pixel Ratio Explained
+Ihren aktuellen DPR-Wert, Viewport und Ihre Auflösung sehen Sie live im [Screen Size Checker](/de/).
 
-Device Pixel Ratio (DPR) is a critical concept in modern web development that directly impacts the visual quality and performance of your websites across different devices. This article explains what DPR is, why it matters, and how to account for it in your projects.
+## 2026 DPR-Referenztabelle
 
-## What is Device Pixel Ratio?
+| Gerät / OS-Einstellung | Physische Pixel | DPR (`window.devicePixelRatio`) | CSS-Viewport / Logisch |
+|---|---|---|---|
+| 24" 1080p Monitor (Windows 100%) | 1920 × 1080 | `1.0` | 1920 × 1080 |
+| Windows 125% Skalierung | 1920 × 1080 / 2560 × 1440 | `1.25` | 1536 × 864 / 2048 × 1152 |
+| Windows 4K Monitor 150% Skalierung | 3840 × 2160 | `1.5` | 2560 × 1440 |
+| MacBook Air / Pro (Retina Standard) | 2560 × 1664 / 3024 × 1964 | `2.0` | 1280 × 832 / 1512 × 982 |
+| iPad Air 11" / iPad Pro 13" | 1640 × 2360 / 2064 × 2752 | `2.0` | 820 × 1180 / 1032 × 1376 |
+| iPhone 16 / 17 & 16 / 17 Pro | 1179 × 2556 / 1206 × 2622 | `3.0` | 393 × 852 / 402 × 874 |
+| Samsung Galaxy S25 | 1080 × 2340 | `3.0` | 360 × 780 |
 
-Device Pixel Ratio (DPR) is the ratio between physical pixels (the actual dots on a screen) and CSS pixels (the logical pixels used in web development). It's calculated as:
-
-```
-Device Pixel Ratio = Physical Pixels / CSS Pixels
-```
-
-For example, if a device has a DPR of 2, it means there are 2×2 (or 4) physical pixels for every CSS pixel.
-
-## The Evolution of High-DPR Displays
-
-High-density displays began gaining popularity with Apple's introduction of "Retina" displays in 2010. Since then, high-DPR screens have become standard across most devices:
-
-| Device Type | Common DPR Range |
-|-------------|------------------|
-| Budget Phones | 1.5 - 2.0 |
-| Flagship Phones | 2.5 - 4.0 |
-| Tablets | 2.0 - 3.0 |
-| Laptops/Desktops | 1.0 - 2.0 |
-| 4K Monitors | 1.5 - 2.0 |
-
-## Why DPR Matters for Web Developers
-
-Understanding DPR is essential for several reasons:
-
-1. **Image Quality**: Low-resolution images appear blurry on high-DPR displays
-2. **Performance**: Serving unnecessarily high-resolution images wastes bandwidth
-3. **Font Rendering**: Text appears sharper on high-DPR screens
-4. **CSS Precision**: Sub-pixel layouts work differently across DPR values
-5. **Canvas and SVG**: These elements render differently based on DPR
-
-## How to Detect Device Pixel Ratio
-
-You can detect a device's DPR using JavaScript:
+## DPR in JavaScript auslesen
 
 ```javascript
-const dpr = window.devicePixelRatio;
-console.log(`Your device pixel ratio is: ${dpr}`);
+const dpr = window.devicePixelRatio || 1;
+console.log(`DPR: ${dpr}`);
 ```
 
-Or check it directly using our [Screen Size Checker](/en/index.html) tool, which displays DPR along with other device information.
-
-## Optimizing Images for Different DPRs
-
-To serve the appropriate image for each device's DPR, you can use these techniques:
-
-### 1. CSS Resolution Media Queries
-
-```css
-/* Default image for standard displays */
-.my-image {
-  background-image: url('image.png');
-}
-
-/* High-res image for high-DPR displays */
-@media (-webkit-min-device-pixel-ratio: 2), 
-       (min-resolution: 192dpi) { 
-  .my-image {
-    background-image: url('image@2x.png');
-  }
-}
-```
-
-### 2. HTML srcset Attribute
+## Scharfe Bilder mit `srcset` & `<canvas>`
 
 ```html
-<img src="image.png"
-     srcset="image.png 1x, 
-             image@2x.png 2x, 
-             image@3x.png 3x"
-     alt="Responsive image example">
+<img src="hero-400.webp"
+     srcset="hero-400.webp 1x, hero-800.webp 2x, hero-1200.webp 3x"
+     width="400" height="300" alt="Responsive Bildbeispiel">
 ```
-
-### 3. Picture Element
-
-```html
-<picture>
-  <source media="(min-resolution: 3dppx)" srcset="image@3x.png">
-  <source media="(min-resolution: 2dppx)" srcset="image@2x.png">
-  <img src="image.png" alt="Responsive image example">
-</picture>
-```
-
-## Canvas and DPR Considerations
-
-When working with HTML Canvas elements, you need to adjust for DPR to ensure sharp rendering:
 
 ```javascript
 const canvas = document.getElementById('myCanvas');
 const ctx = canvas.getContext('2d');
 const dpr = window.devicePixelRatio || 1;
-
-// Adjust canvas dimensions
-canvas.width = canvas.clientWidth * dpr;
-canvas.height = canvas.clientHeight * dpr;
-
-// Scale the context
+const rect = canvas.getBoundingClientRect();
+canvas.width = Math.round(rect.width * dpr);
+canvas.height = Math.round(rect.height * dpr);
 ctx.scale(dpr, dpr);
-
-// Now draw on the canvas as usual
 ```
 
-## Common Pitfalls and Solutions
-
-1. **Fuzzy Text**: Ensure you're not scaling text elements with transforms on high-DPR devices
-2. **Blurry UI Elements**: Use SVG where possible for interface elements
-3. **Performance Issues**: Implement lazy loading for high-resolution images
-4. **Inconsistent Rendering**: Test on various DPR screens during development
-5. **Bandwidth Concerns**: Use responsive image techniques to serve appropriate file sizes
-
-## Conclusion
-
-Device Pixel Ratio significantly impacts how your website appears across different devices. By understanding DPR and implementing responsive techniques to account for it, you can ensure your websites look crisp and professional while maintaining good performance.
-
-Remember that optimizing for different DPRs isn't just about image quality—it's about finding the right balance between visual fidelity and performance for each user's device.
-
-For more information on how to build responsive websites that look great on all devices, check our other articles on [Viewport Basics](/blog/viewport-basics.html) and explore our device-specific guides like [iPhone Viewport Sizes](/devices/iphone-viewport-sizes.html) and [Android Viewport Sizes](/devices/android-viewport-sizes.html).
+Lesen Sie weiter in [Viewport-Grundlagen](/de/blog/viewport-basics), [iPhone Viewport-Größen](/de/devices/iphone-viewport-sizes) und [Android Viewport-Größen](/de/devices/android-viewport-sizes).

@@ -68,6 +68,12 @@ export class PPICalculator {
         this.elements.contextComment = document.getElementById('context-comment');
         this.elements.liveValue = document.getElementById('ppi-live-value');
         this.elements.liveDensity = document.getElementById('ppi-live-density');
+        this.elements.dotPitch = document.getElementById('ppi-dot-pitch');
+        this.elements.viewingDistance = document.getElementById('ppi-viewing-distance');
+        this.elements.viewingDistanceLabel = document.getElementById('ppi-viewing-distance-label');
+        this.elements.ppdValue = document.getElementById('ppi-ppd-value');
+        this.elements.retinaDistance = document.getElementById('ppi-retina-distance');
+        this.elements.ppdBar = document.getElementById('ppi-ppd-bar');
         this.elements.presetButtons = Array.from(document.querySelectorAll('.ppi-preset-btn'));
         
         // Error message elements
@@ -139,6 +145,12 @@ export class PPICalculator {
                 this.applyPreset(button);
             });
         });
+
+        if (this.elements.viewingDistance) {
+            this.elements.viewingDistance.addEventListener('input', () => {
+                this.updateAcuityMeter();
+            });
+        }
     }
 
     /**
@@ -311,15 +323,16 @@ export class PPICalculator {
      * @returns {string} - Contextual comment for the PPI result
      */
     getContextualComment() {
+        const isZh = (document.documentElement.lang || 'en').toLowerCase().startsWith('zh');
         if (this.result < 150) {
             return window.i18next && window.i18next.t ? 
-                window.i18next.t('ppiCalculator.context.standard') : '标准分辨率显示器。';
+                window.i18next.t('ppiCalculator.context.standard') : (isZh ? '标准分辨率显示器。' : 'Standard desktop monitor pixel density.');
         } else if (this.result >= 150 && this.result <= 300) {
             return window.i18next && window.i18next.t ? 
-                window.i18next.t('ppiCalculator.context.retina') : '高分辨率"Retina"显示器，非常适合清晰的文字和图像。';
+                window.i18next.t('ppiCalculator.context.retina') : (isZh ? '高分辨率"Retina"显示器，非常适合清晰的文字和图像。' : 'High-resolution Retina-class display for crisp text and images.');
         } else {
             return window.i18next && window.i18next.t ? 
-                window.i18next.t('ppiCalculator.context.professional') : '超高分辨率显示器，非常适合专业创意工作。';
+                window.i18next.t('ppiCalculator.context.professional') : (isZh ? '超高分辨率显示器，非常适合专业创意工作。' : 'Ultra-high-density display suited for detailed creative work.');
         }
     }
 
@@ -328,6 +341,7 @@ export class PPICalculator {
      * @param {number} pixelDiagonal - Calculated pixel diagonal
      */
     updateDetails(pixelDiagonal) {
+        const isZh = (document.documentElement.lang || 'en').toLowerCase().startsWith('zh');
         if (this.elements.pixelDiagonal) {
             this.elements.pixelDiagonal.textContent = Math.round(pixelDiagonal).toLocaleString();
         }
@@ -336,16 +350,16 @@ export class PPICalculator {
             let densityCategory = '';
             if (this.result < 120) {
                 densityCategory = window.i18next && window.i18next.t ? 
-                    window.i18next.t('ppiCalculator.lowDensity') : '低密度';
+                    window.i18next.t('ppiCalculator.lowDensity') : (isZh ? '低密度' : 'Low Density');
             } else if (this.result < 200) {
                 densityCategory = window.i18next && window.i18next.t ? 
-                    window.i18next.t('ppiCalculator.mediumDensity') : '中等密度';
+                    window.i18next.t('ppiCalculator.mediumDensity') : (isZh ? '中等密度' : 'Standard Density');
             } else if (this.result < 300) {
                 densityCategory = window.i18next && window.i18next.t ? 
-                    window.i18next.t('ppiCalculator.highDensity') : '高密度';
+                    window.i18next.t('ppiCalculator.highDensity') : (isZh ? '高密度' : 'High Density (Retina)');
             } else {
                 densityCategory = window.i18next && window.i18next.t ? 
-                    window.i18next.t('ppiCalculator.veryHighDensity') : '超高密度';
+                    window.i18next.t('ppiCalculator.veryHighDensity') : (isZh ? '超高密度' : 'Very High Density');
             }
             this.elements.screenDensity.textContent = densityCategory;
         }
@@ -357,6 +371,50 @@ export class PPICalculator {
             this.elements.contextComment.style.display = 'block';
         }
         this.syncLiveResult();
+        this.updateAcuityMeter();
+    }
+
+    /**
+     * Update subpixel dot pitch (mm) and viewing-distance PPD acuity meter
+     */
+    updateAcuityMeter() {
+        const distCm = this.elements.viewingDistance ? parseFloat(this.elements.viewingDistance.value) || 65 : 65;
+        if (this.elements.viewingDistanceLabel) {
+            this.elements.viewingDistanceLabel.textContent = `${distCm} cm`;
+        }
+        if (!this.isValid || !(this.result > 0)) {
+            if (this.elements.dotPitch) this.elements.dotPitch.textContent = '--';
+            if (this.elements.ppdValue) this.elements.ppdValue.textContent = '--';
+            if (this.elements.retinaDistance) this.elements.retinaDistance.textContent = '--';
+            if (this.elements.ppdBar) this.elements.ppdBar.style.width = '0%';
+            return;
+        }
+        const dotPitchMm = 25.4 / this.result;
+        const ppd = 2 * (distCm / 2.54) * Math.tan(Math.PI / 360) * this.result;
+        const retinaCm = Math.round((60 / (2 * Math.tan(Math.PI / 360) * this.result)) * 2.54);
+        if (this.elements.dotPitch) {
+            this.elements.dotPitch.textContent = `${dotPitchMm.toFixed(3)} mm`;
+        }
+        if (this.elements.ppdValue) {
+            const tr = (key, fallback) => {
+                if (window.i18next && window.i18next.isInitialized) {
+                    const val = window.i18next.t(key);
+                    if (val && val !== key) return val;
+                }
+                return fallback;
+            };
+            const acuityTag = ppd >= 60
+                ? tr('olabCalcA.acuityRetina', 'Retina')
+                : (ppd >= 45 ? tr('olabCalcA.acuityCrisp', 'Crisp') : tr('olabCalcA.acuityVisibleGrid', 'Visible grid'));
+            this.elements.ppdValue.textContent = `${ppd.toFixed(1)} PPD (${acuityTag})`;
+        }
+        if (this.elements.retinaDistance) {
+            this.elements.retinaDistance.textContent = `${retinaCm} cm`;
+        }
+        if (this.elements.ppdBar) {
+            const pct = Math.min(100, Math.max(8, Math.round((ppd / 90) * 100)));
+            this.elements.ppdBar.style.width = `${pct}%`;
+        }
     }
     
     /**
@@ -377,6 +435,10 @@ export class PPICalculator {
         if (this.elements.liveDensity) {
             this.elements.liveDensity.textContent = '';
         }
+        if (this.elements.dotPitch) this.elements.dotPitch.textContent = '--';
+        if (this.elements.ppdValue) this.elements.ppdValue.textContent = '--';
+        if (this.elements.retinaDistance) this.elements.retinaDistance.textContent = '--';
+        if (this.elements.ppdBar) this.elements.ppdBar.style.width = '0%';
     }
     
     /**

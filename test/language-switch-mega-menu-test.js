@@ -191,13 +191,13 @@ async function run() {
         );
         console.log('✅ 语言切换后不会自动展开导航下拉菜单');
 
-        await page.hover('.nav-item.has-megamenu .nav-link[data-i18n="nav_gaming"]');
+        await page.hover('.nav-item.has-megamenu .nav-link');
         await page.waitForTimeout(250);
 
         const menusAfterHover = await getVisibleMegaMenus(page);
         assert.ok(
-            menusAfterHover.some(menu => menu.includes('mega-menu-gaming')),
-            '桌面端悬停 Gaming 导航后应显示 mega menu'
+            menusAfterHover.some(menu => menu.includes('mega-menu-all-tools')),
+            '桌面端悬停 All Tools 导航后应显示 mega menu'
         );
         console.log('✅ 悬停导航后 mega menu 仍可正常展开');
 

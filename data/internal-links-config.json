@@ -1,6 +1,38 @@
 {
-  "version": "1.0.0",
+  "version": "2.1.0",
   "pages": {
+    "home": {
+      "id": "home",
+      "category": "detection",
+      "priority": 1,
+      "icon": "🖥️",
+      "urls": {
+        "en": "",
+        "zh": "",
+        "de": "",
+        "es": "",
+        "pt": "",
+        "fr": ""
+      },
+      "titleKey": "internal_link_home_title",
+      "descriptionKey": "internal_link_home_desc"
+    },
+    "resolution-test": {
+      "id": "resolution-test",
+      "category": "detection",
+      "priority": 2,
+      "icon": "🧪",
+      "urls": {
+        "en": "resolution-test",
+        "zh": "resolution-test",
+        "de": "resolution-test",
+        "es": "resolution-test",
+        "pt": "resolution-test",
+        "fr": "resolution-test"
+      },
+      "titleKey": "resolution_test_tool",
+      "descriptionKey": "resolution_test_tool_desc"
+    },
     "iphone-viewport-sizes": {
       "id": "iphone-viewport-sizes",
       "category": "device-info",
@@ -192,7 +224,453 @@
       },
       "titleKey": "laptop_screen_size_checker",
       "descriptionKey": "laptop_screen_size_checker_desc"
+    },
+    "hub-best-gaming-resolution": {
+      "id": "hub-best-gaming-resolution",
+      "category": "guide",
+      "priority": 1,
+      "icon": "🎮",
+      "urls": {
+        "en": "hub/best-gaming-resolution",
+        "zh": "hub/best-gaming-resolution",
+        "de": "hub/best-gaming-resolution",
+        "es": "hub/best-gaming-resolution",
+        "pt": "hub/best-gaming-resolution",
+        "fr": "hub/best-gaming-resolution"
+      },
+      "titleKey": "gaming_resolution",
+      "descriptionKey": "internal_link_hub_gaming_res_desc"
+    },
+    "hub-1080p-vs-1440p-gaming": {
+      "id": "hub-1080p-vs-1440p-gaming",
+      "category": "guide",
+      "priority": 2,
+      "icon": "🎮",
+      "urls": {
+        "en": "hub/1080p-vs-1440p-gaming",
+        "zh": "hub/1080p-vs-1440p-gaming",
+        "de": "hub/1080p-vs-1440p-gaming",
+        "es": "hub/1080p-vs-1440p-gaming",
+        "pt": "hub/1080p-vs-1440p-gaming",
+        "fr": "hub/1080p-vs-1440p-gaming"
+      },
+      "titleKey": "gaming_1080p_vs_1440p",
+      "descriptionKey": "internal_link_hub_1080_1440_desc"
+    },
+    "hub-1440p-vs-4k-gaming": {
+      "id": "hub-1440p-vs-4k-gaming",
+      "category": "guide",
+      "priority": 3,
+      "icon": "🎮",
+      "urls": {
+        "en": "hub/1440p-vs-4k-gaming",
+        "zh": "hub/1440p-vs-4k-gaming",
+        "de": "hub/1440p-vs-4k-gaming",
+        "es": "hub/1440p-vs-4k-gaming",
+        "pt": "hub/1440p-vs-4k-gaming",
+        "fr": "hub/1440p-vs-4k-gaming"
+      },
+      "titleKey": "gaming_1440p_vs_4k",
+      "descriptionKey": "internal_link_hub_1440_4k_desc"
+    },
+    "hub-144hz-vs-240hz-gaming": {
+      "id": "hub-144hz-vs-240hz-gaming",
+      "category": "guide",
+      "priority": 4,
+      "icon": "⚡",
+      "urls": {
+        "en": "hub/144hz-vs-240hz-gaming",
+        "zh": "hub/144hz-vs-240hz-gaming",
+        "de": "hub/144hz-vs-240hz-gaming",
+        "es": "hub/144hz-vs-240hz-gaming",
+        "pt": "hub/144hz-vs-240hz-gaming",
+        "fr": "hub/144hz-vs-240hz-gaming"
+      },
+      "titleKey": "gaming_144hz_240hz",
+      "descriptionKey": "internal_link_hub_144_240_desc"
+    },
+    "hub-best-monitor-size-fps": {
+      "id": "hub-best-monitor-size-fps",
+      "category": "guide",
+      "priority": 5,
+      "icon": "🎯",
+      "urls": {
+        "en": "hub/best-monitor-size-fps",
+        "zh": "hub/best-monitor-size-fps",
+        "de": "hub/best-monitor-size-fps",
+        "es": "hub/best-monitor-size-fps",
+        "pt": "hub/best-monitor-size-fps",
+        "fr": "hub/best-monitor-size-fps"
+      },
+      "titleKey": "gaming_monitor_fps",
+      "descriptionKey": "internal_link_hub_fps_size_desc"
+    },
+    "hub-gaming-monitor-size-guide": {
+      "id": "hub-gaming-monitor-size-guide",
+      "category": "guide",
+      "priority": 6,
+      "icon": "🖥️",
+      "urls": {
+        "en": "hub/gaming-monitor-size-guide",
+        "zh": "hub/gaming-monitor-size-guide",
+        "de": "hub/gaming-monitor-size-guide",
+        "es": "hub/gaming-monitor-size-guide",
+        "pt": "hub/gaming-monitor-size-guide",
+        "fr": "hub/gaming-monitor-size-guide"
+      },
+      "titleKey": "gaming_monitor_size",
+      "descriptionKey": "internal_link_hub_monitor_size_desc"
+    },
+    "hub-ips-vs-tn-vs-va-gaming": {
+      "id": "hub-ips-vs-tn-vs-va-gaming",
+      "category": "guide",
+      "priority": 7,
+      "icon": "🖥️",
+      "urls": {
+        "en": "hub/ips-vs-tn-vs-va-gaming",
+        "zh": "hub/ips-vs-tn-vs-va-gaming",
+        "de": "hub/ips-vs-tn-vs-va-gaming",
+        "es": "hub/ips-vs-tn-vs-va-gaming",
+        "pt": "hub/ips-vs-tn-vs-va-gaming",
+        "fr": "hub/ips-vs-tn-vs-va-gaming"
+      },
+      "titleKey": "gaming_panel_types",
+      "descriptionKey": "internal_link_hub_panels_desc"
+    },
+    "hub-curved-vs-flat-monitor-gaming": {
+      "id": "hub-curved-vs-flat-monitor-gaming",
+      "category": "guide",
+      "priority": 8,
+      "icon": "🖥️",
+      "urls": {
+        "en": "hub/curved-vs-flat-monitor-gaming",
+        "zh": "hub/curved-vs-flat-monitor-gaming",
+        "de": "hub/curved-vs-flat-monitor-gaming",
+        "es": "hub/curved-vs-flat-monitor-gaming",
+        "pt": "hub/curved-vs-flat-monitor-gaming",
+        "fr": "hub/curved-vs-flat-monitor-gaming"
+      },
+      "titleKey": "gaming_curved_flat",
+      "descriptionKey": "internal_link_hub_curved_flat_desc"
+    },
+    "hub-ultrawide-vs-dual-monitor-gaming": {
+      "id": "hub-ultrawide-vs-dual-monitor-gaming",
+      "category": "guide",
+      "priority": 9,
+      "icon": "🖥️",
+      "urls": {
+        "en": "hub/ultrawide-vs-dual-monitor-gaming",
+        "zh": "hub/ultrawide-vs-dual-monitor-gaming",
+        "de": "hub/ultrawide-vs-dual-monitor-gaming",
+        "es": "hub/ultrawide-vs-dual-monitor-gaming",
+        "pt": "hub/ultrawide-vs-dual-monitor-gaming",
+        "fr": "hub/ultrawide-vs-dual-monitor-gaming"
+      },
+      "titleKey": "gaming_ultrawide_dual",
+      "descriptionKey": "internal_link_hub_ultrawide_dual_desc"
+    },
+    "hub-hdr-gaming-monitor-guide": {
+      "id": "hub-hdr-gaming-monitor-guide",
+      "category": "guide",
+      "priority": 10,
+      "icon": "✨",
+      "urls": {
+        "en": "hub/hdr-gaming-monitor-guide",
+        "zh": "hub/hdr-gaming-monitor-guide",
+        "de": "hub/hdr-gaming-monitor-guide",
+        "es": "hub/hdr-gaming-monitor-guide",
+        "pt": "hub/hdr-gaming-monitor-guide",
+        "fr": "hub/hdr-gaming-monitor-guide"
+      },
+      "titleKey": "gaming_hdr_guide",
+      "descriptionKey": "internal_link_hub_hdr_desc"
+    },
+    "hub-g-sync-vs-freesync-gaming": {
+      "id": "hub-g-sync-vs-freesync-gaming",
+      "category": "guide",
+      "priority": 11,
+      "icon": "🔄",
+      "urls": {
+        "en": "hub/g-sync-vs-freesync-gaming",
+        "zh": "hub/g-sync-vs-freesync-gaming",
+        "de": "hub/g-sync-vs-freesync-gaming",
+        "es": "hub/g-sync-vs-freesync-gaming",
+        "pt": "hub/g-sync-vs-freesync-gaming",
+        "fr": "hub/g-sync-vs-freesync-gaming"
+      },
+      "titleKey": "gaming_gsync_freesync",
+      "descriptionKey": "internal_link_hub_vrr_desc"
+    },
+    "hub-gaming-monitor-vs-tv": {
+      "id": "hub-gaming-monitor-vs-tv",
+      "category": "guide",
+      "priority": 12,
+      "icon": "📺",
+      "urls": {
+        "en": "hub/gaming-monitor-vs-tv",
+        "zh": "hub/gaming-monitor-vs-tv",
+        "de": "hub/gaming-monitor-vs-tv",
+        "es": "hub/gaming-monitor-vs-tv",
+        "pt": "hub/gaming-monitor-vs-tv",
+        "fr": "hub/gaming-monitor-vs-tv"
+      },
+      "titleKey": "gaming_monitor_tv",
+      "descriptionKey": "internal_link_hub_monitor_tv_desc"
+    },
+    "refresh-rate-test": {
+      "id": "refresh-rate-test",
+      "category": "tools",
+      "priority": 4,
+      "icon": "⚡",
+      "enabledLanguages": ["en"],
+      "urls": {
+        "en": "devices/refresh-rate-test"
+      },
+      "titleKey": "internal_link_refresh_rate_title",
+      "descriptionKey": "internal_link_refresh_rate_desc"
+    },
+    "gaming-monitor-guides-index": {
+      "id": "gaming-monitor-guides-index",
+      "category": "guide",
+      "priority": 0,
+      "icon": "🎮",
+      "enabledLanguages": ["en"],
+      "urls": {
+        "en": "hub/"
+      },
+      "titleKey": "internal_link_hub_index_title",
+      "descriptionKey": "internal_link_hub_index_desc"
+    },
+    "touch-screen-test": {
+      "id": "touch-screen-test",
+      "category": "tools",
+      "priority": 4,
+      "icon": "👆",
+      "enabledLanguages": ["en"],
+      "urls": {
+        "en": "devices/touch-screen-test"
+      },
+      "titleKey": "internal_link_touch_screen_title",
+      "descriptionKey": "internal_link_touch_screen_desc"
+    },
+    "oled-tester": {
+      "id": "oled-tester",
+      "category": "tools",
+      "priority": 4,
+      "icon": "⬛",
+      "enabledLanguages": ["en"],
+      "urls": {
+        "en": "devices/oled-tester"
+      },
+      "titleKey": "internal_link_oled_tester_title",
+      "descriptionKey": "internal_link_oled_tester_desc"
+    },
+    "backlight-bleed-test": {
+      "id": "backlight-bleed-test",
+      "category": "tools",
+      "priority": 4,
+      "icon": "🌑",
+      "enabledLanguages": ["en"],
+      "urls": {
+        "en": "devices/backlight-bleed-test"
+      },
+      "titleKey": "internal_link_backlight_bleed_title",
+      "descriptionKey": "internal_link_backlight_bleed_desc"
     }
+  },
+  "recommendations": {
+    "home": [
+      "compare",
+      "standard-resolutions",
+      "ppi-calculator",
+      "aspect-ratio-calculator",
+      "lcd-screen-tester",
+      "laptop-screen-size-checker"
+    ],
+    "resolution-test": [
+      "home",
+      "refresh-rate-test",
+      "standard-resolutions",
+      "ppi-calculator",
+      "responsive-tester",
+      "lcd-screen-tester",
+      "hub-best-gaming-resolution"
+    ],
+    "refresh-rate-test": [
+      "lcd-screen-tester",
+      "oled-tester",
+      "backlight-bleed-test",
+      "resolution-test",
+      "hub-144hz-vs-240hz-gaming",
+      "hub-g-sync-vs-freesync-gaming"
+    ],
+    "touch-screen-test": [
+      "lcd-screen-tester",
+      "oled-tester",
+      "iphone-viewport-sizes",
+      "android-viewport-sizes",
+      "ipad-viewport-sizes",
+      "home"
+    ],
+    "oled-tester": [
+      "backlight-bleed-test",
+      "lcd-screen-tester",
+      "refresh-rate-test",
+      "hub-hdr-gaming-monitor-guide",
+      "hub-ips-vs-tn-vs-va-gaming",
+      "hub-gaming-monitor-vs-tv"
+    ],
+    "backlight-bleed-test": [
+      "oled-tester",
+      "lcd-screen-tester",
+      "refresh-rate-test",
+      "hub-ips-vs-tn-vs-va-gaming",
+      "hub-hdr-gaming-monitor-guide",
+      "compare"
+    ],
+    "gaming-monitor-guides-index": [
+      "refresh-rate-test",
+      "oled-tester",
+      "backlight-bleed-test",
+      "compare",
+      "standard-resolutions",
+      "ppi-calculator"
+    ],
+    "compare": [
+      "ppi-calculator",
+      "aspect-ratio-calculator",
+      "standard-resolutions",
+      "laptop-screen-size-checker",
+      "hub-gaming-monitor-size-guide",
+      "home"
+    ],
+    "ppi-calculator": [
+      "compare",
+      "standard-resolutions",
+      "aspect-ratio-calculator",
+      "laptop-screen-size-checker",
+      "hub-1080p-vs-1440p-gaming",
+      "home"
+    ],
+    "aspect-ratio-calculator": [
+      "standard-resolutions",
+      "compare",
+      "ppi-calculator",
+      "projection-calculator",
+      "responsive-tester",
+      "home"
+    ],
+    "projection-calculator": [
+      "compare",
+      "aspect-ratio-calculator",
+      "ppi-calculator",
+      "standard-resolutions",
+      "hub-1440p-vs-4k-gaming",
+      "home"
+    ],
+    "laptop-screen-size-checker": [
+      "compare",
+      "ppi-calculator",
+      "standard-resolutions",
+      "home",
+      "aspect-ratio-calculator",
+      "hub-1080p-vs-1440p-gaming"
+    ],
+    "standard-resolutions": [
+      "home",
+      "ppi-calculator",
+      "aspect-ratio-calculator",
+      "compare",
+      "hub-1080p-vs-1440p-gaming",
+      "hub-1440p-vs-4k-gaming"
+    ],
+    "responsive-tester": [
+      "iphone-viewport-sizes",
+      "ipad-viewport-sizes",
+      "android-viewport-sizes",
+      "home",
+      "standard-resolutions",
+      "aspect-ratio-calculator"
+    ],
+    "iphone-viewport-sizes": [
+      "touch-screen-test",
+      "oled-tester",
+      "ipad-viewport-sizes",
+      "android-viewport-sizes",
+      "responsive-tester",
+      "ppi-calculator",
+      "home",
+      "standard-resolutions"
+    ],
+    "ipad-viewport-sizes": [
+      "touch-screen-test",
+      "iphone-viewport-sizes",
+      "android-viewport-sizes",
+      "responsive-tester",
+      "compare",
+      "home",
+      "ppi-calculator"
+    ],
+    "android-viewport-sizes": [
+      "touch-screen-test",
+      "oled-tester",
+      "iphone-viewport-sizes",
+      "ipad-viewport-sizes",
+      "responsive-tester",
+      "ppi-calculator",
+      "home",
+      "standard-resolutions"
+    ],
+    "lcd-screen-tester": [
+      "backlight-bleed-test",
+      "oled-tester",
+      "touch-screen-test",
+      "refresh-rate-test",
+      "resolution-test",
+      "home",
+      "compare",
+      "ppi-calculator",
+      "hub-144hz-vs-240hz-gaming",
+      "hub-best-monitor-size-fps"
+    ],
+    "hub-ips-vs-tn-vs-va-gaming": [
+      "backlight-bleed-test",
+      "oled-tester",
+      "lcd-screen-tester",
+      "refresh-rate-test",
+      "hub-hdr-gaming-monitor-guide",
+      "hub-1440p-vs-4k-gaming",
+      "compare",
+      "ppi-calculator"
+    ],
+    "hub-hdr-gaming-monitor-guide": [
+      "oled-tester",
+      "backlight-bleed-test",
+      "lcd-screen-tester",
+      "hub-ips-vs-tn-vs-va-gaming",
+      "hub-gaming-monitor-vs-tv",
+      "hub-1440p-vs-4k-gaming",
+      "compare",
+      "standard-resolutions"
+    ],
+    "hub-gaming-monitor-vs-tv": [
+      "oled-tester",
+      "refresh-rate-test",
+      "compare",
+      "ppi-calculator",
+      "hub-hdr-gaming-monitor-guide",
+      "hub-g-sync-vs-freesync-gaming",
+      "hub-1440p-vs-4k-gaming"
+    ],
+    "blog": [
+      "home",
+      "compare",
+      "standard-resolutions",
+      "ppi-calculator",
+      "responsive-tester",
+      "lcd-screen-tester",
+      "gaming-monitor-guides-index"
+    ]
   },
   "categories": {
     "main": {
@@ -200,39 +678,54 @@
       "maxItems": 1,
       "name": "Main Pages"
     },
-    "calculator": {
+    "detection": {
       "priority": 1,
+      "maxItems": 2,
+      "name": "Detection"
+    },
+    "calculator": {
+      "priority": 2,
       "maxItems": 4,
       "name": "Calculators"
     },
     "device-info": {
-      "priority": 2,
+      "priority": 3,
       "maxItems": 4,
       "name": "Device Info"
     },
     "tools": {
-      "priority": 3,
+      "priority": 4,
       "maxItems": 4,
       "name": "Tools"
     },
     "reference": {
-      "priority": 4,
+      "priority": 5,
       "maxItems": 2,
       "name": "Reference"
     },
+    "guide": {
+      "priority": 6,
+      "maxItems": 2,
+      "name": "Guides"
+    },
     "content": {
-      "priority": 5,
+      "priority": 7,
       "maxItems": 1,
       "name": "Content"
     }
   },
   "display": {
-    "maxTotal": 12,
+    "maxTotal": 6,
     "responsive": {
-      "mobile": 10,
-      "tablet": 11,
-      "desktop": 12
+      "mobile": 6,
+      "tablet": 6,
+      "desktop": 6
     }
+  },
+  "displaySettings": {
+    "maxItems": 6,
+    "excludeCurrent": true,
+    "prioritizeCategory": true
   },
   "rules": {
     "excludeCurrent": true,

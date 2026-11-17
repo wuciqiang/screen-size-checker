@@ -284,15 +284,20 @@ class LanguageModal {
     }
 
     getMissingTranslationFallbackUrl(pagePath, targetLang) {
-        if (!pagePath || !pagePath.startsWith('blog/')) {
+        if (!pagePath) {
             return '';
         }
 
-        if (this.hasDirectAlternateLanguage(targetLang)) {
+        const hasAnyHreflang = Boolean(document.querySelector('link[rel="alternate"][hreflang]'));
+        if (!hasAnyHreflang || this.hasDirectAlternateLanguage(targetLang)) {
             return '';
         }
 
-        return targetLang === 'en' ? '/blog/' : `/${targetLang}/blog/`;
+        if (pagePath.startsWith('blog/')) {
+            return targetLang === 'en' ? '/blog/' : `/${targetLang}/blog/`;
+        }
+
+        return targetLang === 'en' ? '/' : `/${targetLang}/`;
     }
     
     /**

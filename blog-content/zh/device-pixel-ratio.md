@@ -1,132 +1,63 @@
 ﻿---
-title: "设备像素比详解"
-description: "了解设备像素比(DPR)及其对网页设计和开发的影响"
-date: "2023-10-20"
-author: "Screen Size Checker团队"
+title: "设备像素比（DPR）详解：2026 对照表与响应式图片代码"
+description: "什么是设备像素比（DPR）？附 2026 年 iPhone 16/17、Galaxy S25、MacBook Retina 与 Windows 125%/150% 缩放 DPR 对照表及 srcset、Canvas 代码。"
+date: "2026-04-10"
+author: "Screen Size Checker Team"
 category: "technical"
-tags: ["dpr", "像素密度", "视网膜显示", "响应式设计"]
+tags: ["dpr", "pixel-density", "retina-display", "responsive-design"]
 featuredImage: "device-pixel-ratio.jpg"
 ---
 
-## 设备像素比详解
+**快速结论**：设备像素比（DPR）是物理硬件像素与 CSS 逻辑像素的比值（`物理像素 ÷ CSS 像素`）。`2x` 屏幕用 4 个物理像素（2 × 2）渲染 1 个 CSS 像素，`3x` 手机屏幕则用 9 个物理像素（3 × 3）渲染 1 个 CSS 像素。
 
-设备像素比（Device Pixel Ratio，简称DPR）是现代网页开发中的一个关键概念，它直接影响着您的网站在不同设备上的视觉质量和性能表现。本文将解释什么是设备像素比、为什么它很重要，以及如何在项目中考虑这一因素。
+你可以在 [Screen Size Checker 首页](/zh/) 实时查看当前设备的 DPR、CSS 视口和物理分辨率。
 
-## 什么是设备像素比？
+## 2026 年主流设备 DPR 对照表
 
-设备像素比是物理像素（屏幕上实际的点）与CSS像素（网页开发中使用的逻辑像素）之间的比率。计算公式为：
+| 设备 / 系统缩放 | 物理像素 | DPR (`window.devicePixelRatio`) | CSS 视口 / 逻辑尺寸 |
+|---|---|---|---|
+| 24" 1080p 显示器（Windows 100%） | 1920 × 1080 | `1.0` | 1920 × 1080 |
+| Windows 125% 缩放 | 1920 × 1080 / 2560 × 1440 | `1.25` | 1536 × 864 / 2048 × 1152 |
+| Windows 4K 显示器 150% 缩放 | 3840 × 2160 | `1.5` | 2560 × 1440 |
+| MacBook Air / Pro（Retina 默认） | 2560 × 1664 / 3024 × 1964 | `2.0` | 1280 × 832 / 1512 × 982 |
+| iPad Air 11" / iPad Pro 13" | 1640 × 2360 / 2064 × 2752 | `2.0` | 820 × 1180 / 1032 × 1376 |
+| iPhone 16 / 17 与 16 / 17 Pro | 1179 × 2556 / 1206 × 2622 | `3.0` | 393 × 852 / 402 × 874 |
+| Samsung Galaxy S25 | 1080 × 2340 | `3.0` | 360 × 780 |
 
-```
-设备像素比 = 物理像素 / CSS像素
-```
+注意：桌面浏览器的页面缩放也会乘入 `window.devicePixelRatio`（例如 `1x` 显示器在浏览器缩放 125% 时返回 `1.25`）。
 
-例如，如果一个设备的DPR为2，这意味着每个CSS像素对应2×2（即4个）物理像素。
-
-## 高DPR显示器的演变
-
-高密度显示器始于2010年苹果推出的"视网膜"(Retina)显示屏。从那时起，高DPR屏幕已成为大多数设备的标准配置：
-
-| 设备类型 | 常见DPR范围 |
-|---------|------------|
-| 经济型手机 | 1.5 - 2.0 |
-| 旗舰手机 | 2.5 - 4.0 |
-| 平板电脑 | 2.0 - 3.0 |
-| 笔记本/台式电脑 | 1.0 - 2.0 |
-| 4K显示器 | 1.5 - 2.0 |
-
-## 为什么DPR对网页开发者很重要
-
-理解DPR很重要，原因如下：
-
-1. **图像质量**：低分辨率图像在高DPR显示器上会显得模糊
-2. **性能**：提供不必要的高分辨率图像会浪费带宽
-3. **字体渲染**：文本在高DPR屏幕上显示更清晰
-4. **CSS精度**：子像素布局在不同DPR值下工作方式不同
-5. **Canvas和SVG**：这些元素基于DPR的渲染方式不同
-
-## 如何检测设备像素比
-
-您可以使用JavaScript检测设备的DPR：
+## 用 JavaScript 读取 DPR
 
 ```javascript
-const dpr = window.devicePixelRatio;
-console.log(`您的设备像素比是：${dpr}`);
+const dpr = window.devicePixelRatio || 1;
+console.log(`当前设备 DPR: ${dpr}`);
 ```
 
-或者直接使用我们的[屏幕尺寸检查器](/zh/index.html)工具，它会显示DPR和其他设备信息。
+## 针对不同 DPR 提供清晰图片与 Canvas
 
-## 为不同DPR优化图像
-
-要为每个设备的DPR提供适当的图像，您可以使用以下技术：
-
-### 1. CSS分辨率媒体查询
-
-```css
-/* 标准显示器的默认图像 */
-.my-image {
-  background-image: url('image.png');
-}
-
-/* 高DPR显示器的高分辨率图像 */
-@media (-webkit-min-device-pixel-ratio: 2), 
-       (min-resolution: 192dpi) { 
-  .my-image {
-    background-image: url('image@2x.png');
-  }
-}
-```
-
-### 2. HTML srcset属性
+### 1. HTML `srcset` 属性
 
 ```html
-<img src="image.png"
-     srcset="image.png 1x, 
-             image@2x.png 2x, 
-             image@3x.png 3x"
-     alt="响应式图像示例">
+<img src="hero-400.webp"
+     srcset="hero-400.webp 1x,
+             hero-800.webp 2x,
+             hero-1200.webp 3x"
+     width="400"
+     height="300"
+     alt="响应式图片示例">
 ```
 
-### 3. Picture元素
-
-```html
-<picture>
-  <source media="(min-resolution: 3dppx)" srcset="image@3x.png">
-  <source media="(min-resolution: 2dppx)" srcset="image@2x.png">
-  <img src="image.png" alt="响应式图像示例">
-</picture>
-```
-
-## Canvas和DPR考虑因素
-
-使用HTML Canvas元素时，需要调整DPR以确保清晰渲染：
+### 2. HTML `<canvas>` 高分屏适配
 
 ```javascript
 const canvas = document.getElementById('myCanvas');
 const ctx = canvas.getContext('2d');
 const dpr = window.devicePixelRatio || 1;
+const rect = canvas.getBoundingClientRect();
 
-// 调整canvas尺寸
-canvas.width = canvas.clientWidth * dpr;
-canvas.height = canvas.clientHeight * dpr;
-
-// 缩放上下文
+canvas.width = Math.round(rect.width * dpr);
+canvas.height = Math.round(rect.height * dpr);
 ctx.scale(dpr, dpr);
-
-// 现在可以正常绘制canvas
 ```
 
-## 常见问题和解决方案
-
-1. **模糊文本**：确保不在高DPR设备上使用变换缩放文本元素
-2. **模糊UI元素**：尽可能为界面元素使用SVG
-3. **性能问题**：为高分辨率图像实现懒加载
-4. **渲染不一致**：在开发过程中在各种DPR屏幕上测试
-5. **带宽问题**：使用响应式图像技术提供适当的文件大小
-
-## 结论
-
-设备像素比显著影响您的网站在不同设备上的外观。通过了解DPR并实施考虑到这一因素的响应式技术，您可以确保您的网站看起来清晰专业，同时保持良好的性能。
-
-请记住，针对不同DPR进行优化不仅仅是关于图像质量——还需要为每个用户的设备找到视觉保真度和性能之间的平衡。
-
-有关如何构建在所有设备上都能出色显示的响应式网站的更多信息，请查看我们关于[视口基础](/zh/blog/viewport-basics.html)的其他文章，以及我们的设备专用指南，如[iPhone视口尺寸](/zh/devices/iphone-viewport-sizes.html)和[Android视口尺寸](/zh/devices/android-viewport-sizes.html)。 
+更多内容请阅读 [视口基础](/zh/blog/viewport-basics)，或查阅 [iPhone 视口尺寸](/zh/devices/iphone-viewport-sizes) 与 [Android 视口尺寸](/zh/devices/android-viewport-sizes)。

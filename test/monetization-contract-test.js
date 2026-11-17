@@ -57,8 +57,44 @@ for (const [output, slot] of [
 }
 assert.strictEqual((zhCompareOutput.match(/data-affiliate-product-id=/g) || []).length, 0);
 assert.strictEqual((zhFpsOutput.match(/data-affiliate-product-id=/g) || []).length, 0);
+assert.strictEqual((fpsOutput.match(/data-manual-ad-slot=/g) || []).length, 2, 'best-monitor-size-fps must have exactly 2 manual-ad slots in Stage 2');
+assert.ok(read('multilang-build/hub/1440p-vs-4k-gaming.html').includes('data-manual-ad-position="ssc_content_bottom"'), '1440p-vs-4k-gaming must have ssc_content_bottom');
+assert.ok(zhFpsOutput.includes('data-manual-ad-position="ssc_content_bottom"'), 'zh best-monitor-size-fps must have ssc_content_bottom');
+assert.strictEqual(manualAdConfig.getSlot('ssc_top_leaderboard'), manualAds.slots.ssc_top_leaderboard);
+assert.strictEqual(manualAdConfig.getSlot('ssc_below_workspace'), manualAds.slots.ssc_below_workspace);
+assert.strictEqual(manualAdConfig.getSlot('ssc_content_bottom'), manualAds.slots.ssc_content_bottom);
 assert.strictEqual(manualAdConfig.getSlot('compare_results_after'), manualAds.slots.compare_results_after);
 assert.strictEqual(manualAdConfig.getSlot('best_monitor_size_fps_after_guidance'), manualAds.slots.best_monitor_size_fps_after_guidance);
+for (const position of ['ssc_top_leaderboard', 'ssc_below_workspace', 'ssc_content_bottom', 'compare_results_after', 'best_monitor_size_fps_after_guidance']) {
+    assert.match(manualAdConfig.getSlot(position), manualAdConfig.SLOT_ID_PATTERN, `${position} must have a valid numeric slot ID`);
+}
+const zeroAdPages = [
+    'multilang-build/white-screen.html',
+    'multilang-build/devices/lcd-screen-tester.html',
+    'multilang-build/devices/touch-screen-test.html',
+    'multilang-build/devices/oled-tester.html',
+    'multilang-build/devices/backlight-bleed-test.html',
+    'multilang-build/privacy-policy.html',
+    'multilang-build/terms-of-service.html',
+    'multilang-build/about.html'
+];
+for (const lang of ['zh', 'de', 'es', 'pt', 'fr']) {
+    zeroAdPages.push(`multilang-build/${lang}/devices/lcd-screen-tester.html`);
+}
+for (const colorSlug of [
+    'white-screen', 'black-screen', 'red-screen', 'green-screen', 'blue-screen',
+    'yellow-screen', 'orange-screen', 'purple-screen', 'pink-screen', 'gray-screen'
+]) {
+    zeroAdPages.push(`multilang-build/${colorSlug}.html`);
+    for (const lang of ['zh', 'de', 'es', 'pt', 'fr']) {
+        zeroAdPages.push(`multilang-build/${lang}/${colorSlug}.html`);
+    }
+}
+for (const zeroAdFile of zeroAdPages) {
+    const content = read(zeroAdFile);
+    assert.ok(!content.includes('data-manual-ad-slot'), `${zeroAdFile} must have 0 manual ad slots`);
+    assert.ok(!content.includes('data-ad-slot'), `${zeroAdFile} must have 0 ad slots`);
+}
 assert.strictEqual(manualAdConfig.getClient(), manualAds.client);
 assert.ok(manualAdConfig.SLOT_ID_PATTERN.test('123456'));
 assert.ok(!manualAdConfig.SLOT_ID_PATTERN.test('123 456'));

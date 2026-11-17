@@ -11,6 +11,10 @@
 - [Aspect ratio calculator](https://screensizechecker.com/devices/aspect-ratio-calculator): resizes a width and height pair while keeping the original ratio.
 - [Projector throw ratio calculator](https://screensizechecker.com/devices/projection-calculator): throw ratio, screen size and viewing distance for a projector.
 - [LCD and dead pixel test](https://screensizechecker.com/devices/lcd-screen-tester): full-screen colour pages for spotting dead pixels, backlight bleed and ghosting.
+- [Refresh rate test](https://screensizechecker.com/devices/refresh-rate-test): estimates live monitor Hz and rolling FPS in the browser.
+- [Touch screen test](https://screensizechecker.com/devices/touch-screen-test): counts simultaneous multi-touch points, scans every grid cell for dead zones, and logs ghost touches.
+- [OLED tester](https://screensizechecker.com/devices/oled-tester): pure-black, 5% dark-gray, near-black steps, and full-field primary colors for checking burn-in, black crush, and uniformity.
+- [Backlight bleed test](https://screensizechecker.com/devices/backlight-bleed-test): pure-black and low-gray fullscreen fields with an IPS glow vs backlight bleed viewing-angle check.
 - [Laptop screen size checker](https://screensizechecker.com/devices/laptop-screen-size-checker): the browser-reported dimensions, viewport, DPR and aspect ratio of a laptop, and how to confirm its physical size in inches.
 - [Responsive design tester](https://screensizechecker.com/devices/responsive-tester): loads a URL at preset or custom CSS viewport sizes.
 - [iPhone viewport sizes](https://screensizechecker.com/devices/iphone-viewport-sizes): CSS viewport width and device pixel ratio per iPhone model.
@@ -24,6 +28,7 @@
 - [Device pixel ratio](https://screensizechecker.com/blog/device-pixel-ratio): how CSS pixels map to device pixels.
 
 ## Monitor guides
+- [Gaming monitor guides hub](https://screensizechecker.com/hub/): index of all 12 resolution, refresh rate, panel, HDR, VRR, and size guides.
 - [1080p vs 1440p for gaming](https://screensizechecker.com/hub/1080p-vs-1440p-gaming): pixel count, PPI at common sizes, and what each resolution costs in frame rate.
 - [144Hz vs 240Hz](https://screensizechecker.com/hub/144hz-vs-240hz-gaming): whether 240Hz is worth it, judged by frame time, latency, motion clarity and GPU headroom.
 - [Best monitor size for FPS games](https://screensizechecker.com/hub/best-monitor-size-fps): 24, 27 and 32 inch monitors compared by pixel density, desk distance and frame rate.

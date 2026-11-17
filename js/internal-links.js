@@ -30,38 +30,7 @@ export class InternalLinksManager {
      * 获取配置文件路径
      */
     getConfigPath() {
-        const currentPath = window.location.pathname;
-        const hostname = window.location.hostname;
-
-        // 检测是否在dev-server环境
-        const isDevServer = hostname === 'localhost' || hostname === '127.0.0.1' || hostname.includes('192.168');
-
-        console.log(`🔍 Path detection: ${currentPath}, hostname: ${hostname}, isDevServer: ${isDevServer}`);
-
-        // Dev server 环境：尝试绝对路径
-        if (isDevServer) {
-            return '/data/internal-links-config.json';
-        }
-
-        // 生产环境：根据当前页面位置计算相对路径
-        if (currentPath.includes('/blog/')) {
-            // 在博客页面中，需要返回上级目录
-            return '../data/internal-links-config.json';
-        } else if (currentPath.includes('/devices/')) {
-            // 在设备页面中，需要返回上级目录
-            return '../data/internal-links-config.json';
-        } else if (currentPath.includes('/multilang-build/')) {
-            // 在构建目录中
-            if (currentPath.includes('/multilang-build/en/') || currentPath.includes('/multilang-build/zh/')) {
-                return '../data/internal-links-config.json';
-            }
-        } else {
-            // 在根目录或其他位置
-            return 'data/internal-links-config.json';
-        }
-
-        // 默认路径
-        return 'data/internal-links-config.json';
+        return '/data/internal-links-config.json';
     }
 
     /**
@@ -82,9 +51,15 @@ export class InternalLinksManager {
                 console.log('Internal links component disabled - required elements not found');
                 return;
             }
-            
+
             this.detectCurrentPage();
             this.detectLanguage();
+
+            if (this.container.getAttribute('data-ssr-rendered') === 'true' && this.container.querySelector('.internal-link-card')) {
+                this.setupEventListeners({ ssrRendered: true });
+                this.isInitialized = true;
+                return;
+            }
             
             await this.loadConfig();
             await this.render();
@@ -171,6 +146,10 @@ export class InternalLinksManager {
             this.currentLanguage = 'de';
         } else if (path.includes('/es/')) {
             this.currentLanguage = 'es';
+        } else if (path.includes('/pt/')) {
+            this.currentLanguage = 'pt';
+        } else if (path.includes('/fr/')) {
+            this.currentLanguage = 'fr';
         } else {
             // 默认语言检测
             this.currentLanguage = document.documentElement.lang || 'en';
@@ -382,6 +361,50 @@ export class InternalLinksManager {
         };
     }
 
+    normalizePageContext(rawPageId) {
+        let id = String(rawPageId || '').trim().replace(/-(en|zh|de|es|pt|fr)$/, '');
+        if (!id || id === 'index' || id === 'index-root') {
+            return { selfId: 'home', clusterKey: 'home', clusterTargets: null };
+        }
+        if (id === 'blog-index' || /^blog-(index|page|category|tag)/.test(id)) {
+            return { selfId: 'blog', clusterKey: 'blog', clusterTargets: null };
+        }
+        if (id.startsWith('hub-')) {
+            let clusterTargets;
+            if (/1080p|1440p|4k|gaming-resolution/.test(id)) {
+                clusterTargets = ['standard-resolutions', 'ppi-calculator', 'compare', 'home', 'lcd-screen-tester', 'hub-best-monitor-size-fps', 'gaming-monitor-guides-index'];
+            } else if (/144hz|240hz|ips|hdr|g-sync|freesync/.test(id)) {
+                clusterTargets = ['refresh-rate-test', 'lcd-screen-tester', 'resolution-test', 'compare', 'standard-resolutions', 'ppi-calculator', 'home'];
+            } else {
+                clusterTargets = ['compare', 'ppi-calculator', 'aspect-ratio-calculator', 'projection-calculator', 'standard-resolutions', 'lcd-screen-tester', 'refresh-rate-test'];
+            }
+            return { selfId: id, clusterKey: id, clusterTargets };
+        }
+        if (id.startsWith('blog-post-')) {
+            let clusterTargets;
+            if (/laptop/.test(id)) {
+                clusterTargets = ['laptop-screen-size-checker', 'compare', 'ppi-calculator', 'standard-resolutions', 'home', 'aspect-ratio-calculator'];
+            } else if (/viewport|media-queries|container-queries|responsive|android-17|cheat-sheet/.test(id)) {
+                clusterTargets = ['responsive-tester', 'iphone-viewport-sizes', 'android-viewport-sizes', 'ipad-viewport-sizes', 'home', 'standard-resolutions'];
+            } else if (/pixel-ratio|check-screen-resolution|measure-monitor/.test(id)) {
+                clusterTargets = ['home', 'resolution-test', 'ppi-calculator', 'compare', 'standard-resolutions', 'lcd-screen-tester'];
+            } else {
+                clusterTargets = ['compare', 'standard-resolutions', 'ppi-calculator', 'lcd-screen-tester', 'hub-1440p-vs-4k-gaming', 'home'];
+            }
+            return { selfId: id, clusterKey: id, clusterTargets };
+        }
+        return { selfId: id, clusterKey: id, clusterTargets: null };
+    }
+
+    hasUrlForLanguage(page, language) {
+        if (!page || !page.urls) return false;
+        const lang = language || 'en';
+        if (Array.isArray(page.enabledLanguages) && !page.enabledLanguages.includes(lang)) {
+            return false;
+        }
+        return typeof page.urls[lang] === 'string';
+    }
+
     /**
      * 获取相关链接
      */
@@ -390,21 +413,39 @@ export class InternalLinksManager {
             return [];
         }
 
+        const maxItems = this.config.displaySettings?.maxItems || this.config.display?.maxTotal || 6;
+        const ctx = this.normalizePageContext(this.currentPageId);
+        const recommendations = this.config.recommendations || {};
+        const preferredIds = ctx.clusterTargets || recommendations[ctx.clusterKey] || [];
+        const selected = [];
+        const seen = new Set();
+
+        for (const targetId of preferredIds) {
+            if (selected.length >= maxItems) break;
+            if (!targetId || seen.has(targetId)) continue;
+            if (this.options.excludeCurrent && targetId === ctx.selfId) continue;
+            const page = this.config.pages[targetId];
+            if (!this.hasUrlForLanguage(page, this.currentLanguage)) continue;
+            seen.add(targetId);
+            selected.push(page);
+        }
+
+        if (selected.length >= maxItems) {
+            return selected.slice(0, maxItems);
+        }
+
         const allPages = Object.values(this.config.pages);
-        let relevantLinks = allPages;
+        let relevantLinks = allPages.filter(page => !seen.has(page.id) && this.hasUrlForLanguage(page, this.currentLanguage));
 
         // 排除当前页面
-        if (this.options.excludeCurrent && this.currentPageId) {
-            relevantLinks = relevantLinks.filter(page => page.id !== this.currentPageId);
+        if (this.options.excludeCurrent && ctx.selfId) {
+            relevantLinks = relevantLinks.filter(page => page.id !== ctx.selfId);
         }
 
         // 首页排除blog链接（顶部导航已有blog入口）
-        if (this.currentPageId === 'index' || this.currentPageId === 'index-root') {
-            console.log('🚫 Excluding blog from homepage, currentPageId:', this.currentPageId);
+        if (ctx.selfId === 'home') {
             relevantLinks = relevantLinks.filter(page => page.id !== 'blog');
         }
-        
-        console.log('📋 Relevant links after filtering:', relevantLinks.map(p => p.id));
 
         // 计算相关性分数并排序
         relevantLinks = relevantLinks.map(page => ({
@@ -414,11 +455,8 @@ export class InternalLinksManager {
 
         // 智能分类和排序
         const categorizedLinks = this.categorizeAndSortLinks(relevantLinks);
-        
-        // 根据设备类型调整显示数量
-        const maxItems = this.getMaxItemsForDevice();
-        
-        return categorizedLinks.slice(0, maxItems);
+
+        return [...selected, ...categorizedLinks].slice(0, maxItems);
     }
 
     /**
@@ -658,6 +696,10 @@ export class InternalLinksManager {
         }
 
         try {
+            if (!this.config) {
+                await this.loadConfig();
+            }
+
             // 显示加载状态
             this.showLoading();
 
@@ -735,19 +777,20 @@ export class InternalLinksManager {
      * 构建URL
      */
     buildUrl(linkData) {
-        if (!linkData.urls || !linkData.urls[this.currentLanguage]) {
+        if (!linkData.urls || typeof linkData.urls[this.currentLanguage] !== 'string') {
             console.warn('No URL found for language:', this.currentLanguage);
-            // 尝试使用其他语言的URL作为降级
             const availableLanguages = Object.keys(linkData.urls || {});
             if (availableLanguages.length > 0) {
                 const fallbackUrl = linkData.urls[availableLanguages[0]];
-                console.warn(`Using fallback URL for ${availableLanguages[0]}:`, fallbackUrl);
                 return this.buildUrlPath(fallbackUrl);
             }
             return '#';
         }
 
         const relativePath = linkData.urls[this.currentLanguage];
+        if (relativePath === '') {
+            return this.currentLanguage === 'en' ? '/' : `/${this.currentLanguage}/`;
+        }
         return this.buildUrlPath(relativePath);
     }
 
@@ -953,9 +996,12 @@ export class InternalLinksManager {
     /**
      * 设置事件监听器
      */
-    setupEventListeners() {
-        // 监听语言变化
-        if (window.i18next) {
+    setupEventListeners(options = {}) {
+        const isSsrRendered = Boolean(options.ssrRendered) ||
+            (this.container && this.container.getAttribute('data-ssr-rendered') === 'true' && Boolean(this.container.querySelector('.internal-link-card')));
+
+        // 监听语言变化（仅非 SSR 静态渲染容器才在运行时重绘，避免覆盖构建期 SSR 主题簇卡片）
+        if (!isSsrRendered && window.i18next) {
             window.i18next.on('languageChanged', (lng) => {
                 console.log('🌍 Language changed to:', lng);
                 this.currentLanguage = lng;

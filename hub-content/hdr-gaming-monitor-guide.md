@@ -117,4 +117,4 @@ The most SEO-friendly answer is also the most useful one: **do not chase a year 
 
 Choose **OLED** when image depth, motion clarity, and dark-room HDR matter most. Choose **Mini-LED** when you need brightness, text clarity, and lower maintenance risk. Skip HDR if the monitor is only HDR-compatible and lacks the hardware to show bright and dark parts of the scene at the same time.
 
-Related: compare panel behavior in the [IPS vs VA vs OLED vs TN gaming panel guide](/hub/ips-vs-tn-vs-va-gaming), then match resolution and size in the [gaming monitor size guide](/hub/gaming-monitor-size-guide).
+Related: compare panel behavior in the [IPS vs VA vs OLED vs TN gaming panel guide](/hub/ips-vs-tn-vs-va-gaming), match resolution and size in the [gaming monitor size guide](/hub/gaming-monitor-size-guide), and inspect dark-room black levels on your own display with the [OLED tester](/devices/oled-tester) or [backlight bleed test](/devices/backlight-bleed-test).

@@ -1,371 +1,609 @@
 <!-- Part 1: Hero Section -->
-<section class="devices-hero-section">
+<section class="devices-hero-section olab-page-hero">
     <div class="devices-hero-container">
+        <div class="olab-kicker"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabCalcB.projKicker">OPTICAL DISPLAY LAB · THROW BEAM &amp; LUMINANCE</span></div>
         <h1 class="devices-hero-title" data-i18n="projectionCalculator.title">Projector Distance Calculator</h1>
         <p class="devices-hero-subtitle" data-i18n="projectionCalculator.intro">Calculate the optimal projector distance and screen size for your room. Enter your projector's throw ratio and desired screen size to get precise installation measurements.</p>
+        <div class="olab-hero-pills">
+            <span class="olab-pill" data-i18n="olabCalcB.projPill1">Throw-Beam Geometry</span>
+            <span class="olab-pill" data-i18n="olabCalcB.projPill2">Foot-Lambert (fL) Lab</span>
+            <span class="olab-pill" data-i18n="olabCalcB.projPill3">UST / Short / Long Throw</span>
+        </div>
     </div>
 </section>
 
 <!-- Part 2: Calculator Section -->
 <section class="section-container">
-    <div class="projection-calculator-tool">
-        <div class="calculator-container projection-layout">
-            <!-- Input Form -->
-            <div class="calculator-form">
-                <h2 class="calculator-section-title" data-i18n="projectionCalculator.inputTitle">Projector Settings</h2>
-                
-                <!-- Calculation Mode Toggle -->
-                <div class="mode-toggle">
-                    <button class="mode-btn active" id="mode-distance" data-mode="distance" data-i18n="projectionCalculator.modeDistance">Calculate Screen Size</button>
-                    <button class="mode-btn" id="mode-screen" data-mode="screen" data-i18n="projectionCalculator.modeScreen">Calculate Distance</button>
-                </div>
-
-                <!-- Throw Ratio Input -->
-                <div class="input-group">
-                    <label for="throw-ratio" id="throw-ratio-label" class="input-label" data-i18n="projectionCalculator.throwRatio">Throw Ratio</label>
-                    <div class="input-with-preset">
-                        <input 
-                            type="number" 
-                            id="throw-ratio" 
-                            class="calculator-input" 
-                            placeholder="1.5" 
-                            min="0.1" 
-                            max="5"
-                            step="0.01"
-                            value="1.5"
-                        >
-                        <select id="throw-ratio-preset" class="preset-select" aria-labelledby="throw-ratio-label">
-                            <option value="" data-i18n="projectionCalculator.customRatio">Custom</option>
-                            <option value="0.38">Ultra Short Throw (0.38)</option>
-                            <option value="0.5">Short Throw (0.5)</option>
-                            <option value="1.2">Standard Low (1.2)</option>
-                            <option value="1.5" selected>Standard (1.5)</option>
-                            <option value="2.0">Long Throw (2.0)</option>
-                            <option value="2.5">Long Throw (2.5)</option>
-                        </select>
-                    </div>
-                    <small class="input-help" data-i18n="projectionCalculator.throwRatioHelp">Throw ratio = Distance / Screen Width. Check your projector specs.</small>
-                    <div class="error-message" id="throw-ratio-error"></div>
-                </div>
-
-                <!-- Distance Input (Mode 1) -->
-                <div class="input-group" id="distance-input-group">
-                    <label for="projector-distance" id="projector-distance-label" class="input-label" data-i18n="projectionCalculator.distance">Projector Distance</label>
-                    <div class="input-with-unit">
-                        <input 
-                            type="number" 
-                            id="projector-distance" 
-                            class="calculator-input" 
-                            placeholder="3" 
-                            min="0.1" 
-                            max="30"
-                            step="0.1"
-                            value="3"
-                        >
-                        <select id="distance-unit" class="unit-select" aria-labelledby="projector-distance-label">
-                            <option value="m" data-i18n="projectionCalculator.meters">meters</option>
-                            <option value="ft" data-i18n="projectionCalculator.feet">feet</option>
-                        </select>
-                    </div>
-                    <small class="input-help" data-i18n="projectionCalculator.distanceHelp">Distance from projector lens to screen</small>
-                    <div class="error-message" id="distance-error"></div>
-                </div>
-
-                <!-- Screen Size Input (Mode 2) -->
-                <div class="input-group" id="screen-input-group" style="display: none;">
-                    <label for="screen-size" class="input-label" data-i18n="projectionCalculator.screenSize">Desired Screen Size</label>
-                    <div class="input-with-unit">
-                        <input 
-                            type="number" 
-                            id="screen-size" 
-                            class="calculator-input" 
-                            placeholder="100" 
-                            min="20" 
-                            max="300"
-                            step="1"
-                            value="100"
-                        >
-                        <span class="unit-label" data-i18n="projectionCalculator.inches">inches (diagonal)</span>
-                    </div>
-                    <small class="input-help" data-i18n="projectionCalculator.screenSizeHelp">Desired screen diagonal size in inches</small>
-                    <div class="error-message" id="screen-size-error"></div>
-                </div>
-
-                <!-- Aspect Ratio -->
-                <div class="input-group">
-                    <label for="projection-aspect-ratio" class="input-label" data-i18n="projectionCalculator.aspectRatio">Aspect Ratio</label>
-                    <select id="projection-aspect-ratio" class="calculator-input select-input">
-                        <option value="16:9" selected>16:9 (Widescreen)</option>
-                        <option value="16:10">16:10 (WUXGA)</option>
-                        <option value="4:3">4:3 (Standard)</option>
-                        <option value="21:9">21:9 (Ultrawide)</option>
-                        <option value="2.35:1">2.35:1 (Cinemascope)</option>
-                    </select>
-                    <small class="input-help" data-i18n="projectionCalculator.aspectRatioHelp">Most projectors use 16:9 for home theater</small>
-                </div>
+    <div class="olab-card projection-calculator-tool">
+        <header class="olab-card-head">
+            <div class="olab-card-title-wrap">
+                <span class="olab-eyebrow" data-i18n="olabCalcB.projEyebrow1">OPTICAL THROW-BEAM LAB · 01</span>
+                <h2 class="olab-card-title" data-i18n="projectionCalculator.inputTitle">Projector Settings</h2>
             </div>
+            <span class="olab-status-pill"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabCalcB.projStatusLive">Live Beam</span></span>
+        </header>
+        <div class="olab-card-body">
+            <div class="calculator-container projection-layout">
+                <!-- Input Form -->
+                <div class="calculator-form">
+                    <!-- Calculation Mode Toggle -->
+                    <div class="mode-toggle olab-workbench" style="padding: 6px;">
+                        <button type="button" class="olab-chip mode-btn active is-active" id="mode-distance" data-mode="distance" data-i18n="projectionCalculator.modeDistance">Calculate Screen Size</button>
+                        <button type="button" class="olab-chip mode-btn" id="mode-screen" data-mode="screen" data-i18n="projectionCalculator.modeScreen">Calculate Distance</button>
+                    </div>
 
-            <!-- Result Display -->
-            <div class="calculator-result">
-                <h2 class="calculator-section-title" data-i18n="projectionCalculator.resultTitle">Calculated Results</h2>
-                
-                <!-- Main Result -->
-                <div class="result-display projection-result">
-                    <div class="result-primary" id="result-primary">
-                        <span class="result-label" id="result-label" data-i18n="projectionCalculator.screenSizeResult">Screen Size</span>
-                        <div class="result-value-container">
-                            <span class="result-value" id="main-result">--</span>
-                            <span class="result-unit" id="result-unit" data-i18n="projectionCalculator.inchesUnit">inches</span>
+                    <!-- Throw Ratio Input -->
+                    <div class="input-group">
+                        <label for="throw-ratio" id="throw-ratio-label" class="input-label" data-i18n="projectionCalculator.throwRatio">Throw Ratio</label>
+                        <div class="input-with-preset">
+                            <input 
+                                type="number" 
+                                id="throw-ratio" 
+                                class="calculator-input" 
+                                placeholder="1.5" 
+                                min="0.1" 
+                                max="5"
+                                step="0.01"
+                                value="1.5"
+                            >
+                            <select id="throw-ratio-preset" class="calculator-input preset-select" aria-labelledby="throw-ratio-label">
+                                <option value="" data-i18n="projectionCalculator.customRatio">Custom</option>
+                                <option value="0.38" data-i18n="olabCalcB.projPresetUst">Ultra Short Throw (0.38)</option>
+                                <option value="0.5" data-i18n="olabCalcB.projPresetShort">Short Throw (0.5)</option>
+                                <option value="1.2" data-i18n="olabCalcB.projPresetStdLow">Standard Low (1.2)</option>
+                                <option value="1.5" selected data-i18n="olabCalcB.projPresetStd">Standard (1.5)</option>
+                                <option value="2.0" data-i18n="olabCalcB.projPresetLong20">Long Throw (2.0)</option>
+                                <option value="2.5" data-i18n="olabCalcB.projPresetLong25">Long Throw (2.5)</option>
+                            </select>
+                        </div>
+                        <small class="input-help" data-i18n="projectionCalculator.throwRatioHelp">Throw ratio = Distance / Screen Width. Check your projector specs.</small>
+                        <div class="error-message" id="throw-ratio-error"></div>
+                    </div>
+
+                    <!-- Distance Input (Mode 1) -->
+                    <div class="input-group" id="distance-input-group">
+                        <label for="projector-distance" id="projector-distance-label" class="input-label" data-i18n="projectionCalculator.distance">Projector Distance</label>
+                        <div class="input-with-unit">
+                            <input 
+                                type="number" 
+                                id="projector-distance" 
+                                class="calculator-input" 
+                                placeholder="3" 
+                                min="0.1" 
+                                max="30"
+                                step="0.1"
+                                value="3"
+                            >
+                            <select id="distance-unit" class="calculator-input unit-select" aria-labelledby="projector-distance-label">
+                                <option value="m" data-i18n="projectionCalculator.meters">meters</option>
+                                <option value="ft" data-i18n="projectionCalculator.feet">feet</option>
+                            </select>
+                        </div>
+                        <small class="input-help" data-i18n="projectionCalculator.distanceHelp">Distance from projector lens to screen</small>
+                        <div class="error-message" id="distance-error"></div>
+                    </div>
+
+                    <!-- Screen Size Input (Mode 2) -->
+                    <div class="input-group" id="screen-input-group" style="display: none;">
+                        <label for="screen-size" class="input-label" data-i18n="projectionCalculator.screenSize">Desired Screen Size</label>
+                        <div class="input-with-unit">
+                            <input 
+                                type="number" 
+                                id="screen-size" 
+                                class="calculator-input" 
+                                placeholder="100" 
+                                min="20" 
+                                max="300"
+                                step="1"
+                                value="100"
+                            >
+                            <span class="unit-label" data-i18n="projectionCalculator.inches">inches (diagonal)</span>
+                        </div>
+                        <small class="input-help" data-i18n="projectionCalculator.screenSizeHelp">Desired screen diagonal size in inches</small>
+                        <div class="error-message" id="screen-size-error"></div>
+                    </div>
+
+                    <!-- Aspect Ratio -->
+                    <div class="input-group">
+                        <label for="projection-aspect-ratio" class="input-label" data-i18n="projectionCalculator.aspectRatio">Aspect Ratio</label>
+                        <select id="projection-aspect-ratio" class="calculator-input select-input">
+                            <option value="16:9" selected data-i18n="olabCalcB.projAr169">16:9 (Widescreen)</option>
+                            <option value="16:10" data-i18n="olabCalcB.projAr1610">16:10 (WUXGA)</option>
+                            <option value="4:3" data-i18n="olabCalcB.projAr43">4:3 (Standard)</option>
+                            <option value="21:9" data-i18n="olabCalcB.projAr219">21:9 (Ultrawide)</option>
+                            <option value="2.35:1" data-i18n="olabCalcB.projAr235">2.35:1 (Cinemascope)</option>
+                        </select>
+                        <small class="input-help" data-i18n="projectionCalculator.aspectRatioHelp">Most projectors use 16:9 for home theater</small>
+                    </div>
+
+                    <!-- Ambient Foot-Lambert Inputs -->
+                    <div class="olab-grid-2" style="gap: 10px;">
+                        <div class="input-group" style="margin-bottom: 0;">
+                            <label for="projector-lumens" class="input-label" data-i18n="olabCalcB.projLumensLabel">ANSI Lumens</label>
+                            <input type="number" id="projector-lumens" class="calculator-input" value="2500" min="200" max="20000" step="100">
+                        </div>
+                        <div class="input-group" style="margin-bottom: 0;">
+                            <label for="screen-gain" class="input-label" data-i18n="olabCalcB.projGainLabel">Screen Gain</label>
+                            <select id="screen-gain" class="calculator-input">
+                                <option value="0.8" data-i18n="olabCalcB.projGain08">0.8 (ALR / High Contrast)</option>
+                                <option value="1.0" selected data-i18n="olabCalcB.projGain10">1.0 (Matte White)</option>
+                                <option value="1.1" data-i18n="olabCalcB.projGain11">1.1 (Cinema Matte)</option>
+                                <option value="1.3" data-i18n="olabCalcB.projGain13">1.3 (High-Gain Matte)</option>
+                            </select>
                         </div>
                     </div>
                 </div>
 
-                <!-- Detailed Results -->
-                <div class="result-details projection-details" id="result-details">
-                    <div class="detail-grid">
-                        <div class="detail-card">
-                            <span class="detail-icon">📐</span>
-                            <span class="detail-label" data-i18n="projectionCalculator.screenWidth">Screen Width</span>
-                            <span class="detail-value" id="screen-width">--</span>
-                        </div>
-                        <div class="detail-card">
-                            <span class="detail-icon">📏</span>
-                            <span class="detail-label" data-i18n="projectionCalculator.screenHeight">Screen Height</span>
-                            <span class="detail-value" id="screen-height">--</span>
-                        </div>
-                        <div class="detail-card">
-                            <span class="detail-icon">📺</span>
-                            <span class="detail-label" data-i18n="projectionCalculator.screenArea">Screen Area</span>
-                            <span class="detail-value" id="screen-area">--</span>
-                        </div>
-                        <div class="detail-card">
-                            <span class="detail-icon">👀</span>
-                            <span class="detail-label" data-i18n="projectionCalculator.viewingDistance">Optimal Viewing</span>
-                            <span class="detail-value" id="viewing-distance">--</span>
+                <!-- Result Display -->
+                <div class="calculator-result">
+                    <h3 class="calculator-section-title" data-i18n="projectionCalculator.resultTitle">Calculated Results</h3>
+                    
+                    <!-- Main Result -->
+                    <div class="olab-metric-well projection-result">
+                        <div class="result-primary" id="result-primary">
+                            <span class="olab-metric-label result-label" id="result-label" data-i18n="projectionCalculator.screenSizeResult">Screen Size</span>
+                            <div class="result-value-container">
+                                <span class="result-value" id="main-result">--</span>
+                                <span class="result-unit" id="result-unit" data-i18n="projectionCalculator.inchesUnit">inches</span>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Visual Diagram -->
-                <div class="projection-diagram" id="projection-diagram">
-                    <svg viewBox="0 0 400 200" class="diagram-svg" id="diagram-svg">
-                        <!-- Room/Setup Visualization -->
-                        <defs>
-                            <linearGradient id="projectorGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                                <stop offset="0%" style="stop-color:#4f46e5;stop-opacity:0.3" />
-                                <stop offset="100%" style="stop-color:#4f46e5;stop-opacity:0.05" />
-                            </linearGradient>
-                        </defs>
-                        
-                        <!-- Projector -->
-                        <rect x="10" y="80" width="30" height="40" rx="3" fill="#374151" class="projector-icon"/>
-                        <circle cx="25" cy="100" r="8" fill="#60a5fa" class="projector-lens"/>
-                        
-                        <!-- Light Cone -->
-                        <polygon id="light-cone" points="40,90 40,110 360,40 360,160" fill="url(#projectorGrad)" class="light-cone"/>
-                        
-                        <!-- Screen -->
-                        <rect id="screen-rect" x="360" y="40" width="8" height="120" rx="2" fill="#1f2937" class="screen-icon"/>
-                        
-                        <!-- Distance Line -->
-                        <line x1="40" y1="170" x2="360" y2="170" stroke="#6b7280" stroke-width="1" stroke-dasharray="5,5"/>
-                        <text x="200" y="190" text-anchor="middle" fill="#9ca3af" font-size="12" id="distance-label">3.0m</text>
-                        
-                        <!-- Screen Size Label -->
-                        <text x="380" y="100" text-anchor="start" fill="#9ca3af" font-size="11" id="screen-label">100"</text>
-                    </svg>
+                    <!-- Detailed Results -->
+                    <div class="result-details projection-details" id="result-details">
+                        <div class="olab-telemetry-strip">
+                            <div class="olab-metric-well detail-card">
+                                <span class="olab-metric-label" data-i18n="projectionCalculator.screenWidth">Screen Width</span>
+                                <strong class="olab-metric-value" id="screen-width">--</strong>
+                            </div>
+                            <div class="olab-metric-well detail-card">
+                                <span class="olab-metric-label" data-i18n="projectionCalculator.screenHeight">Screen Height</span>
+                                <strong class="olab-metric-value" id="screen-height">--</strong>
+                            </div>
+                            <div class="olab-metric-well detail-card">
+                                <span class="olab-metric-label" data-i18n="projectionCalculator.screenArea">Screen Area</span>
+                                <strong class="olab-metric-value" id="screen-area">--</strong>
+                            </div>
+                            <div class="olab-metric-well detail-card">
+                                <span class="olab-metric-label" data-i18n="projectionCalculator.viewingDistance">Optimal Viewing</span>
+                                <strong class="olab-metric-value" id="viewing-distance">--</strong>
+                            </div>
+                            <div class="olab-metric-well detail-card" style="grid-column: 1 / -1;">
+                                <span class="olab-metric-label" data-i18n="olabCalcB.projFlLabel">Ambient Brightness (Target: 16–22 fL dark, 40+ fL bright)</span>
+                                <strong class="olab-metric-value" id="foot-lamberts">--</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visual Diagram -->
+                    <div class="olab-workbench projection-diagram" id="projection-diagram">
+                        <svg viewBox="0 0 400 200" class="diagram-svg" id="diagram-svg" aria-label="Optical throw-beam diagram" data-i18n-aria-label="olabCalcB.projDiagramAria">
+                            <defs>
+                                <linearGradient id="projectorGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" style="stop-color:var(--olab-accent, #0f52ba);stop-opacity:0.35" />
+                                    <stop offset="100%" style="stop-color:var(--olab-cyan, #0e7490);stop-opacity:0.08" />
+                                </linearGradient>
+                            </defs>
+                            <rect x="10" y="80" width="30" height="40" rx="4" fill="var(--olab-text-secondary, #475569)" class="projector-icon"/>
+                            <circle cx="25" cy="100" r="8" fill="var(--olab-accent, #0f52ba)" class="projector-lens"/>
+                            <polygon id="light-cone" points="40,90 40,110 360,40 360,160" fill="url(#projectorGrad)" class="light-cone"/>
+                            <rect id="screen-rect" x="360" y="40" width="8" height="120" rx="2" fill="var(--olab-text, #0b1220)" class="screen-icon"/>
+                            <line x1="40" y1="170" x2="360" y2="170" stroke="var(--olab-border-strong, #b9c7dc)" stroke-width="1.5" stroke-dasharray="5,5"/>
+                            <text x="200" y="190" text-anchor="middle" fill="var(--olab-text-muted, #526075)" font-family="var(--olab-font-sans, inherit)" style="font-variant-numeric: tabular-nums;" font-size="12" font-weight="600" id="distance-label">3.0m</text>
+                            <text x="374" y="104" text-anchor="start" fill="var(--olab-accent, #0f52ba)" font-family="var(--olab-font-sans, inherit)" style="font-variant-numeric: tabular-nums;" font-size="11" font-weight="700" id="screen-label">100"</text>
+                        </svg>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
+<div data-manual-ad-position="ssc_below_workspace"></div>
+
 <!-- Part 3: Quick Reference Section -->
 <section class="section-container">
-    <h2 class="section-title" data-i18n="projectionCalculator.quickReference">Quick Reference: Common Setups</h2>
-    <div class="reference-grid">
-        <div class="reference-card">
-            <h3 data-i18n="projectionCalculator.homeTheater">Home Theater</h3>
-            <ul>
-                <li data-i18n="projectionCalculator.homeTheater1">Screen: 100-120 inches</li>
-                <li data-i18n="projectionCalculator.homeTheater2">Distance: 3-4 meters</li>
-                <li data-i18n="projectionCalculator.homeTheater3">Throw Ratio: 1.2-1.8</li>
-                <li data-i18n="projectionCalculator.homeTheater4">Aspect: 16:9</li>
-            </ul>
-        </div>
-        <div class="reference-card">
-            <h3 data-i18n="projectionCalculator.livingRoom">Living Room</h3>
-            <ul>
-                <li data-i18n="projectionCalculator.livingRoom1">Screen: 80-100 inches</li>
-                <li data-i18n="projectionCalculator.livingRoom2">Distance: 2.5-3.5 meters</li>
-                <li data-i18n="projectionCalculator.livingRoom3">Throw Ratio: 1.0-1.5</li>
-                <li data-i18n="projectionCalculator.livingRoom4">Consider ambient light</li>
-            </ul>
-        </div>
-        <div class="reference-card">
-            <h3 data-i18n="projectionCalculator.smallRoom">Small Room / Bedroom</h3>
-            <ul>
-                <li data-i18n="projectionCalculator.smallRoom1">Screen: 60-80 inches</li>
-                <li data-i18n="projectionCalculator.smallRoom2">Distance: 1.5-2.5 meters</li>
-                <li data-i18n="projectionCalculator.smallRoom3">Short throw recommended</li>
-                <li data-i18n="projectionCalculator.smallRoom4">Throw Ratio: 0.5-1.0</li>
-            </ul>
-        </div>
-        <div class="reference-card">
-            <h3 data-i18n="projectionCalculator.conference">Conference Room</h3>
-            <ul>
-                <li data-i18n="projectionCalculator.conference1">Screen: 100-150 inches</li>
-                <li data-i18n="projectionCalculator.conference2">Distance: 3-5 meters</li>
-                <li data-i18n="projectionCalculator.conference3">4:3 or 16:10 aspect</li>
-                <li data-i18n="projectionCalculator.conference4">High brightness needed</li>
-            </ul>
+    <div class="olab-card">
+        <header class="olab-card-head">
+            <div class="olab-card-title-wrap">
+                <span class="olab-eyebrow" data-i18n="olabCalcB.projEyebrow2">ROOM PROFILES · 02</span>
+                <h2 class="olab-card-title" data-i18n="projectionCalculator.quickReference">Quick Reference: Common Setups</h2>
+            </div>
+            <span class="olab-status-pill"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabCalcB.projStatusRooms">4 room profiles</span></span>
+        </header>
+        <div class="olab-card-body">
+            <div class="olab-grid-2">
+                <div class="olab-metric-well">
+                    <h3 class="olab-subcard-title" data-i18n="projectionCalculator.homeTheater">Home Theater</h3>
+                    <ul class="olab-list">
+                        <li data-i18n="projectionCalculator.homeTheater1">Screen: 100-120 inches</li>
+                        <li data-i18n="projectionCalculator.homeTheater2">Distance: 3-4 meters</li>
+                        <li data-i18n="projectionCalculator.homeTheater3">Throw Ratio: 1.2-1.8</li>
+                        <li data-i18n="projectionCalculator.homeTheater4">Aspect: 16:9</li>
+                    </ul>
+                </div>
+                <div class="olab-metric-well">
+                    <h3 class="olab-subcard-title" data-i18n="projectionCalculator.livingRoom">Living Room</h3>
+                    <ul class="olab-list">
+                        <li data-i18n="projectionCalculator.livingRoom1">Screen: 80-100 inches</li>
+                        <li data-i18n="projectionCalculator.livingRoom2">Distance: 2.5-3.5 meters</li>
+                        <li data-i18n="projectionCalculator.livingRoom3">Throw Ratio: 1.0-1.5</li>
+                        <li data-i18n="projectionCalculator.livingRoom4">Consider ambient light</li>
+                    </ul>
+                </div>
+                <div class="olab-metric-well">
+                    <h3 class="olab-subcard-title" data-i18n="projectionCalculator.smallRoom">Small Room / Bedroom</h3>
+                    <ul class="olab-list">
+                        <li data-i18n="projectionCalculator.smallRoom1">Screen: 60-80 inches</li>
+                        <li data-i18n="projectionCalculator.smallRoom2">Distance: 1.5-2.5 meters</li>
+                        <li data-i18n="projectionCalculator.smallRoom3">Short throw recommended</li>
+                        <li data-i18n="projectionCalculator.smallRoom4">Throw Ratio: 0.5-1.0</li>
+                    </ul>
+                </div>
+                <div class="olab-metric-well">
+                    <h3 class="olab-subcard-title" data-i18n="projectionCalculator.conference">Conference Room</h3>
+                    <ul class="olab-list">
+                        <li data-i18n="projectionCalculator.conference1">Screen: 100-150 inches</li>
+                        <li data-i18n="projectionCalculator.conference2">Distance: 3-5 meters</li>
+                        <li data-i18n="projectionCalculator.conference3">4:3 or 16:10 aspect</li>
+                        <li data-i18n="projectionCalculator.conference4">High brightness needed</li>
+                    </ul>
+                </div>
+            </div>
         </div>
     </div>
 </section>
 
 <!-- Part 4: SEO Content Section -->
 <section class="content-section">
-    <div class="section-container">
-        <h2 data-i18n="projectionCalculator.whatIsThrowRatio">What is Throw Ratio?</h2>
-        <p data-i18n="projectionCalculator.throwRatioExplain">
-            Throw ratio is the relationship between the projector's distance from the screen and the width of the projected image. It's calculated as: Throw Ratio = Distance ÷ Screen Width. A lower throw ratio means the projector can create a larger image from a shorter distance (short-throw), while a higher ratio requires more distance for the same image size (long-throw).
-        </p>
-        
-        <h3 data-i18n="projectionCalculator.throwRatioTypes">Types of Projector Throw Ratios</h3>
-        <div class="table-responsive">
-            <table class="reference-table">
-                <thead>
-                    <tr>
-                        <th data-i18n="projectionCalculator.tableType">Type</th>
-                        <th data-i18n="projectionCalculator.tableRatio">Throw Ratio</th>
-                        <th data-i18n="projectionCalculator.tableDistance">Distance for 100" Screen</th>
-                        <th data-i18n="projectionCalculator.tableBestFor">Best For</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td data-i18n="projectionCalculator.ultraShort">Ultra Short Throw</td>
-                        <td>0.2 - 0.4</td>
-                        <td>0.4 - 0.9m (1.3 - 3 ft)</td>
-                        <td data-i18n="projectionCalculator.ultraShortUse">Small rooms, interactive displays</td>
-                    </tr>
-                    <tr>
-                        <td data-i18n="projectionCalculator.shortThrow">Short Throw</td>
-                        <td>0.4 - 1.0</td>
-                        <td>0.9 - 2.2m (3 - 7 ft)</td>
-                        <td data-i18n="projectionCalculator.shortThrowUse">Living rooms, bedrooms, gaming</td>
-                    </tr>
-                    <tr>
-                        <td data-i18n="projectionCalculator.standard">Standard Throw</td>
-                        <td>1.0 - 2.0</td>
-                        <td>2.2 - 4.4m (7 - 14 ft)</td>
-                        <td data-i18n="projectionCalculator.standardUse">Home theaters, conference rooms</td>
-                    </tr>
-                    <tr>
-                        <td data-i18n="projectionCalculator.longThrow">Long Throw</td>
-                        <td>2.0 - 3.0+</td>
-                        <td>4.4m+ (14+ ft)</td>
-                        <td data-i18n="projectionCalculator.longThrowUse">Large venues, auditoriums</td>
-                    </tr>
-                </tbody>
-            </table>
+    <div class="section-container olab-stack-section">
+        <div class="olab-card">
+            <header class="olab-card-head">
+                <div class="olab-card-title-wrap">
+                    <span class="olab-eyebrow" data-i18n="olabCalcB.projEyebrow3">OPTICAL LENS CLASSES · 03</span>
+                    <h2 class="olab-card-title" data-i18n="projectionCalculator.throwRatioTypes">Throw Ratio Classes: UST vs Short Throw vs Standard</h2>
+                </div>
+                <span class="olab-status-pill"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabCalcB.projStatusLenses">4 lens classes</span></span>
+            </header>
+            <div class="olab-card-body">
+                <div class="olab-grid-2">
+                    <div class="olab-metric-well">
+                        <h3 class="olab-subcard-title" data-i18n="projectionCalculator.whatIsThrowRatio">What Is Throw Ratio?</h3>
+                        <p class="olab-subcard-text" data-i18n="projectionCalculator.throwRatioExplain">
+                            Throw ratio equals lens-to-screen distance divided by projected image width (Throw Ratio = Distance ÷ Screen Width). A 1.2:1 lens needs 1.2 feet of distance per 1 foot of image width.
+                        </p>
+                    </div>
+                    <div class="olab-metric-well">
+                        <h3 class="olab-subcard-title" data-i18n="projectionCalculator.howToCalculate">How to Calculate Projector Distance</h3>
+                        <p class="olab-subcard-text" data-i18n="projectionCalculator.calculateFormula">
+                            Multiply Throw Ratio by Screen Width. A 100-inch 16:9 screen is 87.2 inches (221 cm) wide, so a 1.5:1 lens requires 1.5 × 87.2 in = 130.8 in (3.32 m / 10.9 ft) of throw distance.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="olab-table-wrap" style="margin-top: 16px;">
+                    <table class="olab-table">
+                        <thead>
+                            <tr>
+                                <th data-i18n="projectionCalculator.tableType">Type</th>
+                                <th data-i18n="projectionCalculator.tableRatio">Throw Ratio</th>
+                                <th data-i18n="projectionCalculator.tableDistance">Distance for 100" Screen</th>
+                                <th data-i18n="projectionCalculator.tableBestFor">Best For</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-i18n="projectionCalculator.ultraShort">Ultra Short Throw (UST)</td>
+                                <td>0.20 - 0.38</td>
+                                <td data-i18n="olabCalcB.projDistUst">0.15 - 0.45 m (6 - 18 in from chassis)</td>
+                                <td data-i18n="projectionCalculator.ultraShortUse">Living rooms, credenza placement, ALR screens</td>
+                            </tr>
+                            <tr>
+                                <td data-i18n="projectionCalculator.shortThrow">Short Throw</td>
+                                <td>0.40 - 0.99</td>
+                                <td data-i18n="olabCalcB.projDistShort">0.9 - 2.2 m (3 - 7.2 ft)</td>
+                                <td data-i18n="projectionCalculator.shortThrowUse">Small bedrooms, golf sims, gaming</td>
+                            </tr>
+                            <tr>
+                                <td data-i18n="projectionCalculator.standard">Standard Throw</td>
+                                <td>1.00 - 1.99</td>
+                                <td data-i18n="olabCalcB.projDistStd">2.2 - 4.4 m (7.2 - 14.5 ft)</td>
+                                <td data-i18n="projectionCalculator.standardUse">Dedicated home theaters, ceiling mounts</td>
+                            </tr>
+                            <tr>
+                                <td data-i18n="projectionCalculator.longThrow">Long Throw</td>
+                                <td>2.00 - 3.00+</td>
+                                <td data-i18n="olabCalcB.projDistLong">4.4 m+ (14.5+ ft)</td>
+                                <td data-i18n="projectionCalculator.longThrowUse">Deep rooms, rear-wall shelves, auditoriums</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
 
-        <h2 data-i18n="projectionCalculator.howToCalculate">How to Calculate Projector Distance</h2>
-        <p data-i18n="projectionCalculator.calculateFormula">
-            The basic formula is: Distance = Throw Ratio × Screen Width. For a 16:9 aspect ratio screen, the width is approximately 87% of the diagonal size. For example, a 100-inch 16:9 screen has a width of about 87 inches (221 cm). With a 1.5 throw ratio, you'd need: 1.5 × 87" = 130.5" (3.3m) distance.
-        </p>
+        <div class="olab-card">
+            <header class="olab-card-head">
+                <div class="olab-card-title-wrap">
+                    <span class="olab-eyebrow" data-i18n="olabCalcB.projEyebrow4">VIEWING GEOMETRY · 04</span>
+                    <h2 class="olab-card-title" data-i18n="projectionCalculator.optimalViewing">Seating Distance &amp; Screen Gain Table</h2>
+                </div>
+                <span class="olab-status-pill"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabCalcB.projStatusThx">THX &amp; SMPTE</span></span>
+            </header>
+            <div class="olab-card-body">
+                <div class="olab-grid-2">
+                    <div class="olab-metric-well">
+                        <h3 class="olab-subcard-title" data-i18n="olabCalcB.projThxTitle">THX &amp; 4K Seating Field of View</h3>
+                        <p class="olab-subcard-text" data-i18n="projectionCalculator.viewingExplain">
+                            THX recommends a 36° to 40° horizontal viewing angle for home cinema. On a 120-inch 16:9 screen (104.6 inches wide), 36°–40° corresponds to 10.0–13.5 feet (3.05–4.1 m) from screen to viewer eyes.
+                        </p>
+                    </div>
+                    <div class="olab-metric-well">
+                        <h3 class="olab-subcard-title" data-i18n="olabCalcB.projGainTitle">Screen Gain &amp; Room Lighting</h3>
+                        <p class="olab-subcard-text" data-i18n="olabCalcB.projGainDesc">
+                            Matte white 1.0–1.1 gain screens preserve wide viewing angles in light-controlled rooms. Ambient Light Rejecting (ALR) screens (0.6–0.85 gain for UST, 1.0–1.3 gain for standard throw) cut ceiling and window washout.
+                        </p>
+                    </div>
+                </div>
 
-        <h3 data-i18n="projectionCalculator.optimalViewing">Optimal Viewing Distance</h3>
-        <p data-i18n="projectionCalculator.viewingExplain">
-            For the best viewing experience, the optimal viewing distance is typically 1.5 to 2.5 times the screen diagonal. For a 100-inch screen, this means sitting 3.8 to 6.4 meters (12.5 to 21 feet) away. However, for home theater with 4K content, you can sit closer (1.0 to 1.5 times the diagonal) to appreciate the detail.
-        </p>
+                <div class="olab-table-wrap" style="margin-top: 16px;">
+                    <table class="olab-table">
+                        <thead>
+                            <tr>
+                                <th data-i18n="olabCalcB.projThDiag">16:9 Screen Diagonal</th>
+                                <th data-i18n="olabCalcB.projThDim">Image Width × Height</th>
+                                <th data-i18n="olabCalcB.projThSeat">4K Seating (36°–40°)</th>
+                                <th data-i18n="olabCalcB.projThGain">Recommended Gain</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>92"</td>
+                                <td>80.2" × 45.1" (204 × 115 cm)</td>
+                                <td>7.7 - 10.4 ft (2.3 - 3.2 m)</td>
+                                <td data-i18n="olabCalcB.projGainCell1">1.0 - 1.1 Matte / 0.8 ALR</td>
+                            </tr>
+                            <tr>
+                                <td>100"</td>
+                                <td>87.2" × 49.0" (221 × 125 cm)</td>
+                                <td>8.4 - 11.3 ft (2.6 - 3.4 m)</td>
+                                <td data-i18n="olabCalcB.projGainCell1">1.0 - 1.1 Matte / 0.8 ALR</td>
+                            </tr>
+                            <tr>
+                                <td>120"</td>
+                                <td>104.6" × 58.8" (266 × 149 cm)</td>
+                                <td>10.0 - 13.5 ft (3.1 - 4.1 m)</td>
+                                <td data-i18n="olabCalcB.projGainCell2">1.0 - 1.2 Matte / 0.85 ALR</td>
+                            </tr>
+                            <tr>
+                                <td>135"</td>
+                                <td>117.7" × 66.2" (299 × 168 cm)</td>
+                                <td>11.3 - 15.2 ft (3.4 - 4.6 m)</td>
+                                <td data-i18n="olabCalcB.projGainCell3">1.1 - 1.3 High-Gain Matte</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
 
-        <h2 data-i18n="projectionCalculator.installationTips">Projector Installation Tips</h2>
-        <ul>
-            <li data-i18n="projectionCalculator.tip1">Check your projector's specific throw ratio in the manual or specifications</li>
-            <li data-i18n="projectionCalculator.tip2">Account for lens shift and zoom range when planning placement</li>
-            <li data-i18n="projectionCalculator.tip3">Ensure the projector is level and perpendicular to the screen</li>
-            <li data-i18n="projectionCalculator.tip4">Consider ceiling mount for permanent installation</li>
-            <li data-i18n="projectionCalculator.tip5">Leave space for ventilation and cable management</li>
-            <li data-i18n="projectionCalculator.tip6">Check for ambient light control options in your room</li>
-        </ul>
+        <div class="olab-card">
+            <header class="olab-card-head">
+                <div class="olab-card-title-wrap">
+                    <span class="olab-eyebrow" data-i18n="olabCalcB.projEyebrow5">LUMINANCE &amp; INSTALL · 05</span>
+                    <h2 class="olab-card-title" data-i18n="projectionCalculator.lumensGuide">Projector Brightness &amp; Installation Checklist</h2>
+                </div>
+                <span class="olab-status-pill"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabCalcB.projStatusLumens">ANSI / ISO lumens</span></span>
+            </header>
+            <div class="olab-card-body">
+                <p data-i18n="projectionCalculator.lumensIntro">
+                    Larger screens spread light over a wider surface area, so doubling diagonal size roughly quadruples surface area and drops perceived brightness unless lumen output scales up.
+                </p>
+                <div class="olab-table-wrap" style="margin-bottom: 16px;">
+                    <table class="olab-table">
+                        <thead>
+                            <tr>
+                                <th data-i18n="projectionCalculator.screenSizeHeader">Screen Size</th>
+                                <th data-i18n="projectionCalculator.darkRoom">Dark Room</th>
+                                <th data-i18n="projectionCalculator.dimRoom">Dim Room</th>
+                                <th data-i18n="projectionCalculator.brightRoom">Bright Room</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>60-80"</td>
+                                <td>1,500-2,000</td>
+                                <td>2,000-2,500</td>
+                                <td>3,000+</td>
+                            </tr>
+                            <tr>
+                                <td>80-100"</td>
+                                <td>2,000-2,500</td>
+                                <td>2,500-3,000</td>
+                                <td>3,500+</td>
+                            </tr>
+                            <tr>
+                                <td>100-120"</td>
+                                <td>2,500-3,000</td>
+                                <td>3,000-3,500</td>
+                                <td>4,000+</td>
+                            </tr>
+                            <tr>
+                                <td>120-150"</td>
+                                <td>3,000-3,500</td>
+                                <td>3,500-4,500</td>
+                                <td>5,000+</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
 
-        <h2 data-i18n="projectionCalculator.lumensGuide">Projector Brightness Guide</h2>
-        <p data-i18n="projectionCalculator.lumensIntro">
-            Screen size affects how bright your projector needs to be. Larger screens spread the light over more area, requiring more lumens for the same perceived brightness.
-        </p>
-        <div class="table-responsive">
-            <table class="reference-table">
-                <thead>
-                    <tr>
-                        <th data-i18n="projectionCalculator.screenSizeHeader">Screen Size</th>
-                        <th data-i18n="projectionCalculator.darkRoom">Dark Room</th>
-                        <th data-i18n="projectionCalculator.dimRoom">Dim Room</th>
-                        <th data-i18n="projectionCalculator.brightRoom">Bright Room</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>60-80"</td>
-                        <td>1,500-2,000</td>
-                        <td>2,000-2,500</td>
-                        <td>3,000+</td>
-                    </tr>
-                    <tr>
-                        <td>80-100"</td>
-                        <td>2,000-2,500</td>
-                        <td>2,500-3,000</td>
-                        <td>3,500+</td>
-                    </tr>
-                    <tr>
-                        <td>100-120"</td>
-                        <td>2,500-3,000</td>
-                        <td>3,000-3,500</td>
-                        <td>4,000+</td>
-                    </tr>
-                    <tr>
-                        <td>120-150"</td>
-                        <td>3,000-3,500</td>
-                        <td>3,500-4,500</td>
-                        <td>5,000+</td>
-                    </tr>
-                </tbody>
-            </table>
+                <div class="olab-callout">
+                    <h3 style="margin-top: 0;" data-i18n="projectionCalculator.installationTips">Projector Installation Checklist</h3>
+                    <ol class="olab-steps" style="margin-bottom: 0;">
+                        <li data-i18n="projectionCalculator.tip1">Verify your projector's exact throw ratio range in the manual or spec sheet</li>
+                        <li data-i18n="projectionCalculator.tip2">Use optical zoom and physical lens shift before touching digital keystone</li>
+                        <li data-i18n="projectionCalculator.tip3">Keep the lens perpendicular to the screen plane to preserve native 4K sharpness</li>
+                        <li data-i18n="projectionCalculator.tip4">Account for vertical offset (throw height) when planning ceiling or shelf mounts</li>
+                        <li data-i18n="projectionCalculator.tip5">Leave 15–20 cm clearance around intake and exhaust vents for thermal airflow</li>
+                        <li data-i18n="projectionCalculator.tip6">Pair bright living rooms with an ALR screen or blackout curtains for black-level contrast</li>
+                    </ol>
+                </div>
+            </div>
         </div>
     </div>
 </section>
 
 <!-- Part 5: FAQ Section -->
-<section class="faq-section">
+<section class="olab-section olab-faq-hub faq-section" data-olab-faq aria-labelledby="proj-faq-heading">
     <div class="section-container">
-        <h2 class="section-title" data-i18n="projectionCalculator.faqTitle">Frequently Asked Questions</h2>
-        
-        <div class="faq-container" id="faq-container">
-            <details class="faq-item">
-                <summary class="faq-question" data-i18n="projectionCalculator.faq1q">How do I find my projector's throw ratio?</summary>
-                <div class="faq-answer" data-i18n="projectionCalculator.faq1a">Check your projector's specifications sheet or manual. It's usually listed as a single number (e.g., 1.5) or a range (e.g., 1.2-1.9) for projectors with zoom lenses. You can also calculate it by dividing the projection distance by the screen width.</div>
-            </details>
-            
-            <details class="faq-item">
-                <summary class="faq-question" data-i18n="projectionCalculator.faq2q">What size screen should I get for my room?</summary>
-                <div class="faq-answer" data-i18n="projectionCalculator.faq2a">The ideal screen size depends on your viewing distance and room size. A general rule is that the screen diagonal should be about 1/3 to 1/2 of your viewing distance. For a typical 3-meter viewing distance, a 100-120 inch screen works well for home theater.</div>
-            </details>
-            
-            <details class="faq-item">
-                <summary class="faq-question" data-i18n="projectionCalculator.faq3q">Can I use a short throw projector for a large screen?</summary>
-                <div class="faq-answer" data-i18n="projectionCalculator.faq3a">Yes, but there are trade-offs. Short throw projectors can create large images from short distances, but may have more geometric distortion at larger sizes. For screens over 120 inches, standard throw projectors often provide better image quality.</div>
-            </details>
-            
-            <details class="faq-item">
-                <summary class="faq-question" data-i18n="projectionCalculator.faq4q">What's the difference between throw ratio and throw distance?</summary>
-                <div class="faq-answer" data-i18n="projectionCalculator.faq4a">Throw distance is the actual physical distance between the projector and screen (measured in meters or feet). Throw ratio is a multiplier that relates this distance to screen width. Throw ratio is more useful for planning because it works regardless of screen size.</div>
-            </details>
-            
-            <details class="faq-item">
-                <summary class="faq-question" data-i18n="projectionCalculator.faq5q">How does aspect ratio affect screen size calculations?</summary>
-                <div class="faq-answer" data-i18n="projectionCalculator.faq5a">Different aspect ratios have different width-to-height proportions. A 16:9 screen is wider relative to its height than a 4:3 screen. For the same diagonal size, a 16:9 screen will be wider but shorter. Our calculator accounts for this in all calculations.</div>
-            </details>
+        <div class="olab-card">
+            <header class="olab-card-head olab-faq-head">
+                <div class="olab-card-title-wrap">
+                    <span class="olab-eyebrow"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabCalcB.faqKbEyebrow">OPTICAL KNOWLEDGE BASE</span></span>
+                    <h2 id="proj-faq-heading" class="olab-card-title" data-i18n="projectionCalculator.faqTitle">Frequently Asked Questions</h2>
+                </div>
+                <span class="olab-status-pill" data-faq-count data-i18n="olabCalcB.faqCount10">10 topics</span>
+            </header>
+            <div class="olab-faq-toolbar">
+                <div class="olab-faq-chips" role="tablist" aria-label="Filter questions by topic" data-i18n-aria-label="olabCalcB.faqFilterAria">
+                    <button type="button" class="olab-chip is-active" data-faq-chip="all" data-i18n="olabCalcB.faqChipAll">All</button>
+                    <button type="button" class="olab-chip" data-faq-chip="hardware" data-i18n="olabCalcB.projFaqChipOptics">Optics &amp; Throw</button>
+                    <button type="button" class="olab-chip" data-faq-chip="scaling" data-i18n="olabCalcB.projFaqChipScreen">Screen &amp; Lumens</button>
+                    <button type="button" class="olab-chip" data-faq-chip="troubleshooting" data-i18n="olabCalcB.projFaqChipInstall">Installation</button>
+                </div>
+                <div class="olab-faq-search-wrap">
+                    <input type="search" class="olab-faq-search" data-faq-search placeholder="Filter topics (e.g. UST, keystone, ALR, lumens)..." data-i18n-placeholder="olabCalcB.projFaqSearchPlaceholder" aria-label="Filter technical questions" data-i18n-aria-label="olabCalcB.faqSearchAria">
+                </div>
+            </div>
+            <div class="olab-faq-list" id="faq-container" itemscope itemtype="https://schema.org/FAQPage">
+                <details class="olab-faq-item" data-faq-cat="hardware" open itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name" data-i18n="projectionCalculator.faq1q">What does a 1.2:1 throw ratio mean?</span>
+                        <span class="olab-faq-tag" data-i18n="olabCalcB.projFaqTagOptics">Optics</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead" data-i18n="projectionCalculator.faq1a">A 1.2:1 throw ratio means the projector lens needs 1.2 feet (or meters) of distance for every 1 foot (or meter) of image width. For an 8-foot-wide screen, place the lens 9.6 feet away.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="hardware" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name" data-i18n="projectionCalculator.faq2q">How far back do I need to place a projector for a 100-inch 16:9 screen?</span>
+                        <span class="olab-faq-tag" data-i18n="olabCalcB.projFaqTagOptics">Optics</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead" data-i18n="projectionCalculator.faq2a">A 100-inch 16:9 screen is 87.2 inches (7.26 ft / 2.21 m) wide. Multiply that width by your throw ratio: a 1.2:1 lens sits 8.7 ft (2.66 m) back, while a 1.5:1 lens sits 10.9–11.1 ft (3.32 m) back.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="hardware" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name" data-i18n="olabCalcB.projFaqQ3">What is an Ultra Short Throw (UST) projector distance?</span>
+                        <span class="olab-faq-tag" data-i18n="olabCalcB.projFaqTagOptics">Optics</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong data-i18n="olabCalcB.projFaqA3Lead">6–18 inches from the wall:</strong> <span data-i18n="olabCalcB.projFaqA3Body1">Ultra Short Throw (0.20–0.38:1) projectors sit on a credenza just 15–45 cm from the wall to project a 100-inch to 120-inch image.</span></p>
+                            <p data-i18n="olabCalcB.projFaqA3Body2">Always check the chassis back-to-wall spec plus vertical lens offset before buying furniture.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="troubleshooting" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name" data-i18n="olabCalcB.projFaqQ4">Does digital keystone correction reduce 4K sharpness?</span>
+                        <span class="olab-faq-tag" data-i18n="olabCalcB.projFaqTagInstall">Installation</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong data-i18n="olabCalcB.projFaqA4Lead">Yes — it crops and rescales pixels:</strong> <span data-i18n="olabCalcB.projFaqA4Body1">Digital keystone warps the active DMD or LCD pixel grid to square up a tilted image.</span></p>
+                            <p data-i18n="olabCalcB.projFaqA4Body2">This leaves gray light borders outside the frame, softens fine 4K text, and adds input lag. Use optical lens shift and physical leveling instead.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="troubleshooting" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name" data-i18n="olabCalcB.projFaqQ5">How high off the floor should a 100-inch or 120-inch screen sit?</span>
+                        <span class="olab-faq-tag" data-i18n="olabCalcB.projFaqTagInstall">Installation</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong data-i18n="olabCalcB.projFaqA5Lead">Bottom edge 24–36 inches off the floor:</strong> <span data-i18n="olabCalcB.projFaqA5Body1">Mount the bottom viewing edge 60–90 cm above the floor so seated eye level hits the lower third of the image.</span></p>
+                            <p data-i18n="olabCalcB.projFaqA5Body2">Keep at least 18 inches of ceiling clearance if using a center speaker below.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="scaling" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name" data-i18n="olabCalcB.projFaqQ6">How far should seating be from a 120-inch 4K screen?</span>
+                        <span class="olab-faq-tag" data-i18n="olabCalcB.projFaqTagScreen">Screen</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong data-i18n="olabCalcB.projFaqA6Lead">10–13.5 ft (THX 36°–40°):</strong> <span data-i18n="olabCalcB.projFaqA6Body1">For a 120-inch 16:9 screen (104.6 inches wide), sitting 3.1–4.1 m away delivers a 36° to 40° THX cinema field of view.</span></p>
+                            <p data-i18n="olabCalcB.projFaqA6Body2">Sitting closer than 9 feet can cause head scanning during subtitles and action scenes.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="scaling" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name" data-i18n="olabCalcB.projFaqQ7">Do I need an ALR screen in a living room with windows?</span>
+                        <span class="olab-faq-tag" data-i18n="olabCalcB.projFaqTagScreen">Screen</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong data-i18n="olabCalcB.projFaqA7Lead">Yes for daytime ambient light:</strong> <span data-i18n="olabCalcB.projFaqA7Body1">A matte white screen or painted wall reflects ceiling and window light equally, washing out dark scenes.</span></p>
+                            <p data-i18n="olabCalcB.projFaqA7Body2">An Ambient Light Rejecting (ALR) or UST CLR screen rejects off-axis room light while reflecting projector light toward seating.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="scaling" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name" data-i18n="olabCalcB.projFaqQ8">How many ANSI/ISO lumens do I need for dark vs bright rooms?</span>
+                        <span class="olab-faq-tag" data-i18n="olabCalcB.projFaqTagLumens">Lumens</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong data-i18n="olabCalcB.projFaqA8Lead">1,500 dark vs 3,500+ bright:</strong> <span data-i18n="olabCalcB.projFaqA8Body1">A light-controlled home theater at 100–120 inches looks bright with 1,500–2,500 calibrated ANSI/ISO lumens.</span></p>
+                            <p data-i18n="olabCalcB.projFaqA8Body2">Living rooms with daytime windows or overhead lamps need 3,500+ ANSI/ISO lumens paired with an ALR screen.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="hardware" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name" data-i18n="projectionCalculator.faq5q">Why is throw ratio calculated using screen width instead of diagonal?</span>
+                        <span class="olab-faq-tag" data-i18n="olabCalcB.projFaqTagOptics">Optics</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead" data-i18n="projectionCalculator.faq5a">A projector lens projects a fixed horizontal beam angle, so image width stays identical at a given distance whether you mask content to 16:9, 2.39:1, or 4:3. Diagonal changes with aspect ratio, whereas width stays constant.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="hardware" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name" data-i18n="projectionCalculator.faq3q">Can zoom lenses change throw distance without losing quality?</span>
+                        <span class="olab-faq-tag" data-i18n="olabCalcB.projFaqTagOptics">Optics</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead" data-i18n="projectionCalculator.faq3a">Yes. Optical zoom moves glass lens elements inside the barrel so all native pixels still fill the screen. Avoid "digital zoom," which shrinks the active image area and discards resolution just like keystone correction.</p>
+                        </div>
+                    </div>
+                </details>
+            </div>
+            <p class="olab-faq-empty" data-faq-empty hidden data-i18n="olabCalcB.faqEmpty">No matching technical topics found. Clear the filter to view all entries.</p>
         </div>
     </div>
 </section>
@@ -379,426 +617,173 @@ import { initializeProjectionCalculator } from '/js/projection-calculator.js';
 initializeProjectionCalculator();
 </script>
 
-<!-- CSS Styles for Projection Calculator -->
 <style>
-.projection-calculator-tool {
-    background: var(--background-card);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-light);
-    border: 1px solid var(--border-color);
-    padding: var(--spacing-xl);
-    margin: var(--spacing-xl) 0;
-}
-
 .projection-layout {
     display: grid;
     grid-template-columns: 1fr 1.2fr;
-    gap: var(--spacing-2xl);
-    max-width: 1100px;
-    margin: 0 auto;
+    gap: 24px;
 }
 
 .mode-toggle {
-    display: flex;
-    gap: var(--spacing-sm);
-    margin-bottom: var(--spacing-xl);
-    padding: var(--spacing-xs);
-    background: var(--background-secondary);
-    border-radius: var(--radius-md);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 16px;
 }
 
 .mode-btn {
-    flex: 1;
-    padding: var(--spacing-sm) var(--spacing-md);
-    border: none;
-    border-radius: var(--radius-sm);
-    background: transparent;
-    color: var(--text-secondary);
-    font-weight: 500;
-    font-size: 0.875rem;
-    cursor: pointer;
-    transition: all var(--transition-fast);
-}
-
-.mode-btn:hover {
-    color: var(--text-primary);
-}
-
-.mode-btn.active {
-    background: var(--primary-color);
-    color: white;
-    box-shadow: var(--shadow-light);
-}
-
-.input-with-preset,
-.input-with-unit {
-    display: flex;
-    gap: var(--spacing-sm);
-}
-
-.input-with-preset .calculator-input,
-.input-with-unit .calculator-input {
-    flex: 1;
-}
-
-.preset-select,
-.unit-select {
-    padding: var(--spacing-sm) var(--spacing-md);
-    border: 2px solid var(--border-color);
-    border-radius: var(--radius-md);
-    background: var(--background-primary);
-    color: var(--text-primary);
-    font-size: 0.875rem;
-    cursor: pointer;
-    min-width: 140px;
-}
-
-.unit-label {
-    display: flex;
-    align-items: center;
-    padding: 0 var(--spacing-md);
-    background: var(--background-secondary);
-    border: 2px solid var(--border-color);
-    border-left: none;
-    border-radius: 0 var(--radius-md) var(--radius-md) 0;
-    color: var(--text-secondary);
-    font-size: 0.875rem;
-    white-space: nowrap;
-}
-
-.input-with-unit .calculator-input {
-    border-radius: var(--radius-md) 0 0 var(--radius-md);
-}
-
-.select-input {
-    cursor: pointer;
-    appearance: auto;
-    -webkit-appearance: auto;
-    -moz-appearance: auto;
-}
-
-select.calculator-input {
-    appearance: auto;
-    -webkit-appearance: auto;
-    -moz-appearance: auto;
-    cursor: pointer;
-    padding-right: var(--spacing-xl);
-}
-
-select.calculator-input option {
-    background: var(--background-primary);
-    color: var(--text-primary);
-    padding: var(--spacing-sm);
-}
-
-.projection-result {
-    background: linear-gradient(135deg, var(--primary-color-light), var(--background-secondary));
-    padding: var(--spacing-xl);
-    border-radius: var(--radius-lg);
-    text-align: center;
-    margin-bottom: var(--spacing-lg);
-}
-
-.result-primary {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--spacing-sm);
-}
-
-.result-label {
-    font-size: 0.875rem;
-    color: var(--text-secondary);
-    font-weight: 500;
-}
-
-.projection-details {
-    background: var(--background-secondary);
-    border-radius: var(--radius-md);
-    padding: var(--spacing-lg);
-    margin-bottom: var(--spacing-lg);
-}
-
-.detail-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--spacing-md);
-}
-
-.detail-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--spacing-xs);
-    padding: var(--spacing-md);
-    background: var(--background-card);
-    border-radius: var(--radius-md);
-    border: 1px solid var(--border-color);
-}
-
-.detail-icon {
-    font-size: 1.5rem;
-}
-
-.detail-card .detail-label {
-    font-size: 0.75rem;
-    color: var(--text-secondary);
-    text-align: center;
-}
-
-.detail-card .detail-value {
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    font-family: var(--font-family-mono);
-}
-
-.projection-diagram {
-    background: var(--background-primary);
-    border-radius: var(--radius-md);
-    padding: var(--spacing-md);
-    border: 1px solid var(--border-color);
-}
-
-.diagram-svg {
     width: 100%;
-    height: auto;
-}
-
-.projector-icon {
-    fill: var(--text-primary);
-}
-
-.projector-lens {
-    fill: var(--primary-color);
-}
-
-.light-cone {
-    opacity: 0.6;
-}
-
-.screen-icon {
-    fill: var(--primary-color);
-}
-
-/* Reference Grid */
-.reference-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: var(--spacing-lg);
-    margin-top: var(--spacing-lg);
-}
-
-.reference-card {
-    background: var(--background-card);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-lg);
-    padding: var(--spacing-lg);
-    transition: all var(--transition-fast);
-}
-
-.reference-card:hover {
-    box-shadow: var(--shadow-medium);
-    border-color: var(--primary-color);
-}
-
-.reference-card h3 {
-    font-size: 1.125rem;
-    font-weight: 600;
-    color: var(--primary-color);
-    margin: 0 0 var(--spacing-md) 0;
-    padding-bottom: var(--spacing-sm);
-    border-bottom: 2px solid var(--primary-color-light);
-}
-
-.reference-card ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.reference-card li {
-    padding: var(--spacing-xs) 0;
-    color: var(--text-primary);
-    font-size: 0.9rem;
-    position: relative;
-    padding-left: var(--spacing-lg);
-}
-
-.reference-card li::before {
-    content: '✓';
-    position: absolute;
-    left: 0;
-    color: var(--primary-color);
-    font-weight: bold;
-}
-
-/* Reference Table */
-.reference-table {
-    width: 100%;
-    border-collapse: collapse;
-    background: var(--background-card);
-    border-radius: var(--radius-md);
-    overflow: hidden;
-    margin: var(--spacing-lg) 0;
-}
-
-.reference-table thead {
-    background: var(--primary-color);
-    color: white;
-}
-
-.reference-table th,
-.reference-table td {
-    padding: var(--spacing-md);
-    text-align: left;
-    border-bottom: 1px solid var(--border-color);
-}
-
-.reference-table th {
-    font-weight: 600;
-    font-size: 0.875rem;
-}
-
-.reference-table td {
-    font-size: 0.9rem;
-    color: var(--text-primary);
-}
-
-.reference-table tbody tr:hover {
-    background: var(--background-secondary);
-}
-
-/* Responsive Design */
-@media (max-width: 900px) {
-    .projection-layout {
-        grid-template-columns: 1fr;
-    }
-    
-    .detail-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 600px) {
-    .mode-toggle {
-        flex-direction: column;
-    }
-    
-    .input-with-preset,
-    .input-with-unit {
-        flex-direction: column;
-    }
-    
-    .preset-select,
-    .unit-select {
-        width: 100%;
-    }
-    
-    .unit-label {
-        border: 2px solid var(--border-color);
-        border-radius: var(--radius-md);
-        justify-content: center;
-    }
-    
-    .input-with-unit .calculator-input {
-        border-radius: var(--radius-md);
-    }
-    
-    .detail-grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .reference-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* Reuse styles from PPI Calculator */
-.calculator-container {
-    max-width: 1000px;
-    margin: 0 auto;
-}
-
-.calculator-section-title {
-    font-size: 1.25rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    margin: 0 0 var(--spacing-lg) 0;
-    padding-bottom: var(--spacing-sm);
-    border-bottom: 2px solid var(--primary-color);
+    justify-content: center;
 }
 
 .input-group {
-    margin-bottom: var(--spacing-lg);
+    margin-bottom: 14px;
 }
 
 .input-label {
     display: block;
     font-weight: 600;
-    color: var(--text-primary);
-    margin-bottom: var(--spacing-sm);
+    color: var(--olab-text, var(--text-primary));
+    margin-bottom: 6px;
     font-size: 0.875rem;
+}
+
+.input-with-preset,
+.input-with-unit {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    align-items: center;
 }
 
 .calculator-input {
     width: 100%;
-    padding: var(--spacing-md);
-    border: 2px solid var(--border-color);
-    border-radius: var(--radius-md);
-    font-size: 1rem;
-    background: var(--background-primary);
-    color: var(--text-primary);
-    transition: all var(--transition-fast);
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--olab-border-strong, var(--border-color));
+    border-radius: var(--olab-radius-sm, 8px);
+    font-size: 0.98rem;
+    font-family: var(--olab-font-sans, inherit);
+    font-variant-numeric: tabular-nums;
+    background: var(--olab-surface, var(--background-primary));
+    color: var(--olab-text, var(--text-primary));
 }
 
 .calculator-input:focus {
     outline: none;
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px var(--glow-color);
+    border-color: var(--olab-accent, #0f52ba);
+    box-shadow: 0 0 0 3px var(--olab-accent-soft, rgba(15, 82, 186, 0.12));
+}
+
+.calculator-input.error {
+    border-color: var(--olab-rose, #be123c);
 }
 
 .input-help {
     display: block;
-    color: var(--text-secondary);
-    font-size: 0.75rem;
-    margin-top: var(--spacing-xs);
-    line-height: 1.4;
+    color: var(--olab-text-muted, var(--text-secondary));
+    font-size: 0.78rem;
+    margin-top: 4px;
 }
 
-.projection-calculator-tool .error-message {
-    color: #dc3545;
-    font-size: 0.75rem;
-    margin-top: var(--spacing-xs);
-    min-height: 0;
-    background: transparent;
-    border: none;
-    padding: 0;
-    border-radius: 0;
+.error-message {
+    color: var(--olab-rose, #be123c);
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin-top: 4px;
 }
 
-.projection-calculator-tool .error-message:empty {
+.error-message:empty {
     display: none;
+}
+
+.calculator-section-title {
+    font-family: var(--olab-font-display, inherit);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--olab-text, var(--text-primary));
+    margin: 0 0 12px 0;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--olab-accent, #0f52ba);
+}
+
+.projection-result {
+    text-align: center;
+    padding: 18px;
+    background: linear-gradient(155deg, var(--olab-well, #eef2f8) 0%, var(--olab-accent-soft, rgba(15, 82, 186, 0.08)) 100%);
+    border-color: var(--olab-border-strong, #b9c7dc);
+    margin-bottom: 14px;
 }
 
 .result-value-container {
     display: flex;
     align-items: baseline;
     justify-content: center;
-    gap: var(--spacing-sm);
+    gap: 8px;
+    margin-top: 4px;
 }
 
 .result-value {
-    font-size: 3rem;
+    font-family: var(--olab-font-sans, inherit);
+    font-variant-numeric: tabular-nums;
+    font-size: 2.75rem;
     font-weight: 700;
-    color: var(--primary-color);
-    font-family: var(--font-family-mono);
+    color: var(--olab-text, var(--text-primary));
     line-height: 1;
 }
 
 .result-unit {
-    font-size: 1.25rem;
-    font-weight: 600;
-    color: var(--text-secondary);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--olab-accent, #0f52ba);
+}
+
+.projection-details {
+    margin-bottom: 14px;
+}
+
+.projection-diagram {
+    padding: 12px;
+}
+
+.diagram-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.olab-stack-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.olab-subcard-title {
+    margin: 0 0 8px;
+    font-size: 1rem;
+    color: var(--olab-text, var(--text-primary));
+}
+
+.olab-subcard-text {
+    margin: 0;
+    color: var(--olab-text-secondary, var(--text-secondary));
+    font-size: 0.93rem;
+    line-height: 1.6;
+}
+
+.olab-list {
+    margin: 0;
+    padding-left: 1.2rem;
+    color: var(--olab-text-secondary, var(--text-secondary));
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .projection-layout,
+    .input-with-preset,
+    .input-with-unit {
+        grid-template-columns: 1fr;
+    }
 }
 </style>

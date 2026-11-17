@@ -75,6 +75,9 @@ export class ProjectionCalculator {
         this.elements.distanceUnit = document.getElementById('distance-unit');
         this.elements.screenSizeInput = document.getElementById('screen-size');
         this.elements.aspectRatioSelect = document.getElementById('projection-aspect-ratio');
+        this.elements.lumensInput = document.getElementById('projector-lumens');
+        this.elements.gainSelect = document.getElementById('screen-gain');
+        this.elements.footLamberts = document.getElementById('foot-lamberts');
         
         // Error message elements
         this.elements.throwRatioError = document.getElementById('throw-ratio-error');
@@ -148,6 +151,16 @@ export class ProjectionCalculator {
             this.aspectRatio = this.elements.aspectRatioSelect.value;
             this.debouncedCalculate();
         });
+
+        this.elements.lumensInput?.addEventListener('input', () => {
+            this.hasUserInteraction = true;
+            this.debouncedCalculate();
+        });
+
+        this.elements.gainSelect?.addEventListener('change', () => {
+            this.hasUserInteraction = true;
+            this.debouncedCalculate();
+        });
     }
     
     /**
@@ -159,7 +172,9 @@ export class ProjectionCalculator {
         
         // Update button states
         this.elements.modeDistance?.classList.toggle('active', mode === 'distance');
+        this.elements.modeDistance?.classList.toggle('is-active', mode === 'distance');
         this.elements.modeScreen?.classList.toggle('active', mode === 'screen');
+        this.elements.modeScreen?.classList.toggle('is-active', mode === 'screen');
         
         // Show/hide input groups
         if (this.elements.distanceInputGroup && this.elements.screenInputGroup) {
@@ -408,6 +423,22 @@ export class ProjectionCalculator {
                 ? `${(minViewM * this.conversions.mToFt).toFixed(1)}-${(maxViewM * this.conversions.mToFt).toFixed(1)}ft`
                 : `${minViewM.toFixed(1)}-${maxViewM.toFixed(1)}m`;
         }
+
+        // Ambient Foot-Lamberts (fL = Lumens * Gain / Area_ft2)
+        if (this.elements.footLamberts) {
+            const areaSqFt = (widthInches * heightInches) / 144;
+            const lumens = parseFloat(this.elements.lumensInput?.value) || 2500;
+            const gain = parseFloat(this.elements.gainSelect?.value) || 1.0;
+            const fl = areaSqFt > 0 ? (lumens * gain) / areaSqFt : 0;
+            const rating = fl >= 40
+                ? this.getTranslation('olabCalcB.projFlBright', 'Bright Room')
+                : (fl >= 22
+                    ? this.getTranslation('olabCalcB.projFlDim', 'Dim Room')
+                    : (fl >= 14
+                        ? this.getTranslation('olabCalcB.projFlThx', 'THX Cinema')
+                        : this.getTranslation('olabCalcB.projFlDark', 'Dark Room Only')));
+            this.elements.footLamberts.textContent = `${fl.toFixed(1)} fL (${rating})`;
+        }
     }
     
     /**
@@ -496,7 +527,7 @@ export function updateProjectionCalculatorTranslations() {
         const elements = document.querySelectorAll('[data-i18n]');
         elements.forEach(element => {
             const key = element.getAttribute('data-i18n');
-            if (key && key.startsWith('projectionCalculator.')) {
+            if (key && (key.startsWith('projectionCalculator.') || key.startsWith('olabCalcB.'))) {
                 const translation = window.i18next.t(key);
                 if (translation && translation !== key) {
                     element.textContent = translation;

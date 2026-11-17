@@ -189,9 +189,9 @@ Screen Size Checker 现有工具已经覆盖了这套流程需要的关键环节
 - [Screen Size Checker：响应式测试器](https://screensizechecker.com/zh/devices/responsive-tester)
 - [视口（Viewport）基础知识详解](https://screensizechecker.com/zh/blog/viewport-basics)
 - [设备像素比详解](https://screensizechecker.com/zh/blog/device-pixel-ratio)
-- [响应式设计中的媒体查询基础](https://screensizechecker.com/zh/blog/media-queries-essentials)
-- [CSS 容器查询完全指南](https://screensizechecker.com/zh/blog/container-queries-guide)
-- [终极响应式设计调试清单](https://screensizechecker.com/zh/blog/responsive-debugging-checklist)
+- [标准分辨率对照表](https://screensizechecker.com/zh/devices/standard-resolutions)
+- [屏幕宽高比计算器](https://screensizechecker.com/zh/devices/aspect-ratio-calculator)
+- [屏幕尺寸对比工具](https://screensizechecker.com/zh/devices/compare)
 
 ## 常见问题
 

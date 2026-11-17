@@ -1,0 +1,1755 @@
+/* ============================================================================
+   Optical Display Lab Design System v5 (css/bento-v2.css)
+   Light: Anodized Silver & Optical Glass Lab
+   Dark:  Obsidian Reference Calibrator / OLED Studio
+   ============================================================================ */
+
+:root {
+    --olab-bg: #f5f7fb;
+    --olab-surface: #ffffff;
+    --olab-surface-elevated: #ffffff;
+    --olab-well: #eef2f8;
+    --olab-well-strong: #e4ebf5;
+    --olab-border: #d8e1ee;
+    --olab-border-strong: #b9c7dc;
+    --olab-text: #0b1220;
+    --olab-text-secondary: #475569;
+    --olab-text-muted: #526075;
+    --olab-accent: #0f52ba;
+    --olab-accent-hover: #0a3d8f;
+    --olab-accent-soft: rgba(15, 82, 186, 0.09);
+    --olab-cyan: #0e7490;
+    --olab-cyan-soft: rgba(14, 116, 144, 0.10);
+    --olab-emerald: #15803d;
+    --olab-amber: #b45309;
+    --olab-rose: #be123c;
+    --olab-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.03);
+    --olab-radius-lg: 18px;
+    --olab-radius-md: 12px;
+    --olab-radius-sm: 8px;
+    --olab-font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Text', 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+    --olab-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Text', 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+    --olab-font-mono: 'JetBrains Mono', 'Cascadia Mono', 'Cascadia Code', 'SF Mono', Consolas, 'Liberation Mono', 'PingFang SC', 'Microsoft YaHei UI', monospace;
+}
+
+[data-theme="dark"] {
+    --olab-bg: #070a11;
+    --olab-surface: #0e1422;
+    --olab-surface-elevated: #131b2e;
+    --olab-well: #090d17;
+    --olab-well-strong: #162036;
+    --olab-border: #1e293b;
+    --olab-border-strong: #334155;
+    --olab-text: #f1f5f9;
+    --olab-text-secondary: #cbd5e1;
+    --olab-text-muted: #94a3b8;
+    --olab-accent: #60a5fa;
+    --olab-accent-hover: #93c5fd;
+    --olab-accent-soft: rgba(96, 165, 250, 0.14);
+    --olab-cyan: #38bdf8;
+    --olab-cyan-soft: rgba(56, 189, 248, 0.14);
+    --olab-emerald: #4ade80;
+    --olab-amber: #fbbf24;
+    --olab-rose: #fb7185;
+    --olab-shadow: 0 18px 42px -14px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(148, 163, 184, 0.08);
+}
+
+/* Collapse blank dev/shielded ad placeholders while keeping DOM nodes intact */
+html[data-ads-shielded="true"] body.bento-v2 .manual-ad-slot {
+    display: none !important;
+}
+
+/* Global Lab Canvas */
+body.bento-v2 {
+    background-color: #e8edf4;
+    background-image:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(232, 237, 244, 0.25) 45%, rgba(203, 213, 225, 0.35) 100%),
+        radial-gradient(rgba(15, 23, 42, 0.085) 1px, transparent 1px);
+    background-size: 100% 100%, 24px 24px;
+    color: var(--olab-text);
+    font-family: var(--olab-font-sans);
+    min-width: 0;
+}
+
+[data-theme="dark"] body.bento-v2 {
+    background-color: var(--olab-bg);
+    background-image:
+        radial-gradient(circle at 12% 0%, var(--olab-accent-soft), transparent 42%),
+        radial-gradient(circle at 88% 12%, var(--olab-cyan-soft), transparent 38%),
+        radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 24px 24px;
+}
+
+/* Signature Topbar Optical Hairline & Mini OLED Viewport Capsule */
+body.bento-v2 header.header {
+    position: relative;
+    border-bottom: 1px solid #cbd5e1;
+}
+
+[data-theme="dark"] body.bento-v2 header.header {
+    border-bottom-color: #1e293b;
+}
+
+body.bento-v2 header.header::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -1px;
+    transform: translateX(-50%);
+    width: min(220px, 50vw);
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, #0f52ba 30%, #38bdf8 50%, #22c55e 70%, transparent 100%);
+    pointer-events: none;
+}
+
+body.bento-v2 #header-live-vp {
+    background: #090d16;
+    color: #f8fafc;
+    border: 1px solid #1e293b;
+    border-radius: 999px;
+    padding: 4px 11px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-variant-numeric: tabular-nums;
+}
+
+body.bento-v2 #header-live-vp::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 8px rgba(74, 222, 128, 0.8);
+    flex-shrink: 0;
+}
+
+body.bento-v2 h1,
+body.bento-v2 h2,
+body.bento-v2 h3,
+body.bento-v2 .olab-card-title {
+    font-family: var(--olab-font-display);
+    color: var(--olab-text);
+    letter-spacing: -0.02em;
+}
+
+/* ============================================================================
+   Shared Reusable Optical Display Lab Primitives (.olab-*)
+   ============================================================================ */
+
+.olab-section {
+    margin: 24px 0;
+    min-width: 0;
+}
+
+.olab-card {
+    position: relative;
+    background: var(--olab-surface);
+    border: 1px solid #bfcbdc;
+    border-radius: var(--olab-radius-lg);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 16px 36px -14px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.05);
+    overflow: hidden;
+    min-width: 0;
+}
+
+.olab-card::before,
+body.bento-v2 .devices-hero-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #0b1220 0%, #0f52ba 55%, #0e7490 85%, #0b1220 100%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+[data-theme="dark"] .olab-card {
+    border-color: var(--olab-border);
+    box-shadow: var(--olab-shadow);
+}
+
+[data-theme="dark"] .olab-card::before,
+[data-theme="dark"] body.bento-v2 .devices-hero-section::before {
+    background: linear-gradient(90deg, #070a11 0%, #38bdf8 50%, #60a5fa 85%, #070a11 100%);
+}
+
+.olab-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--olab-border);
+    background: linear-gradient(180deg, #ffffff 0%, #f3f6fb 100%);
+    flex-wrap: wrap;
+}
+
+[data-theme="dark"] .olab-card-head,
+[data-theme="dark"] .olab-aperture-header {
+    background: #111827;
+}
+
+.olab-card-title-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.olab-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--olab-font-sans);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--olab-text-muted);
+}
+
+/* Signature 3-bar RGB Subpixel Calibration Mark */
+.olab-rgb-pip {
+    display: inline-block;
+    width: 13px;
+    height: 11px;
+    flex-shrink: 0;
+    border-radius: 1.5px;
+    background: linear-gradient(90deg, #ef4444 0 3px, transparent 3px 5px, #22c55e 5px 8px, transparent 8px 10px, #3b82f6 10px 13px);
+}
+
+.olab-rgb-pip::before,
+.olab-rgb-pip::after {
+    content: none !important;
+    display: none !important;
+}
+
+.olab-card-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.olab-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: #0b1220;
+    border: 1px solid #1e293b;
+    font-family: var(--olab-font-sans);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #f8fafc;
+    white-space: nowrap;
+}
+
+[data-theme="dark"] .olab-status-pill {
+    background: #131c2e;
+    border-color: #334155;
+    color: #e2e8f0;
+}
+
+.olab-card-body {
+    padding: 20px 22px;
+    min-width: 0;
+}
+
+/* Tool Page Header Upgrade (.olab-page-hero + .devices-hero-section) */
+body.bento-v2 .devices-hero-section,
+body.bento-v2 .devices-hero-section.olab-page-hero,
+body.bento-v2 .olab-page-hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--olab-surface) !important;
+    color: var(--olab-text) !important;
+    border: 1px solid #bfcbdc;
+    border-radius: var(--olab-radius-lg);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 16px 36px -14px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.05);
+    padding: 20px 24px !important;
+    margin: 0 0 20px 0 !important;
+    text-align: left !important;
+}
+
+[data-theme="dark"] body.bento-v2 .devices-hero-section,
+[data-theme="dark"] body.bento-v2 .devices-hero-section.olab-page-hero,
+[data-theme="dark"] body.bento-v2 .olab-page-hero {
+    border-color: var(--olab-border);
+    box-shadow: var(--olab-shadow);
+}
+
+body.bento-v2 .devices-hero-section .devices-hero-container,
+.olab-page-hero .devices-hero-container {
+    padding: 0;
+    max-width: 1280px;
+}
+
+.olab-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--olab-well);
+    border: 1px solid var(--olab-border);
+    font-family: var(--olab-font-sans);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--olab-text-secondary);
+    margin-bottom: 10px;
+}
+
+body.bento-v2 .devices-hero-section .devices-hero-title,
+.olab-page-hero .devices-hero-title {
+    font-size: clamp(1.55rem, 1.2rem + 1.5vw, 2.2rem);
+    margin: 0 0 8px 0;
+    line-height: 1.18;
+    color: var(--olab-text) !important;
+    text-align: left !important;
+}
+
+body.bento-v2 .devices-hero-section .devices-hero-subtitle,
+.olab-page-hero .devices-hero-subtitle {
+    margin: 0;
+    max-width: 72ch;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: var(--olab-text-secondary) !important;
+    text-align: left !important;
+}
+
+/* Global Theme Icon Toggle, Toast Offset & Empty Validation Cleanup */
+html:not([data-theme="dark"]) #theme-toggle .theme-icon-sun {
+    display: none;
+}
+
+[data-theme="dark"] #theme-toggle .theme-icon-moon {
+    display: none;
+}
+
+#theme-toggle .theme-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body.bento-v2 #toast,
+body.bento-v2 .toast {
+    top: 68px !important;
+    z-index: 10000;
+    background: #15803d !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.24);
+}
+
+body.bento-v2 #toast.info,
+body.bento-v2 .toast.info {
+    background: #0f52ba !important;
+    color: #ffffff !important;
+}
+
+body.bento-v2 #toast.error,
+body.bento-v2 .toast.error {
+    background: #be123c !important;
+    color: #ffffff !important;
+}
+
+body.bento-v2 .error-message:empty,
+body.bento-v2 [id$="-error"]:empty {
+    display: none !important;
+}
+
+/* Global Container Rail Alignment (Fixes Breadcrumb & Hero vs Section Card Width Mismatch) */
+body.bento-v2 .skip-link:not(:focus) {
+    top: -120px !important;
+}
+
+body.bento-v2 .breadcrumb {
+    max-width: 1280px;
+}
+
+body.bento-v2 .main-content .section-container,
+body.bento-v2 .main-content .content-section,
+body.bento-v2 .main-content .calculator-section,
+body.bento-v2 .main-content .device-table-section,
+body.bento-v2 .main-content .understanding-section,
+body.bento-v2 .main-content .device-data-status-section,
+body.bento-v2 .main-content .simulator-section,
+body.bento-v2 .main-content .faq-section {
+    max-width: 100% !important;
+    width: 100%;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Language Modal Clean 3x2 Grid & Crisp Centered SVG Flags */
+body.bento-v2 #language-modal .language-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 0;
+}
+
+@media (max-width: 560px) {
+    body.bento-v2 #language-modal .language-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+body.bento-v2 #language-modal .language-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 18px 14px;
+    border-radius: var(--olab-radius-md);
+    border: 1px solid var(--olab-border);
+    background: var(--olab-surface);
+    color: var(--olab-text);
+}
+
+body.bento-v2 #language-modal .language-card.active:hover {
+    border-color: var(--olab-accent);
+    background: var(--olab-well);
+    box-shadow: var(--olab-shadow);
+}
+
+body.bento-v2 #language-modal .language-card.disabled,
+body.bento-v2 #language-modal .language-card.disabled::after {
+    display: none !important;
+}
+
+body.bento-v2 #language-modal .language-card .flag.fi {
+    display: inline-block !important;
+    width: 40px !important;
+    height: 30px !important;
+    margin: 0 0 4px 0 !important;
+    border-radius: 6px;
+    border: 1px solid var(--olab-border);
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+}
+
+body.bento-v2 #language-modal .lang-name {
+    font-family: var(--olab-font-sans);
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--olab-text);
+    margin: 0;
+}
+
+body.bento-v2 #language-modal .lang-code {
+    font-family: var(--olab-font-sans);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--olab-text-muted);
+}
+
+.olab-hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.olab-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--olab-surface);
+    border: 1px solid var(--olab-border);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--olab-text-secondary);
+}
+
+/* Recessed Telemetry Wells */
+.olab-telemetry-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    min-width: 0;
+}
+
+.olab-metric-well {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--olab-radius-md);
+    padding: 14px 16px;
+    min-width: 0;
+}
+
+[data-theme="dark"] .olab-metric-well {
+    background: var(--olab-well);
+    border-color: var(--olab-border);
+}
+
+.olab-micro-labs .olab-metric-well {
+    background: #0b101b;
+    border: 1px solid #1e293b;
+}
+
+.olab-micro-labs .olab-metric-label {
+    color: #94a3b8;
+}
+
+.olab-micro-labs .olab-metric-value {
+    color: #f8fafc;
+}
+
+.olab-metric-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--olab-text-muted);
+    margin-bottom: 6px;
+}
+
+.olab-metric-value {
+    display: block;
+    font-family: var(--olab-font-sans);
+    font-variant-numeric: tabular-nums;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--olab-text);
+    line-height: 1.25;
+    word-break: break-word;
+}
+
+/* Interactive Micro-Workbench Controls */
+.olab-workbench {
+    background: var(--olab-well);
+    border: 1px solid var(--olab-border);
+    border-radius: var(--olab-radius-lg);
+    padding: 20px;
+    min-width: 0;
+}
+
+.olab-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.olab-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--olab-border);
+    background: var(--olab-surface);
+    color: var(--olab-text-secondary);
+    font-family: var(--olab-font-sans);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.olab-chip:hover {
+    border-color: var(--olab-accent);
+    color: var(--olab-text);
+}
+
+.olab-chip.is-active {
+    background: var(--olab-accent-soft);
+    border-color: var(--olab-accent);
+    color: var(--olab-accent);
+}
+
+.olab-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.olab-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.olab-callout {
+    background: var(--olab-well);
+    border: 1px solid var(--olab-border);
+    border-left: 3px solid var(--olab-accent);
+    border-radius: var(--olab-radius-md);
+    padding: 14px 16px;
+    color: var(--olab-text-secondary);
+    font-size: 0.93rem;
+    line-height: 1.55;
+}
+
+.olab-steps {
+    list-style: none;
+    counter-reset: olab-step;
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+}
+
+.olab-steps li {
+    counter-increment: olab-step;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    background: var(--olab-well);
+    border: 1px solid var(--olab-border);
+    border-radius: var(--olab-radius-md);
+    color: var(--olab-text-secondary);
+    font-size: 0.93rem;
+    line-height: 1.5;
+}
+
+.olab-steps li::before {
+    content: counter(olab-step);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background: var(--olab-accent);
+    color: #ffffff;
+    font-family: var(--olab-font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+[data-theme="dark"] .olab-steps li::before {
+    color: #070a11;
+}
+
+.olab-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--olab-border);
+    border-radius: var(--olab-radius-md);
+    background: var(--olab-surface);
+}
+
+.olab-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.olab-table thead th {
+    position: sticky;
+    top: 0;
+    background: var(--olab-well);
+    color: var(--olab-text);
+    font-weight: 700;
+    text-align: left;
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--olab-border);
+    white-space: nowrap;
+}
+
+.olab-table tbody td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--olab-border);
+    color: var(--olab-text-secondary);
+}
+
+.olab-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.olab-table tbody tr:hover {
+    background: var(--olab-well);
+}
+
+/* ============================================================================
+   Universal Filterable & Searchable Deep Knowledge Base (.olab-faq-hub)
+   ============================================================================ */
+
+.olab-faq-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 22px;
+    border-bottom: 1px solid var(--olab-border);
+    background: var(--olab-well);
+    flex-wrap: wrap;
+}
+
+.olab-faq-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.olab-faq-search-wrap {
+    flex: 1 1 240px;
+    max-width: 360px;
+}
+
+.olab-faq-search {
+    width: 100%;
+    min-height: 38px;
+    padding: 7px 12px;
+    border-radius: var(--olab-radius-sm);
+    border: 1px solid var(--olab-border-strong);
+    background: var(--olab-surface);
+    color: var(--olab-text);
+    font-family: var(--olab-font-sans);
+    font-size: 0.88rem;
+}
+
+.olab-faq-search:focus {
+    outline: 2px solid var(--olab-accent);
+    outline-offset: 1px;
+}
+
+.olab-faq-list {
+    padding: 14px 22px 20px;
+    display: grid;
+    gap: 10px;
+}
+
+.olab-faq-item {
+    border: 1px solid var(--olab-border);
+    border-radius: var(--olab-radius-md);
+    background: var(--olab-surface);
+    overflow: hidden;
+    transition: border-color 0.15s ease;
+}
+
+.olab-faq-item[open] {
+    border-color: var(--olab-accent);
+}
+
+.olab-faq-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+}
+
+.olab-faq-summary::-webkit-details-marker {
+    display: none;
+}
+
+.olab-faq-q {
+    font-family: var(--olab-font-display);
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--olab-text);
+    line-height: 1.35;
+}
+
+.olab-faq-tag {
+    font-family: var(--olab-font-sans);
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--olab-well);
+    border: 1px solid var(--olab-border);
+    color: var(--olab-text-muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.olab-faq-answer {
+    padding: 0 16px 15px;
+    color: var(--olab-text-secondary);
+    font-size: 0.93rem;
+    line-height: 1.6;
+}
+
+.olab-faq-lead {
+    margin: 0 0 8px 0;
+    color: var(--olab-text);
+}
+
+.olab-faq-answer p:last-child {
+    margin-bottom: 0;
+}
+
+.olab-faq-empty {
+    padding: 24px 22px;
+    text-align: center;
+    color: var(--olab-text-muted);
+    font-size: 0.92rem;
+}
+
+/* ============================================================================
+   Homepage 4-Act Optical Display Lab
+   ============================================================================ */
+
+/* Act 1: Optical Telemetry Aperture Stage */
+.olab-hero-stage {
+    margin-bottom: 24px;
+}
+
+.olab-aperture-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 22px 16px;
+    border-bottom: 1px solid var(--olab-border);
+    background: linear-gradient(180deg, #ffffff 0%, #f3f6fb 100%);
+    flex-wrap: wrap;
+}
+
+.olab-aperture-title-block {
+    min-width: 0;
+    flex: 1 1 320px;
+}
+
+.olab-aperture-title-block .hero-title {
+    display: block !important;
+    align-items: flex-start !important;
+    font-size: clamp(1.55rem, 1.15rem + 1.6vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.16;
+    margin: 6px 0 6px !important;
+    text-align: left !important;
+    color: var(--olab-text);
+}
+
+.olab-aperture-title-block .hero-subtitle {
+    margin: 0 !important;
+    text-align: left !important;
+    font-size: 0.96rem;
+    line-height: 1.5;
+    color: var(--olab-text-secondary);
+}
+
+.olab-aperture-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.olab-live-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--olab-accent-soft);
+    border: 1px solid var(--olab-accent);
+    color: var(--olab-accent);
+    font-family: var(--olab-font-sans);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.olab-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--olab-emerald);
+    box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.22);
+}
+
+.olab-aperture-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    gap: 18px;
+    padding: 18px 22px 22px;
+    align-items: stretch;
+}
+
+/* Left: Optical Viewfinder SVG + On-Demand Canvas 2D Overlay */
+.olab-viewfinder-wrap {
+    position: relative;
+    background-color: #080c14;
+    background-image:
+        radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.12), transparent 68%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    background-size: 100% 100%, 20px 20px, 20px 20px;
+    border: 1px solid #1e293b;
+    border-radius: var(--olab-radius-md);
+    padding: 16px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    min-width: 0;
+    overflow: hidden;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 28px -12px rgba(8, 12, 20, 0.55);
+}
+
+.olab-viewfinder-wrap::before,
+.olab-viewfinder-wrap::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    height: 7px;
+    background: repeating-linear-gradient(90deg, rgba(148, 163, 184, 0.45) 0 1px, transparent 1px 8px);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.olab-viewfinder-wrap::before {
+    top: 4px;
+}
+
+.olab-viewfinder-wrap::after {
+    bottom: 4px;
+}
+
+.olab-viewfinder-canvas-stage {
+    position: relative;
+    width: 100%;
+    min-height: 196px;
+}
+
+#bento-screen-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    color: #e2e8f0;
+}
+
+#optical-telemetry-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.olab-viewfinder-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: rgba(15, 23, 42, 0.85);
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-family: var(--olab-font-sans);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #cbd5e1;
+}
+
+.olab-footer-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.olab-spectrum-bar {
+    display: inline-block;
+    width: 36px;
+    height: 4px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ef4444, #eab308, #22c55e, #06b6d4, #3b82f6, #a855f7);
+    flex-shrink: 0;
+}
+
+#olab-canvas-sleep-badge {
+    color: #38bdf8;
+    font-weight: 600;
+}
+
+/* Right: 9-Channel Telemetry Deck (Clean Single-Layer Tiles, Zero Nested White Input Boxes) */
+.olab-telemetry-deck {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.olab-primary-channels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.olab-channel-card {
+    background: var(--olab-well);
+    border: 1px solid var(--olab-border);
+    border-radius: var(--olab-radius-md);
+    padding: 13px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.olab-channel-card:hover {
+    border-color: var(--olab-accent);
+}
+
+.olab-channel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.olab-channel-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--olab-text-muted);
+}
+
+.olab-channel-tag {
+    font-family: var(--olab-font-sans);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--olab-surface);
+    border: 1px solid var(--olab-border);
+    color: var(--olab-accent);
+}
+
+.olab-channel-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    max-width: 100%;
+    min-height: 36px;
+    padding: 2px 0;
+    border-radius: 4px;
+    border: 0;
+    background: transparent;
+    color: var(--olab-text);
+    font-family: var(--olab-font-sans);
+    font-variant-numeric: tabular-nums;
+    font-size: 1.48rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-align: left;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: color 0.15s ease;
+}
+
+.olab-channel-btn:hover {
+    color: var(--olab-accent);
+}
+
+.olab-channel-card--obsidian {
+    background: linear-gradient(180deg, #0f172a 0%, #080c14 100%);
+    border: 1px solid #1e293b;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 22px -10px rgba(8, 12, 20, 0.45);
+}
+
+.olab-channel-card--obsidian:hover {
+    border-color: #38bdf8;
+}
+
+.olab-channel-card--obsidian .olab-channel-label {
+    color: #94a3b8;
+}
+
+.olab-channel-card--obsidian #olab-area-pct-tag {
+    background: rgba(56, 189, 248, 0.14);
+    border-color: rgba(56, 189, 248, 0.4);
+    color: #7dd3fc;
+}
+
+.olab-channel-card--obsidian .olab-channel-btn {
+    color: #f8fafc;
+    font-size: clamp(1.65rem, 2.1vw, 2.15rem);
+    font-weight: 800;
+}
+
+.olab-channel-card--obsidian .olab-channel-btn:hover {
+    color: #ffffff;
+}
+
+.olab-channel-card--silver {
+    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+    border: 1px solid #94a3b8;
+    border-top: 3px solid #0f52ba;
+    box-shadow: inset 0 1px 0 #ffffff, 0 8px 18px -12px rgba(15, 23, 42, 0.18);
+}
+
+.olab-channel-card--silver .olab-channel-btn {
+    color: #090d16;
+    font-size: clamp(1.65rem, 2.1vw, 2.15rem);
+    font-weight: 800;
+}
+
+[data-theme="dark"] .olab-channel-card--silver {
+    background: linear-gradient(180deg, #162036 0%, #0e1422 100%);
+    border-color: #334155;
+    border-top: 3px solid #60a5fa;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="dark"] .olab-channel-card--silver .olab-channel-btn {
+    color: #f8fafc;
+}
+
+.olab-subchannels-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.olab-mini-channel {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-left: 3px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    transition: border-color 0.15s ease;
+}
+
+.olab-mini-channel:hover {
+    border-color: #0f52ba;
+    border-left-color: #0f52ba;
+}
+
+[data-theme="dark"] .olab-mini-channel {
+    background: #0b101b;
+    border-color: #1e293b;
+    border-left-color: #334155;
+}
+
+[data-theme="dark"] .olab-mini-channel:hover {
+    border-color: #38bdf8;
+    border-left-color: #38bdf8;
+}
+
+.olab-mini-channel-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    min-width: 0;
+}
+
+.olab-mini-btn {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 28px;
+    padding: 2px 0;
+    border-radius: 4px;
+    border: 0;
+    background: transparent;
+    color: var(--olab-text);
+    font-family: var(--olab-font-sans);
+    font-variant-numeric: tabular-nums;
+    font-size: 1.04rem;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: color 0.15s ease;
+}
+
+.olab-mini-btn:hover {
+    color: var(--olab-accent);
+}
+
+.copy-btn.olab-icon-copy {
+    position: static !important;
+    right: auto !important;
+    opacity: 1;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    border: 1px solid var(--olab-border);
+    background: var(--olab-surface);
+    color: var(--olab-text-secondary);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.copy-btn.olab-icon-copy:hover {
+    border-color: var(--olab-accent);
+    color: var(--olab-accent);
+}
+
+.olab-deck-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 4px;
+}
+
+.olab-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 8px 15px;
+    border-radius: var(--olab-radius-sm);
+    border: 1px solid var(--olab-border-strong);
+    background: var(--olab-surface);
+    color: var(--olab-text);
+    font-family: var(--olab-font-sans);
+    font-size: 0.86rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.olab-action-btn:hover {
+    border-color: var(--olab-accent);
+}
+
+.olab-action-btn-primary {
+    background: #0b1220;
+    border-color: #0b1220;
+    color: #ffffff;
+}
+
+.olab-action-btn-primary:hover {
+    background: #1e293b;
+    border-color: #1e293b;
+    color: #ffffff;
+}
+
+[data-theme="dark"] .olab-action-btn-primary {
+    background: var(--olab-accent);
+    border-color: var(--olab-accent);
+    color: #070a11;
+}
+
+[data-theme="dark"] .olab-action-btn-primary:hover {
+    background: var(--olab-accent-hover);
+    border-color: var(--olab-accent-hover);
+    color: #070a11;
+}
+
+/* Act 2: 60-Second 5D Display Pass */
+.olab-pass-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.olab-pass-energy-bar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin-bottom: 4px;
+}
+
+.olab-pass-energy-bar span {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--olab-border);
+    transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.olab-pass-energy-bar span.is-lit {
+    background: linear-gradient(90deg, #22c55e, #38bdf8);
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
+}
+
+.olab-pass-scorecard {
+    position: relative;
+    background: radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.16), transparent 55%), linear-gradient(165deg, #111827 0%, #070a11 100%);
+    color: #f8fafc;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: left;
+    gap: 16px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 16px 34px -14px rgba(7, 10, 17, 0.65);
+}
+
+.olab-spec-plate-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.olab-pass-ring-wrap {
+    position: relative;
+    width: 84px;
+    height: 84px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.olab-pass-ring-svg {
+    width: 84px;
+    height: 84px;
+    transform: rotate(-90deg);
+}
+
+.olab-pass-ring-bg {
+    fill: none;
+    stroke: #1e293b;
+    stroke-width: 10;
+}
+
+.olab-pass-ring-fg {
+    fill: none;
+    stroke: #38bdf8;
+    stroke-width: 10;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.35s ease;
+}
+
+.olab-pass-ring-center {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.1;
+}
+
+.olab-pass-rank {
+    font-family: var(--olab-font-display);
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #4ade80;
+}
+
+.olab-pass-pct {
+    font-family: var(--olab-font-sans);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #94a3b8;
+}
+
+.olab-spec-plate-meta {
+    min-width: 0;
+}
+
+.olab-spec-code {
+    display: inline-block;
+    font-family: var(--olab-font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #38bdf8;
+}
+
+.olab-spec-plate-meta p {
+    margin: 4px 0 0;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: #cbd5e1;
+}
+
+.olab-spec-plate-rows {
+    display: grid;
+    gap: 8px;
+}
+
+.olab-spec-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: rgba(15, 23, 42, 0.78);
+    border: 1px solid #1e293b;
+    font-size: 0.82rem;
+}
+
+.olab-spec-row span {
+    color: #94a3b8;
+}
+
+.olab-spec-row strong {
+    color: #f8fafc;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+}
+
+#olab-export-png-btn {
+    background: #38bdf8;
+    border-color: #38bdf8;
+    color: #070a11;
+    font-weight: 700;
+}
+
+#olab-export-png-btn:hover {
+    background: #7dd3fc;
+    border-color: #7dd3fc;
+    color: #070a11;
+}
+
+#olab-copy-badge-btn {
+    background: #1e293b;
+    border-color: #334155;
+    color: #f8fafc;
+}
+
+#olab-copy-badge-btn:hover {
+    background: #334155;
+    border-color: #475569;
+    color: #ffffff;
+}
+
+.olab-pass-stages {
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+}
+
+.olab-pass-stage {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--olab-radius-md);
+    padding: 13px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+[data-theme="dark"] .olab-pass-stage {
+    background: #0b101b;
+    border-color: #1e293b;
+}
+
+.olab-pass-stage.is-done {
+    border-color: var(--olab-emerald);
+    border-left: 3px solid #15803d;
+}
+
+[data-theme="dark"] .olab-pass-stage.is-done {
+    border-left-color: #4ade80;
+}
+
+.olab-stage-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: #0b1220;
+    color: #f8fafc;
+    font-family: var(--olab-font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+[data-theme="dark"] .olab-stage-num {
+    background: #131c2e;
+    border: 1px solid #334155;
+    color: #38bdf8;
+}
+
+.olab-pass-stage-info {
+    min-width: 0;
+    flex: 1 1 220px;
+}
+
+.olab-pass-stage-title {
+    font-weight: 700;
+    font-size: 0.94rem;
+    color: var(--olab-text);
+    margin-bottom: 3px;
+}
+
+.olab-pass-stage-result {
+    font-family: var(--olab-font-sans);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.84rem;
+    line-height: 1.45;
+    color: var(--olab-text-secondary);
+}
+
+.olab-pass-stage-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.olab-subpixel-swatch {
+    width: 44px;
+    height: 30px;
+    border-radius: 6px;
+    border: 1px solid var(--olab-border-strong);
+    background: #ef4444;
+    cursor: pointer;
+}
+
+.olab-reflex-pad {
+    min-width: 140px;
+    min-height: 38px;
+    padding: 6px 12px;
+    border-radius: var(--olab-radius-sm);
+    border: 1px dashed var(--olab-accent);
+    background: var(--olab-surface);
+    color: var(--olab-accent);
+    font-family: var(--olab-font-sans);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: crosshair;
+}
+
+.olab-pass-export-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+}
+
+.olab-pass-export-bar .olab-action-btn {
+    width: 100%;
+}
+
+/* Act 3: Micro-Workbenches + Tool Matrix */
+.olab-slider-group {
+    display: grid;
+    gap: 12px;
+}
+
+.olab-slider-row {
+    display: grid;
+    gap: 5px;
+}
+
+.olab-slider-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--olab-text-secondary);
+}
+
+.olab-range {
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: #cbd5e1;
+    accent-color: #0b1220;
+    cursor: pointer;
+}
+
+[data-theme="dark"] .olab-range {
+    background: #1e293b;
+    accent-color: #38bdf8;
+}
+
+.olab-sim-frame-wrap {
+    margin-top: 14px;
+    padding: 16px;
+    background: linear-gradient(180deg, #0f172a 0%, #090d16 100%);
+    border: 1px solid #1e293b;
+    border-radius: var(--olab-radius-md);
+    color: #cbd5e1;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.olab-sim-frame-wrap span,
+.olab-sim-frame-wrap p {
+    color: #cbd5e1 !important;
+}
+
+.olab-sim-frame-wrap strong {
+    color: #f8fafc !important;
+}
+
+.olab-sim-bar {
+    height: 16px;
+    border-radius: 6px;
+    background: #05080f;
+    border: 1px solid #334155;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.olab-sim-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #0f52ba, #38bdf8);
+    transition: width 0.25s ease;
+}
+
+/* Tool Pages Silver-Black Optical Stage Inheritance */
+body.bento-v2 .comparison-canvas-container,
+body.bento-v2 .ppi-visual-stage,
+body.bento-v2 .visualizer-frame,
+body.bento-v2 .projection-stage,
+body.bento-v2 .throw-visualizer {
+    background-color: #080c14 !important;
+    background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    background-size: 20px 20px;
+    border: 1px solid #1e293b;
+    color: #f8fafc;
+}
+
+body.bento-v2 .comparison-canvas-container h2,
+body.bento-v2 .comparison-canvas-container h3,
+body.bento-v2 .comparison-canvas-container p,
+body.bento-v2 .ppi-visual-stage h2,
+body.bento-v2 .ppi-visual-stage h3,
+body.bento-v2 .ppi-visual-stage p,
+body.bento-v2 .visualizer-frame h2,
+body.bento-v2 .visualizer-frame h3,
+body.bento-v2 .visualizer-frame p,
+body.bento-v2 .projection-stage h2,
+body.bento-v2 .projection-stage h3,
+body.bento-v2 .projection-stage p,
+body.bento-v2 .throw-visualizer h2,
+body.bento-v2 .throw-visualizer h3,
+body.bento-v2 .throw-visualizer p {
+    color: #f8fafc;
+}
+
+.olab-tool-matrix {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.olab-tool-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 16px;
+    border-radius: var(--olab-radius-md);
+    background: var(--olab-well);
+    border: 1px solid var(--olab-border);
+    text-decoration: none;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.olab-tool-tile:hover {
+    border-color: var(--olab-accent);
+    transform: translateY(-2px);
+}
+
+.olab-tool-tile-cat {
+    font-family: var(--olab-font-sans);
+    font-size: 0.73rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--olab-accent);
+}
+
+.olab-tool-tile-name {
+    font-family: var(--olab-font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--olab-text);
+}
+
+.olab-tool-tile-desc {
+    font-size: 0.84rem;
+    line-height: 1.45;
+    color: var(--olab-text-secondary);
+}
+
+/* ============================================================================
+   Responsive Breakpoints (Mobile <= 320px safe, zero horizontal overflow)
+   ============================================================================ */
+
+@media (max-width: 960px) {
+    .olab-aperture-grid,
+    .olab-pass-grid,
+    .olab-grid-2,
+    .olab-grid-3 {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .olab-card-head,
+    .olab-card-body,
+    .olab-aperture-header,
+    .olab-aperture-grid,
+    .olab-faq-toolbar,
+    .olab-faq-list {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .olab-primary-channels {
+        grid-template-columns: 1fr;
+    }
+
+    .olab-subchannels-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 380px) {
+    .olab-subchannels-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .olab-channel-btn,
+    .olab-channel-card--obsidian .olab-channel-btn,
+    .olab-channel-card--silver .olab-channel-btn {
+        font-size: 1.15rem;
+    }
+}

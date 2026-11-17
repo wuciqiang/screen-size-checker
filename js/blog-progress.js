@@ -7,55 +7,39 @@ document.addEventListener('DOMContentLoaded', () => {
   // 检查是否在文章页面
   const articleElement = document.querySelector('.blog-post');
   if (!articleElement) return;
-  
-  // 创建进度条容器
-  const progressContainer = document.createElement('div');
-  progressContainer.className = 'reading-progress-container';
-  
-  // 创建进度条
-  const progressBar = document.createElement('div');
-  progressBar.className = 'reading-progress-bar';
-  
-  // 添加进度条到容器
-  progressContainer.appendChild(progressBar);
-  
-  // 添加容器到页面顶部
-  document.body.insertBefore(progressContainer, document.body.firstChild);
-  
-  // 计算阅读进度的函数
-  function updateReadingProgress() {
-    const windowHeight = window.innerHeight;
-    const documentHeight = document.documentElement.scrollHeight - windowHeight;
-    const scrollPosition = window.scrollY;
-    
-    // 计算百分比进度
-    let progress = (scrollPosition / documentHeight) * 100;
-    
-    // 确保进度在0-100之间
-    progress = Math.min(Math.max(progress, 0), 100);
-    
-    // 更新进度条宽度
-    progressBar.style.width = `${progress}%`;
-    
-    // 如果接近完成，添加完成状态类
-    if (progress > 95) {
-      progressBar.classList.add('almost-complete');
-    } else {
-      progressBar.classList.remove('almost-complete');
+
+  // Deduplicate: if #reading-progress or .reading-progress-container already exists, js/blog.js owns it
+  if (!document.getElementById('reading-progress') && !document.querySelector('.reading-progress-container')) {
+    const progressContainer = document.createElement('div');
+    progressContainer.className = 'reading-progress-container';
+
+    const progressBar = document.createElement('div');
+    progressBar.className = 'reading-progress-bar';
+    progressBar.id = 'reading-progress';
+
+    progressContainer.appendChild(progressBar);
+    document.body.insertBefore(progressContainer, document.body.firstChild);
+
+    function updateReadingProgress() {
+      const windowHeight = window.innerHeight;
+      const documentHeight = document.documentElement.scrollHeight - windowHeight;
+      if (documentHeight <= 0) return;
+      const scrollPosition = window.scrollY;
+      let progress = (scrollPosition / documentHeight) * 100;
+      progress = Math.min(Math.max(progress, 0), 100);
+      progressBar.style.width = `${progress}%`;
+      progressBar.classList.toggle('almost-complete', progress > 95);
     }
+
+    updateReadingProgress();
+    window.addEventListener('scroll', updateReadingProgress, { passive: true });
+    window.addEventListener('resize', updateReadingProgress, { passive: true });
   }
-  
-  // 初始更新进度
-  updateReadingProgress();
-  
-  // 监听滚动事件
-  window.addEventListener('scroll', updateReadingProgress);
-  
-  // 监听窗口大小变化
-  window.addEventListener('resize', updateReadingProgress);
-  
-  // 自动生成文章目录
-  generateTableOfContents();
+
+  // Deduplicate: skip injecting inline TOC when sidebar #toc .toc-container is present
+  if (!document.querySelector('#toc .toc-container') && !document.querySelector('.table-of-contents')) {
+    generateTableOfContents();
+  }
 });
 
 /**

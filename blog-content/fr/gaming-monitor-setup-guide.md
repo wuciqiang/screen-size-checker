@@ -1,5 +1,5 @@
 ---
-title: "Guide de configuration d'écran gaming 2025 : optimisez votre affichage"
+title: "Guide de configuration d'écran gaming : optimisez votre affichage"
 description: "Guide complet pour configurer votre écran gaming. Apprenez les réglages optimaux pour le taux de rafraîchissement, la résolution, la calibration des couleurs, G-Sync/FreeSync."
 slug: "gaming-monitor-setup-guide"
 date: "2025-01-19"
@@ -10,7 +10,6 @@ featuredImage: "gaming-monitor-setup-guide.jpg"
 keywords: "configuration écran gaming, réglages moniteur jeu, meilleurs paramètres affichage gaming, calibration moniteur, G-Sync FreeSync configuration"
 ---
 
-# Guide de configuration d'écran gaming 2025 : optimisez votre affichage
 
 Bien configurer votre écran gaming peut faire la différence entre une bonne et une super expérience de jeu. Beaucoup de joueurs dépensent des centaines d'euros pour un écran haut de gamme sans jamais le configurer correctement, et passent à côté des performances que leur matériel peut offrir.
 
@@ -454,4 +453,10 @@ Prenez 15 minutes pour suivre les étapes de ce guide, et vous aurez une expéri
 
 ---
 
-*Dernière mise à jour : janvier 2025*
+### Vérification de la dalle et des dimensions (2026)
+
+Après avoir réglé la fréquence de rafraîchissement et le VRR, vérifiez la dalle et comparez les formats :
+- [Testeur d'écran LCD (pixels morts et couleurs)](/fr/devices/lcd-screen-tester)
+- [Comparateur de tailles d'écran](/fr/devices/compare)
+
+*Dernière mise à jour : avril 2026*

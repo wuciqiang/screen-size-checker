@@ -1,379 +1,617 @@
-<!-- Part 2: Hero Display -->
-<section class="hero-section">
-    <div class="hero-container">
-        <p class="hero-subtitle" data-i18n="hero_subtitle">你的浏览器视口大小</p>
-        <h1 class="hero-title">
-            <!-- Static content for SEO and no-JS fallback -->
-            <span class="static-hero-content" style="display: none;">
-                <span data-i18n="static_hero_title">Screen Size Checker - Detect Your Display Resolution</span>
-            </span>
-
-            <!-- Dynamic content for JavaScript-enabled browsers -->
-            <span class="dynamic-hero-content" id="dynamic-hero-content">
-                <button type="button" class="huge-number copy-value" id="viewport-display" data-clipboard-target="viewport-display" aria-label="Copy viewport size">
-                    <span data-i18n="detecting">检测中...</span>
-                </button>
-                <span class="hero-title-suffix" data-i18n="screen_size_suffix">屏幕尺寸</span>
-            </span>
-
-            <!-- NoScript fallback for users with JavaScript disabled -->
-            <noscript>
-                <span class="noscript-hero-content">
-                    <span data-i18n="noscript_hero_title">Screen Size Checker - Enable JavaScript for Real-time Detection</span>
+<!-- Optical Display Lab v5 Homepage: 4-Act Telemetry, 5D Display Pass, Micro-Workbenches & Knowledge Base -->
+<section class="olab-section olab-hero-stage" aria-label="Screen size and viewport detector">
+    <div class="olab-card">
+        <header class="olab-aperture-header">
+            <div class="olab-aperture-title-block">
+                <span class="olab-eyebrow"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabShell.heroEyebrow">OPTICAL DISPLAY LAB · TELEMETRY APERTURE</span></span>
+                <h1 class="hero-title" data-i18n="static_hero_title">What Is My Screen Size &amp; Resolution?</h1>
+                <p class="hero-subtitle" data-i18n="hero_subtitle">Live physical screen resolution, CSS viewport dimensions, DPR scaling, and refresh rate telemetry.</p>
+            </div>
+            <div class="olab-aperture-badges">
+                <span class="olab-status-pill" id="bento-orientation-pill" data-i18n="olabShell.detectingPill">Detecting</span>
+                <span class="olab-live-indicator">
+                    <span class="olab-live-dot" aria-hidden="true"></span>
+                    <span id="olab-live-hz-pill" data-i18n="olabShell.livePill">Live</span>
                 </span>
-            </noscript>
-        </h1>
-        <button type="button" class="hero-secondary copy-value" id="screen-resolution-display" data-clipboard-target="screen-resolution-display" aria-label="Copy screen resolution">
-            <span data-i18n="screen_resolution">屏幕分辨率</span>: <span data-i18n="detecting">检测中...</span>
-        </button>
-    </div>
-</section>
+            </div>
+        </header>
 
-<!-- NoScript Enhancement Section -->
-<noscript>
-    <section class="noscript-enhancement">
-        <div class="noscript-container">
-            <div class="noscript-content">
-                <h2 class="noscript-title" data-i18n="noscript_title">Enable JavaScript for Accurate Detection</h2>
-                <p class="noscript-description" data-i18n="noscript_description">
-                    Our screen size checker requires JavaScript to display your device information accurately. Please enable JavaScript in your browser settings.
-                </p>
+        <div class="olab-aperture-grid">
+            <!-- Left: Optical Viewfinder SVG + On-Demand Canvas 2D Telemetry Overlay -->
+            <div class="olab-viewfinder-wrap" id="olab-viewfinder-wrap">
+                <div class="olab-viewfinder-canvas-stage" id="olab-viewfinder-stage">
+                    <svg id="bento-screen-svg" viewBox="0 0 520 228" role="img" aria-label="Screen resolution versus browser viewport diagram">
+                        <!-- Corner L-bracket optical registration marks -->
+                        <path d="M18 30 L18 18 L30 18 M490 18 L502 18 L502 30 M18 188 L18 200 L30 200 M490 200 L502 200 L502 188" fill="none" stroke="#475569" stroke-width="1.5" stroke-linecap="square"></path>
 
-                <div class="noscript-grid">
-                    <div class="noscript-card">
-                        <h3 class="noscript-card-title">
-                            <span class="noscript-icon">💻</span>
-                            <span data-i18n="noscript_common_resolutions">Common Screen Resolutions</span>
-                        </h3>
-                        <ul class="noscript-resolution-list">
-                            <li class="noscript-resolution-item">
-                                <span class="resolution-name">Full HD</span>
-                                <span class="resolution-value">1920×1080</span>
-                            </li>
-                            <li class="noscript-resolution-item">
-                                <span class="resolution-name">WXGA</span>
-                                <span class="resolution-value">1366×768</span>
-                            </li>
-                            <li class="noscript-resolution-item">
-                                <span class="resolution-name">WXGA+</span>
-                                <span class="resolution-value">1440×900</span>
-                            </li>
-                            <li class="noscript-resolution-item">
-                                <span class="resolution-name">4K UHD</span>
-                                <span class="resolution-value">3840×2160</span>
-                            </li>
-                            <li class="noscript-resolution-item">
-                                <span class="resolution-name">QHD</span>
-                                <span class="resolution-value">2560×1440</span>
-                            </li>
-                            <li class="noscript-resolution-item">
-                                <span class="resolution-name">WUXGA</span>
-                                <span class="resolution-value">1920×1200</span>
-                            </li>
-                        </ul>
+                        <line id="bento-ruler-h-left" x1="40" y1="16" x2="180" y2="16" stroke="#64748b" stroke-opacity="0.55" stroke-width="1"></line>
+                        <line id="bento-ruler-h-right" x1="340" y1="16" x2="480" y2="16" stroke="#64748b" stroke-opacity="0.55" stroke-width="1"></line>
+                        <text id="bento-svg-screen-label" x="260" y="20" text-anchor="middle" fill="#e2e8f0" font-size="11.5" font-weight="600" font-family="Inter, -apple-system, Segoe UI, PingFang SC, Microsoft YaHei UI, sans-serif">Screen: -- × --</text>
+
+                        <rect id="bento-svg-screen" x="40" y="30" width="440" height="162" rx="8" fill="rgba(15, 23, 42, 0.72)" stroke="#64748b" stroke-width="1.6"></rect>
+                        <line x1="44" y1="34" x2="476" y2="188" stroke="#475569" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="4 4"></line>
+                        <rect id="bento-svg-viewport" x="46" y="36" width="380" height="146" rx="6" fill="rgba(56, 189, 248, 0.16)" stroke="#38bdf8" stroke-width="2.2"></rect>
+
+                        <circle id="bento-svg-dot-1" cx="56" cy="45" r="2.4" fill="#ef4444"></circle>
+                        <circle id="bento-svg-dot-2" cx="64" cy="45" r="2.4" fill="#22c55e"></circle>
+                        <circle id="bento-svg-dot-3" cx="72" cy="45" r="2.4" fill="#38bdf8"></circle>
+
+                        <text id="bento-svg-viewport-label" x="236" y="112" text-anchor="middle" fill="#7dd3fc" font-size="14" font-weight="700" font-family="Inter, -apple-system, Segoe UI, PingFang SC, Microsoft YaHei UI, sans-serif">Viewport: -- × --</text>
+                        <text x="260" y="216" text-anchor="middle" fill="#94a3b8" font-size="10.5" data-i18n="olabShell.svgCaption">Outer frame = physical screen · Inner frame = live CSS viewport (move pointer or resize)</text>
+                    </svg>
+                    <canvas id="optical-telemetry-canvas" aria-hidden="true"></canvas>
+                </div>
+                <div class="olab-viewfinder-footer">
+                    <span class="olab-footer-left">
+                        <span class="olab-spectrum-bar" aria-hidden="true"></span>
+                        <span id="olab-pointer-readout" data-i18n="olabShell.pointerInit">Pointer: --, -- px · 0 Hz</span>
+                    </span>
+                    <span id="olab-canvas-sleep-badge" data-i18n="olabShell.canvasIdle">Canvas: Idle (0% CPU)</span>
+                </div>
+            </div>
+
+            <!-- Right: 9-Channel Telemetry Deck -->
+            <div class="olab-telemetry-deck">
+                <div class="olab-primary-channels">
+                    <div class="olab-channel-card olab-channel-card--obsidian">
+                        <div class="olab-channel-head">
+                            <span class="olab-channel-label" data-i18n="viewport_size">Browser Viewport</span>
+                            <span class="olab-channel-tag" id="olab-area-pct-tag">CSS px</span>
+                        </div>
+                        <button type="button" class="olab-channel-btn copy-value" id="viewport-display" data-clipboard-target="viewport-display" aria-label="Copy browser viewport size">
+                            <span data-i18n="detecting">Detecting...</span>
+                        </button>
                     </div>
 
-                    <div class="noscript-card">
-                        <h3 class="noscript-card-title">
-                            <span class="noscript-icon">🔧</span>
-                            <span data-i18n="noscript_how_to_enable">How to Enable JavaScript</span>
-                        </h3>
-                        <div class="noscript-instructions">
-                            <div class="noscript-browser-section">
-                                <h4 class="noscript-browser-name">Chrome</h4>
-                                <ol class="noscript-steps">
-                                    <li>Click the three dots menu</li>
-                                    <li>Settings > Privacy and security</li>
-                                    <li>Site Settings > JavaScript</li>
-                                    <li>Allow sites to use JavaScript</li>
-                                </ol>
-                            </div>
-                            <div class="noscript-browser-section">
-                                <h4 class="noscript-browser-name">Firefox</h4>
-                                <ol class="noscript-steps">
-                                    <li><a href="https://support.mozilla.org/en-US/kb/javascript-settings-for-interactive-web-pages" data-i18n="noscript_how_to_enable">How to Enable JavaScript</a></li>
-                                </ol>
-                            </div>
-                            <div class="noscript-browser-section">
-                                <h4 class="noscript-browser-name">Safari</h4>
-                                <ol class="noscript-steps">
-                                    <li>Safari > Preferences</li>
-                                    <li>Security tab</li>
-                                    <li>Check "Enable JavaScript"</li>
-                                </ol>
-                            </div>
+                    <div class="olab-channel-card olab-channel-card--silver">
+                        <div class="olab-channel-head">
+                            <span class="olab-channel-label" data-i18n="screen_resolution">Screen Resolution</span>
+                            <span class="olab-channel-tag" id="olab-res-tier-tag">Detect</span>
+                        </div>
+                        <button type="button" class="olab-channel-btn copy-value" id="screen-resolution-display" data-display-format="value" data-clipboard-target="screen-resolution-display" aria-label="Copy screen resolution">
+                            <span data-i18n="detecting">Detecting...</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="olab-subchannels-grid">
+                    <div class="olab-mini-channel">
+                        <span class="olab-channel-label" data-i18n="aspect_ratio">Aspect Ratio</span>
+                        <div class="olab-mini-channel-row">
+                            <button type="button" class="olab-mini-btn copy-value" id="aspect-ratio" data-clipboard-target="aspect-ratio" aria-label="Copy aspect ratio">--</button>
+                        </div>
+                    </div>
+
+                    <div class="olab-mini-channel">
+                        <span class="olab-channel-label" data-i18n="device_pixel_ratio">Pixel Ratio (DPR)</span>
+                        <div class="olab-mini-channel-row">
+                            <button type="button" class="olab-mini-btn copy-value" id="dpr" data-clipboard-target="dpr" aria-label="Copy device pixel ratio">--</button>
+                            <button type="button" class="copy-btn olab-icon-copy" data-clipboard-target="dpr" aria-label="Copy DPR value" title="Copy DPR">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="olab-mini-channel">
+                        <span class="olab-channel-label" data-i18n="color_depth">Color Depth</span>
+                        <div class="olab-mini-channel-row">
+                            <button type="button" class="olab-mini-btn copy-value" id="color-depth" data-clipboard-target="color-depth" aria-label="Copy color depth">--</button>
+                        </div>
+                    </div>
+
+                    <div class="olab-mini-channel">
+                        <span class="olab-channel-label" data-i18n="operating_system">OS</span>
+                        <div class="olab-mini-channel-row">
+                            <button type="button" class="olab-mini-btn copy-value" id="os-info" data-clipboard-target="os-info" aria-label="Copy operating system">--</button>
+                        </div>
+                    </div>
+
+                    <div class="olab-mini-channel">
+                        <span class="olab-channel-label" data-i18n="browser">Browser</span>
+                        <div class="olab-mini-channel-row">
+                            <button type="button" class="olab-mini-btn copy-value" id="browser-info" data-clipboard-target="browser-info" aria-label="Copy browser name">--</button>
+                        </div>
+                    </div>
+
+                    <div class="olab-mini-channel">
+                        <span class="olab-channel-label" data-i18n="cookies_enabled">Cookies</span>
+                        <div class="olab-mini-channel-row">
+                            <button type="button" class="olab-mini-btn copy-value" id="cookies-enabled" data-clipboard-target="cookies-enabled" aria-label="Copy cookie status">--</button>
+                        </div>
+                    </div>
+
+                    <div class="olab-mini-channel">
+                        <span class="olab-channel-label" data-i18n="touch_support">Touch</span>
+                        <div class="olab-mini-channel-row">
+                            <button type="button" class="olab-mini-btn copy-value" id="touch-support" data-clipboard-target="touch-support" aria-label="Copy touch support">--</button>
+                        </div>
+                    </div>
+
+                    <div class="olab-mini-channel">
+                        <span class="olab-channel-label" data-i18n="olabShell.refreshRateLabel">Refresh Rate</span>
+                        <div class="olab-mini-channel-row">
+                            {{#if is_en}}<a href="/devices/refresh-rate-test" class="olab-mini-btn" id="bento-live-hz" style="display:inline-flex;align-items:center;text-decoration:none;">-- Hz</a>{{else}}<span class="olab-mini-btn" id="bento-live-hz" style="display:inline-flex;align-items:center;">-- Hz</span>{{/if}}
+                        </div>
+                    </div>
+
+                    <div class="olab-mini-channel">
+                        <span class="olab-channel-label" data-i18n="olabShell.totalPixelsLabel">Total Pixels</span>
+                        <div class="olab-mini-channel-row">
+                            <span class="olab-mini-btn" id="olab-total-pixels" style="display:inline-flex;align-items:center;">--</span>
                         </div>
                     </div>
                 </div>
 
-                <div class="noscript-footer">
-                    <p class="noscript-footer-text" data-i18n="noscript_footer_text">
-                        Once JavaScript is enabled, please refresh this page to see your device information.
-                    </p>
+                <div class="olab-deck-actions">
+                    <button type="button" class="olab-action-btn olab-action-btn-primary" id="copy-all-info" data-i18n="copy_all_info">Copy All Info</button>
+                    <a href="#display-pass-lab" class="olab-action-btn" data-i18n="olabShell.runPassBtn">Run 60s 5D Display Pass</a>
                 </div>
             </div>
         </div>
-    </section>
-</noscript>
 
-<!-- Tool Introduction Section -->
-<section class="tool-intro" id="tools">
-    <div class="tool-intro-container">
-        <h2 class="tool-intro-title" data-i18n="tool_intro_title">How to Check Your Screen Size</h2>
-        <p class="tool-intro-description">
-            <span data-i18n="tool_intro_description">Use this screen resolution test and screen size checker to answer questions like "what is my screen resolution", "what is my display size", and "what is my viewport size". It reports physical screen resolution, browser viewport, aspect ratio, DPR, color depth, operating system, and browser details on phones, tablets, laptops, desktop monitors, and TVs, while also helping you compare different</span>
-            <a href="https://testgrid.io/blog/common-screen-resolutions/">screen resolution sizes</a> across devices.
-        </p>
-        <p><a href="resolution-test.html" data-resolution-context-link="home-tool-intro" data-i18n="resolution_test_tool">Check your current screen resolution</a></p>
-        {{#if is_default_lang}}
-        <p>Need the size in inches? <a href="devices/laptop-screen-size-checker.html">Learn how to measure a laptop screen</a>. For pixel dimensions such as 1920 × 1080 or 3840 × 2160, use the <a href="devices/standard-resolutions.html">screen resolution chart</a>.</p>
-        <p>How detection works: <a href="https://developer.mozilla.org/en-US/docs/Web/API/Screen/width">browser screen dimensions</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/innerWidth">viewport width</a> and <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio">device pixel ratio</a>.</p>
-        {{/if}}
-        <div class="tool-intro-grid">
-            <a href="devices/responsive-tester.html" class="tool-intro-item">
-                <h3 class="tool-intro-item-title">
-                    <span class="tool-intro-icon">📱</span>
-                    <span data-i18n="tool_intro_for_developers">For Developers</span>
-                </h3>
-                <p class="tool-intro-item-description" data-i18n="tool_intro_for_developers_desc">Test responsive designs and debug viewport issues</p>
-            </a>
-            <a href="devices/standard-resolutions.html" class="tool-intro-item">
-                <h3 class="tool-intro-item-title">
-                    <span class="tool-intro-icon">🎨</span>
-                    <span data-i18n="tool_intro_for_designers">For Designers</span>
-                </h3>
-                <p class="tool-intro-item-description" data-i18n="tool_intro_for_designers_desc">Ensure designs work across different screen sizes</p>
-            </a>
-            <a href="devices/ppi-calculator.html" class="tool-intro-item">
-                <h3 class="tool-intro-item-title">
-                    <span class="tool-intro-icon">🔧</span>
-                    <span data-i18n="tool_intro_for_qa">For QA</span>
-                </h3>
-                <p class="tool-intro-item-description" data-i18n="tool_intro_for_qa_desc">Verify display compatibility and pixel density</p>
-            </a>
-        </div>
+        <noscript>
+            <div class="olab-callout" style="margin: 0 22px 18px;" data-i18n="noscript_hero_title">Screen Size Checker - Enable JavaScript for Real-time Detection</div>
+        </noscript>
     </div>
 </section>
 
-<!-- Part 3: Info Dashboard -->
-<section class="info-dashboard">
-    <!-- 仪表盘标题和一键复制按钮区域，移到dashboard-container外部 -->
-    <div class="dashboard-header">
-        <h2 class="dashboard-title" data-i18n="device_info_title">设备信息</h2>
-        <button class="copy-all-btn" id="copy-all-info" data-i18n="copy_all_info">复制全部信息</button>
-    </div>
-    <div class="dashboard-container">
-        <!-- Card 1: Display Properties -->
-        <div class="info-card card-display">
-            <div class="card-header">
-                <h3 class="card-title">
-                    <span class="card-icon">🖥️</span>
-                    <span data-i18n="display_properties">显示属性</span>
-                </h3>
+<!-- Act 2: Gamified 60-Second 5D Display Pass -->
+<section class="olab-section olab-pass-lab" id="display-pass-lab" aria-labelledby="display-pass-heading">
+    <div class="olab-card">
+        <header class="olab-card-head">
+            <div class="olab-card-title-wrap">
+                <span class="olab-eyebrow"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabShell.passEyebrow">ACT 02 · GAMIFIED HARDWARE BENCHMARK</span></span>
+                <h2 id="display-pass-heading" class="olab-card-title" data-i18n="olabShell.passHeading">60-Second 5D Display Pass</h2>
             </div>
-            <div class="card-content">
-                <div class="info-row">
-                    <span class="info-label" data-i18n="aspect_ratio">宽高比</span>
-                    <button type="button" class="info-value copy-value" id="aspect-ratio" data-clipboard-target="aspect-ratio" aria-label="Copy aspect ratio">
-                        <span data-i18n="detecting">检测中...</span>
-                    </button>
-                    <button class="copy-btn" tabindex="-1" aria-hidden="true" data-clipboard-target="aspect-ratio" aria-label="Copy aspect ratio">⧉</button>
-                </div>
-                <div class="info-row">
-                    <span class="info-label" data-i18n="device_pixel_ratio">设备像素比 (DPR)</span>
-                    <button type="button" class="info-value copy-value" id="dpr" data-clipboard-target="dpr" aria-label="Copy device pixel ratio">
-                        <span data-i18n="detecting">检测中...</span>
-                    </button>
-                    <button class="copy-btn" tabindex="-1" aria-hidden="true" data-clipboard-target="dpr" aria-label="Copy DPR">⧉</button>
-                </div>
-                <div class="info-row">
-                    <span class="info-label" data-i18n="color_depth">颜色深度</span>
-                    <button type="button" class="info-value copy-value" id="color-depth" data-clipboard-target="color-depth" aria-label="Copy color depth">
-                        <span data-i18n="detecting">检测中...</span>
-                    </button>
-                    <button class="copy-btn" tabindex="-1" aria-hidden="true" data-clipboard-target="color-depth" aria-label="Copy color depth">⧉</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Card 2: System & Browser -->
-        <div class="info-card card-system">
-            <div class="card-header">
-                <h3 class="card-title">
-                    <span class="card-icon">⚙️</span>
-                    <span data-i18n="system_browser">系统与浏览器</span>
-                </h3>
-            </div>
-            <div class="card-content">
-                <div class="info-row">
-                    <span class="info-label" data-i18n="operating_system">操作系统</span>
-                    <button type="button" class="info-value copy-value" id="os-info" data-clipboard-target="os-info" aria-label="Copy operating system">
-                        <span data-i18n="detecting">检测中...</span>
-                    </button>
-                    <button class="copy-btn" tabindex="-1" aria-hidden="true" data-clipboard-target="os-info" aria-label="Copy OS info">⧉</button>
-                </div>
-                <div class="info-row">
-                    <span class="info-label" data-i18n="browser">浏览器</span>
-                    <button type="button" class="info-value copy-value" id="browser-info" data-clipboard-target="browser-info" aria-label="Copy browser information">
-                        <span data-i18n="detecting">检测中...</span>
-                    </button>
-                    <button class="copy-btn" tabindex="-1" aria-hidden="true" data-clipboard-target="browser-info" aria-label="Copy browser info">⧉</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Card 3: Advanced Info -->
-        <div class="info-card card-advanced">
-            <div class="card-header">
-                <h3 class="card-title">
-                    <span class="card-icon">ℹ️</span>
-                    <span data-i18n="advanced_info">高级信息</span>
-                </h3>
-            </div>
-            <div class="card-content">
-                <div class="info-row">
-                    <span class="info-label" data-i18n="cookies_enabled">Cookie已启用</span>
-                    <button type="button" class="info-value copy-value" id="cookies-enabled" data-clipboard-target="cookies-enabled" aria-label="Copy cookie status">检测中...</button>
-                    <button class="copy-btn" tabindex="-1" aria-hidden="true" data-clipboard-target="cookies-enabled" aria-label="Copy cookie status">⧉</button>
-                </div>
-                <div class="info-row">
-                    <span class="info-label" data-i18n="touch_support">触摸支持</span>
-                    <button type="button" class="info-value copy-value" id="touch-support" data-clipboard-target="touch-support" aria-label="Copy touch support">检测中...</button>
-                    <button class="copy-btn" tabindex="-1" aria-hidden="true" data-clipboard-target="touch-support" aria-label="Copy touch support">⧉</button>
-                </div>
-                <div class="info-row info-row-full">
-                    <span class="info-label" data-i18n="user_agent">用户代理
-                        <button class="copy-btn" data-clipboard-target="user-agent" aria-label="Copy user agent">⧉</button>
-                    </span>
-                    <textarea class="info-value-textarea" id="user-agent" readonly data-i18n="detecting">检测中...</textarea>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Part 4: Interactive Toolbar -->
-{{component:internal-links}}
-
-<!-- Part 5: FAQ Section -->
-<section class="faq-section" aria-labelledby="faq-title">
-    <div class="faq-container">
-        <header class="faq-header">
-            <h2 id="faq-title" class="faq-title" data-i18n="faq_title">常见问题</h2>
+            <span class="olab-status-pill" id="pass-progress-pill" data-i18n="olabShell.passProgressInit">1 / 5 Calibrated</span>
         </header>
 
-        <main class="faq-content">
-            <div class="faq-list" role="region" aria-label="Frequently Asked Questions">
-                <article class="faq-item" itemscope itemtype="https://schema.org/Question">
-                    <button class="faq-question"
-                            id="faq-question-1"
-                            data-i18n="faq_screen_resolution"
-                            aria-expanded="false"
-                            aria-controls="faq-answer-1"
-                            itemprop="name">
-                        什么是屏幕分辨率？
-                    </button>
-                    <div class="faq-answer"
-                         id="faq-answer-1"
-                         role="region"
-                         aria-labelledby="faq-question-1"
-                         hidden
-                         itemscope
-                         itemtype="https://schema.org/Answer">
-                        <p itemprop="text" data-i18n="faq_screen_resolution_answer">
-                            屏幕分辨率是指显示器能够显示的像素总数，通常以宽度×高度的格式表示（如1920×1080）。
-                        </p>
+        <div class="olab-card-body">
+            <div class="olab-pass-grid">
+                <div class="olab-pass-stages">
+                    <div class="olab-pass-energy-bar" aria-hidden="true">
+                        <span data-energy-seg="1" class="is-lit"></span>
+                        <span data-energy-seg="2"></span>
+                        <span data-energy-seg="3"></span>
+                        <span data-energy-seg="4"></span>
+                        <span data-energy-seg="5"></span>
                     </div>
-                </article>
 
-                <article class="faq-item" itemscope itemtype="https://schema.org/Question">
-                    <button class="faq-question"
-                            id="faq-question-2"
-                            data-i18n="faq_viewport_size"
-                            aria-expanded="false"
-                            aria-controls="faq-answer-2"
-                            itemprop="name">
-                        什么是视口大小？
-                    </button>
-                    <div class="faq-answer"
-                         id="faq-answer-2"
-                         role="region"
-                         aria-labelledby="faq-question-2"
-                         hidden
-                         itemscope
-                         itemtype="https://schema.org/Answer">
-                        <p itemprop="text" data-i18n="faq_viewport_size_answer">
-                            视口大小是指浏览器窗口中可以显示网页内容的区域大小，以CSS像素为单位。
-                        </p>
+                    <div class="olab-pass-stage is-done" id="pass-stage-1" data-pass-stage="1">
+                        <span class="olab-stage-num" aria-hidden="true">01</span>
+                        <div class="olab-pass-stage-info">
+                            <div class="olab-pass-stage-title" data-i18n="olabShell.passStage1Title">1. Viewport &amp; Pixel Precision</div>
+                            <div class="olab-pass-stage-result" id="pass-res-1" data-i18n="olabShell.passStage1Desc">Locked live screen, CSS viewport, and DPR telemetry.</div>
+                        </div>
+                        <div class="olab-pass-stage-controls">
+                            <span class="olab-status-pill" data-i18n="olabShell.passAutoLocked">Auto-Locked</span>
+                        </div>
                     </div>
-                </article>
 
-                <article class="faq-item" itemscope itemtype="https://schema.org/Question">
-                    <button class="faq-question"
-                            id="faq-question-3"
-                            data-i18n="faq_device_pixel_ratio"
-                            aria-expanded="false"
-                            aria-controls="faq-answer-3"
-                            itemprop="name">
-                        什么是设备像素比？
-                    </button>
-                    <div class="faq-answer"
-                         id="faq-answer-3"
-                         role="region"
-                         aria-labelledby="faq-question-3"
-                         hidden
-                         itemscope
-                         itemtype="https://schema.org/Answer">
-                        <p itemprop="text" data-i18n="faq_device_pixel_ratio_answer">
-                            设备像素比（DPR）是物理像素与CSS像素的比值，用于支持高分辨率（Retina）显示器。
-                        </p>
+                    <div class="olab-pass-stage" id="pass-stage-2" data-pass-stage="2">
+                        <span class="olab-stage-num" aria-hidden="true">02</span>
+                        <div class="olab-pass-stage-info">
+                            <div class="olab-pass-stage-title" data-i18n="olabShell.passStage2Title">2. VSync Frame-Pacing Hz &amp; Jitter Lock</div>
+                            <div class="olab-pass-stage-result" id="pass-res-2" data-i18n="olabShell.passStage2Desc">Sample 60 frames via requestAnimationFrame to measure real Hz and frame-time jitter.</div>
+                        </div>
+                        <div class="olab-pass-stage-controls">
+                            <button type="button" class="olab-chip" id="pass-run-hz" data-i18n="olabShell.passMeasureHz">Measure Hz</button>
+                        </div>
                     </div>
-                </article>
 
-                <article class="faq-item" itemscope itemtype="https://schema.org/Question">
-                    <button class="faq-question"
-                            id="faq-question-4"
-                            data-i18n="faq_web_development"
-                            aria-expanded="false"
-                            aria-controls="faq-answer-4"
-                            itemprop="name">
-                        为什么这些信息对Web开发很重要？
-                    </button>
-                    <div class="faq-answer"
-                         id="faq-answer-4"
-                         role="region"
-                         aria-labelledby="faq-question-4"
-                         hidden
-                         itemscope
-                         itemtype="https://schema.org/Answer">
-                        <p itemprop="text" data-i18n="faq_web_development_answer">
-                            了解屏幕尺寸、分辨率和DPR有助于开发者创建在所有设备上都表现良好的响应式网站。这对于优化不同屏幕上的用户体验至关重要。
-                        </p>
+                    <div class="olab-pass-stage" id="pass-stage-3" data-pass-stage="3">
+                        <span class="olab-stage-num" aria-hidden="true">03</span>
+                        <div class="olab-pass-stage-info">
+                            <div class="olab-pass-stage-title" data-i18n="olabShell.passStage3Title">3. RGB Subpixel &amp; Dead-Pixel Flash</div>
+                            <div class="olab-pass-stage-result" id="pass-res-3" data-i18n="olabShell.passStage3Desc">Cycle Red, Green, Blue, White, and Black subpixel fields to inspect uniformity.</div>
+                        </div>
+                        <div class="olab-pass-stage-controls">
+                            <button type="button" class="olab-subpixel-swatch" id="pass-subpixel-btn" aria-label="Cycle RGB subpixel flash color" title="Click to cycle RGBW/Black"></button>
+                            <button type="button" class="olab-chip" id="pass-confirm-pixel" data-i18n="olabShell.passMarkClean">Mark Clean</button>
+                        </div>
                     </div>
-                </article>
 
-                <article class="faq-item" itemscope itemtype="https://schema.org/Question">
-                    <button class="faq-question"
-                            id="faq-question-5"
-                            data-i18n="faq_check_frequency"
-                            aria-expanded="false"
-                            aria-controls="faq-answer-5"
-                            itemprop="name">
-                        我应该多久检查一次设备信息？
-                    </button>
-                    <div class="faq-answer"
-                         id="faq-answer-5"
-                         role="region"
-                         aria-labelledby="faq-question-5"
-                         hidden
-                         itemscope
-                         itemtype="https://schema.org/Answer">
-                        <p itemprop="text" data-i18n="faq_check_frequency_answer">
-                            在测试响应式设计、调试显示问题或确保网站在不同设备和浏览器上正常工作时，建议定期检查设备信息。
-                        </p>
+                    <div class="olab-pass-stage" id="pass-stage-4" data-pass-stage="4">
+                        <span class="olab-stage-num" aria-hidden="true">04</span>
+                        <div class="olab-pass-stage-info">
+                            <div class="olab-pass-stage-title" data-i18n="olabShell.passStage4Title">4. Wide-Gamut P3 / Rec.2020 &amp; HDR Probe</div>
+                            <div class="olab-pass-stage-result" id="pass-res-4" data-i18n="olabShell.passStage4Desc">Query CSS Color Gamut (sRGB / Display-P3 / Rec.2020) and dynamic-range media features.</div>
+                        </div>
+                        <div class="olab-pass-stage-controls">
+                            <button type="button" class="olab-chip" id="pass-run-gamut" data-i18n="olabShell.passProbeGamut">Probe Gamut &amp; HDR</button>
+                        </div>
                     </div>
-                </article>
+
+                    <div class="olab-pass-stage" id="pass-stage-5" data-pass-stage="5">
+                        <span class="olab-stage-num" aria-hidden="true">05</span>
+                        <div class="olab-pass-stage-info">
+                            <div class="olab-pass-stage-title" data-i18n="olabShell.passStage5Title">5. Pointer / Touch Sampling Reflex Pad</div>
+                            <div class="olab-pass-stage-result" id="pass-res-5" data-i18n="olabShell.passStage5Desc">Sweep pointer or finger across the pad to measure input polling rate (Hz).</div>
+                        </div>
+                        <div class="olab-pass-stage-controls">
+                            <button type="button" class="olab-reflex-pad" id="pass-reflex-pad" data-i18n="olabShell.passReflexBtn">Sweep or Tap Here</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="olab-pass-scorecard" id="olab-live-spec-card">
+                    <div class="olab-spec-plate-top">
+                        <div class="olab-pass-ring-wrap">
+                            <svg class="olab-pass-ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+                                <circle class="olab-pass-ring-bg" cx="60" cy="60" r="50"></circle>
+                                <circle class="olab-pass-ring-fg" id="pass-ring-fg" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="251.33"></circle>
+                            </svg>
+                            <div class="olab-pass-ring-center">
+                                <span class="olab-pass-rank" id="pass-rank-badge">B</span>
+                                <span class="olab-pass-pct" id="pass-pct-text">20%</span>
+                            </div>
+                        </div>
+                        <div class="olab-spec-plate-meta">
+                            <span class="olab-spec-code" aria-hidden="true">SSC-5D</span>
+                            <p data-i18n="olabShell.passScorecardDesc">Complete all 5 hardware checks to unlock Rank S+ and export your 1200×675 spec card.</p>
+                        </div>
+                    </div>
+
+                    <div class="olab-spec-plate-rows">
+                        <div class="olab-spec-row">
+                            <span data-i18n="screen_resolution">Screen Resolution</span>
+                            <strong id="spec-plate-res">-- × --</strong>
+                        </div>
+                        <div class="olab-spec-row">
+                            <span data-i18n="viewport_size">Browser Viewport</span>
+                            <strong id="spec-plate-vp">-- × --</strong>
+                        </div>
+                        <div class="olab-spec-row">
+                            <span data-i18n="olabShell.refreshRateLabel">Refresh Rate</span>
+                            <strong id="spec-plate-hz">-- Hz</strong>
+                        </div>
+                        <div class="olab-spec-row">
+                            <span data-i18n="color_depth">Color Depth</span>
+                            <strong id="spec-plate-color">24-bit · sRGB</strong>
+                        </div>
+                    </div>
+
+                    <div class="olab-pass-export-bar">
+                        <button type="button" class="olab-action-btn olab-action-btn-primary" id="olab-export-png-btn" data-i18n="olabShell.exportPngBtn">Export PNG Spec Card</button>
+                        <button type="button" class="olab-action-btn" id="olab-copy-badge-btn" data-i18n="olabShell.copyBadgeBtn">Copy Reddit/Discord Badge</button>
+                    </div>
+                </div>
             </div>
-        </main>
+        </div>
+    </div>
+</section>
+
+<!-- Manual Ad Slot Below Workspace -->
+<div data-manual-ad-position="ssc_below_workspace"></div>
+
+<!-- Act 3: Interactive Optical Micro-Workbenches & Tool Matrix -->
+<section class="olab-section olab-micro-labs" aria-labelledby="micro-labs-heading">
+    <div class="olab-card">
+        <header class="olab-card-head">
+            <div class="olab-card-title-wrap">
+                <span class="olab-eyebrow"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabShell.microEyebrow">ACT 03 · INTERACTIVE OPTICAL WORKBENCHES</span></span>
+                <h2 id="micro-labs-heading" class="olab-card-title" data-i18n="olabShell.microHeading">Retina Acuity &amp; OS Scaling Simulators</h2>
+            </div>
+            <span class="olab-status-pill" data-i18n="olabShell.microStatusPill">Real-Time Math</span>
+        </header>
+
+        <div class="olab-card-body">
+            <div class="olab-grid-2">
+                <!-- Workbench A: Retina Acuity Slider -->
+                <div class="olab-workbench">
+                    <h3 style="margin:0 0 8px;font-size:1.05rem;" data-i18n="olabShell.retinaTitle">Retina Acuity Calculator (PPD vs 60 PPD)</h3>
+                    <p style="margin:0 0 12px;font-size:0.86rem;color:var(--olab-text-secondary);" data-i18n="olabShell.retinaDesc">Adjust diagonal size, viewing distance, and resolution to see when individual pixels vanish for 20/20 vision.</p>
+
+                    <div class="olab-chip-row" style="margin-bottom:12px;">
+                        <button type="button" class="olab-chip is-active" data-retina-res="1920x1080">1080p</button>
+                        <button type="button" class="olab-chip" data-retina-res="2560x1440">1440p</button>
+                        <button type="button" class="olab-chip" data-retina-res="3840x2160">4K UHD</button>
+                        <button type="button" class="olab-chip" data-retina-res="5120x2880">5K</button>
+                    </div>
+
+                    <div class="olab-slider-group">
+                        <div class="olab-slider-row">
+                            <label class="olab-slider-label" for="retina-diag-range">
+                                <span data-i18n="olabShell.retinaPanelDiag">Panel Diagonal</span>
+                                <strong id="retina-diag-val">27 in</strong>
+                            </label>
+                            <input class="olab-range" id="retina-diag-range" type="range" min="5" max="85" step="1" value="27">
+                        </div>
+                        <div class="olab-slider-row">
+                            <label class="olab-slider-label" for="retina-dist-range">
+                                <span data-i18n="olabShell.retinaViewDist">Viewing Distance</span>
+                                <strong id="retina-dist-val">65 cm</strong>
+                            </label>
+                            <input class="olab-range" id="retina-dist-range" type="range" min="25" max="300" step="5" value="65">
+                        </div>
+                    </div>
+
+                    <div class="olab-telemetry-strip" style="margin-top:14px;">
+                        <div class="olab-metric-well">
+                            <span class="olab-metric-label" data-i18n="olabShell.retinaDensity">Density</span>
+                            <span class="olab-metric-value" id="retina-ppi-out">82 PPI</span>
+                        </div>
+                        <div class="olab-metric-well">
+                            <span class="olab-metric-label" data-i18n="olabShell.retinaAcuity">Angular Acuity</span>
+                            <span class="olab-metric-value" id="retina-ppd-out">36 PPD</span>
+                        </div>
+                        <div class="olab-metric-well">
+                            <span class="olab-metric-label" data-i18n="olabShell.retinaDistLabel">Retina Distance</span>
+                            <span class="olab-metric-value" id="retina-min-dist-out">107 cm</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Workbench B: OS Scaling Live CSS Viewport Simulator -->
+                <div class="olab-workbench">
+                    <h3 style="margin:0 0 8px;font-size:1.05rem;" data-i18n="olabShell.scaleTitle">OS Scaling &amp; CSS Viewport Simulator</h3>
+                    <p style="margin:0 0 12px;font-size:0.86rem;color:var(--olab-text-secondary);" data-i18n="olabShell.scaleDesc">See how Windows, macOS, and HiDPI scaling divide physical pixels into CSS viewport pixels.</p>
+
+                    <div class="olab-chip-row" id="scale-sim-chips">
+                        <button type="button" class="olab-chip is-active" data-sim-scale="1">100% (1.0x)</button>
+                        <button type="button" class="olab-chip" data-sim-scale="1.25">125% (1.25x)</button>
+                        <button type="button" class="olab-chip" data-sim-scale="1.5">150% (1.5x)</button>
+                        <button type="button" class="olab-chip" data-sim-scale="1.75">175% (1.75x)</button>
+                        <button type="button" class="olab-chip" data-sim-scale="2">200% (2.0x)</button>
+                    </div>
+
+                    <div class="olab-sim-frame-wrap">
+                        <div style="display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;font-size:0.82rem;color:var(--olab-text-secondary);">
+                            <span><span data-i18n="olabShell.scalePhysPanel">Physical Panel:</span> <strong id="sim-phys-out">3840 × 2160</strong></span>
+                            <span><span data-i18n="olabShell.scaleCssViewport">CSS Viewport:</span> <strong id="sim-css-out">3840 × 2160</strong></span>
+                        </div>
+                        <div class="olab-sim-bar">
+                            <div class="olab-sim-fill" id="sim-css-fill" style="width:100%;"></div>
+                        </div>
+                        <p id="sim-note-out" style="margin:10px 0 0;font-size:0.84rem;color:var(--olab-text-secondary);" data-i18n="olabShell.scaleNoteInit">At 100% scale (DPR 1.0), 1 CSS pixel equals 1 physical device pixel.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Tool Intro & Full Optical Lab Matrix -->
+<section class="tool-intro olab-section" id="tools" aria-labelledby="tools-matrix-heading">
+    <div class="olab-card">
+        <header class="olab-card-head">
+            <div class="olab-card-title-wrap">
+                <span class="olab-eyebrow"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabShell.toolsEyebrow">INSTRUMENT DIRECTORY</span></span>
+                <h2 id="tools-matrix-heading" class="olab-card-title" data-i18n="olabShell.toolsHeading">Complete Screen &amp; Display Lab Suite</h2>
+            </div>
+            <span class="olab-status-pill" data-i18n="olabShell.toolsPill">Press Ctrl+K Anywhere</span>
+        </header>
+        <div class="olab-card-body">
+            <p class="tool-intro-description"><span data-i18n="tool_intro_description">Inspect panel uniformity, compute PPI and aspect ratios, compare physical monitor dimensions, and verify responsive breakpoints across mobile and desktop viewports, or compare common</span> <a href="https://testgrid.io/blog/common-screen-resolutions/">screen resolution sizes</a> <span data-i18n="olabShell.acrossDevices">across devices.</span></p>
+            <p style="margin-top:8px;"><a href="{{lang_prefix}}/resolution-test" data-resolution-context-link="home-tool-intro" class="olab-action-btn" data-i18n="olabShell.openFullResTest">Open Full Screen Resolution Test &amp; Checker</a></p>
+
+            <div class="olab-tool-matrix">
+                <a class="olab-tool-tile" href="{{lang_prefix}}/devices/lcd-screen-tester">
+                    <span class="olab-tool-tile-cat" data-i18n="olabShell.tileCatPanel">Panel Diagnostics</span>
+                    <span class="olab-tool-tile-name" data-i18n="olabShell.tileLcdName">LCD Dead Pixel &amp; Color Tester</span>
+                    <span class="olab-tool-tile-desc" data-i18n="olabShell.tileLcdDesc">Full-screen solid color fields, gradient banding, and motion ghosting checks.</span>
+                </a>
+                {{#if is_en}}
+                <a class="olab-tool-tile" href="/devices/refresh-rate-test">
+                    <span class="olab-tool-tile-cat">Motion</span>
+                    <span class="olab-tool-tile-name">Refresh Rate (Hz) &amp; Frame Pacing</span>
+                    <span class="olab-tool-tile-desc">Measure real browser VSync cadence, frame times, and dropped-frame jitter.</span>
+                </a>
+                <a class="olab-tool-tile" href="/devices/oled-tester">
+                    <span class="olab-tool-tile-cat">OLED</span>
+                    <span class="olab-tool-tile-name">OLED Burn-In &amp; Gray Uniformity</span>
+                    <span class="olab-tool-tile-desc">Check 5%–10% near-black gray bands, tint shifts, and static HUD retention.</span>
+                </a>
+                <a class="olab-tool-tile" href="/devices/backlight-bleed-test">
+                    <span class="olab-tool-tile-cat">Contrast</span>
+                    <span class="olab-tool-tile-name">Backlight Bleed &amp; IPS Glow Test</span>
+                    <span class="olab-tool-tile-desc">Inspect edge light leakage and corner IPS glow in a dark-room test field.</span>
+                </a>
+                <a class="olab-tool-tile" href="/devices/touch-screen-test">
+                    <span class="olab-tool-tile-cat">Input</span>
+                    <span class="olab-tool-tile-name">Touch Screen &amp; Multi-Touch Test</span>
+                    <span class="olab-tool-tile-desc">Verify simultaneous touch points, digitizer dead zones, and ghost touches.</span>
+                </a>
+                {{/if}}
+                <a class="olab-tool-tile" href="{{lang_prefix}}/devices/ppi-calculator">
+                    <span class="olab-tool-tile-cat" data-i18n="olabShell.tileCatCalc">Calculator</span>
+                    <span class="olab-tool-tile-name" data-i18n="olabShell.tilePpiName">PPI &amp; Dot Pitch Calculator</span>
+                    <span class="olab-tool-tile-desc" data-i18n="olabShell.tilePpiDesc">Calculate pixels per inch, dot pitch in mm, and Retina viewing distance.</span>
+                </a>
+                <a class="olab-tool-tile" href="{{lang_prefix}}/devices/compare">
+                    <span class="olab-tool-tile-cat" data-i18n="olabShell.tileCatCalc">Calculator</span>
+                    <span class="olab-tool-tile-name" data-i18n="olabShell.tileCompareName">Compare Screen Sizes</span>
+                    <span class="olab-tool-tile-desc" data-i18n="olabShell.tileCompareDesc">Overlay physical monitor widths, heights, and aspect ratios side by side.</span>
+                </a>
+                <a class="olab-tool-tile" href="{{lang_prefix}}/devices/aspect-ratio-calculator">
+                    <span class="olab-tool-tile-cat" data-i18n="olabShell.tileCatCalc">Calculator</span>
+                    <span class="olab-tool-tile-name" data-i18n="olabShell.tileAspectName">Aspect Ratio Calculator</span>
+                    <span class="olab-tool-tile-desc" data-i18n="olabShell.tileAspectDesc">Solve 16:9, 21:9, 16:10, and custom frame dimensions with zero distortion.</span>
+                </a>
+                <a class="olab-tool-tile" href="{{lang_prefix}}/devices/responsive-tester">
+                    <span class="olab-tool-tile-cat" data-i18n="olabShell.tileCatDev">Dev</span>
+                    <span class="olab-tool-tile-name" data-i18n="olabShell.tileRespName">Responsive Breakpoint Tester</span>
+                    <span class="olab-tool-tile-desc" data-i18n="olabShell.tileRespDesc">Preview any URL across phone, tablet, and desktop viewport presets.</span>
+                </a>
+                <a class="olab-tool-tile" href="{{lang_prefix}}/devices/standard-resolutions">
+                    <span class="olab-tool-tile-cat" data-i18n="olabShell.tileCatRef">Reference</span>
+                    <span class="olab-tool-tile-name" data-i18n="olabShell.tileStdName">Standard Screen Resolutions</span>
+                    <span class="olab-tool-tile-desc" data-i18n="olabShell.tileStdDesc">720p, 1080p, 1440p, 4K UHD, 5K, and 8K pixel dimensions and ratios.</span>
+                </a>
+                <a class="olab-tool-tile" href="{{lang_prefix}}/devices/iphone-viewport-sizes">
+                    <span class="olab-tool-tile-cat" data-i18n="olabShell.tileCatDevices">Devices</span>
+                    <span class="olab-tool-tile-name" data-i18n="olabShell.tileIphoneName">iPhone, iPad &amp; Android Viewports</span>
+                    <span class="olab-tool-tile-desc" data-i18n="olabShell.tileIphoneDesc">Exact CSS logical widths, DPR multipliers, and safe-area reference tables.</span>
+                </a>
+                {{#if is_en}}
+                <a class="olab-tool-tile" href="/hub/">
+                    <span class="olab-tool-tile-cat">Guides</span>
+                    <span class="olab-tool-tile-name">Gaming Monitor Buying Hub</span>
+                    <span class="olab-tool-tile-desc">12 data-backed guides on 1440p vs 4K, 144Hz vs 240Hz, HDR, and panel types.</span>
+                </a>
+                {{/if}}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Act 4: Filterable 12-Topic Optical Knowledge Base -->
+<section class="olab-section olab-faq-hub" data-olab-faq aria-labelledby="home-faq-heading">
+    <div class="olab-card">
+        <header class="olab-card-head olab-faq-head">
+            <div class="olab-card-title-wrap">
+                <span class="olab-eyebrow"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabShell.faqEyebrow">ACT 04 · OPTICAL KNOWLEDGE BASE</span></span>
+                <h2 id="home-faq-heading" class="olab-card-title" data-i18n="olabShell.faqHeading">Screen Size, Viewport &amp; Calibration FAQ</h2>
+            </div>
+            <span class="olab-status-pill" data-faq-count data-i18n="olabShell.faqCountInit">12 topics</span>
+        </header>
+
+        <div class="olab-faq-toolbar">
+            <div class="olab-faq-chips" role="tablist" aria-label="Filter questions by topic">
+                <button type="button" class="olab-chip is-active" data-faq-chip="all" data-i18n="olabShell.faqChipAll">All</button>
+                <button type="button" class="olab-chip" data-faq-chip="scaling" data-i18n="olabShell.faqChipScaling">OS Scaling &amp; CSS</button>
+                <button type="button" class="olab-chip" data-faq-chip="hardware" data-i18n="olabShell.faqChipHardware">Hardware &amp; Panel</button>
+                <button type="button" class="olab-chip" data-faq-chip="troubleshooting" data-i18n="olabShell.faqChipTroubleshooting">Troubleshooting</button>
+            </div>
+            <div class="olab-faq-search-wrap">
+                <input type="search" class="olab-faq-search" data-faq-search data-i18n-placeholder="olabShell.faqSearchPlaceholder" placeholder="Filter topics (e.g. 125%, Retina, DPR, 144Hz)..." aria-label="Filter technical questions">
+            </div>
+        </div>
+
+        <div class="olab-faq-list">
+            <details class="olab-faq-item" data-faq-cat="scaling" open>
+                <summary class="olab-faq-summary">
+                    <span class="olab-faq-q" data-i18n="olabShell.faq1Q">Why does my 4K or 1440p monitor report a smaller screen resolution in the browser?</span>
+                    <span class="olab-faq-tag" data-i18n="olabShell.faq1Tag">OS Scaling</span>
+                </summary>
+                <div class="olab-faq-answer">
+                    <p class="olab-faq-lead"><strong data-i18n="olabShell.directAnswer">Direct answer:</strong> <span data-i18n="olabShell.faq1Lead">Browsers report logical CSS pixels (screen.width divided by OS scale), not raw physical panel pixels.</span></p>
+                    <p data-i18n="olabShell.faq1Body">On a 3840×2160 monitor set to 150% scaling in Windows (Settings &gt; System &gt; Display &gt; Scale), screen.width returns 2560 × 1440 with devicePixelRatio = 1.5. Multiply both numbers by DPR (2560 × 1.5 = 3840) to recover your physical panel pixel count.</p>
+                </div>
+            </details>
+
+            <details class="olab-faq-item" data-faq-cat="scaling">
+                <summary class="olab-faq-summary">
+                    <span class="olab-faq-q" data-i18n="olabShell.faq2Q">What is the difference between screen resolution and browser viewport size?</span>
+                    <span class="olab-faq-tag" data-i18n="olabShell.faq2Tag">CSS Viewport</span>
+                </summary>
+                <div class="olab-faq-answer">
+                    <p class="olab-faq-lead"><strong data-i18n="olabShell.directAnswer">Direct answer:</strong> <span data-i18n="olabShell.faq2Lead">Screen resolution covers the full monitor, while browser viewport (window.innerWidth × window.innerHeight) measures only the visible webpage area.</span></p>
+                    <p data-i18n="olabShell.faq2Body">Tabs, address bars, bookmarks bars, OS taskbars, and non-maximized window borders subtract 80–160 px from the vertical height. Responsive CSS media queries react to the viewport, not the monitor resolution.</p>
+                </div>
+            </details>
+
+            <details class="olab-faq-item" data-faq-cat="scaling">
+                <summary class="olab-faq-summary">
+                    <span class="olab-faq-q" data-i18n="olabShell.faq3Q">How does Device Pixel Ratio (DPR) affect images and sharp text?</span>
+                    <span class="olab-faq-tag" data-i18n="olabShell.faq3Tag">DPR</span>
+                </summary>
+                <div class="olab-faq-answer">
+                    <p class="olab-faq-lead"><strong data-i18n="olabShell.directAnswer">Direct answer:</strong> <span data-i18n="olabShell.faq3Lead">DPR is the ratio of physical hardware pixels to one CSS reference pixel (1.0, 1.25, 1.5, 2.0, or 3.0).</span></p>
+                    <p data-i18n="olabShell.faq3Body">At DPR = 2 (such as a MacBook Retina display or iPhone), a 400 × 300 CSS box renders across 800 × 600 physical subpixels. Serving srcset 2x assets or crisp SVG vector graphics prevents soft upscaling on high-DPR screens.</p>
+                </div>
+            </details>
+
+            <details class="olab-faq-item" data-faq-cat="hardware">
+                <summary class="olab-faq-summary">
+                    <span class="olab-faq-q" data-i18n="olabShell.faq4Q">What PPI and PPD make a monitor look "Retina" sharp at a normal desk?</span>
+                    <span class="olab-faq-tag" data-i18n="olabShell.faq4Tag">Optics</span>
+                </summary>
+                <div class="olab-faq-answer">
+                    <p class="olab-faq-lead"><strong data-i18n="olabShell.directAnswer">Direct answer:</strong> <span data-i18n="olabShell.faq4Lead">Human 20/20 vision stops resolving individual pixels around 57–60 Pixels Per Degree (PPD).</span></p>
+                    <p data-i18n="olabShell.faq4Body">At a typical 65 cm (25.6 in) desk distance, a 27-inch 1440p monitor delivers 109 PPI (~48 PPD), while a 27-inch 4K monitor reaches 163 PPI (~72 PPD) and clears the 60 PPD Retina threshold.</p>
+                </div>
+            </details>
+
+            <details class="olab-faq-item" data-faq-cat="hardware">
+                <summary class="olab-faq-summary">
+                    <span class="olab-faq-q" data-i18n="olabShell.faq5Q">Why does my 144Hz or 240Hz monitor show 60 Hz in this browser test?</span>
+                    <span class="olab-faq-tag" data-i18n="olabShell.faq5Tag">Refresh Rate</span>
+                </summary>
+                <div class="olab-faq-answer">
+                    <p class="olab-faq-lead"><strong data-i18n="olabShell.directAnswer">Direct answer:</strong> <span data-i18n="olabShell.faq5Lead">Most browsers cap requestAnimationFrame at 60 Hz when battery saver is active or when the OS display output is still set to 60 Hz.</span></p>
+                    <p data-i18n="olabShell.faq5Body">Verify the active refresh rate in Windows Settings &gt; System &gt; Display &gt; Advanced display or macOS System Settings &gt; Displays, disable Low Power Mode, and confirm your HDMI 2.0/2.1 or DisplayPort 1.4 cable supports the bandwidth.</p>
+                </div>
+            </details>
+
+            <details class="olab-faq-item" data-faq-cat="hardware">
+                <summary class="olab-faq-summary">
+                    <span class="olab-faq-q" data-i18n="olabShell.faq6Q">How do I read 24-bit versus 30-bit (10-bit per channel) color depth?</span>
+                    <span class="olab-faq-tag" data-i18n="olabShell.faq6Tag">Color Depth</span>
+                </summary>
+                <div class="olab-faq-answer">
+                    <p class="olab-faq-lead"><strong data-i18n="olabShell.directAnswer">Direct answer:</strong> <span data-i18n="olabShell.faq6Lead">24-bit means 8 bits per R/G/B channel (16.7 million colors); 30-bit or 48-bit indicates 10-bit+ HDR output.</span></p>
+                    <p data-i18n="olabShell.faq6Body">Many browsers clamp screen.colorDepth to 24 for privacy fingerprinting protection even on 10-bit panels. Use the Stage 4 matchMedia probe (color-gamut: p3 and dynamic-range: high) to confirm wide-gamut and HDR support.</p>
+                </div>
+            </details>
+
+            <details class="olab-faq-item" data-faq-cat="scaling">
+                <summary class="olab-faq-summary">
+                    <span class="olab-faq-q" data-i18n="olabShell.faq7Q">Why does browser zoom (Ctrl + / Ctrl -) change the detected DPR and viewport?</span>
+                    <span class="olab-faq-tag" data-i18n="olabShell.faq7Tag">Browser Zoom</span>
+                </summary>
+                <div class="olab-faq-answer">
+                    <p class="olab-faq-lead"><strong data-i18n="olabShell.directAnswer">Direct answer:</strong> <span data-i18n="olabShell.faq7Lead">Browser page zoom multiplies window.devicePixelRatio and shrinks window.innerWidth inversely.</span></p>
+                    <p data-i18n="olabShell.faq7Body">Zooming to 125% on a 100%-scaled 1920 × 1080 display turns DPR into 1.25 and reduces the CSS viewport width to 1536 px. Press Ctrl + 0 (or Cmd + 0 on macOS) to reset zoom to 100% before measuring.</p>
+                </div>
+            </details>
+
+            <details class="olab-faq-item" data-faq-cat="hardware">
+                <summary class="olab-faq-summary">
+                    <span class="olab-faq-q" data-i18n="olabShell.faq8Q">How can I check for dead pixels versus stuck subpixels accurately?</span>
+                    <span class="olab-faq-tag" data-i18n="olabShell.faq8Tag">Subpixels</span>
+                </summary>
+                <div class="olab-faq-answer">
+                    <p class="olab-faq-lead"><strong data-i18n="olabShell.directAnswer">Direct answer:</strong> <span data-i18n="olabShell.faq8Lead">Dead pixels stay black on every color field, while stuck subpixels glow red, green, or blue on a pure black or contrasting field.</span></p>
+                    <p data-i18n="olabShell.faq8Body">Clean dust specks gently with a dry microfiber cloth first, then cycle pure Red, Green, Blue, White, and Black in full-screen mode to isolate which subpixel transistor is affected.</p>
+                </div>
+            </details>
+
+            <details class="olab-faq-item" data-faq-cat="troubleshooting">
+                <summary class="olab-faq-summary">
+                    <span class="olab-faq-q" data-i18n="olabShell.faq9Q">Why does 1366 × 768 show as an approximate 16:9 aspect ratio?</span>
+                    <span class="olab-faq-tag" data-i18n="olabShell.faq9Tag">Aspect Ratio</span>
+                </summary>
+                <div class="olab-faq-answer">
+                    <p class="olab-faq-lead"><strong data-i18n="olabShell.directAnswer">Direct answer:</strong> <span data-i18n="olabShell.faq9Lead">1366 / 768 reduces mathematically to 683:384 (1.7786:1), which is within 0.06% of true 16:9 (1.7778:1).</span></p>
+                    <p data-i18n="olabShell.faq9Body">Because 1366 is not divisible by 16 (1366 = 2 × 683), exact GCD reduction produces large numbers. Our detector displays ≈ 16:9 (683:384) so you see both the marketing ratio and exact pixel fraction.</p>
+                </div>
+            </details>
+
+            <details class="olab-faq-item" data-faq-cat="troubleshooting">
+                <summary class="olab-faq-summary">
+                    <span class="olab-faq-q" data-i18n="olabShell.faq10Q">Why does macOS "More Space" scaling on a MacBook change screen.width?</span>
+                    <span class="olab-faq-tag" data-i18n="olabShell.faq10Tag">macOS HiDPI</span>
+                </summary>
+                <div class="olab-faq-answer">
+                    <p class="olab-faq-lead"><strong data-i18n="olabShell.directAnswer">Direct answer:</strong> <span data-i18n="olabShell.faq10Lead">macOS renders into a 2x virtual framebuffer and downsamples to the panel, changing the reported logical resolution.</span></p>
+                    <p data-i18n="olabShell.faq10Body">On a 14-inch MacBook Pro (3024 × 1964 native), selecting "Default" reports 1512 × 982 at DPR 2, whereas "More Space" reports 1800 × 1169 at DPR 2 while rendering a 3600 × 2338 backing buffer.</p>
+                </div>
+            </details>
+
+            <details class="olab-faq-item" data-faq-cat="troubleshooting">
+                <summary class="olab-faq-summary">
+                    <span class="olab-faq-q" data-i18n="olabShell.faq11Q">Can websites read my exact physical monitor diagonal in inches?</span>
+                    <span class="olab-faq-tag" data-i18n="olabShell.faq11Tag">Privacy &amp; API</span>
+                </summary>
+                <div class="olab-faq-answer">
+                    <p class="olab-faq-lead"><strong data-i18n="olabShell.directAnswer">Direct answer:</strong> <span data-i18n="olabShell.faq11Lead">No. Web browsers do not expose physical monitor inches or EDID model strings for privacy reasons.</span></p>
+                    <p data-i18n="olabShell.faq11Body">Browsers assume a fixed 96 CSS px = 1 inch reference. To compute true physical PPI or dot pitch, enter your monitor's diagonal size in our Retina Acuity Workbench above or the dedicated PPI Calculator.</p>
+                </div>
+            </details>
+
+            <details class="olab-faq-item" data-faq-cat="troubleshooting">
+                <summary class="olab-faq-summary">
+                    <span class="olab-faq-q" data-i18n="olabShell.faq12Q">Is any screen telemetry sent to a server when I run the 5D Display Pass?</span>
+                    <span class="olab-faq-tag" data-i18n="olabShell.faq12Tag">Zero Upload</span>
+                </summary>
+                <div class="olab-faq-answer">
+                    <p class="olab-faq-lead"><strong data-i18n="olabShell.directAnswer">Direct answer:</strong> <span data-i18n="olabShell.faq12Lead">No. All screen detection, Hz sampling, matchMedia probes, and PNG spec-card rendering run locally in your browser.</span></p>
+                    <p data-i18n="olabShell.faq12Body">The 1200×675 PNG card is drawn on an offscreen HTML5 Canvas inside your tab and downloaded directly to your device without uploading hardware data.</p>
+                </div>
+            </details>
+        </div>
+
+        <p class="olab-faq-empty" data-faq-empty hidden data-i18n="olabShell.faqEmpty">No matching technical topics found. Clear the filter to view all 12 entries.</p>
     </div>
 </section>

@@ -1,123 +1,67 @@
 ---
-title: "Tabela de Dimensões de Tela 2025"
-description: "Sua folha de referência para todas as dimensões de tela, resoluções e breakpoints essenciais para web design responsivo em 2025."
-date: "2024-01-15"
-author: "Equipe Screen Size Checker"
+title: "Guia Rápido de Dimensões de Tela (2026): Monitores, TV, Notebooks e CSS"
+description: "Tabelas de referência 2026 com largura e altura física de monitores e TVs em polegadas e cm, telas de notebooks, nitidez PPI e viewports CSS."
+date: "2026-04-10"
+author: "Screen Size Checker Team"
 category: "technical"
 tags: ["dimensoes-de-tela", "design-responsivo", "breakpoints", "viewport", "desenvolvimento-web"]
 featuredImage: "screen-dimensions-cheat-sheet.jpg"
-slug: "tabela-dimensoes-tela"
-keywords: "dimensões tela, resolução, tamanho tela, breakpoints, dispositivos, tabela dimensões"
 ---
 
-# A Cola do Web Designer e Desenvolvedor para Dimensões de Tela em 2025
+**Resposta rápida**: A diagonal sozinha não mostra se um monitor cabe na sua mesa. Um monitor 16:9 de 27 polegadas tem painel ativo de **59,8 × 33,6 cm (23,5" × 13,2")**, enquanto um ultrawide 21:9 de 34 polegadas mede **79,8 × 33,4 cm (31,4" × 13,1")** — quase exatamente a mesma altura, apenas 20 cm mais largo.
 
-## Introdução
+Compare telas lado a lado no [Comparador de Telas](/pt/devices/compare), [Calculadora PPI](/pt/devices/ppi-calculator) e [Calculadora de Proporção](/pt/devices/aspect-ratio-calculator).
 
-Pare de adivinhar. Esta é a sua folha de dicas (cheat sheet) única e marcável para todas as dimensões de tela, resoluções e conceitos-chave que você precisa para design e desenvolvimento web em 2025.
+## Dimensões físicas de Monitores e TVs (16:9, 21:9, 32:9)
 
-Seja você depurando um layout responsivo às 2 da manhã, escolhendo os breakpoints perfeitos para seu novo projeto ou precisando procurar rapidamente especificações para um dispositivo específico durante uma reunião com cliente, este artigo se tornará um dos recursos mais valiosos na sua barra de favoritos.
+| Diagonal e proporção | Largura × Altura (Polegadas) | Largura × Altura (cm) | Uso comum |
+|---|---|---|---|
+| 24" (16:9) | 20,9" × 11,8" | 53,1 × 29,9 cm | Escritório compacto e duplo monitor |
+| 27" (16:9) | 23,5" × 13,2" | 59,8 × 33,6 cm | Ponto ideal 1440p e 4K |
+| 32" (16:9) | 27,9" × 15,7" | 70,8 × 39,8 cm | Produtividade 4K, edição e jogos |
+| 34" Ultrawide (21:9) | 31,4" × 13,1" | 79,8 × 33,4 cm | Mesma altura do 27" 16:9, +33% largura |
+| 49" Super Ultrawide (32:9) | 47,2" × 13,3" | 119,8 × 33,7 cm | Equivale a dois monitores 27" 16:9 |
+| 55" TV (16:9) | 47,9" × 27,0" | 121,8 × 68,5 cm | Sala média (2–2,5 m) |
+| 65" TV (16:9) | 56,7" × 31,9" | 143,9 × 80,9 cm | Sala padrão (2,5–3 m) |
 
-**Por que isso importa:** Em 2025, os usuários acessam sites de uma variedade sem precedentes de dispositivos - de telefones dobráveis a monitores ultra-wide. Ter acesso instantâneo a dados precisos de tela não é apenas conveniente; é essencial para criar experiências que funcionam em todos os lugares.
+## Dimensões de telas de Notebooks (13,3"–16")
 
-**O que você encontrará aqui:** Dados atuais de mercado, recomendações práticas de breakpoint, especificações de dispositivos para modelos populares e links diretos para todas as ferramentas que você precisa. Tudo é organizado para máxima escaneabilidade - porque quando você está depurando, cada segundo conta.
+| Tamanho e proporção | Largura × Altura (Polegadas) | Largura × Altura (cm) | Resolução nativa comum |
+|---|---|---|---|
+| 13,3" (16:9) | 11,6" × 6,5" | 29,4 × 16,6 cm | 1920 × 1080 |
+| 13,6" MacBook Air | 11,5" × 7,5" | 29,3 × 19,0 cm | 2560 × 1664 (Retina 2x) |
+| 14,0" (16:10) | 11,9" × 7,4" | 30,2 × 18,8 cm | 1920 × 1200 / 2880 × 1800 |
+| 15,6" (16:9) | 13,6" × 7,6" | 34,5 × 19,4 cm | 1920 × 1080 / 2560 × 1440 |
+| 16,0" (16:10) | 13,6" × 8,5" | 34,5 × 21,5 cm | 2560 × 1600 / 3456 × 2234 |
 
-## Conceitos Chave em 60 Segundos
+## Pontos ideais de nitidez PPI no desktop
 
-**Resolução & Viewport:** Resolução é a contagem física de pixels de uma tela, enquanto [Viewport]({{lang_prefix}}/blog/viewport-basics) é a área visível do navegador. Entender essa diferença é crucial para o design responsivo.
+| Tamanho e resolução | PPI | Nitidez | Escala típica SO |
+|---|---|---|---|
+| 24" 1080p | 92 PPI | Padrão | 100% |
+| 27" 1080p | 82 PPI | Texto menos nítido | 100% |
+| 27" 1440p | 109 PPI | Ponto ideal no desktop | 100% ou 125% |
+| 34" 3440 × 1440 | 110 PPI | Ponto ideal ultrawide | 100% |
+| 32" 4K | 138 PPI | Muito nítido | 125%–150% |
+| 27" 4K | 163 PPI | Nitidez Retina | 150%–200% |
 
-**Proporção de Tela (Aspect Ratio):** A relação proporcional entre largura e altura da tela. Use nossa [Calculadora de Proporção]({{lang_prefix}}/devices/aspect-ratio-calculator) para calcular rapidamente proporções para quaisquer dimensões.
+## Viewports CSS 2026 (Celulares e Tablets)
 
-**Densidade de Pixels (PPI & DPR):** PPI (Pixels Por Polegada) mede a nitidez da tela, enquanto DPR (Proporção de Pixels do Dispositivo) afeta como o conteúdo da web é renderizado. Use nossa [Calculadora PPI]({{lang_prefix}}/devices/ppi-calculator) e aprenda sobre [conceitos DPR]({{lang_prefix}}/blog/device-pixel-ratio).
+| Dispositivo | Pixels físicos | DPR | Viewport CSS |
+|---|---|---|---|
+| iPhone 16 / 17 | 1179 × 2556 | 3x | 393 × 852 |
+| iPhone 16 Pro / 17 Pro | 1206 × 2622 | 3x | 402 × 874 |
+| iPhone 16 Pro Max / 17 Pro Max | 1320 × 2868 | 3x | 440 × 956 |
+| Samsung Galaxy S25 | 1080 × 2340 | 3x | 360 × 780 |
+| iPad Air 11" | 1640 × 2360 | 2x | 820 × 1180 |
+| iPad Pro 13" (M4) | 2064 × 2752 | 2x | 1032 × 1376 |
 
-## Dimensões de Tela de Notebook - O Cenário de 2025
+Veja listas completas em [Viewports iPhone](/pt/devices/iphone-viewport-sizes), [Viewports iPad](/pt/devices/ipad-viewport-sizes) e [Viewports Android](/pt/devices/android-viewport-sizes), ou teste layouts no [Responsive Tester](/pt/devices/responsive-tester) e consulte [Resoluções Padrão](/pt/devices/standard-resolutions).
 
-Nossos dados mais recentes mostram que telas de 15,6 polegadas continuam a dominar o mercado, respondendo por aproximadamente 40% de todas as vendas de notebooks. Aqui está o que você precisa saber sobre os tamanhos de tela de notebook mais comuns:
+## Perguntas frequentes
 
-- **13.3 polegadas:** O campeão da portabilidade, popular em ultrabooks e notebooks finos premium
-- **14 polegadas:** O ponto ideal para equilibrar desempenho e portabilidade
-- **15.6 polegadas:** O líder de mercado, oferecendo o melhor valor para a maioria dos usuários
-- **17.3 polegadas:** A escolha poderosa para jogos e estações de trabalho profissionais
+### Qual é a largura de um monitor de 27 polegadas em cm?
+Um monitor 16:9 de 27 polegadas tem painel ativo de **59,8 cm de largura (23,5")** por **33,6 cm de altura (13,2")**.
 
-**Resoluções Comuns:**
-- **1366×768:** Ainda encontrado em notebooks econômicos (evite para web design moderno)
-- **1920×1080 (Full HD):** O padrão atual em todos os tamanhos
-- **2560×1440 (QHD):** Crescendo em modelos premium de 14" e 15.6"
-- **3840×2160 (4K):** Território premium, principalmente 15.6" e 17.3"
-
-Para uma análise completa e gráfico detalhado com dados de participação de mercado, veja nossa análise aprofundada: [Tamanho Médio de Tela de Notebook 2025]({{lang_prefix}}/blog/average-laptop-screen-size-2025).
-
-## Principais Dimensões de Celular e Tablet (Tabela de Referência Rápida)
-
-| Dispositivo | Tamanho da Tela | Resolução | Tamanho do Viewport | Densidade de Pixels |
-|--------|-------------|------------|---------------|---------------|
-| iPhone 15 Pro Max | 6.7" | 1290×2796 | 430×932 | 460 PPI |
-| iPhone 15 | 6.1" | 1179×2556 | 393×852 | 460 PPI |
-| iPhone 14 | 6.1" | 1170×2532 | 390×844 | 460 PPI |
-| iPad Pro 12.9" | 12.9" | 2048×2732 | 1024×1366 | 264 PPI |
-| iPad Air 10.9" | 10.9" | 1640×2360 | 820×1180 | 264 PPI |
-| Samsung Galaxy S24 Ultra | 6.8" | 1440×3120 | 480×1040 | 501 PPI |
-| Samsung Galaxy S24 | 6.2" | 1080×2340 | 360×780 | 416 PPI |
-| Google Pixel 8 Pro | 6.7" | 1344×2992 | 448×998 | 489 PPI |
-
-Precisa de especificações para um modelo diferente? Confira nossos bancos de dados completos e pesquisáveis: [Lista Completa iPhone]({{lang_prefix}}/devices/iphone-viewport-sizes), [Lista Completa iPad]({{lang_prefix}}/devices/ipad-viewport-sizes), [Lista Completa Android]({{lang_prefix}}/devices/android-viewport-sizes).
-
-## Breakpoints de Design Responsivo (Cola)
-
-Com base nas tendências de uso de dispositivos de 2025, aqui estão nossos breakpoints recomendados:
-
-### Breakpoints Padrão
-- **Móvel:** `max-width: 767px`
-- **Tablet:** `768px - 1023px`
-- **Desktop:** `1024px - 1439px`
-- **Desktop Grande:** `min-width: 1440px`
-
-### Breakpoints Avançados (Opcional)
-- **Móvel Pequeno:** `max-width: 374px`
-- **Móvel Grande:** `375px - 767px`
-- **Tablet Pequeno:** `768px - 991px`
-- **Tablet Grande:** `992px - 1199px`
-- **Desktop Pequeno:** `1200px - 1439px`
-- **Ultra-wide:** `min-width: 1920px`
-
-**Modelo CSS Rápido:**
-```css
-/* Abordagem Mobile First */
-.container { width: 100%; }
-
-@media (min-width: 768px) {
-  /* Tablet */
-  .container { max-width: 750px; }
-}
-
-@media (min-width: 1024px) {
-  /* Desktop */
-  .container { max-width: 1000px; }
-}
-
-@media (min-width: 1440px) {
-  /* Desktop Grande */
-  .container { max-width: 1200px; }
-}
-```
-
-Para aprender mais sobre como implementar esses breakpoints de forma eficaz, leia nosso guia de [Fundamentos de Media Queries]({{lang_prefix}}/blog/media-queries-essentials).
-
-## Seu Kit de Ferramentas Essencial (Juntando Tudo)
-
-Marque estas ferramentas para tornar seu fluxo de trabalho de design responsivo mais eficiente:
-
-- **[Verificador de Tamanho de Tela]({{lang_prefix}}/)** - Verifique suas dimensões de tela atuais instantaneamente
-- **[Testador Responsivo]({{lang_prefix}}/devices/responsive-tester)** - Teste seu site em diferentes tamanhos de dispositivo
-- **[Calculadora PPI]({{lang_prefix}}/devices/ppi-calculator)** - Calcule densidade de pixels para qualquer tela
-- **[Calculadora de Proporção]({{lang_prefix}}/devices/aspect-ratio-calculator)** - Calcule proporções e dimensões de tela
-
-Essas ferramentas, combinadas com esta folha de dicas, equiparão você para lidar com qualquer desafio de design responsivo com confiança.
-
-## Conclusão
-
-No cenário diversificado de dispositivos de 2025, ter acesso instantâneo a dimensões de tela precisas não é apenas conveniente — é essencial para criar experiências web que funcionem em todos os lugares. Esta folha de dicas reúne os pontos de dados mais importantes, recomendações práticas e ferramentas poderosas que você precisa para tomar decisões informadas de design responsivo.
-
-**Marque esta página** e retorne sempre que precisar de respostas rápidas sobre tamanhos de tela, breakpoints ou especificações de dispositivos. Com a web se tornando mais diversa a cada dia, este recurso economizará incontáveis horas de pesquisa e ajudará você a construir sites melhores e mais inclusivos.
-
-Pronto para colocar esse conhecimento em prática? Comece com nosso [Testador Responsivo gratuito]({{lang_prefix}}/devices/responsive-tester) e veja como seus designs se comportam em todo o espectro de dispositivos.
+### Um ultrawide de 34 polegadas é mais alto que um monitor de 27 polegadas?
+Não. Um 34" 21:9 tem **33,4 cm** de altura (praticamente igual ao 27" 16:9), mas se estende por **79,8 cm** de largura.

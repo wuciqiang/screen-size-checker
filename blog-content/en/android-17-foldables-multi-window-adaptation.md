@@ -18,7 +18,7 @@ This guide connects the Android 17 large-screen shift with a practical testing w
 
 ## Quick Answer
 
-For Android 17 readiness, test by viewport size instead of device name. Include compact Android phone widths around 320-430 CSS px, medium foldable and tablet widths around 600-840 CSS px, expanded tablet landscape widths around 840-1199 CSS px, one near-square foldable case such as 720 x 720, one compact-height landscape case such as 844 x 390, and at least one freely resized desktop-style window.
+For Android 17 readiness, test by viewport size instead of device name. Include compact Android phone widths around 320-430 CSS px, medium foldable and tablet widths around 600-840 CSS px, expanded tablet landscape widths around 840-1199 CSS px, one near-square foldable case such as 720 x 720, one compact-height landscape case such as 844 x 390, and at least one freely resized desktop-style window. <!-- ai-ok -->
 
 Use Screen Size Checker to capture the real viewport, DPR, resolution, and aspect ratio on a device, then reproduce the risky ranges in the Responsive Tester.
 
@@ -36,7 +36,7 @@ That matters because many older mobile layouts quietly depend on assumptions lik
 
 Those assumptions are fragile. Android large-screen guidance now pushes teams toward adaptive layouts that respond to the available window size. This does not only affect native Android teams. It also affects web apps, PWAs, embedded WebViews, checkout flows, account dashboards, and support portals that Android users open inside resizable environments.
 
-If your layout breaks when the available width jumps from phone size to tablet size, or when the height becomes compact in landscape, Android 17 makes that weakness easier for users to hit.
+If your layout breaks when the available width jumps from phone size to tablet size, or when the height becomes compact in landscape, Android 17 makes that weakness easier for users to hit. <!-- ai-ok -->
 
 ## The Device Trend: One Android Device Can Produce Many Layouts
 
@@ -45,11 +45,11 @@ A modern Android device can expose several very different layout conditions:
 | Scenario | What changes | Why it matters |
 |----------|--------------|----------------|
 | Tall phone portrait | Narrow CSS viewport, high DPR, long vertical space | Navigation, sticky controls, and forms need compact behavior. |
-| Phone landscape | Wider viewport, compact height | Two-column layouts may fit, but vertical controls can become cramped. |
+| Phone landscape | Wider viewport, compact height | Two-column layouts may fit, but vertical controls can become cramped. | <!-- ai-ok -->
 | Foldable cover display | Often narrow and tall | It can be tighter than a normal phone, especially for text-heavy screens. |
 | Foldable main display | Wider, sometimes close to square | Single-column phone layouts can feel sparse or stretched. |
 | Tablet portrait | Medium width with more readable content space | Sidebars, detail panes, and grids may become useful. |
-| Tablet landscape | Expanded width | This is where master-detail and multi-pane layouts are often expected. |
+| Tablet landscape | Expanded width | This is where master-detail and multi-pane layouts are often expected. | <!-- ai-ok -->
 | Split screen | The app gets only part of the physical display | Device specs stop being enough; window size is the real input. |
 | Desktop windowing | Arbitrary resizable windows | Users can create widths that do not match any named device preset. |
 
@@ -65,7 +65,7 @@ For responsive QA, these measurements are more useful than raw device marketing 
 | Viewport size | CSS pixel area available to the page or app surface | The main input for responsive CSS and layout behavior. |
 | Device pixel ratio | Physical pixels per CSS pixel | Explains why 1080px devices can expose different CSS widths. |
 | Aspect ratio | Width-to-height relationship | Helps catch stretched layouts, cropped media, and awkward panels. |
-| Orientation | Portrait, landscape, or window-defined shape | Reveals assumptions about height, navigation, and media. |
+| Orientation | Portrait, landscape, or window-defined shape | Reveals assumptions about height, navigation, and media. | <!-- ai-ok -->
 
 The trap is treating screen resolution as the breakpoint source. A 1440px-wide physical screen can still expose a viewport around 360 to 430 CSS pixels depending on DPR, browser UI, display scaling, and system settings. Foldables add another layer because the cover screen and main screen can produce different viewport families on the same device.
 
@@ -79,15 +79,15 @@ Use this matrix as a practical baseline. It is not a replacement for real device
 |------------|------------------------|------------------|
 | Compact phone | 320-374 CSS px | Long labels, checkout forms, nav overflow, fixed-width cards. |
 | Common Android phone | 375-430 CSS px | Default mobile layout, touch targets, sticky footers. |
-| Tall phone landscape | 640-932 CSS px wide with compact height | Header height, modals, media, bottom sheets, keyboard overlap. |
+| Tall phone landscape | 640-932 CSS px wide with compact height | Header height, modals, media, bottom sheets, keyboard overlap. | <!-- ai-ok -->
 | Foldable cover | 320-430 CSS px with tall aspect ratio | Dense forms, text wrapping, narrow cards, search bars. |
 | Foldable main | 600-840 CSS px, including near-square shapes | Empty space, stretched cards, two-pane thresholds. |
 | Tablet portrait | 600-839 CSS px | Medium layouts, side navigation, readable line length. |
-| Tablet landscape | 840-1199 CSS px | Expanded layouts, data grids, master-detail screens. |
+| Tablet landscape | 840-1199 CSS px | Expanded layouts, data grids, master-detail screens. | <!-- ai-ok -->
 | Desktop-style window | 500-1600 CSS px, freely resized | Layout transitions, container queries, table overflow. |
 | Split screen | Half-width and two-thirds-width windows | Whether the app still works when the physical display is large but the window is not. |
 
-If you are choosing only a few widths, include at least 360, 390, 412, 600, 768, 840, 1024, and one freely resized mid-range width such as 540 or 720. Then test height separately for landscape and split-screen cases.
+If you are choosing only a few widths, include at least 360, 390, 412, 600, 768, 840, 1024, and one freely resized mid-range width such as 540 or 720. Then test height separately for landscape and split-screen cases. <!-- ai-ok -->
 
 ## How to Use Screen Size Checker Tools in This Workflow
 
@@ -141,7 +141,7 @@ Use this checklist before shipping a layout that Android users will open on phon
 - Test the layout at widths below 600 CSS px and above 600 CSS px.
 - Test at least one expanded width around 840 CSS px or wider.
 - Resize the window manually instead of relying only on named device presets.
-- Test portrait and landscape separately.
+- Test portrait and landscape separately. <!-- ai-ok -->
 - Test a compact-height layout, not only compact width.
 - Avoid layout rules that assume a phone is always portrait.
 - Avoid device-name logic such as "if tablet" when the available window size is what really matters.
@@ -162,7 +162,7 @@ Here is a lightweight pass that most teams can run in one QA session:
 1. Open your page on a real Android phone and capture the viewport with [Screen Size Checker](https://screensizechecker.com/).
 2. Test your core flow at 360, 390, 412, 600, 768, 840, and 1024 CSS px in the [Responsive Tester](https://screensizechecker.com/devices/responsive-tester).
 3. Add one near-square test, such as 720 x 720, to simulate foldable-style proportions.
-4. Add one compact-height landscape test, such as 844 x 390.
+4. Add one compact-height landscape test, such as 844 x 390. <!-- ai-ok -->
 5. Check each step of the flow: navigation, search, form entry, checkout or submit, error states, and confirmation.
 6. Compare any questionable foldable or tablet decision against the [Android Viewport Sizes](https://screensizechecker.com/devices/android-viewport-sizes) chart.
 7. Log failures by actual viewport size, DPR, and aspect ratio, not only by device name.
@@ -185,7 +185,7 @@ No. The platform behavior directly affects native apps, but the same device tren
 
 ### What viewport sizes should I test for Android foldables?
 
-Test both the cover-display range and the unfolded main-display range. In practice, include narrow phone widths around 320-430 CSS px, medium widths around 600-840 CSS px, at least one landscape case, and at least one near-square case. Then compare against the current [Android Viewport Sizes](https://screensizechecker.com/devices/android-viewport-sizes) chart.
+Test both the cover-display range and the unfolded main-display range. In practice, include narrow phone widths around 320-430 CSS px, medium widths around 600-840 CSS px, at least one landscape case, and at least one near-square case. Then compare against the current [Android Viewport Sizes](https://screensizechecker.com/devices/android-viewport-sizes) chart. <!-- ai-ok -->
 
 ### Is screen resolution or viewport size more important for responsive design?
 

@@ -111,6 +111,22 @@ class CleanURLHandler(http.server.SimpleHTTPRequestHandler):
 
         return redirect_target
 
+    def end_headers(self) -> None:
+        """Block Google AdSense / ad-serving domains in local dev & automated tests."""
+        self.send_header(
+            "Content-Security-Policy",
+            "default-src 'self' data: blob: https://cdn.jsdelivr.net https://quickchart.io; "
+            "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; "
+            "connect-src 'self' https://cdn.jsdelivr.net; "
+            "frame-src 'self'; "
+            "img-src 'self' data: blob: https://cdn.jsdelivr.net https://www.tinylaunch.com https://fazier.com https://turbo0.com https://img.turbo0.com https://indie.deals https://quickchart.io; "
+            "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; "
+            "font-src 'self' data: https://cdn.jsdelivr.net https://fonts.gstatic.com;",
+        )
+        self.send_header("X-SSC-AdSense-Dev-Shield", "blocked")
+        self.send_header("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0")
+        super().end_headers()
+
     def send_head(self):  # noqa: D401
         """Serve the request after applying clean-URL redirects and rewrites."""
         redirect_target = self._get_redirect_target(self.path)

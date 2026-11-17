@@ -17,9 +17,9 @@
 }
 
 .footer-container {
-    max-width: 1400px;
+    max-width: 1280px;
     margin: 0 auto;
-    padding: 0 24px;
+    padding: 0 20px;
 }
 
 /* ========================================
@@ -125,13 +125,31 @@
     font-size: 14px;
     color: var(--footer-link, var(--text-secondary));
     text-decoration: none;
-    transition: all var(--transition-medium);
-    display: inline-block;
+    transition: color var(--transition-fast);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
 }
 
 .footer-links li a:hover {
     color: var(--primary-color);
-    transform: translateX(4px);
+}
+
+.lang-iso-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    padding: 1px 5px;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+    background: var(--background-card);
+    color: var(--text-primary);
+    font-family: var(--font-family-mono, monospace);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
 }
 
 .footer-divider-item {

@@ -201,29 +201,37 @@
     // Active Link Highlighting
     // ========================================
     function initActiveLinks() {
-        // Skip if active states are already set by server
-        const hasServerActive = document.querySelector('.nav-link.active');
-        if (hasServerActive) {
-            return; // Server-side active states take precedence
-        }
-        
-        const currentPath = window.location.pathname;
-        const navLinks = document.querySelectorAll('.nav-link');
-        
-        navLinks.forEach(link => {
+        const normalizePath = value => String(value || '').replace(/\.html$/, '').replace(/\/+$/, '') || '/';
+        const currentPath = normalizePath(window.location.pathname);
+        const directLinks = Array.from(document.querySelectorAll('.nav-menu > .nav-item > .nav-link:not(.nav-link-dropdown)'));
+        let matchedDirect = null;
+
+        directLinks.forEach(link => {
             const href = link.getAttribute('href');
-            
-            // Check if current page matches this link
-            if (href && (currentPath === href || currentPath.startsWith(href + '/'))) {
-                link.classList.add('active');
-                
-                // Also mark parent nav-item as active
-                const navItem = link.closest('.nav-item');
-                if (navItem) {
-                    navItem.classList.add('active');
-                }
+            if (!href || href === '#') return;
+            let linkPath = href;
+            try {
+                linkPath = new URL(href, window.location.origin).pathname;
+            } catch (e) {
+                linkPath = href;
+            }
+            if (normalizePath(linkPath) === currentPath) {
+                matchedDirect = link;
             }
         });
+
+        if (matchedDirect) {
+            document.querySelectorAll('.nav-link.active').forEach(link => link.classList.remove('active'));
+            matchedDirect.classList.add('active');
+            const navItem = matchedDirect.closest('.nav-item');
+            if (navItem) navItem.classList.add('active');
+            return;
+        }
+
+        const hasServerActive = document.querySelector('.nav-link.active');
+        if (hasServerActive) {
+            return;
+        }
     }
     
     // ========================================
@@ -255,6 +263,441 @@
     }
     
     // ========================================
+    // Header & Drawer Live Telemetry Readout
+    // ========================================
+    function initHeaderLiveReadout() {
+        const vpPill = document.getElementById('header-live-vp');
+        const mmRes = document.getElementById('mm-live-res');
+        const mmVp = document.getElementById('mm-live-vp');
+        const mmDpr = document.getElementById('mm-live-dpr');
+
+        const sync = () => {
+            const vw = window.innerWidth || 0;
+            const vh = window.innerHeight || 0;
+            const sw = window.screen ? window.screen.width : 0;
+            const sh = window.screen ? window.screen.height : 0;
+            const dpr = Number((window.devicePixelRatio || 1).toFixed(2));
+            const vpText = `${vw} × ${vh}`;
+            if (vpPill) vpPill.textContent = vpText;
+            if (mmVp) mmVp.textContent = vpText;
+            if (mmRes && sw && sh) mmRes.textContent = `${sw} × ${sh}`;
+            if (mmDpr) mmDpr.textContent = `${dpr}x`;
+        };
+
+        sync();
+        let timer;
+        window.addEventListener('resize', () => {
+            clearTimeout(timer);
+            timer = setTimeout(sync, 60);
+        }, { passive: true });
+    }
+
+    // ========================================
+    // Global Optical Command Palette (Ctrl+K / /)
+    // ========================================
+    function initOpticalCmdPalette() {
+        if (document.getElementById('optical-cmd-palette')) return;
+
+        const rawLang = (document.documentElement.lang || 'en').toLowerCase().split('-')[0];
+        const supportedLangs = ['en', 'zh', 'de', 'es', 'pt', 'fr'];
+        const lang = supportedLangs.includes(rawLang) ? rawLang : 'en';
+        const isEn = lang === 'en';
+        const prefix = isEn ? '' : `/${lang}`;
+        const homeHref = isEn ? '/' : `/${lang}/`;
+
+        const cmdI18n = {
+            en: {
+                ariaLabel: 'Optical Lab quick command palette',
+                placeholder: 'Jump to any display tool, viewport table, or guide...',
+                searchAria: 'Search tools and guides',
+                empty: 'No matching tools found.',
+                footHint: '↑ ↓ to select · Enter to open',
+                cats: { home: 'Home', checkup: 'Checkup', tool: 'Tool', panel: 'Panel', calc: 'Calculator', dev: 'Dev', ref: 'Reference', devices: 'Devices', color: 'Color', blog: 'Blog' },
+                titles: [
+                    'Live Screen Size & Viewport Detector',
+                    '60-Second 5D Display Pass',
+                    'Screen Resolution Test & Checker',
+                    'LCD Dead Pixel & Color Tester',
+                    'Compare Screen Sizes Side-by-Side',
+                    'PPI Pixel Density & Retina Calculator',
+                    'Aspect Ratio Calculator & Resizer',
+                    'Projector Throw Distance Calculator',
+                    'Responsive Viewport Tester',
+                    'Standard Screen Resolutions Table',
+                    'iPhone Viewport Sizes',
+                    'iPad Viewport Sizes',
+                    'Android & Foldable Viewports',
+                    'Laptop Screen Size Checker',
+                    'Pure White Screen (Light & Pixel Check)',
+                    'Pure Black Screen (Backlight & OLED)',
+                    'Display Engineering Blog'
+                ]
+            },
+            zh: {
+                ariaLabel: '光学实验室快捷命令面板',
+                placeholder: '搜索并跳转任意屏幕检测工具、视口速查表或指南...',
+                searchAria: '搜索工具与指南',
+                empty: '未找到匹配的工具。',
+                footHint: '↑ ↓ 选择 · Enter 打开',
+                cats: { home: '首页', checkup: '体检', tool: '工具', panel: '面板', calc: '计算器', dev: '开发', ref: '参考', devices: '设备', color: '纯色', blog: '博客' },
+                titles: [
+                    '实时屏幕尺寸与视口检测器',
+                    '60 秒 5D 屏幕体检',
+                    '屏幕分辨率检测与核验工具',
+                    'LCD 坏点与色彩均匀性检测',
+                    '屏幕尺寸同屏对比工具',
+                    'PPI 像素密度与视网膜距离计算器',
+                    '宽高比计算器与尺寸换算',
+                    '投影仪投射比与距离计算器',
+                    '响应式视口断点测试工具',
+                    '标准屏幕分辨率规格速查表',
+                    'iPhone 视口尺寸表',
+                    'iPad 视口尺寸表',
+                    'Android 与折叠屏视口表',
+                    '笔记本电脑屏幕尺寸检测',
+                    '纯白屏幕（补光与坏点排查）',
+                    '纯黑屏幕（漏光与 OLED 检测）',
+                    '显示工程技术博客'
+                ]
+            },
+            de: {
+                ariaLabel: 'Optical Lab Schnellbefehlspalette',
+                placeholder: 'Zu Display-Tool, Viewport-Tabelle oder Guide springen...',
+                searchAria: 'Tools und Guides durchsuchen',
+                empty: 'Keine passenden Tools gefunden.',
+                footHint: '↑ ↓ Auswählen · Enter zum Öffnen',
+                cats: { home: 'Start', checkup: 'Check', tool: 'Tool', panel: 'Panel', calc: 'Rechner', dev: 'Dev', ref: 'Referenz', devices: 'Geräte', color: 'Farbe', blog: 'Blog' },
+                titles: [
+                    'Live-Bildschirmgröße & Viewport-Detektor',
+                    '60-Sekunden-5D-Display-Check',
+                    'Bildschirmauflösungs-Test & Checker',
+                    'LCD-Pixelfehler- & Farbtester',
+                    'Bildschirmgrößen direkt vergleichen',
+                    'PPI-Pixeldichte- & Retina-Rechner',
+                    'Seitenverhältnis-Rechner & Skalierer',
+                    'Beamer-Projektionsabstand-Rechner',
+                    'Responsive Viewport-Tester',
+                    'Standard-Bildschirmauflösungen',
+                    'iPhone-Viewport-Größen',
+                    'iPad-Viewport-Größen',
+                    'Android & Foldable Viewports',
+                    'Laptop-Bildschirmgrößen-Checker',
+                    'Reiner Weißbildschirm (Licht & Pixel)',
+                    'Reiner Schwarzbildschirm (Bleed & OLED)',
+                    'Display-Engineering-Blog'
+                ]
+            },
+            es: {
+                ariaLabel: 'Paleta de comandos rápida de Optical Lab',
+                placeholder: 'Ir a cualquier herramienta, tabla de viewport o guía...',
+                searchAria: 'Buscar herramientas y guías',
+                empty: 'No se encontraron herramientas coincidentes.',
+                footHint: '↑ ↓ para elegir · Enter para abrir',
+                cats: { home: 'Inicio', checkup: 'Chequeo', tool: 'Herramienta', panel: 'Panel', calc: 'Calculadora', dev: 'Dev', ref: 'Referencia', devices: 'Dispositivos', color: 'Color', blog: 'Blog' },
+                titles: [
+                    'Detector de tamaño de pantalla y viewport en vivo',
+                    'Pase de pantalla 5D de 60 segundos',
+                    'Prueba y verificador de resolución de pantalla',
+                    'Probador LCD de píxeles muertos y color',
+                    'Comparar tamaños de pantalla lado a lado',
+                    'Calculadora de densidad PPI y Retina',
+                    'Calculadora de relación de aspecto',
+                    'Calculadora de distancia de proyección',
+                    'Probador de viewport responsive',
+                    'Tabla de resoluciones estándar',
+                    'Tamaños de viewport de iPhone',
+                    'Tamaños de viewport de iPad',
+                    'Viewports de Android y plegables',
+                    'Comprobador de pantalla de portátil',
+                    'Pantalla blanca pura (luz y píxeles)',
+                    'Pantalla negra pura (fugas y OLED)',
+                    'Blog de ingeniería de pantallas'
+                ]
+            },
+            pt: {
+                ariaLabel: 'Paleta de comandos rápida do Optical Lab',
+                placeholder: 'Ir para qualquer ferramenta, tabela de viewport ou guia...',
+                searchAria: 'Pesquisar ferramentas e guias',
+                empty: 'Nenhuma ferramenta correspondente encontrada.',
+                footHint: '↑ ↓ para selecionar · Enter para abrir',
+                cats: { home: 'Início', checkup: 'Cheque', tool: 'Ferramenta', panel: 'Painel', calc: 'Calculadora', dev: 'Dev', ref: 'Referência', devices: 'Dispositivos', color: 'Cor', blog: 'Blog' },
+                titles: [
+                    'Detector ao vivo de tela e viewport',
+                    'Passe 5D de tela em 60 segundos',
+                    'Teste e verificador de resolução de tela',
+                    'Testador LCD de dead pixel e cor',
+                    'Comparar tamanhos de tela lado a lado',
+                    'Calculadora de densidade PPI e Retina',
+                    'Calculadora de proporção de tela',
+                    'Calculadora de distância do projetor',
+                    'Testador de viewport responsivo',
+                    'Tabela de resoluções padrão',
+                    'Tamanhos de viewport do iPhone',
+                    'Tamanhos de viewport do iPad',
+                    'Viewports de Android e dobráveis',
+                    'Verificador de tela de notebook',
+                    'Tela branca pura (luz e pixels)',
+                    'Tela preta pura (vazamento e OLED)',
+                    'Blog de engenharia de displays'
+                ]
+            },
+            fr: {
+                ariaLabel: 'Palette de commandes rapide Optical Lab',
+                placeholder: 'Aller vers un outil d\'affichage, tableau viewport ou guide...',
+                searchAria: 'Rechercher des outils et guides',
+                empty: 'Aucun outil correspondant trouvé.',
+                footHint: '↑ ↓ pour choisir · Entrée pour ouvrir',
+                cats: { home: 'Accueil', checkup: 'Bilan', tool: 'Outil', panel: 'Dalle', calc: 'Calculateur', dev: 'Dev', ref: 'Référence', devices: 'Appareils', color: 'Couleur', blog: 'Blog' },
+                titles: [
+                    'Détecteur en direct de taille d\'écran et viewport',
+                    'Passe d\'écran 5D en 60 secondes',
+                    'Test et vérificateur de résolution d\'écran',
+                    'Testeur LCD de pixels morts et couleurs',
+                    'Comparer des tailles d\'écran côte à côte',
+                    'Calculateur de densité PPI et Retina',
+                    'Calculateur de ratio d\'aspect',
+                    'Calculateur de distance de projection',
+                    'Testeur de viewport responsive',
+                    'Tableau des résolutions standard',
+                    'Tailles de viewport iPhone',
+                    'Tailles de viewport iPad',
+                    'Viewports Android et pliables',
+                    'Vérificateur d\'écran d\'ordinateur portable',
+                    'Écran blanc pur (lumière et pixels)',
+                    'Écran noir pur (fuites et OLED)',
+                    'Blog d\'ingénierie d\'affichage'
+                ]
+            }
+        };
+        const tCmd = cmdI18n[lang] || cmdI18n.en;
+
+        const items = [
+            { title: tCmd.titles[0], cat: tCmd.cats.home, url: homeHref, kw: 'home screen resolution viewport dpr display pass 屏幕 分辨率 视口' },
+            { title: tCmd.titles[1], cat: tCmd.cats.checkup, url: `${homeHref}#display-pass-lab`, kw: '5d pass hz subpixel hdr touch export card 体检 刷新率' },
+            { title: tCmd.titles[2], cat: tCmd.cats.tool, url: `${prefix}/resolution-test`, kw: 'resolution test 4k 1440p 1080p aspect ratio 分辨率 测试' },
+            { title: tCmd.titles[3], cat: tCmd.cats.panel, url: `${prefix}/devices/lcd-screen-tester`, kw: 'lcd dead pixel stuck pixel uniformity ghosting 坏点 漏光' },
+            { title: tCmd.titles[4], cat: tCmd.cats.calc, url: `${prefix}/devices/compare`, kw: 'compare monitors dimensions physical width height 对比 尺寸' },
+            { title: tCmd.titles[5], cat: tCmd.cats.calc, url: `${prefix}/devices/ppi-calculator`, kw: 'ppi pixels per inch dot pitch retina ppd 像素密度 视网膜' },
+            { title: tCmd.titles[6], cat: tCmd.cats.calc, url: `${prefix}/devices/aspect-ratio-calculator`, kw: 'aspect ratio 16:9 21:9 4:3 ultrawide 宽高比' },
+            { title: tCmd.titles[7], cat: tCmd.cats.calc, url: `${prefix}/devices/projection-calculator`, kw: 'projector throw ratio lumens screen size 投影仪' },
+            { title: tCmd.titles[8], cat: tCmd.cats.dev, url: `${prefix}/devices/responsive-tester`, kw: 'responsive breakpoints mobile tablet desktop 响应式' },
+            { title: tCmd.titles[9], cat: tCmd.cats.ref, url: `${prefix}/devices/standard-resolutions`, kw: 'hd fhd qhd uhd 4k 5k 8k 标准分辨率' },
+            { title: tCmd.titles[10], cat: tCmd.cats.devices, url: `${prefix}/devices/iphone-viewport-sizes`, kw: 'iphone ios css viewport dpr 苹果' },
+            { title: tCmd.titles[11], cat: tCmd.cats.devices, url: `${prefix}/devices/ipad-viewport-sizes`, kw: 'ipad tablet viewport stage manager 平板' },
+            { title: tCmd.titles[12], cat: tCmd.cats.devices, url: `${prefix}/devices/android-viewport-sizes`, kw: 'android galaxy pixel foldable dp 安卓 折叠屏' },
+            { title: tCmd.titles[13], cat: tCmd.cats.devices, url: `${prefix}/devices/laptop-screen-size-checker`, kw: 'macbook laptop 13 14 15 16 inch 笔记本' },
+            { title: tCmd.titles[14], cat: tCmd.cats.color, url: `${prefix}/white-screen`, kw: 'white screen dead pixel lighting 纯白' },
+            { title: tCmd.titles[15], cat: tCmd.cats.color, url: `${prefix}/black-screen`, kw: 'black screen bleed oled glow 纯黑' },
+            { title: tCmd.titles[16], cat: tCmd.cats.blog, url: isEn ? '/blog/' : `/${lang}/blog/`, kw: 'articles guides dpi scaling 博客 文章' }
+        ];
+
+        if (isEn) {
+            items.push(
+                { title: 'Refresh Rate Test (Hz & Frame Time)', cat: 'Panel', url: '/devices/refresh-rate-test', kw: 'hz fps 144hz 240hz frame pacing jitter' },
+                { title: 'OLED Burn-In & Uniformity Tester', cat: 'Panel', url: '/devices/oled-tester', kw: 'oled burn in gray uniformity banding abl' },
+                { title: 'Backlight Bleed & IPS Glow Test', cat: 'Panel', url: '/devices/backlight-bleed-test', kw: 'backlight bleed ips glow dark room' },
+                { title: 'Touch Screen Multi-Touch & Dead Zone Test', cat: 'Panel', url: '/devices/touch-screen-test', kw: 'touchscreen multitouch ghost touch digitizer' },
+                { title: 'All Gaming Monitor Buying Guides', cat: 'Hub', url: '/hub/', kw: 'gaming monitor hub guides' },
+                { title: 'Best Gaming Resolution Guide', cat: 'Hub', url: '/hub/best-gaming-resolution', kw: 'gaming resolution 1080p 1440p 4k' },
+                { title: '1080p vs 1440p Gaming', cat: 'Hub', url: '/hub/1080p-vs-1440p-gaming', kw: '1080p 1440p fps gpu' },
+                { title: '1440p vs 4K Gaming', cat: 'Hub', url: '/hub/1440p-vs-4k-gaming', kw: '1440p 4k ppi sharpness' },
+                { title: '144Hz vs 240Hz Refresh Rate', cat: 'Hub', url: '/hub/144hz-vs-240hz-gaming', kw: '144hz 240hz esports motion' },
+                { title: 'HDR Gaming Monitor Guide', cat: 'Hub', url: '/hub/hdr-gaming-monitor-guide', kw: 'hdr1000 true black oled dimming' }
+            );
+        }
+
+        const backdrop = document.createElement('div');
+        backdrop.id = 'optical-cmd-palette';
+        backdrop.className = 'olab-cmd-backdrop';
+        backdrop.hidden = true;
+        backdrop.setAttribute('role', 'dialog');
+        backdrop.setAttribute('aria-modal', 'true');
+        backdrop.setAttribute('aria-label', tCmd.ariaLabel);
+        backdrop.innerHTML = `
+            <div class="olab-cmd-dialog">
+                <div class="olab-cmd-head">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="search" class="olab-cmd-input" id="olab-cmd-input" placeholder="${tCmd.placeholder}" aria-label="${tCmd.searchAria}" autocomplete="off">
+                    <button type="button" class="olab-cmd-close" id="olab-cmd-close">ESC</button>
+                </div>
+                <ul class="olab-cmd-list" id="olab-cmd-list" role="listbox"></ul>
+                <div class="olab-cmd-empty" id="olab-cmd-empty" hidden>${tCmd.empty}</div>
+                <div class="olab-cmd-foot">
+                    <span>${tCmd.footHint}</span>
+                    <span>Ctrl+K / /</span>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(backdrop);
+
+        const input = document.getElementById('olab-cmd-input');
+        const list = document.getElementById('olab-cmd-list');
+        const empty = document.getElementById('olab-cmd-empty');
+        const closeBtn = document.getElementById('olab-cmd-close');
+        let filtered = items.slice();
+        let activeIndex = 0;
+
+        const render = () => {
+            const q = (input.value || '').trim().toLowerCase();
+            filtered = q
+                ? items.filter(it => `${it.title} ${it.cat} ${it.kw}`.toLowerCase().includes(q))
+                : items.slice();
+            if (activeIndex >= filtered.length) activeIndex = 0;
+
+            list.innerHTML = '';
+            empty.hidden = filtered.length > 0;
+            filtered.slice(0, 12).forEach((item, idx) => {
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = item.url;
+                a.className = `olab-cmd-item${idx === activeIndex ? ' is-selected' : ''}`;
+                a.setAttribute('role', 'option');
+                a.setAttribute('aria-selected', idx === activeIndex ? 'true' : 'false');
+                a.innerHTML = `<span class="olab-cmd-item-title">${item.title}</span><span class="olab-cmd-item-cat">${item.cat}</span>`;
+                a.addEventListener('mouseenter', () => {
+                    activeIndex = idx;
+                    list.querySelectorAll('.olab-cmd-item').forEach((el, i) => el.classList.toggle('is-selected', i === activeIndex));
+                });
+                li.appendChild(a);
+                list.appendChild(li);
+            });
+        };
+
+        const open = () => {
+            backdrop.hidden = false;
+            input.value = '';
+            activeIndex = 0;
+            render();
+            requestAnimationFrame(() => input.focus());
+        };
+
+        const close = () => {
+            backdrop.hidden = true;
+        };
+
+        document.querySelectorAll('#olab-cmd-trigger, [data-open-cmd-palette]').forEach(btn => {
+            btn.addEventListener('click', e => {
+                e.preventDefault();
+                open();
+            });
+        });
+
+        closeBtn.addEventListener('click', close);
+        backdrop.addEventListener('click', e => {
+            if (e.target === backdrop) close();
+        });
+        input.addEventListener('input', () => {
+            activeIndex = 0;
+            render();
+        });
+
+        input.addEventListener('keydown', e => {
+            const visibleCount = Math.min(filtered.length, 12);
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                if (visibleCount > 0) {
+                    activeIndex = (activeIndex + 1) % visibleCount;
+                    render();
+                }
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (visibleCount > 0) {
+                    activeIndex = (activeIndex - 1 + visibleCount) % visibleCount;
+                    render();
+                }
+            } else if (e.key === 'Enter') {
+                const target = filtered[activeIndex];
+                if (target) {
+                    e.preventDefault();
+                    window.location.href = target.url;
+                }
+            } else if (e.key === 'Escape') {
+                e.preventDefault();
+                close();
+            }
+        });
+
+        document.addEventListener('keydown', e => {
+            const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+            const isEditable = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable);
+
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                e.preventDefault();
+                if (backdrop.hidden) open();
+                else close();
+                return;
+            }
+            if (e.key === '/' && !isEditable && !e.ctrlKey && !e.metaKey && !e.altKey) {
+                e.preventDefault();
+                open();
+                return;
+            }
+            if (e.key === 'Escape' && !backdrop.hidden) {
+                close();
+            }
+        });
+    }
+
+    // ========================================
+    // Universal Filterable & Searchable FAQ Hubs
+    // ========================================
+    function initOlabFaqHubs() {
+        const hubs = document.querySelectorAll('[data-olab-faq]');
+        hubs.forEach(hub => {
+            if (hub.dataset.olabFaqBound === '1') return;
+            hub.dataset.olabFaqBound = '1';
+            const chips = Array.from(hub.querySelectorAll('[data-faq-chip]'));
+            const search = hub.querySelector('[data-faq-search]');
+            const items = Array.from(hub.querySelectorAll('.olab-faq-item'));
+            const countEl = hub.querySelector('[data-faq-count]');
+            const emptyEl = hub.querySelector('[data-faq-empty]');
+            let activeCat = 'all';
+
+            const applyFilter = () => {
+                const q = search ? search.value.trim().toLowerCase() : '';
+                let shown = 0;
+                items.forEach(item => {
+                    const cat = (item.getAttribute('data-faq-cat') || '').toLowerCase();
+                    const catMatch = activeCat === 'all' || cat === activeCat;
+                    const textMatch = !q || item.textContent.toLowerCase().includes(q);
+                    const visible = catMatch && textMatch;
+                    item.hidden = !visible;
+                    if (visible) shown += 1;
+                });
+                if (countEl) {
+                    const faqLang = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+                    const topicLabels = {
+                        en: shown === 1 ? 'topic' : 'topics',
+                        zh: '个主题',
+                        de: shown === 1 ? 'Thema' : 'Themen',
+                        es: shown === 1 ? 'tema' : 'temas',
+                        pt: shown === 1 ? 'tópico' : 'tópicos',
+                        fr: shown === 1 ? 'sujet' : 'sujets'
+                    };
+                    countEl.textContent = `${shown} ${topicLabels[faqLang] || topicLabels.en}`;
+                }
+                if (emptyEl) {
+                    emptyEl.hidden = shown > 0;
+                }
+            };
+
+            chips.forEach(chip => {
+                chip.addEventListener('click', () => {
+                    activeCat = (chip.getAttribute('data-faq-chip') || 'all').toLowerCase();
+                    chips.forEach(c => c.classList.toggle('is-active', c === chip));
+                    applyFilter();
+                });
+            });
+
+            if (search) {
+                search.addEventListener('input', applyFilter);
+            }
+
+            applyFilter();
+        });
+    }
+
+    // ========================================
     // Initialize All Functions
     // ========================================
     function init() {
@@ -271,6 +714,9 @@
         initHoverIntent();
         initScrollBehavior();
         initActiveLinks();
+        initHeaderLiveReadout();
+        initOpticalCmdPalette();
+        initOlabFaqHubs();
         initAnalytics();
         
         console.log('✅ Mega Menu initialized');

@@ -77,12 +77,25 @@ main .affiliate-resource-box.affiliate-product-recommendations .affiliate-produc
 }
 
 .manual-ad-slot {
-    min-height: 304px;
-    margin: 32px 0;
-    padding: var(--spacing-md);
-    border: 1px dashed var(--border-color);
-    border-radius: var(--radius-md);
+    position: relative;
+    z-index: 1;
+    max-width: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
+    min-height: 282px;
+    margin: 32px auto;
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--ad-slot-bg, var(--background-secondary, #f4f5f7));
     text-align: center;
+}
+
+.manual-ad-slot[data-manual-ad-position="ssc_top_leaderboard"] {
+    min-height: 116px;
+    max-width: 1280px;
+    margin: 12px auto 16px;
+    padding: 6px 12px;
 }
 
 .manual-ad-label {
@@ -95,6 +108,14 @@ main .affiliate-resource-box.affiliate-product-recommendations .affiliate-produc
 
 .manual-ad-content {
     height: 250px;
+    max-width: 970px;
+    margin: 0 auto;
+}
+
+.manual-ad-slot[data-manual-ad-position="ssc_top_leaderboard"] .manual-ad-content {
+    height: 90px;
+    max-width: 970px;
+    margin: 0 auto;
 }
 
 @media (max-width: 900px) {
@@ -103,5 +124,5 @@ main .affiliate-resource-box.affiliate-product-recommendations .affiliate-produc
 
 @media (max-width: 480px) {
     .affiliate-product-card { padding: var(--spacing-sm); }
-    .manual-ad-slot { margin: 32px 0; padding-left: 4px; padding-right: 4px; }
+    .manual-ad-slot { margin: 24px auto; padding: 8px 4px; }
 }

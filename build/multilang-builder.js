@@ -286,8 +286,8 @@ class MultiLangBuilder extends ComponentBuilder {
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
 
-            if (match.includes('placeholder="')) {
-                return match.replace(/placeholder="[^"]*"/, `placeholder="${escapedTranslation}"`);
+            if (/\splaceholder="/.test(match)) {
+                return match.replace(/\splaceholder="[^"]*"/, ` placeholder="${escapedTranslation}"`);
             }
 
             return match.replace(/>$/, ` placeholder="${escapedTranslation}">`);
@@ -1520,6 +1520,20 @@ class MultiLangBuilder extends ComponentBuilder {
     generateStructuredData(pageData, lang) {
         // 濠碘€冲€归悘澶嬨亜閻㈠憡妗ㄩ柡浣哄瀹撲焦绋夐鐐插殥缂備礁绻愮€垫﹢宕ラ銈囨尝闁哄瀚€垫煡寮悧鍫濈ウ闂佹澘绉堕悿鍡涙晬鐏炶偐鍠橀柛蹇撶墔婵炲洭鎮?
         if (pageData.structured_data && typeof pageData.structured_data === 'object') {
+            if (Array.isArray(pageData.structured_data['@graph'])) {
+                // Pre-built @graph (home page): localise per-language fields, keep ids intact
+                const graphData = JSON.parse(JSON.stringify(pageData.structured_data));
+                graphData['@graph'].forEach(node => {
+                    if (node['@type'] === 'WebSite') {
+                        node.inLanguage = [...this.enabledLanguages];
+                    } else if (node['@type'] === 'WebApplication') {
+                        node.inLanguage = lang;
+                        node.url = pageData.canonical_url || node.url;
+                        node.description = pageData.description || node.description;
+                    }
+                });
+                return JSON.stringify(graphData, null, 2);
+            }
             // 闁哄洤鐡ㄩ弻濠囧礉閵婏腹鍋撴担鍝ユ憻婵?
             const configStructuredData = { ...pageData.structured_data };
             configStructuredData.url = pageData.canonical_url || configStructuredData.url;
@@ -1745,15 +1759,19 @@ class MultiLangBuilder extends ComponentBuilder {
         segments.forEach((segment, index) => {
             accumulatedPath += `/${segment}`;
             const isLast = index === segments.length - 1;
+            if (!isLast && segment === 'hub' && hasLangPrefix) {
+                return;
+            }
             const label = isLast
                 ? (pageData.page_title || this.humanizeSegment(segment))
                 : ((index === 0 && topLevelLabels[segment])
                     ? topLevelLabels[segment]
                     : this.humanizeSegment(segment));
 
+            const intermediateSuffix = (!isLast && (segment === 'hub' || segment === 'blog')) ? '/' : '';
             const url = isLast
                 ? pageData.canonical_url
-                : `${parsed.origin}${langPrefix}${accumulatedPath}`;
+                : `${parsed.origin}${langPrefix}${accumulatedPath}${intermediateSuffix}`;
 
             items.push({
                 "@type": "ListItem",
@@ -2599,7 +2617,6 @@ ${languageCards}
         const blogIndexPage = { path: '/blog/', priority: '0.9', changefreq: 'weekly' };
         const blogPriorityByPath = new Map([
             ['/blog/device-pixel-ratio', { priority: '0.8', changefreq: 'monthly' }],
-            ['/blog/media-queries-essentials', { priority: '0.8', changefreq: 'monthly' }],
             ['/blog/viewport-basics', { priority: '0.8', changefreq: 'monthly' }],
             ['/blog/how-to-measure-monitor-size', { priority: '0.9', changefreq: 'monthly' }],
             ['/blog/how-to-measure-laptop-screen', { priority: '0.9', changefreq: 'monthly' }],
@@ -2607,9 +2624,7 @@ ${languageCards}
             ['/blog/monitor-buying-guide-2025', { priority: '0.9', changefreq: 'monthly' }],
             ['/blog/gaming-monitor-setup-guide', { priority: '0.9', changefreq: 'monthly' }],
             ['/blog/average-laptop-screen-size-2025', { priority: '0.8', changefreq: 'monthly' }],
-            ['/blog/black_myth_guide', { priority: '0.8', changefreq: 'monthly' }],
-            ['/blog/container-queries-guide', { priority: '0.8', changefreq: 'monthly' }],
-            ['/blog/responsive-debugging-checklist', { priority: '0.8', changefreq: 'monthly' }],
+            ['/blog/android-17-foldables-multi-window-adaptation', { priority: '0.8', changefreq: 'monthly' }],
             ['/blog/screen-dimensions-cheat-sheet', { priority: '0.8', changefreq: 'monthly' }]
         ]);
 
@@ -2681,13 +2696,30 @@ ${languageCards}
             p.enabled_languages.includes('en')
         );
         hubPagesEn.forEach(page => {
-            const hubPath = cleanSitemapPath(page.output);
+            const hubPath = cleanSitemapPath(page.output).replace(/\/index$/, '/');
             sitemapContent += `
     <url>
         <loc>${baseUrl}${hubPath}</loc>
         <lastmod>${currentDate}</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
+    </url>`;
+        });
+
+        // English-only device pages (enabled_languages is exactly ['en']): root URL only, no localized URLs.
+        const enOnlyDevicePages = pagesConfig.pages.filter(p =>
+            p.template === 'device-page' &&
+            Array.isArray(p.enabled_languages) &&
+            p.enabled_languages.length === 1 &&
+            p.enabled_languages[0] === 'en'
+        );
+        enOnlyDevicePages.forEach(page => {
+            sitemapContent += `
+    <url>
+        <loc>${baseUrl}${cleanSitemapPath(page.output)}</loc>
+        <lastmod>${currentDate}</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
     </url>`;
         });
         
@@ -2782,7 +2814,7 @@ ${languageCards}
         // 1濞戞搩浜濋悧鎾儎椤旇偐绉?+ 闁哄秴婀卞ú鎷屻亹閺囩姵鐣遍悹浣瑰劤椤︻剚銇勯悽鍛婃〃 + 闁哄秴婀卞ú鎷屻亹閺囩姵鐣遍柛妤佽壘椤撹銇勯悽鍛婃〃 + Hub濡炪倗鏁诲?+ 1濞戞搩浜ｉ銏㈡嚊閳ь剟鏌呮径瀣仴濡炪倗鏁诲?+ 1濞戞搩浜▓锝囩矓娴ｈ鏉虹紒娑欑墵閵嗗妫?
         // + 閻犲浂鍙€閳诲牓鎮ч崼鐔告嫳濡炪倗鏁诲?+ 濞戞搩鍘介弸鍐偋鐟欏嫭绠掑銈囨暬濞?
         const nonEnglishLanguageCount = enabledLanguages.length - 1;
-        const rootUrls = 1 + (pages.length - 1) + 1 + blogPostPagesByLanguage.get('en').length + hubPagesEn.length + this.getColorPages(pagesConfig).length;
+        const rootUrls = 1 + (pages.length - 1) + 1 + blogPostPagesByLanguage.get('en').length + hubPagesEn.length + enOnlyDevicePages.length + this.getColorPages(pagesConfig).length;
         const colorPageCount = this.getColorPages(pagesConfig).length;
         const languageUrls = enabledLanguages
             .filter(lang => lang !== 'en')
@@ -2913,6 +2945,11 @@ ${languageCards}
 /devices/aspect-ratio-calculator.html     /devices/aspect-ratio-calculator    301
 /devices/projection-calculator.html       /devices/projection-calculator      301
 /devices/lcd-screen-tester.html           /devices/lcd-screen-tester          301
+/devices/refresh-rate-test.html           /devices/refresh-rate-test          301
+/devices/touch-screen-test.html           /devices/touch-screen-test          301
+/devices/oled-tester.html                 /devices/oled-tester                301
+/devices/backlight-bleed-test.html        /devices/backlight-bleed-test       301
+/hub/index.html                           /hub/                               301
 /resolution-test.html                     /resolution-test                    301
 
 # ===== Pure-color .html redirects to canonical clean URLs =====

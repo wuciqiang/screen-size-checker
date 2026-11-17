@@ -80,8 +80,23 @@ class ComponentBuilder {
             throw new Error(`Template "${templateName}" not found at ${templatePath}`);
         }
 
+        const zeroAdDeviceContents = new Set([
+            'resolution-test-content',
+            'lcd-screen-tester-content',
+            'touch-screen-test-content',
+            'oled-tester-content',
+            'backlight-bleed-test-content'
+        ]);
+        const showTopLeaderboard =
+            (templateName === 'base' && pageData.page_content === 'home-content') ||
+            (templateName === 'device-page' && !zeroAdDeviceContents.has(pageData.page_content));
+
+        const showContentBottomAd = !(templateName === 'hub-page' && pageData.page_content === 'hub-best-monitor-size-fps-en');
+
         pageData = {
             ...pageData,
+            show_top_leaderboard: showTopLeaderboard,
+            show_content_bottom_ad: showContentBottomAd,
             affiliate_tag: escapeAttribute(pageData.affiliate_tag || getAffiliateConfig().affiliateTag),
             robots_directives: pageData.robots_directives || 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'
         };
@@ -238,10 +253,30 @@ class ComponentBuilder {
         if (depth > 3) {
             return content;
         }
+
+        // Only the home page (page_title_key === 'page_title') uses the page_title i18n key for <title>
+        if (data) {
+            data = {
+                ...data,
+                title_i18n_key: data.title_i18n_key !== undefined
+                    ? data.title_i18n_key
+                    : (data.page_title_key === 'page_title' ? 'page_title' : 'title'),
+                is_en: data.is_en !== undefined ? data.is_en : ((data.lang || 'en') === 'en')
+            };
+        }
         
         let result = content;
+
+        // 1. 先处理条件语句 {{#if condition}}...{{else}}...{{/if}}，避免 {{else}} 被当作普通变量替换
+        result = result.replace(/\{\{#if\s+(\w+)\}\}([\s\S]*?)\{\{\/if\}\}/g, (match, condition, body) => {
+            const parts = body.split('{{else}}');
+            if (data[condition]) {
+                return parts[0];
+            }
+            return parts.length > 1 ? parts.slice(1).join('{{else}}') : '';
+        });
         
-        // 处理简单的变量替换 {{variable}}
+        // 2. 处理简单的变量替换 {{variable}}
         result = result.replace(/\{\{(\w+)\}\}/g, (match, key) => {
             if (data[key] !== undefined) {
                 if (typeof data[key] === 'object') {
@@ -260,14 +295,6 @@ class ComponentBuilder {
             }
             // 如果变量未定义，返回空字符串而不是保留原始模板语法
             console.warn(`Template variable "${key}" is undefined, replacing with empty string`);
-            return '';
-        });
-        
-        // 处理条件语句 {{#if condition}}...{{/if}}
-        result = result.replace(/\{\{#if\s+(\w+)\}\}([\s\S]*?)\{\{\/if\}\}/g, (match, condition, content) => {
-            if (data[condition]) {
-                return content;
-            }
             return '';
         });
         

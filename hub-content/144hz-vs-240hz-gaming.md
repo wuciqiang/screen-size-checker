@@ -1,5 +1,5 @@
 ---
-title: "144Hz vs 240Hz Gaming: 2026 Refresh Rate Decision Guide"
+title: "144Hz vs 240Hz Gaming: Frame Time, Latency & Worth It?"
 description: "Decide whether 240Hz is worth it over 144Hz with 2026 guidance based on frame time, system latency, motion clarity, GPU headroom, panel response, and game type."
 slug: "144hz-vs-240hz-gaming"
 date: "2026-05-01"
@@ -10,7 +10,7 @@ featuredImage: "144hz-vs-240hz-gaming-hero.jpg"
 keywords: "144hz vs 240hz, is 240hz worth it, 144hz vs 240hz difference, gaming refresh rate, 240hz gaming monitor"
 ---
 
-# 144Hz vs 240Hz Gaming: 2026 Refresh Rate Decision Guide
+# 144Hz vs 240Hz Gaming: Frame Time, Latency & Worth It?
 
 **Quick answer:** 240Hz is worth it if you play competitive shooters, can actually render near 240 FPS, and already solved the basics: low system latency, good mouse, stable frame pacing, and a fast panel. For most mixed-use gamers, **144Hz to 180Hz is still the better value**. The jump from 60Hz to 144Hz is large; the jump from 144Hz to 240Hz is a smaller refinement.
 
@@ -24,7 +24,7 @@ Use these references when judging high-refresh monitors:
 - **NVIDIA Reflex documentation** separates display latency from the rest of the system latency chain. Refresh rate helps, but mouse input, game simulation, render queue, GPU render time, display processing, and pixel response also matter.
 - **VESA Adaptive-Sync Display CTS** is the public compliance framework for variable-refresh gaming displays. It focuses on high refresh rates, low latency, flicker, jitter, and front-of-screen performance rather than marketing labels alone.
 - **Academic FPS refresh-rate research published in 2024** tested 30Hz, 60Hz, 120Hz, 144Hz, and 240Hz in a first-person-shooter task and found the largest measurable performance penalty at very low refresh rates, not a universal guarantee that 240Hz beats 144Hz for every player.
-- **Blur Busters / TestUFO** remains useful for user-side motion checks, ghosting checks, and confirming that the browser and OS are actually running at the selected refresh rate.
+- **Blur Busters / TestUFO** remains useful for user-side motion checks, ghosting checks, and confirming that the browser and OS are actually running at the selected refresh rate. For a quick browser-based estimate, you can [check your screen's Hz](/devices/refresh-rate-test).
 
 Sources: [NVIDIA Reflex low-latency platform](https://www.nvidia.com/en-us/geforce/news/reflex-low-latency-platform/), [NVIDIA 360Hz / Reflex Latency Analyzer](https://www.nvidia.com/en-us/geforce/technologies/360-hz/), [VESA Adaptive-Sync CTS update](https://vesa.org/featured-articles/vesa-updates-adaptive-sync-display-standard-with-tighter-specifications/), [FPS refresh-rate study](https://arxiv.org/abs/2406.13027), [TestUFO](https://www.testufo.com/).
 

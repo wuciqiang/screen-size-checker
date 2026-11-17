@@ -7,82 +7,173 @@
     padding-top: 0;
   }
   .resolution-test-page {
-    max-width: 1100px;
+    max-width: 1120px;
     margin: 0 auto;
-    padding: 24px 16px 56px;
+    padding: 18px 16px 56px;
     color: var(--text-primary);
   }
   .resolution-primary-region,
   .resolution-test-guide { max-width: none; }
   .resolution-test-hero {
-    padding: 20px 0 16px;
+    padding: 10px 0 12px;
   }
   .resolution-test-hero h1 {
-    margin: 0 0 8px;
+    margin: 0 0 6px;
+    font-family: var(--olab-font-display, inherit);
   }
   .resolution-test-hero p {
     max-width: 680px;
     margin: 0;
+    color: var(--olab-text-secondary, var(--text-secondary));
   }
-  .resolution-test-results { padding: 18px 0 0; }
-  .resolution-results-toolbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:14px; }
-  .resolution-results-toolbar h2 { margin:0; }
+  .resolution-test-results { padding: 10px 0 0; }
+  .resolution-results-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+  .resolution-results-toolbar h2 {
+    margin: 0;
+    font-family: var(--olab-font-display, inherit);
+    font-size: 1.15rem;
+  }
   .resolution-test-dashboard {
     display: grid;
     grid-template-columns: minmax(280px, .92fr) minmax(0, 1.5fr);
     gap: 14px;
     align-items: stretch;
   }
-  .resolution-featured-panel, .resolution-support-panel { padding:16px; border:1px solid var(--border-color); border-radius:8px; background:var(--background-card); }
-  .resolution-support-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); }
-  .resolution-test-metric {
-    display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto auto; gap:4px 10px; min-width:0; min-height:62px; padding:11px 10px; border-bottom:1px solid var(--border-color);
+  .resolution-featured-panel,
+  .resolution-support-panel {
+    padding: 16px;
+    border: 1px solid var(--olab-border, var(--border-color));
+    border-radius: var(--olab-radius-lg, 16px);
+    background: var(--olab-surface, var(--background-card));
+    box-shadow: var(--olab-shadow, none);
   }
-  .resolution-featured-panel { display:flex; align-items:center; }
-  .resolution-featured-panel .resolution-test-metric { width:100%; min-height:116px; padding:18px 4px; border-bottom:0; }
-  .resolution-featured-panel .resolution-test-metric span { font-size:1rem; font-weight:700; }
-  .resolution-featured-panel .resolution-test-metric strong { font-size:2.25rem; }
-  .resolution-test-metric span { grid-column:1; grid-row:1; min-width:0; }
-  .resolution-test-metric strong { grid-column:1 / -1; grid-row:2; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-variant-numeric:tabular-nums; }
-  .resolution-copy-button { grid-column:2; grid-row:1; }
+  .resolution-featured-panel {
+    display: flex;
+    align-items: center;
+    background: linear-gradient(155deg, var(--olab-well, #eef2f8) 0%, var(--olab-accent-soft, rgba(15, 82, 186, 0.08)) 100%);
+    border-color: var(--olab-border-strong, var(--border-color));
+  }
+  .resolution-support-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .resolution-test-metric {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    gap: 4px 10px;
+    min-width: 0;
+    min-height: 62px;
+    padding: 11px 10px;
+    border-bottom: 1px solid var(--olab-border, var(--border-color));
+  }
+  .resolution-featured-panel .resolution-test-metric {
+    width: 100%;
+    min-height: 116px;
+    padding: 18px 6px;
+    border-bottom: 0;
+  }
+  .resolution-featured-panel .resolution-test-metric span {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--olab-accent, var(--primary-color));
+  }
+  .resolution-featured-panel .resolution-test-metric strong {
+    font-family: var(--olab-font-sans, inherit);
+    font-variant-numeric: tabular-nums;
+    font-size: 2.2rem;
+    color: var(--olab-text, var(--text-primary));
+  }
+  .resolution-test-metric span {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--olab-text-muted, var(--text-secondary));
+  }
+  .resolution-test-metric strong {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--olab-font-sans, inherit);
+    font-variant-numeric: tabular-nums;
+    color: var(--olab-text, var(--text-primary));
+  }
+  .resolution-copy-button { grid-column: 2; grid-row: 1; }
   .resolution-copy-button,
   .resolution-test-actions button {
-    width:32px; height:32px; min-height:32px; padding:0;
-    border: 1px solid var(--primary-color);
-    border-radius: 5px;
-    background: transparent;
-    color: var(--primary-color);
+    width: 32px;
+    height: 32px;
+    min-height: 32px;
+    padding: 0;
+    border: 1px solid var(--olab-border-strong, var(--border-color));
+    border-radius: var(--olab-radius-sm, 8px);
+    background: var(--olab-surface, transparent);
+    color: var(--olab-text-secondary, var(--text-secondary));
     cursor: pointer;
-    display:inline-flex; align-items:center; justify-content:center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
   }
   .resolution-copy-button {
     border-color: transparent;
-    color: var(--text-secondary);
+    background: transparent;
   }
   .resolution-copy-button:hover,
   .resolution-copy-button:focus-visible {
-    border-color: var(--primary-color);
-    color: var(--primary-color);
+    border-color: var(--olab-accent, var(--primary-color));
+    color: var(--olab-accent, var(--primary-color));
+    background: var(--olab-accent-soft, transparent);
   }
-  .resolution-copy-button svg { width:16px; height:16px; display:block; }
-  .resolution-test-page button:not(.primary):hover { background:var(--background-hover, var(--background-primary)); }
-  .resolution-test-page button.primary:hover { background:var(--primary-color); filter:brightness(0.92); }
-  .resolution-test-page button:focus-visible { outline:2px solid var(--primary-color); outline-offset:2px; }
+  .resolution-copy-button svg { width: 16px; height: 16px; display: block; }
+  .resolution-test-page button:not(.primary):hover {
+    background: var(--olab-well, var(--background-hover));
+  }
+  .resolution-test-page button:focus-visible {
+    outline: 2px solid var(--olab-accent, var(--primary-color));
+    outline-offset: 2px;
+  }
   .resolution-test-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
   }
-  .resolution-test-actions button { width:auto; height:38px; padding:7px 12px; display:inline-flex; align-items:center; gap:7px; }
-  .resolution-test-actions svg { width:16px; height:16px; flex:0 0 auto; }
+  .resolution-test-actions button {
+    width: auto;
+    height: 38px;
+    padding: 7px 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 600;
+  }
+  .resolution-test-actions svg { width: 16px; height: 16px; flex: 0 0 auto; }
   .resolution-test-actions .primary {
-    background: var(--primary-color);
+    background: var(--olab-accent, var(--primary-color));
+    border-color: var(--olab-accent, var(--primary-color));
     color: #fff;
+  }
+  .resolution-test-actions .primary:hover {
+    background: var(--olab-accent-hover, var(--primary-color));
   }
   .resolution-test-note,
   .resolution-test-status {
-    color: var(--text-secondary);
+    color: var(--olab-text-secondary, var(--text-secondary));
     font-size: 0.9rem;
+    margin-top: 12px;
   }
   .resolution-test-status {
     position: absolute;
@@ -100,25 +191,52 @@
     right: 16px;
     bottom: auto;
   }
-  .resolution-test-guide { margin-top:34px; }
-  .resolution-guide-band { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:28px; padding:22px 0; border-top:1px solid var(--border-color); }
+  .resolution-test-guide {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .resolution-guide-band {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
   .resolution-guide-band > * { min-width: 0; }
-  .resolution-test-guide .resolution-guide-band h2 { margin-top: 0; }
-  .resolution-guide-developer { display:block; }
-  .resolution-test-guide h2 {
-    margin-top: 26px;
+  .resolution-subwell {
+    background: var(--olab-well, #eef2f8);
+    border: 1px solid var(--olab-border, #d8e1ee);
+    border-radius: var(--olab-radius-md, 12px);
+    padding: 16px 18px;
+  }
+  .resolution-subwell h3 {
+    margin-top: 0;
+    font-size: 1.02rem;
   }
   .resolution-test-faq {
-    border-top: 1px solid var(--border-color);
-    display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:20px 28px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
   }
-  .resolution-faq-item { min-width:0; }
-  .resolution-test-faq h3 {
-    margin: 18px 0 5px;
+  .resolution-faq-item {
+    min-width: 0;
+    background: var(--olab-well, #eef2f8);
+    border: 1px solid var(--olab-border, #d8e1ee);
+    border-radius: var(--olab-radius-md, 12px);
+    padding: 16px 18px;
+  }
+  .resolution-faq-item h3 {
+    margin: 8px 0 8px;
     font-size: 1rem;
+    color: var(--olab-text, var(--text-primary));
+  }
+  .resolution-faq-item p {
+    margin: 0;
+    color: var(--olab-text-secondary, var(--text-secondary));
+    line-height: 1.6;
   }
   .resolution-test-page a {
-    color: var(--primary-color);
+    color: var(--olab-accent, var(--primary-color));
   }
   .resolution-reference {
     width: 100%;
@@ -126,27 +244,25 @@
   }
   .resolution-reference th,
   .resolution-reference td {
-    padding: 8px;
-    border: 1px solid var(--border-color);
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--olab-border, var(--border-color));
     text-align: left;
   }
-  @media (max-width: 1039px) { .resolution-test-dashboard { grid-template-columns:1fr; } }
+  @media (max-width: 1039px) { .resolution-test-dashboard { grid-template-columns: 1fr; } }
   @media (max-width: 768px) {
-    .resolution-copy-button { width:40px; height:40px; min-height:40px; }
-    .resolution-test-actions button { min-height:40px; }
-    .resolution-test-metric { min-height:56px; padding:6px 4px; align-items:center; gap:0 10px; }
-    .resolution-test-metric strong { grid-column:1; }
-    .resolution-copy-button { grid-row:1 / span 2; align-self:center; }
-    .resolution-featured-panel { padding:10px 12px; }
-    .resolution-featured-panel .resolution-test-metric { min-height:72px; padding:8px 4px; }
-    .resolution-featured-panel .resolution-test-metric strong { font-size:1.5rem; }
+    .resolution-copy-button { width: 40px; height: 40px; min-height: 40px; }
+    .resolution-test-actions button { min-height: 40px; }
+    .resolution-test-metric { min-height: 56px; padding: 6px 4px; align-items: center; gap: 0 10px; }
+    .resolution-test-metric strong { grid-column: 1; }
+    .resolution-copy-button { grid-row: 1 / span 2; align-self: center; }
+    .resolution-featured-panel { padding: 10px 12px; }
+    .resolution-featured-panel .resolution-test-metric { min-height: 72px; padding: 8px 4px; }
+    .resolution-featured-panel .resolution-test-metric strong { font-size: 1.5rem; }
   }
   @media (max-width: 719px) {
-    .resolution-support-grid, .resolution-test-faq, .resolution-guide-band { grid-template-columns:1fr; }
-    .resolution-test-page {
-      padding-top: 8px;
-    }
-    .resolution-results-toolbar { align-items:flex-start; flex-direction:column; }
+    .resolution-support-grid, .resolution-test-faq, .resolution-guide-band { grid-template-columns: 1fr; }
+    .resolution-test-page { padding-top: 8px; }
+    .resolution-results-toolbar { align-items: flex-start; flex-direction: column; }
     body:has([data-resolution-test]) .toast {
       top: 78px;
       right: 8px;
@@ -158,6 +274,7 @@
 <div class="resolution-test-page" data-resolution-test>
   <div class="resolution-primary-region">
     <section class="resolution-test-hero">
+      <div class="olab-kicker" style="margin-bottom: 6px;"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabCalcB.resKicker">OPTICAL DISPLAY TELEMETRY</span></div>
       <h1 data-i18n="resolution_test_page_heading">
         Screen Resolution Checker
       </h1>
@@ -273,183 +390,234 @@
     </section>
   </div>
   <section class="resolution-test-guide resolution-guide-content">
-    <div class="resolution-guide-band">
-      <div>
-    <h2 data-i18n="resolution_test_guide_heading">
-      How to read screen resolution results
-    </h2>
-    <p data-i18n="resolution_test_guide_text">
-      Screen resolution is the width and height a browser reports in CSS pixels.
-      The viewport is the page workspace left after browser controls, sidebars,
-      scrollbars, and mobile UI take space. A 1920 x 1080 screen can have a
-      smaller viewport when a window is not maximized. Record both values when
-      diagnosing layout behavior.
-    </p>
-    <p data-i18n="resolution_test_guide_text_2">
-      Device pixel ratio, or DPR, relates CSS pixels to device pixels. DPR helps
-      explain responsive breakpoints, image density, and screenshots, but it
-      does not identify a panel model or native mode. Estimated pixels are
-      calculated from browser dimensions and DPR, so zoom and operating-system
-      scaling can change the report without changing the physical display.
-    </p>
-      </div>
-      <div>
-    <h2 data-i18n="resolution_test_steps_heading">
-      How to read the live result
-    </h2>
-    <ol>
-      <li data-i18n="resolution_test_step_1">
-        Start with screen size and viewport size. Record both when reporting a
-        layout issue.
-      </li>
-      <li data-i18n="resolution_test_step_2">
-        Check DPR and aspect ratio to understand density and shape.
-      </li>
-      <li data-i18n="resolution_test_step_3">
-        Use available area and browser outer window to explain reduced
-        workspace.
-      </li>
-      <li data-i18n="resolution_test_step_4">
-        Compare orientation and color depth when testing a device or screenshot
-        workflow.
-      </li>
-    </ol>
-      </div>
-    </div>
-    <div class="resolution-guide-band">
-      <div>
-    <h2 data-i18n="resolution_test_troubleshooting_heading">
-      Troubleshoot blurry or unexpected results
-    </h2>
-    <p data-i18n="resolution_test_troubleshooting_text">
-      If text looks soft, reset browser zoom to 100 percent and compare another
-      browser. Check display settings and the application that looks blurry,
-      then reload this page. A browser-reported value can differ from a monitor
-      specification because zoom, scaling, window chrome, and rendering choices
-      affect the page coordinate system. This checker intentionally reports
-      browser-observable measurements rather than claiming certainty about a
-      panel's native mode.
-    </p>
-      </div>
-      <div>
-    <h2 data-i18n="resolution_test_reference_heading">
-      Common resolution reference
-    </h2>
-    <table class="resolution-reference">
-      <caption data-i18n="resolution_test_reference_caption">
-        Common formats and typical uses
-      </caption>
-      <thead>
-        <tr>
-          <th data-i18n="resolution_test_reference_format">Format</th>
-          <th data-i18n="resolution_test_reference_use">Typical use</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>1280 x 720</td>
-          <td data-i18n="resolution_test_reference_720">
-            HD video and compact laptops
-          </td>
-        </tr>
-        <tr>
-          <td>1920 x 1080</td>
-          <td data-i18n="resolution_test_reference_1080">
-            Full HD monitors and video
-          </td>
-        </tr>
-        <tr>
-          <td>2560 x 1440</td>
-          <td data-i18n="resolution_test_reference_1440">
-            High-density desktop work
-          </td>
-        </tr>
-        <tr>
-          <td>3840 x 2160</td>
-          <td data-i18n="resolution_test_reference_4k">
-            4K media and large displays
-          </td>
-        </tr>
-      </tbody>
-    </table>
-    <p>
-      <span data-i18n="resolution_test_reference_text"
-        >These are reference formats, not a diagnosis of your hardware. Use the
-        live result for the current browser session and the</span
-      >
-      <a
-        href="devices/standard-resolutions.html"
-        data-i18n="resolution_test_standard_link"
-        data-resolution-context-link="resolution-test-guide-standard"
-        >standard resolution chart</a
-      ><span data-i18n="resolution_test_reference_suffix">
-        for a broader list.</span
-      >
-    </p>
+    <div class="olab-card">
+      <header class="olab-card-head">
+        <div class="olab-card-title-wrap">
+          <span class="olab-eyebrow" data-i18n="olabCalcB.resEyebrow1">OPTICAL TELEMETRY · 01</span>
+          <h2 class="olab-card-title" data-i18n="resolution_test_guide_heading">How to read screen resolution results</h2>
+        </div>
+        <span class="olab-status-pill"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabCalcB.resPillCssDpr">CSS px vs DPR</span></span>
+      </header>
+      <div class="olab-card-body">
+        <div class="resolution-guide-band">
+          <div class="resolution-subwell">
+            <p data-i18n="resolution_test_guide_text">
+              Screen resolution is the width and height a browser reports in CSS pixels.
+              The viewport is the page workspace left after browser controls, sidebars,
+              scrollbars, and mobile UI take space. A 1920 x 1080 screen can have a
+              smaller viewport when a window is not maximized. Record both values when
+              diagnosing layout behavior.
+            </p>
+            <p data-i18n="resolution_test_guide_text_2" style="margin-bottom: 0;">
+              Device pixel ratio, or DPR, relates CSS pixels to device pixels. DPR helps
+              explain responsive breakpoints, image density, and screenshots, but it
+              does not identify a panel model or native mode. Estimated pixels are
+              calculated from browser dimensions and DPR, so zoom and operating-system
+              scaling can change the report without changing the physical display.
+            </p>
+          </div>
+          <div class="resolution-subwell">
+            <h3 data-i18n="resolution_test_steps_heading">How to read the live result</h3>
+            <ol class="olab-steps" style="margin-bottom: 0;">
+              <li data-i18n="resolution_test_step_1">
+                Start with screen size and viewport size. Record both when reporting a
+                layout issue.
+              </li>
+              <li data-i18n="resolution_test_step_2">
+                Check DPR and aspect ratio to understand density and shape.
+              </li>
+              <li data-i18n="resolution_test_step_3">
+                Use available area and browser outer window to explain reduced
+                workspace.
+              </li>
+              <li data-i18n="resolution_test_step_4">
+                Compare orientation and color depth when testing a device or screenshot
+                workflow.
+              </li>
+            </ol>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="resolution-guide-band resolution-guide-developer">
-    <h2 data-i18n="resolution_test_developer_heading">Developer and QA uses</h2>
-    <p>
-      <span data-i18n="resolution_test_developer_text"
-        >Developers can record viewport, DPR, aspect ratio, and orientation
-        alongside a bug report. QA teams can reproduce a breakpoint condition,
-        compare a phone and laptop session, verify screenshot targets, and check
-        whether a responsive layout changes at the expected width. For
-        fixed-size simulations, use the</span
-      >
-      <a
-        href="devices/responsive-tester.html"
-        data-i18n="resolution_test_responsive_link"
-        >responsive design tester</a
-      ><span data-i18n="resolution_test_developer_suffix">.</span>
-    </p>
+
+    <div class="olab-card">
+      <header class="olab-card-head">
+        <div class="olab-card-title-wrap">
+          <span class="olab-eyebrow" data-i18n="olabCalcB.resEyebrow2">OPTICAL TELEMETRY · 02</span>
+          <h2 class="olab-card-title" data-i18n="resolution_test_reference_heading">Troubleshooting &amp; Common Resolution Reference</h2>
+        </div>
+        <span class="olab-status-pill"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabCalcB.resPillFormats">4 formats</span></span>
+      </header>
+      <div class="olab-card-body">
+        <div class="resolution-guide-band">
+          <div class="resolution-subwell">
+            <h3 data-i18n="resolution_test_troubleshooting_heading">Troubleshoot blurry or unexpected results</h3>
+            <p data-i18n="resolution_test_troubleshooting_text" style="margin-bottom: 0;">
+              If text looks soft, reset browser zoom to 100 percent and compare another
+              browser. Check display settings and the application that looks blurry,
+              then reload this page. A browser-reported value can differ from a monitor
+              specification because zoom, scaling, window chrome, and rendering choices
+              affect the page coordinate system. This checker intentionally reports
+              browser-observable measurements rather than claiming certainty about a
+              panel's native mode.
+            </p>
+          </div>
+          <div class="resolution-subwell">
+            <div class="olab-table-wrap">
+              <table class="olab-table resolution-reference">
+                <caption data-i18n="resolution_test_reference_caption">
+                  Common formats and typical uses
+                </caption>
+                <thead>
+                  <tr>
+                    <th data-i18n="resolution_test_reference_format">Format</th>
+                    <th data-i18n="resolution_test_reference_use">Typical use</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1280 x 720</td>
+                    <td data-i18n="resolution_test_reference_720">
+                      HD video and compact laptops
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>1920 x 1080</td>
+                    <td data-i18n="resolution_test_reference_1080">
+                      Full HD monitors and video
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>2560 x 1440</td>
+                    <td data-i18n="resolution_test_reference_1440">
+                      High-density desktop work
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>3840 x 2160</td>
+                    <td data-i18n="resolution_test_reference_4k">
+                      4K media and large displays
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="margin: 12px 0 0;">
+              <span data-i18n="resolution_test_reference_text"
+                >These are reference formats, not a diagnosis of your hardware. Use the
+                live result for the current browser session and the</span
+              >
+              <a
+                href="{{lang_prefix}}/devices/standard-resolutions"
+                data-i18n="resolution_test_standard_link"
+                data-resolution-context-link="resolution-test-guide-standard"
+                >standard resolution chart</a
+              ><span data-i18n="resolution_test_reference_suffix">
+                for a broader list.</span
+              >
+            </p>
+          </div>
+        </div>
+      </div>
     </div>
-    <h2 data-i18n="resolution_test_faq_heading">Resolution checker FAQ</h2>
-    <div class="resolution-test-faq">
-      <div class="resolution-faq-item"><h3 data-i18n="resolution_test_viewport_question">
-        Why is my viewport smaller than my screen?
-      </h3>
-      <p data-i18n="resolution_test_viewport_answer">
-        Browser controls and mobile interface areas reduce the space available
-        to a web page, so viewport dimensions are often smaller than screen
-        dimensions.
-      </p>
-      </div><div class="resolution-faq-item"><h3 data-i18n="resolution_test_dpr_question">
-        Does DPR reveal my native panel resolution?
-      </h3>
-      <p data-i18n="resolution_test_dpr_answer">
-        No. DPR is a browser-reported scale relationship, not a guarantee of
-        native panel resolution.
-      </p>
-      </div><div class="resolution-faq-item"><h3 data-i18n="resolution_test_orientation_question">
-        What does orientation mean?
-      </h3>
-      <p data-i18n="resolution_test_orientation_answer">
-        Orientation labels the reported screen as landscape, portrait, or square
-        by comparing its width and height.
-      </p>
-      </div><div class="resolution-faq-item"><h3 data-i18n="resolution_test_available_question">
-        What is available area?
-      </h3>
-      <p data-i18n="resolution_test_available_answer">
-        Available area is the browser-reported screen space that remains
-        available around system UI.
-      </p>
-      </div><div class="resolution-faq-item"><h3 data-i18n="resolution_test_share_question">
-        Can I share these results?
-      </h3>
-      <p data-i18n="resolution_test_share_answer">
-        On supported mobile devices, the Share button uses native sharing. On
-        desktop, when sharing is unavailable, or when native sharing fails, it
-        copies the canonical checker URL.
-      </p>
-      </div><div class="resolution-faq-item"><h3 data-i18n="resolution_test_update_question">
-        Do values update when I resize?
-      </h3>
-      <p data-i18n="resolution_test_update_answer">
-        Yes. Values refresh after a resize or orientation change.
-      </p>
+
+    <div class="olab-card">
+      <header class="olab-card-head">
+        <div class="olab-card-title-wrap">
+          <span class="olab-eyebrow" data-i18n="olabCalcB.resEyebrow3">OPTICAL TELEMETRY · 03</span>
+          <h2 class="olab-card-title" data-i18n="resolution_test_developer_heading">Developer and QA uses</h2>
+        </div>
+        <span class="olab-status-pill"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabCalcB.resPillBugs">Bug reports</span></span>
+      </header>
+      <div class="olab-card-body">
+        <div class="olab-callout">
+          <p style="margin: 0;">
+            <span data-i18n="resolution_test_developer_text"
+              >Developers can record viewport, DPR, aspect ratio, and orientation
+              alongside a bug report. QA teams can reproduce a breakpoint condition,
+              compare a phone and laptop session, verify screenshot targets, and check
+              whether a responsive layout changes at the expected width. For
+              fixed-size simulations, use the</span
+            >
+            <a
+              href="{{lang_prefix}}/devices/responsive-tester"
+              data-i18n="resolution_test_responsive_link"
+              >responsive design tester</a
+            ><span data-i18n="resolution_test_developer_suffix">.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="olab-card">
+      <header class="olab-card-head">
+        <div class="olab-card-title-wrap">
+          <span class="olab-eyebrow"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabCalcB.faqKbEyebrow">OPTICAL KNOWLEDGE BASE</span></span>
+          <h2 class="olab-card-title" data-i18n="resolution_test_faq_heading">Resolution checker FAQ</h2>
+        </div>
+        <span class="olab-status-pill" data-i18n="olabCalcB.resPillQuestions">6 questions</span>
+      </header>
+      <div class="olab-card-body">
+        <div class="resolution-test-faq">
+          <article class="resolution-faq-item">
+            <span class="olab-eyebrow" data-i18n="olabCalcB.resFaqEyebrow1">Browser UI &amp; scrollbars</span>
+            <h3 data-i18n="resolution_test_viewport_question">
+              Why is my viewport smaller than my screen?
+            </h3>
+            <p data-i18n="resolution_test_viewport_answer">
+              Browser controls and mobile interface areas reduce the space available
+              to a web page, so viewport dimensions are often smaller than screen
+              dimensions.
+            </p>
+          </article>
+          <article class="resolution-faq-item">
+            <span class="olab-eyebrow" data-i18n="olabCalcB.resFaqEyebrow2">Scale ratio only</span>
+            <h3 data-i18n="resolution_test_dpr_question">
+              Does DPR reveal my native panel resolution?
+            </h3>
+            <p data-i18n="resolution_test_dpr_answer">
+              No. DPR is a browser-reported scale relationship, not a guarantee of
+              native panel resolution.
+            </p>
+          </article>
+          <article class="resolution-faq-item">
+            <span class="olab-eyebrow" data-i18n="olabCalcB.resFaqEyebrow3">Landscape / Portrait / Square</span> <!-- ai-ok -->
+            <h3 data-i18n="resolution_test_orientation_question">
+              What does orientation mean?
+            </h3>
+            <p data-i18n="resolution_test_orientation_answer">Orientation labels the reported screen as landscape, portrait, or square by comparing its width and height.</p> <!-- ai-ok -->
+          </article>
+          <article class="resolution-faq-item">
+            <span class="olab-eyebrow" data-i18n="olabCalcB.resFaqEyebrow4">Screen minus OS taskbar/Dock</span>
+            <h3 data-i18n="resolution_test_available_question">
+              What is available area?
+            </h3>
+            <p data-i18n="resolution_test_available_answer">
+              Available area is the browser-reported screen space that remains
+              available around system UI.
+            </p>
+          </article>
+          <article class="resolution-faq-item">
+            <span class="olab-eyebrow" data-i18n="olabCalcB.resFaqEyebrow5">Native Share or URL copy</span>
+            <h3 data-i18n="resolution_test_share_question">
+              Can I share these results?
+            </h3>
+            <p data-i18n="resolution_test_share_answer">
+              On supported mobile devices, the Share button uses native sharing. On
+              desktop, when sharing is unavailable, or when native sharing fails, it
+              copies the canonical checker URL.
+            </p>
+          </article>
+          <article class="resolution-faq-item">
+            <span class="olab-eyebrow" data-i18n="olabCalcB.resFaqEyebrow6">Live resize updates</span>
+            <h3 data-i18n="resolution_test_update_question">
+              Do values update when I resize?
+            </h3>
+            <p data-i18n="resolution_test_update_answer">
+              Yes. Values refresh after a resize or orientation change.
+            </p>
+          </article>
+        </div>
       </div>
     </div>
   </section>

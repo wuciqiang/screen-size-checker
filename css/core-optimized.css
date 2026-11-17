@@ -11,18 +11,18 @@
 }
 
 :root {
-    /* ===== Color System — Unified Modern Palette ===== */
-    /* Primary Blue Scale (brand #0066FF) */
-    --primary-50: #eef4ff;
-    --primary-100: #dbe8ff;
-    --primary-200: #b8d2ff;
-    --primary-300: #8ab2ff;
-    --primary-400: #5c92ff;
-    --primary-500: #0066FF;  /* Main primary */
-    --primary-600: #0052d6;
-    --primary-700: #003fad;
-    --primary-800: #002f85;
-    --primary-900: #001f52;
+    /* ===== Color System — Bento v2 Instrument Palette ===== */
+    /* Primary Blue Scale (SSC Electric Blue #2563eb) */
+    --primary-50: #eff6ff;
+    --primary-100: #dbeafe;
+    --primary-200: #bfdbfe;
+    --primary-300: #93c5fd;
+    --primary-400: #60a5fa;
+    --primary-500: #2563eb;  /* Main primary */
+    --primary-600: #1d4ed8;
+    --primary-700: #1e40af;
+    --primary-800: #1e3a8a;
+    --primary-900: #172554;
 
     /* Legacy aliases for compatibility */
     --primary-color: var(--primary-500);
@@ -41,25 +41,25 @@
     --danger-color: #ef4444;     /* Red */
     --info-color: #3b82f6;       /* Blue */
 
-    /* Text Colors — slate scale */
-    --text-primary: #0f172a;
+    /* Text Colors — Optical Lab Slate Scale */
+    --text-primary: #0b1220;
     --text-secondary: #475569;
-    --text-muted: #94a3b8;
+    --text-muted: #526075;
     --text-inverse: #ffffff;
 
     /* Background System */
     --background-primary: #ffffff;
-    --background-secondary: #f8fafc;
-    --background-tertiary: #f1f5f9;
+    --background-secondary: #f5f7fb;
+    --background-tertiary: #e4ebf5;
     --background-card: #ffffff;
-    --background-hover: #f1f5f9;
-    --background-code: #f8fafc;
-    --background-code-inline: #eef2f7;
+    --background-hover: #eef2f8;
+    --background-code: #eef2f8;
+    --background-code-inline: #e4ebf5;
 
     /* Border System */
-    --border-color: #e2e8f0;
-    --border-hover: #cbd5e1;
-    --border-light: #f1f5f9;
+    --border-color: #d8e1ee;
+    --border-hover: #b9c7dc;
+    --border-light: #eef2f8;
     --border-focus: var(--primary-500);
 
     /* Shadow System — soft layered, slate tinted */
@@ -75,7 +75,7 @@
 
     /* ===== Typography System (T004: Beautiful Fonts) ===== */
     /* Font Families */
-    --font-family-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --font-family-display: 'Space Grotesk', 'Manrope', system-ui, sans-serif;
     --font-family-base: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     --font-family-mono: 'JetBrains Mono', 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, monospace;
 
@@ -133,8 +133,7 @@ body {
     font-family: var(--font-family-base);
     line-height: 1.6;
     color: var(--text-primary);
-    /* T006: Subtle gradient background for atmospheric depth */
-    background: linear-gradient(135deg, #f8fafc 0%, #ffffff 50%, #f1f5f9 100%);
+    background: var(--background-secondary);
     font-size: 16px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -148,19 +147,19 @@ body {
     font-synthesis: none;
 }
 
-/* Dark Theme Support — unified palette */
+/* Dark Theme Support — Bento v2 Instrument Palette */
 [data-theme="dark"] {
     /* Primary Color Adjustments for Dark Mode */
-    --primary-500: #4d8dff;
-    --primary-600: #6ba3ff;
-    --primary-700: #8ab8ff;
+    --primary-500: #2563eb;
+    --primary-600: #1d4ed8;
+    --primary-700: #3b82f6;
 
     /* Legacy aliases */
     --primary-color: var(--primary-500);
     --primary-hover: var(--primary-600);
-    --primary-dark: #6ba3ff;
-    --primary-darker: #8ab8ff;
-    --primary-color-light: rgba(77, 141, 255, 0.12);
+    --primary-dark: #3b82f6;
+    --primary-darker: #60a5fa;
+    --primary-color-light: rgba(37, 99, 235, 0.14);
 
     /* Secondary & Accent Colors for Dark Mode */
     --secondary-color: #818cf8;
@@ -173,24 +172,24 @@ body {
     --info-color: #60a5fa;
 
     /* Text Colors */
-    --text-primary: #e2e8f0;
-    --text-secondary: #94a3b8;
-    --text-muted: #64748b;
-    --text-inverse: #0f172a;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --text-inverse: #ffffff;
 
-    /* Background System — deep slate */
-    --background-primary: #0b1220;
-    --background-secondary: #111a2c;
-    --background-tertiary: #1a2540;
-    --background-card: #121c30;
-    --background-hover: #1a2540;
-    --background-code: #0f1830;
-    --background-code-inline: #1a2540;
+    /* Background System — Obsidian Reference Calibrator */
+    --background-primary: #0e1422;
+    --background-secondary: #070a11;
+    --background-tertiary: #162036;
+    --background-card: #0e1422;
+    --background-hover: #131b2e;
+    --background-code: #090d17;
+    --background-code-inline: #162036;
 
     /* Border System */
-    --border-color: #24334d;
-    --border-hover: #3b4d6e;
-    --border-light: #1a2540;
+    --border-color: #1e293b;
+    --border-hover: #334155;
+    --border-light: #131b2e;
     --border-focus: var(--primary-500);
 
     /* Shadow System */
@@ -205,9 +204,9 @@ body {
     --focus-ring: 0 0 0 3px rgba(77, 141, 255, 0.35);
 }
 
-/* T006: Dark mode gradient background */
+/* Bento v3: Solid dark canvas */
 [data-theme="dark"] body {
-    background: linear-gradient(135deg, #0b1220 0%, #101a2e 50%, #0d1526 100%);
+    background: var(--background-secondary);
 }
 
 [data-theme="dark"] .header {
@@ -1387,9 +1386,8 @@ a.button:focus-visible,
 }
 
 .language-card.active:hover {
-    border-color: var(--primary-color);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-medium);
+    border-color: #2563eb;
+    box-shadow: var(--shadow-sm);
     background: var(--background-primary);
 }
 
@@ -1428,21 +1426,26 @@ a.button:focus-visible,
 }
 
 .flag {
-    display: inline-block;
-    width: 4.5rem !important;
-    height: 2.8rem !important;
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-sm);
-    margin-bottom: 1.2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.25rem !important;
+    height: 2.25rem !important;
+    border-radius: 10px;
+    border: 1px solid rgba(37, 99, 235, 0.22);
+    background: rgba(37, 99, 235, 0.08);
+    color: #2563eb;
+    font-family: var(--font-family-mono);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.75rem;
     line-height: 1;
     vertical-align: middle;
-    background: var(--background-tertiary);
-    overflow: hidden;
-    object-fit: cover;
 }
 
 .language-card .flag {
-    margin-bottom: 1.2rem;
+    margin-bottom: 0.75rem;
 }
 
 .lang-name {
@@ -2607,83 +2610,43 @@ body:not(.comparison-page) .breadcrumb + .main-content:has(> .devices-hero-secti
         background: transparent;
     }
 }
-/* ===== Phase C: Visual Enhancements (T006 + T007) ===== */
+/* ===== Bento v3: Clean Instrument Surfaces & Crisp Interactions ===== */
 
-/* T006: Glassmorphism Card Effects */
 .card, .info-card, .tool-card, .device-card, .internal-link-card {
-    background: rgba(255, 255, 255, 0.72);
-    backdrop-filter: blur(12px) saturate(150%);
-    -webkit-backdrop-filter: blur(12px) saturate(150%);
-    border: 1px solid rgba(255, 255, 255, 0.45);
+    background: var(--background-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(9, 9, 11, 0.04);
 }
 
-[data-theme="dark"] .card,
-[data-theme="dark"] .info-card,
-[data-theme="dark"] .tool-card,
-[data-theme="dark"] .device-card,
-[data-theme="dark"] .internal-link-card {
-    background: rgba(18, 28, 48, 0.7);
-    backdrop-filter: blur(12px) saturate(150%);
-    -webkit-backdrop-filter: blur(12px) saturate(150%);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-/* Modern hover lift for generic cards */
 .card, .device-card {
-    transition: transform var(--transition-medium), box-shadow var(--transition-medium), border-color var(--transition-medium);
+    transition: box-shadow var(--transition-fast), border-color var(--transition-fast);
 }
 
 .card:hover, .device-card:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-medium);
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-sm);
 }
 
-/* T007: Button Hover Animations */
 button, .btn, .button, a.button {
-    transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
 }
 
 button:hover, .btn:hover, .button:hover, a.button:hover {
-    transform: translateY(-2px) scale(1.02);
-    box-shadow: var(--shadow-medium);
+    box-shadow: var(--shadow-xs);
 }
 
 button:active, .btn:active, .button:active, a.button:active {
-    transform: translateY(0) scale(0.98);
+    transform: none;
 }
 
-/* T007: Card Entrance Animations (Staggered) */
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.card, .info-card, .tool-card, .device-card, .internal-link-card {
-    animation: fadeInUp 0.6s ease-out backwards;
-}
-
-.card:nth-child(1), .info-card:nth-child(1), .tool-card:nth-child(1) { animation-delay: 0.1s; }
-.card:nth-child(2), .info-card:nth-child(2), .tool-card:nth-child(2) { animation-delay: 0.2s; }
-.card:nth-child(3), .info-card:nth-child(3), .tool-card:nth-child(3) { animation-delay: 0.3s; }
-.card:nth-child(4), .info-card:nth-child(4), .tool-card:nth-child(4) { animation-delay: 0.4s; }
-.card:nth-child(5), .info-card:nth-child(5), .tool-card:nth-child(5) { animation-delay: 0.5s; }
-.card:nth-child(6), .info-card:nth-child(6), .tool-card:nth-child(6) { animation-delay: 0.6s; }
-
-/* T007: Input Focus Animations */
 input, textarea, select {
-    transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 input:focus, textarea:focus, select:focus {
-    border-color: var(--border-focus);
-    box-shadow: 0 0 0 3px var(--primary-color-light), var(--glow-primary);
-    transform: scale(1.01);
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
     outline: none;
 }
 

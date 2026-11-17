@@ -1,0 +1,700 @@
+<div class="tst-page" data-touch-screen-test>
+    <section class="devices-hero-section olab-page-hero tst-hero" aria-labelledby="tst-title">
+        <div class="devices-hero-container">
+            <span class="olab-kicker"><span class="olab-rgb-pip" aria-hidden="true"></span>OPTICAL DIGITIZER &amp; MULTI-TOUCH LAB</span>
+            <h1 id="tst-title" class="devices-hero-title">Touch Screen Test Online</h1>
+            <p class="devices-hero-subtitle">Check any phone, tablet, or touch laptop for dead zones, multi-touch limits, and phantom ghost touches directly in your browser.</p>
+            <div class="olab-hero-pills">
+                <span class="olab-pill">Dead-Zone Matrix Scan</span>
+                <span class="olab-pill">Multi-Touch Point Counter</span>
+                <span class="olab-pill">30s Ghost-Touch Logger</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="tst-workspace olab-card" aria-label="Touch screen diagnostic workspace">
+        <div class="tst-readout-bar" aria-live="polite">
+            <div class="tst-readout-item olab-metric-well">
+                <span class="tst-readout-label olab-metric-label">Active Touches</span>
+                <strong class="tst-readout-value olab-metric-value" data-tst="active-touches">0</strong>
+            </div>
+            <div class="tst-readout-item olab-metric-well">
+                <span class="tst-readout-label olab-metric-label">Max Simultaneous</span>
+                <strong class="tst-readout-value olab-metric-value"><span data-tst="max-touches">0</span> <small class="tst-readout-sub">/ <span data-tst="reported-max">--</span> reported</small></strong>
+            </div>
+            <div class="tst-readout-item olab-metric-well">
+                <span class="tst-readout-label olab-metric-label">Grid Cleared</span>
+                <strong class="tst-readout-value olab-metric-value" data-tst="grid-cleared">0 / 0 (0%)</strong>
+            </div>
+            <div class="tst-readout-item olab-metric-well">
+                <span class="tst-readout-label olab-metric-label">Last Coordinates</span>
+                <strong class="tst-readout-value olab-metric-value" data-tst="last-coords">--</strong>
+            </div>
+        </div>
+
+        <div class="tst-mode-tabs" role="tablist" aria-label="Touch test modes">
+            <button id="tst-tab-grid" class="tst-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="tst-panel-grid" data-tst-mode="grid">1. Dead-Zone Grid</button>
+            <button id="tst-tab-multitouch" class="tst-tab" type="button" role="tab" aria-selected="false" aria-controls="tst-panel-multitouch" tabindex="-1" data-tst-mode="multitouch">2. Multi-Touch Pad</button>
+            <button id="tst-tab-ghost" class="tst-tab" type="button" role="tab" aria-selected="false" aria-controls="tst-panel-ghost" tabindex="-1" data-tst-mode="ghost">3. 30s Ghost Touch</button>
+        </div>
+
+        <div id="tst-panel-grid" class="tst-panel" role="tabpanel" aria-labelledby="tst-tab-grid" data-tst-panel="grid">
+            <div class="tst-toolbar">
+                <div class="tst-toolbar-info">
+                    <span class="tst-badge" data-tst="grid-status">Slide your finger across every cell</span>
+                </div>
+                <div class="tst-toolbar-actions">
+                    <button class="tst-btn tst-btn-secondary" type="button" data-tst-action="reset-grid">Reset Grid</button>
+                    <button class="tst-btn tst-btn-primary" type="button" data-tst-action="fullscreen-grid">Fullscreen Scan</button>
+                </div>
+            </div>
+            <div class="tst-canvas-wrap" data-tst="grid-wrap">
+                <canvas id="tst-grid-canvas" class="tst-canvas" aria-label="Dead-zone touch grid canvas"></canvas>
+                <button class="tst-fs-exit" type="button" data-tst-action="exit-fullscreen" hidden>Exit Fullscreen (Esc)</button>
+            </div>
+        </div>
+
+        <div id="tst-panel-multitouch" class="tst-panel" role="tabpanel" aria-labelledby="tst-tab-multitouch" data-tst-panel="multitouch" hidden>
+            <div class="tst-toolbar">
+                <div class="tst-toolbar-info">
+                    <span class="tst-badge" data-tst="multi-status">Place multiple fingers on the pad at once</span>
+                </div>
+                <div class="tst-toolbar-actions">
+                    <button class="tst-btn tst-btn-secondary" type="button" data-tst-action="clear-multi">Clear Pad</button>
+                </div>
+            </div>
+            <div class="tst-canvas-wrap">
+                <canvas id="tst-multi-canvas" class="tst-canvas" aria-label="Multi-touch drawing and counter pad"></canvas>
+            </div>
+            <p class="tst-note" data-tst="multi-note">Your browser reports <strong data-tst="reported-max-inline">--</strong> hardware touch points. Some phones intercept 3-finger or 4-finger gestures for screenshots or app switching before the browser sees them.</p>
+        </div>
+
+        <div id="tst-panel-ghost" class="tst-panel" role="tabpanel" aria-labelledby="tst-tab-ghost" data-tst-panel="ghost" hidden>
+            <div class="tst-toolbar">
+                <div class="tst-toolbar-info">
+                    <span class="tst-badge" data-tst="ghost-status">Hands-off check: 30s remaining</span>
+                </div>
+                <div class="tst-toolbar-actions">
+                    <button class="tst-btn tst-btn-primary" type="button" data-tst-action="start-ghost">Start 30s Ghost Touch Check</button>
+                    <button class="tst-btn tst-btn-secondary" type="button" data-tst-action="reset-ghost">Reset</button>
+                </div>
+            </div>
+            <div class="tst-ghost-zone" data-tst="ghost-zone" tabindex="0" aria-label="Ghost touch monitoring area">
+                <div class="tst-ghost-timer" data-tst="ghost-timer">30.0s</div>
+                <p class="tst-ghost-prompt" data-tst="ghost-prompt">Press Start, then take your hands off the screen for 30 seconds.</p>
+                <div class="tst-ghost-verdict" data-tst="ghost-verdict" hidden></div>
+                <ul class="tst-ghost-log" data-tst="ghost-log" aria-live="polite"></ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="olab-section tst-section" aria-labelledby="tst-how-title">
+        <div class="olab-card">
+            <header class="olab-card-head">
+                <div class="olab-card-title-wrap">
+                    <span class="olab-eyebrow">DIGITIZER PROTOCOL · 01</span>
+                    <h2 id="tst-how-title" class="olab-card-title">How to Test Dead Zones, Multi-Touch &amp; Ghost Touches</h2>
+                </div>
+                <span class="olab-status-pill"><span class="olab-rgb-pip" aria-hidden="true"></span>3-Step Guide</span>
+            </header>
+            <div class="olab-card-body">
+                <ol class="olab-steps tst-steps">
+                    <li><strong>Scan for dead zones:</strong> Stay on Mode 1 and drag one finger slowly across every row and column, including the far edges and corners. Use Fullscreen Scan to reach areas normally covered by browser bars. Each registered square turns green; a spot that stays gray after repeated taps points to a digitizer dead zone.</li>
+                    <li><strong>Verify multi-touch tracking:</strong> Switch to Mode 2 and place two, three, or five fingers down together. Watch the Active Touches readout and colored rings. Compare your peak count against the device-reported <code>navigator.maxTouchPoints</code> value.</li>
+                    <li><strong>Check for phantom inputs:</strong> Open Mode 3, tap Start 30s Ghost Touch Check, and set the device flat on a table without touching the glass. Any unintended tap logs its time and coordinates in red.</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <section class="olab-section tst-section" aria-labelledby="tst-cap-title">
+        <div class="olab-card">
+            <header class="olab-card-head">
+                <div class="olab-card-title-wrap">
+                    <span class="olab-eyebrow">HARDWARE &amp; OS · 02</span>
+                    <h2 id="tst-cap-title" class="olab-card-title">Why Phones Cap Simultaneous Touches</h2>
+                </div>
+                <span class="olab-status-pill">Digitizer Guide</span>
+            </header>
+            <div class="olab-card-body">
+                <p>Most modern smartphones and tablets support 5 or 10 simultaneous touch points at the hardware level, yet a browser test can still stop at 2, 3, or 4 fingers. Two mechanisms cause this limit:</p>
+                <div class="olab-grid-2">
+                    <div class="olab-callout">
+                        <strong>System Gesture Interception</strong>
+                        <p>Android and iOS reserve 3-finger swipes for screenshots, split-screen, or accessibility zoom. Once the operating system claims those touches, the browser receives a cancel event instead of live coordinates.</p>
+                    </div>
+                    <div class="olab-callout">
+                        <strong>Palm Rejection &amp; Ground Noise</strong>
+                        <p>Resting a palm on a tablet edge or using an unshielded third-party charger injects electrical noise into the capacitive grid, causing dropped fingers or false ghost taps until you unplug the cable.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="olab-section olab-faq-hub tst-section" data-olab-faq aria-labelledby="tst-faq-title">
+        <div class="olab-card">
+            <header class="olab-card-head olab-faq-head">
+                <div class="olab-card-title-wrap">
+                    <span class="olab-eyebrow"><span class="olab-rgb-pip" aria-hidden="true"></span>OPTICAL KNOWLEDGE BASE</span>
+                    <h2 id="tst-faq-title" class="olab-card-title">Touch Screen Test FAQ</h2>
+                </div>
+                <span class="olab-status-pill" data-faq-count>11 topics</span>
+            </header>
+            <div class="olab-faq-toolbar">
+                <div class="olab-faq-chips" role="tablist" aria-label="Filter questions by topic">
+                    <button type="button" class="olab-chip is-active" data-faq-chip="all">All</button>
+                    <button type="button" class="olab-chip" data-faq-chip="hardware">Hardware &amp; Digitizer</button>
+                    <button type="button" class="olab-chip" data-faq-chip="scaling">OS &amp; Gestures</button>
+                    <button type="button" class="olab-chip" data-faq-chip="troubleshooting">Troubleshooting</button>
+                </div>
+                <div class="olab-faq-search-wrap">
+                    <input type="search" class="olab-faq-search" data-faq-search placeholder="Filter topics (e.g. ghost touch, stylus, 3-finger)..." aria-label="Filter technical questions">
+                </div>
+            </div>
+            <div class="olab-faq-list" itemscope itemtype="https://schema.org/FAQPage">
+                <details class="olab-faq-item" data-faq-cat="hardware" open itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">What does a horizontal or vertical dead strip across the grid mean?</span>
+                        <span class="olab-faq-tag">Hardware</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> A straight unresponsive band indicates a damaged digitizer electrode trace or loose display flex cable.</p>
+                            <p>Capacitive touchscreens wire ITO sensing electrodes in a row-and-column matrix. If an entire band fails to turn green in Fullscreen Scan even after rotating the phone 180°, hardware repair or screen replacement is required.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="troubleshooting" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">What triggers phantom ghost touches while charging?</span>
+                        <span class="olab-faq-tag">Power</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> Ungrounded or noisy USB power bricks leak AC ripple onto the touch controller ground plane.</p>
+                            <p>If Mode 3 logs red phantom taps only when plugged in, unplug the charger and retest on battery before blaming the display. Switching to a grounded OEM power adapter usually clears charger-induced ghost touches immediately.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="scaling" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">Why does the Multi-Touch Pad stop at 2 or 3 fingers when my phone supports 10?</span>
+                        <span class="olab-faq-tag">OS</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> iOS and Android intercept 3-finger and 4-finger gestures for screenshots and app switching.</p>
+                            <p>Once the OS claims those contacts, it cancels the browser's active touch event stream. Temporarily disable 3-finger screenshot gestures in system settings if you need to verify full 5-point or 10-point hardware multi-touch.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="hardware" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">How many simultaneous touches should a phone or tablet support?</span>
+                        <span class="olab-faq-tag">Specs</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> Modern capacitive phones and iPads report 5 or 10 touch points via navigator.maxTouchPoints.</p>
+                            <p>Most flagship smartphones and tablets track 10 contacts simultaneously, while some budget Android phones and Windows 2-in-1 laptops cap at 5. Compare your live peak count in Mode 2 against the reported hardware max.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="troubleshooting" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">Why does a spot near the screen edge fail to turn green?</span>
+                        <span class="olab-faq-tag">Edges</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> OS back-swipe gestures and browser bars intercept touches along the outer 10–15 pixels.</p>
+                            <p>Tap Fullscreen Scan and drag slowly inward from the bezel. Testing in both portrait and horizontal orientations helps separate system edge-gesture zones from an actual dead strip.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="troubleshooting" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">Can a tempered glass screen protector or wet screen cause dead spots?</span>
+                        <span class="olab-faq-tag">Glass</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> Yes — thick tempered glass, air gaps, and moisture weaken capacitive coupling.</p>
+                            <p>Dry the display with a microfiber cloth and retest without a cracked or poorly adhered screen protector before filing a warranty claim on the digitizer.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="scaling" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">Why does touch tracking feel laggy on a 120 Hz phone?</span>
+                        <span class="olab-faq-tag">120 Hz</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> Low Power Mode or browser throttling drops visual feedback to 60 Hz even if touch sampling stays at 240 Hz.</p>
+                            <p>Power saving modes cap display refresh at 60 Hz, making finger trails look stepped. Verify your live browser frame rate with our <a href="/devices/refresh-rate-test">refresh rate test</a>.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="hardware" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">Can I run this touch test with a mouse, trackpad, or stylus?</span>
+                        <span class="olab-faq-tag">Stylus</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> Yes — the canvas listens to unified Pointer Events alongside Touch Events.</p>
+                            <p>An Apple Pencil, Samsung S Pen, active MPP stylus, or mouse can paint grid cells and verify digitizer tracking across the entire active area.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="troubleshooting" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">How do I rule out a software freeze vs a physical digitizer fault?</span>
+                        <span class="olab-faq-tag">Diagnosis</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> Test after a reboot and rotate the device 180° to see if the dead zone follows the physical glass.</p>
+                            <p>If the same physical corner or band stays gray after restarting and rotates with the hardware bezel, the digitizer is physically faulty. You can also inspect the underlying pixels on our <a href="/devices/lcd-screen-tester">LCD screen tester</a>.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="hardware" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">What is the difference between touch sampling rate (Hz) and display refresh rate?</span>
+                        <span class="olab-faq-tag">Sampling</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> Touch sampling rate (120–480 Hz) measures how often the digitizer polls your finger; refresh rate measures how often pixels redraw.</p>
+                            <p>Web browsers coalesce high-rate touch samples into each animation frame via <code>getCoalescedEvents()</code>, so a 240 Hz digitizer still feels more responsive on a 120 Hz screen than a 60 Hz digitizer.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="troubleshooting" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">Why do some areas stop responding on a foldable phone crease?</span>
+                        <span class="olab-faq-tag">Foldables</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> Repeated folding can fatigue the flexible digitizer mesh along the hinge line.</p>
+                            <p>Run the Dead-Zone Grid slowly up and down the center crease. Any skipped cells directly along the hinge indicate early flex-layer wear.</p>
+                        </div>
+                    </div>
+                </details>
+            </div>
+            <p class="olab-faq-empty" data-faq-empty hidden>No matching technical topics found. Clear the filter to view all entries.</p>
+        </div>
+    </section>
+
+    {{component:internal-links}}
+</div>
+
+<style>
+.tst-page {
+    --tst-accent: var(--olab-accent, #0f52ba);
+    --tst-emerald: var(--olab-emerald, #15803d);
+    --tst-panel: var(--olab-surface, var(--background-card, #ffffff));
+    --tst-muted: var(--olab-well, var(--background-secondary, #eef2f8));
+    --tst-border: var(--olab-border, var(--border-color, #d8e1ee));
+    --tst-text: var(--olab-text, var(--text-primary, #0b1220));
+    --tst-text-secondary: var(--olab-text-secondary, var(--text-secondary, #475569));
+    --tst-text-muted: var(--olab-text-muted, #526075);
+    max-width: 1280px;
+    margin: 0 auto;
+    color: var(--tst-text);
+}
+
+[data-theme="dark"] .tst-page {
+    --tst-accent: var(--olab-accent, #60a5fa);
+    --tst-emerald: var(--olab-emerald, #4ade80);
+    --tst-panel: var(--olab-surface, var(--background-card, #0e1422));
+    --tst-muted: var(--olab-well, var(--background-secondary, #090d17));
+    --tst-border: var(--olab-border, var(--border-color, #1e293b));
+    --tst-text: var(--olab-text, var(--text-primary, #f1f5f9));
+    --tst-text-secondary: var(--olab-text-secondary, var(--text-secondary, #cbd5e1));
+    --tst-text-muted: var(--olab-text-muted, #94a3b8);
+}
+
+.tst-page *,
+.tst-page *::before,
+.tst-page *::after {
+    box-sizing: border-box;
+}
+
+.tst-hero {
+    padding: 6px 0 14px;
+}
+
+.tst-workspace {
+    padding: 16px;
+    border: 1px solid var(--tst-border);
+    border-radius: var(--olab-radius-lg, 18px);
+    background: var(--tst-panel);
+    box-shadow: var(--olab-shadow, 0 12px 32px -12px rgba(15, 23, 42, 0.08));
+}
+
+.tst-readout-bar {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.tst-readout-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    padding: 12px 14px;
+    border-radius: var(--olab-radius-md, 12px);
+    background: var(--tst-muted);
+    border: 1px solid var(--tst-border);
+}
+
+.tst-readout-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--tst-text-muted);
+}
+
+.tst-readout-value {
+    font-family: var(--olab-font-sans, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--tst-accent);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tst-readout-sub {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--tst-text-muted);
+}
+
+.tst-mode-tabs {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+}
+
+.tst-tab {
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--tst-border);
+    border-radius: 10px;
+    background: var(--tst-muted);
+    color: var(--tst-text);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.tst-tab.is-active {
+    background: var(--tst-accent);
+    border-color: var(--tst-accent);
+    color: #ffffff;
+}
+
+[data-theme="dark"] .tst-tab.is-active {
+    color: #070a11;
+}
+
+.tst-panel {
+    margin-top: 14px;
+}
+
+.tst-panel[hidden] {
+    display: none;
+}
+
+.tst-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.tst-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--tst-muted);
+    border: 1px solid var(--tst-border);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--tst-text);
+}
+
+.tst-badge.is-pass {
+    background: rgba(21, 128, 61, 0.14);
+    border-color: var(--tst-emerald);
+    color: #14532d;
+}
+
+[data-theme="dark"] .tst-badge.is-pass {
+    color: #4ade80;
+}
+
+.tst-badge.is-fail {
+    background: rgba(190, 18, 60, 0.14);
+    border-color: var(--olab-rose, #be123c);
+    color: #9f1239;
+}
+
+[data-theme="dark"] .tst-badge.is-fail {
+    color: #fb7185;
+}
+
+.tst-toolbar-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.tst-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.tst-btn-primary {
+    background: var(--tst-accent);
+    border-color: var(--tst-accent);
+    color: #ffffff;
+}
+
+[data-theme="dark"] .tst-btn-primary {
+    color: #070a11;
+}
+
+.tst-btn-primary:hover {
+    background: var(--olab-accent-hover, #0a3d8f);
+}
+
+.tst-btn-secondary {
+    background: var(--tst-muted);
+    border-color: var(--tst-border);
+    color: var(--tst-text);
+}
+
+.tst-canvas-wrap {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--tst-border);
+    background: var(--tst-muted);
+}
+
+.tst-canvas-wrap.is-fullscreen {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999;
+    border-radius: 0;
+    border: none;
+    background: #070a11;
+}
+
+.tst-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: crosshair;
+}
+
+.tst-fs-exit {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    z-index: 10000;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(7, 10, 17, 0.88);
+    color: #ffffff;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tst-note {
+    margin: 10px 0 0;
+    font-size: 0.875rem;
+    color: var(--tst-text-secondary);
+    line-height: 1.5;
+}
+
+.tst-ghost-zone {
+    min-height: 280px;
+    padding: 24px 16px;
+    border-radius: 12px;
+    border: 2px dashed var(--tst-border);
+    background: var(--tst-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    touch-action: none;
+    user-select: none;
+}
+
+.tst-ghost-zone.is-running {
+    border-color: var(--tst-accent);
+}
+
+.tst-ghost-zone.is-fail {
+    border-color: var(--olab-rose, #be123c);
+    background: rgba(190, 18, 60, 0.08);
+}
+
+.tst-ghost-zone.is-pass {
+    border-color: var(--tst-emerald);
+    background: rgba(21, 128, 61, 0.08);
+}
+
+.tst-ghost-timer {
+    font-family: var(--olab-font-sans, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif);
+    font-size: clamp(2.5rem, 6vw, 3.5rem);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--tst-text);
+}
+
+.tst-ghost-prompt {
+    margin: 8px 0 0;
+    color: var(--tst-text-secondary);
+    font-size: 0.95rem;
+}
+
+.tst-ghost-verdict {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.92rem;
+}
+
+.tst-ghost-verdict.is-fail {
+    background: rgba(190, 18, 60, 0.16);
+    color: #9f1239;
+}
+
+[data-theme="dark"] .tst-ghost-verdict.is-fail {
+    color: #fda4af;
+}
+
+.tst-ghost-verdict.is-pass {
+    background: rgba(21, 128, 61, 0.16);
+    color: #14532d;
+}
+
+[data-theme="dark"] .tst-ghost-verdict.is-pass {
+    color: #4ade80;
+}
+
+.tst-ghost-log {
+    list-style: none;
+    margin: 14px 0 0;
+    padding: 0;
+    width: 100%;
+    max-width: 520px;
+    max-height: 150px;
+    overflow-y: auto;
+    text-align: left;
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.tst-ghost-log li {
+    padding: 6px 10px;
+    margin-top: 4px;
+    border-radius: 6px;
+    background: rgba(190, 18, 60, 0.14);
+    color: #9f1239;
+    font-weight: 600;
+}
+
+[data-theme="dark"] .tst-ghost-log li {
+    color: #fda4af;
+}
+
+.tst-section {
+    margin-top: 24px;
+    line-height: 1.65;
+}
+
+.tst-section p,
+.tst-section li {
+    color: var(--tst-text-secondary);
+}
+
+.tst-section code {
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--tst-muted);
+    font-size: 0.9em;
+}
+
+@media (max-width: 768px) {
+    .tst-readout-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tst-canvas-wrap {
+        height: 340px;
+    }
+}
+
+@media (max-width: 480px) {
+    .tst-workspace {
+        padding: 12px;
+    }
+
+    .tst-readout-bar {
+        gap: 8px;
+    }
+
+    .tst-readout-value {
+        font-size: 1.05rem;
+    }
+}
+</style>
+
+<script src="{{js_path}}/touch-screen-test.js?v=20261116" defer></script>

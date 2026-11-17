@@ -25,14 +25,14 @@
             <div class="footer-column">
                 <h4 class="footer-column-title" data-i18n="footer_tools">Tools</h4>
                 <ul class="footer-links">
-                    <li><a href="/devices/ppi-calculator" data-i18n="footer_ppi">PPI Calculator</a></li>
-                    <li><a href="/devices/aspect-ratio-calculator" data-i18n="footer_aspect_ratio">Aspect Ratio Calculator</a></li>
-                    <li><a href="/devices/projection-calculator" data-i18n="footer_projection">Projector Calculator</a></li>
-                    <li><a href="/devices/lcd-screen-tester" data-i18n="footer_lcd_tester">LCD Screen Tester</a></li>
+                    <li><a href="{{lang_prefix}}/devices/ppi-calculator" data-i18n="footer_ppi">PPI Calculator</a></li>
+                    <li><a href="{{lang_prefix}}/devices/aspect-ratio-calculator" data-i18n="footer_aspect_ratio">Aspect Ratio Calculator</a></li>
+                    <li><a href="{{lang_prefix}}/devices/projection-calculator" data-i18n="footer_projection">Projector Calculator</a></li>
+                    <li><a href="{{lang_prefix}}/devices/lcd-screen-tester" data-i18n="footer_lcd_tester">LCD Screen Tester</a></li>
                     {{color_screens_footer_link}}
-                    <li><a href="/devices/compare" data-i18n="footer_compare">Compare Screens</a></li>
-                    <li><a href="/devices/responsive-tester" data-i18n="footer_responsive">Responsive Tester</a></li>
-                    <li><a href="/devices/standard-resolutions" data-i18n="footer_resolutions">Standard Resolutions</a></li>
+                    <li><a href="{{lang_prefix}}/devices/compare" data-i18n="footer_compare">Compare Screens</a></li>
+                    <li><a href="{{lang_prefix}}/devices/responsive-tester" data-i18n="footer_responsive">Responsive Tester</a></li>
+                    <li><a href="{{lang_prefix}}/devices/standard-resolutions" data-i18n="footer_resolutions">Standard Resolutions</a></li>
                     <li><a href="{{lang_prefix}}/resolution-test" data-resolution-global-link="footer" data-i18n="resolution_test_tool">Screen Resolution Checker</a></li>
                 </ul>
             </div>
@@ -48,11 +48,12 @@
                 </ul>
             </div>
 
+            {{#if is_en}}
             <!-- Column 4: Gaming -->
             <div class="footer-column">
                 <h4 class="footer-column-title" data-i18n="footer_gaming">Gaming</h4>
                 <ul class="footer-links">
-                    <li><a href="{{lang_prefix}}/hub/best-gaming-resolution" data-i18n="footer_gaming_resolution">Best Gaming Resolution</a></li>
+                    <li><a href="/hub/best-gaming-resolution" data-i18n="footer_gaming_resolution">Best Gaming Resolution</a></li>
                     <li><a href="/hub/1080p-vs-1440p-gaming" data-i18n="footer_gaming_1080p_1440p">1080p vs 1440p</a></li>
                     <li><a href="/hub/1440p-vs-4k-gaming" data-i18n="footer_gaming_1440p_4k">1440p vs 4K</a></li>
                     <li><a href="/hub/144hz-vs-240hz-gaming" data-i18n="footer_gaming_refresh">144Hz vs 240Hz</a></li>
@@ -66,6 +67,7 @@
                     <li><a href="/hub/gaming-monitor-size-guide" data-i18n="footer_gaming_monitor">Monitor Size Guide</a></li>
                 </ul>
             </div>
+            {{/if}}
 
             <!-- Column 5: Resources -->
             <div class="footer-column">
@@ -86,10 +88,12 @@
                 
                 <h4 class="footer-column-title" style="margin-top: 1.5rem;" data-i18n="language_select_label">Language</h4>
                 <ul class="footer-links footer-languages">
-                    <li><a href="/">🇺🇸 English</a></li>
-                    <li><a href="/zh/">🇨🇳 中文</a></li>
-                    <li><a href="/de/">🇩🇪 Deutsch</a></li>
-                    <li><a href="/es/">🇪🇸 Español</a></li>
+                    <li><a href="/"><span class="lang-iso-badge">EN</span> English</a></li>
+                    <li><a href="/zh/"><span class="lang-iso-badge">ZH</span> 中文</a></li>
+                    <li><a href="/de/"><span class="lang-iso-badge">DE</span> Deutsch</a></li>
+                    <li><a href="/es/"><span class="lang-iso-badge">ES</span> Español</a></li>
+                    <li><a href="/pt/"><span class="lang-iso-badge">PT</span> Português</a></li>
+                    <li><a href="/fr/"><span class="lang-iso-badge">FR</span> Français</a></li>
                 </ul>
             </div>
         </div>

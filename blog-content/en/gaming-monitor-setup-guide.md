@@ -1,5 +1,5 @@
 ---
-title: "Gaming Monitor Setup Guide 2025: Optimize Your Display for Best Performance"
+title: "Gaming Monitor Setup Guide: Optimize Your Display for Best Performance"
 description: "Complete guide to setting up your gaming monitor. Learn optimal settings for refresh rate, resolution, color calibration, G-Sync/FreeSync, and get the best gaming experience."
 slug: "gaming-monitor-setup-guide"
 date: "2025-01-19"
@@ -10,13 +10,13 @@ featuredImage: "gaming-monitor-setup-guide.jpg"
 keywords: "gaming monitor setup, monitor settings for gaming, best gaming display settings, how to setup gaming monitor, monitor calibration gaming, G-Sync FreeSync setup"
 ---
 
-# Gaming Monitor Setup Guide 2025: Optimize Your Display for Best Performance
+
 
 Setting up your gaming monitor correctly can make the difference between a good and great gaming experience. Many gamers spend hundreds on high-end displays but never configure them properly, missing out on performance their hardware can deliver.
 
 **Quick Answer**: To set up your gaming monitor for the best experience: **enable your highest refresh rate** in Windows Display Settings, **turn on G-Sync/FreeSync** in your GPU control panel, **set the correct resolution** (native), **adjust brightness to 250-300 nits**, and **enable gaming mode** in your monitor's OSD. These basic steps take 5 minutes and dramatically improve your gaming.
 
-In this comprehensive guide, we'll walk you through every setting and optimization to get the most out of your gaming monitor.
+Below is the step-by-step setup sequence for refresh rate, adaptive sync, HDR calibration, and panel inspection.
 
 ---
 
@@ -583,13 +583,22 @@ Use these tests:
 **PPI Calculator**: [Calculate your screen's pixel density](/ppi-calculator)  
 **Compare Tool**: [Compare different monitor specs](/compare)
 
+### 2026 Windows 11, macOS & Display Verification Checklist
+
+After applying your OSD and GPU settings, verify that your OS and panel actually deliver them:
+
+- **Windows 11 Refresh Rate & VRR**: Open **Settings → System → Display → Advanced display** to confirm the active refresh rate (144Hz, 240Hz, or 360Hz) and toggle **Variable refresh rate** under **Graphics → Default graphics settings**.
+- **Windows 11 HDR Calibration**: If you own an OLED or Mini-LED HDR monitor, run the official **Windows HDR Calibration** app from the Microsoft Store to set exact black-level and peak-luminance clipping points, then keep SDR content brightness around 25–35%.
+- **macOS ProMotion / External High-Refresh**: Open **System Settings → Displays**, select your external monitor, and switch **Refresh Rate** from 60Hz to **120Hz / 144Hz+** (or **ProMotion** on MacBook Pro). Use USB-C / DisplayPort 1.4+ or HDMI 2.1 cables for full bandwidth.
+- **Browser & Panel Verification**: Confirm your browser renders at full frame rate with our [Refresh Rate Test](/devices/refresh-rate-test), check for dead pixels or uniformity issues with the [LCD Screen Tester](/devices/lcd-screen-tester), inspect IPS/VA edge glow with the [Backlight Bleed Test](/devices/backlight-bleed-test), or test OLED black levels and burn-in with the [OLED Tester](/devices/oled-tester).
+
 ### Related Gaming Guides
 
 - [Gaming Resolution Guide](/hub/best-gaming-resolution)
 - [144Hz vs 240Hz Gaming](/hub/144hz-vs-240hz-gaming)
 - [G-Sync vs FreeSync Gaming](/hub/g-sync-vs-freesync-gaming)
 - [IPS vs TN vs VA Gaming](/hub/ips-vs-tn-vs-va-gaming)
-- [Monitor Buying Guide 2025](/blog/monitor-buying-guide-2025)
+- [Monitor Buying Guide 2026](/blog/monitor-buying-guide-2025)
 
 ---
 
@@ -606,7 +615,7 @@ Properly setting up your gaming monitor is one of the highest-impact, lowest-cos
 - ✅ **Frame limiter**: Set 3 FPS below refresh rate with VRR
 - ✅ **Calibrate**: Basic brightness and gamma adjustment helps
 
-Take 15 minutes to go through this guide's steps, and you'll have a noticeably better gaming experience. Your hardware is capable of more than default settings allow - unlock its full potential!
+Take 15 minutes to go through these steps so your display runs at its rated refresh rate, color accuracy, and response time.
 
 **Need to check your current monitor specs?** Use our [Screen Size Checker](/) to see what you're working with.
 

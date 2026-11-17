@@ -1,245 +1,624 @@
-<section class="devices-hero-section">
+<section class="devices-hero-section olab-page-hero">
     <div class="devices-hero-container">
+        <div class="olab-kicker"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabCalcB.laptopKicker">OPTICAL DISPLAY LAB · LAPTOP TELEMETRY</span></div>
         <h1 class="devices-hero-title" data-i18n="laptop_page_heading">Laptop Screen Size Checker</h1>
         <p class="devices-hero-subtitle" data-i18n="laptop_page_intro">Check your laptop's reported screen dimensions, browser viewport, DPR, and physical-size clues in one place.</p>
+        <div class="olab-hero-pills">
+            <span class="olab-pill" data-i18n="olabCalcB.laptopPill1">Live CSS &amp; DPR Readout</span>
+            <span class="olab-pill" data-i18n="olabCalcB.laptopPill2">13.3" – 17.3" Chassis Comparator</span>
+            <span class="olab-pill" data-i18n="olabCalcB.laptopPill3">16:9 &amp; 16:10 Geometry</span>
+        </div>
     </div>
 </section>
 
 <section class="content-section">
     <div class="section-container">
-        <div class="laptop-note">
+        <div class="olab-callout laptop-note">
             <h2 data-i18n="laptop_quick_answer_title">Quick answer</h2>
             <p data-i18n="laptop_quick_answer_text">This checker can read browser-reported screen dimensions in CSS pixels, your viewport, DPR, aspect ratio, and color depth. It cannot reliably determine your laptop's physical screen size in inches, so use the model/spec sheet or measure the active display diagonally.</p>
         </div>
 
-        <h2 data-i18n="laptop_live_results_heading">Your Current Laptop Display</h2>
-        <div class="dashboard-container laptop-results-grid">
-            <div class="info-card card-display">
-                <div class="card-header">
-                    <h3 class="card-title" data-i18n="laptop_current_display">Detected display details</h3>
-                </div>
-                <div class="card-content">
-                    <div class="info-row">
-                        <span class="info-label" data-i18n="laptop_current_resolution">Reported screen dimensions (CSS px)</span>
-                        <span class="info-value" id="screen-resolution-display" data-display-format="value"><span data-i18n="detecting">Detecting...</span></span>
+        <h2 class="olab-section-heading" data-i18n="laptop_live_results_heading">Your Current Laptop Display</h2>
+        <div class="dashboard-container laptop-results-grid olab-grid-2">
+            <div class="olab-card" id="laptop-detector-card">
+                <header class="olab-card-head">
+                    <div class="olab-card-title-wrap">
+                        <span class="olab-eyebrow" data-i18n="olabCalcB.laptopEyebrow1">OPTICAL TELEMETRY · 01</span>
+                        <h3 class="olab-card-title" data-i18n="laptop_current_display">Detected display details</h3>
                     </div>
-                    <div class="info-row">
-                        <span class="info-label" data-i18n="laptop_current_viewport">Browser viewport</span>
-                        <span class="info-value" id="viewport-display"><span data-i18n="detecting">Detecting...</span></span>
-                    </div>
-                    <div class="info-row">
-                        <span class="info-label" data-i18n="laptop_current_dpr">Device pixel ratio</span>
-                        <span class="info-value" id="dpr"><span data-i18n="detecting">Detecting...</span></span>
-                    </div>
-                    <div class="info-row">
-                        <span class="info-label" data-i18n="aspect_ratio">Aspect Ratio</span>
-                        <span class="info-value" id="aspect-ratio"><span data-i18n="detecting">Detecting...</span></span>
-                    </div>
-                    <div class="info-row">
-                        <span class="info-label" data-i18n="color_depth">Color Depth</span>
-                        <span class="info-value" id="color-depth"><span data-i18n="detecting">Detecting...</span></span>
+                    <span class="olab-status-pill"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabCalcB.laptopStatusLive">Live</span></span>
+                </header>
+                <div class="olab-card-body">
+                    <div class="olab-telemetry-strip laptop-telemetry-grid">
+                        <div class="olab-metric-well laptop-featured-well">
+                            <span class="olab-metric-label" data-i18n="laptop_current_resolution">Reported screen dimensions (CSS px)</span>
+                            <strong class="olab-metric-value" id="screen-resolution-display" data-display-format="value"><span data-i18n="detecting">Detecting...</span></strong>
+                        </div>
+                        <div class="olab-metric-well">
+                            <span class="olab-metric-label" data-i18n="laptop_current_viewport">Browser viewport</span>
+                            <strong class="olab-metric-value" id="viewport-display"><span data-i18n="detecting">Detecting...</span></strong>
+                        </div>
+                        <div class="olab-metric-well">
+                            <span class="olab-metric-label" data-i18n="laptop_current_dpr">Device pixel ratio</span>
+                            <strong class="olab-metric-value" id="dpr"><span data-i18n="detecting">Detecting...</span></strong>
+                        </div>
+                        <div class="olab-metric-well">
+                            <span class="olab-metric-label" data-i18n="aspect_ratio">Aspect Ratio</span>
+                            <strong class="olab-metric-value" id="aspect-ratio"><span data-i18n="detecting">Detecting...</span></strong>
+                        </div>
+                        <div class="olab-metric-well">
+                            <span class="olab-metric-label" data-i18n="color_depth">Color Depth</span>
+                            <strong class="olab-metric-value" id="color-depth"><span data-i18n="detecting">Detecting...</span></strong>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <div class="info-card card-system">
-                <div class="card-header">
-                    <h3 class="card-title" data-i18n="laptop_physical_size_heading">Physical laptop size</h3>
-                </div>
-                <div class="card-content">
+            <div class="olab-card">
+                <header class="olab-card-head">
+                    <div class="olab-card-title-wrap">
+                        <span class="olab-eyebrow" data-i18n="olabCalcB.laptopEyebrow2">PHYSICAL MEASUREMENT · 02</span>
+                        <h3 class="olab-card-title" data-i18n="laptop_physical_size_heading">Physical laptop size</h3>
+                    </div>
+                    <span class="olab-status-pill"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabCalcB.laptopStatusCorner">Corner to corner</span></span>
+                </header>
+                <div class="olab-card-body">
                     <p data-i18n="laptop_physical_size_text">For the actual inch size, check the laptop model name, official specs, order page, bottom sticker, or measure the active screen from one corner to the opposite corner. Do not include the bezel.</p>
-                    <ul class="info-list">
+                    <ol class="olab-steps" style="margin-bottom: 0;">
                         <li data-i18n="laptop_physical_step_1">Look for model names like 13-inch, 14-inch, 15.6-inch, 16-inch, or 17.3-inch.</li>
                         <li data-i18n="laptop_physical_step_2">If the model name is vague, search the exact model number plus "screen size".</li>
                         <li data-i18n="laptop_physical_step_3">If you measure it yourself, measure only the lit display area diagonally.</li>
-                    </ul>
+                    </ol>
                 </div>
             </div>
         </div>
 
-        <h2 data-i18n="laptop_how_to_heading">How to Check Laptop Screen Size</h2>
-        <div class="content-grid">
-            <div class="content-card">
-                <h3 data-i18n="laptop_method_auto_heading">Check what the browser can detect</h3>
-                <p data-i18n="laptop_method_auto_text">Use the live results above for reported screen dimensions, viewport size, DPR, aspect ratio, and color depth. These numbers help with responsive testing, screenshots, browser zoom checks, and troubleshooting blurry text.</p>
+        <section class="olab-section" aria-labelledby="chassis-comparator-heading">
+            <div class="olab-card">
+                <header class="olab-card-head">
+                    <div class="olab-card-title-wrap">
+                        <span class="olab-eyebrow" data-i18n="olabCalcB.laptopChassisEyebrow">OPTICAL WORKBENCH · CHASSIS DIAGONAL COMPARATOR</span>
+                        <h2 id="chassis-comparator-heading" class="olab-card-title" data-i18n="olabCalcB.laptopChassisTitle">Interactive Laptop Chassis &amp; Active Glass Dimensions</h2>
+                    </div>
+                    <span class="olab-status-pill"><span class="olab-rgb-pip" aria-hidden="true"></span>13.3" – 17.3"</span>
+                </header>
+                <div class="olab-card-body">
+                    <div class="olab-workbench">
+                        <div class="olab-chip-row" role="tablist" aria-label="Select laptop diagonal class" data-i18n-aria-label="olabCalcB.laptopChassisAria" id="laptop-chassis-tabs">
+                            <button type="button" class="olab-chip" data-chassis-id="13.3">13.3" (16:9)</button>
+                            <button type="button" class="olab-chip is-active" data-chassis-id="14">14" (16:10)</button>
+                            <button type="button" class="olab-chip" data-chassis-id="15.6">15.6" (16:9)</button>
+                            <button type="button" class="olab-chip" data-chassis-id="16">16" (16:10)</button>
+                            <button type="button" class="olab-chip" data-chassis-id="17.3">17.3" (16:9)</button>
+                        </div>
+                        <div class="chassis-stage-grid">
+                            <div class="chassis-visual-frame" aria-live="polite">
+                                <div class="chassis-panel-box" id="chassis-panel-box">
+                                    <span class="chassis-diag-badge" id="chassis-diag-badge">14.0" · 16:10</span>
+                                    <span class="chassis-dim-tag" id="chassis-dim-tag">30.2 × 18.9 cm</span>
+                                </div>
+                            </div>
+                            <div class="olab-telemetry-strip">
+                                <div class="olab-metric-well">
+                                    <span class="olab-metric-label" data-i18n="olabCalcB.laptopActiveWidth">Active Width</span>
+                                    <strong class="olab-metric-value" id="chassis-width-val">11.87" / 30.15 cm</strong>
+                                </div>
+                                <div class="olab-metric-well">
+                                    <span class="olab-metric-label" data-i18n="olabCalcB.laptopActiveHeight">Active Height</span>
+                                    <strong class="olab-metric-value" id="chassis-height-val">7.42" / 18.85 cm</strong>
+                                </div>
+                                <div class="olab-metric-well">
+                                    <span class="olab-metric-label" data-i18n="olabCalcB.laptopActiveArea">Active Glass Area</span>
+                                    <strong class="olab-metric-value" id="chassis-area-val">88.1 in² / 568 cm²</strong>
+                                </div>
+                                <div class="olab-metric-well">
+                                    <span class="olab-metric-label" data-i18n="olabCalcB.laptopPanelSpec">Typical Panel Spec</span>
+                                    <strong class="olab-metric-value" id="chassis-res-val">1920×1200 · 162 PPI</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="content-card">
-                <h3 data-i18n="laptop_method_specs_heading">Check the laptop model</h3>
-                <p data-i18n="laptop_method_specs_text">For the inch size, the most reliable path is the exact model spec. A laptop listed as 14-inch or 15.6-inch usually means the active display diagonal, not the whole laptop body.</p>
+        </section>
+
+        <div data-manual-ad-position="ssc_below_workspace"></div>
+
+        <section class="olab-section">
+            <div class="olab-card">
+                <header class="olab-card-head">
+                    <div class="olab-card-title-wrap">
+                        <span class="olab-eyebrow" data-i18n="olabCalcB.laptopEyebrow3">MEASUREMENT METHODS · 03</span>
+                        <h2 class="olab-card-title" data-i18n="laptop_how_to_heading">How to Check Laptop Screen Size</h2>
+                    </div>
+                    <span class="olab-status-pill"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabCalcB.laptopStatusMethods">3 methods</span></span>
+                </header>
+                <div class="olab-card-body">
+                    <div class="olab-grid-3">
+                        <div class="olab-metric-well">
+                            <h3 class="laptop-subcard-title" data-i18n="laptop_method_auto_heading">Check what the browser can detect</h3>
+                            <p class="laptop-subcard-text" data-i18n="laptop_method_auto_text">Use the live results above for reported screen dimensions, viewport size, DPR, aspect ratio, and color depth. These numbers help with responsive testing, screenshots, browser zoom checks, and troubleshooting blurry text.</p>
+                        </div>
+                        <div class="olab-metric-well">
+                            <h3 class="laptop-subcard-title" data-i18n="laptop_method_specs_heading">Check the laptop model</h3>
+                            <p class="laptop-subcard-text" data-i18n="laptop_method_specs_text">For the inch size, the most reliable path is the exact model spec. A laptop listed as 14-inch or 15.6-inch usually means the active display diagonal, not the whole laptop body.</p>
+                        </div>
+                        <div class="olab-metric-well">
+                            <h3 class="laptop-subcard-title" data-i18n="laptop_method_measure_heading">Measure the diagonal</h3>
+                            <p class="laptop-subcard-text" data-i18n="laptop_method_measure_text">Place a ruler or tape measure from the visible screen's bottom-left corner to the top-right corner. Keep the tape on the active display area and skip the black or metal frame.</p>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="content-card">
-                <h3 data-i18n="laptop_method_measure_heading">Measure the diagonal</h3>
-                <p data-i18n="laptop_method_measure_text">Place a ruler or tape measure from the visible screen's bottom-left corner to the top-right corner. Keep the tape on the active display area and skip the black or metal frame.</p>
+        </section>
+
+        <section class="olab-section">
+            <div class="olab-card">
+                <header class="olab-card-head">
+                    <div class="olab-card-title-wrap">
+                        <span class="olab-eyebrow" data-i18n="olabCalcB.laptopEyebrow4">TELEMETRY DEFINITIONS · 04</span>
+                        <h2 class="olab-card-title" data-i18n="laptop_terms_heading">Screen Dimensions, Viewport, and Physical Size</h2>
+                    </div>
+                    <span class="olab-status-pill"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabCalcB.laptopStatusMetrics">3 metrics</span></span>
+                </header>
+                <div class="olab-card-body">
+                    <p data-i18n="laptop_terms_intro">These three numbers answer different questions. Reported screen dimensions are the width and height exposed by the browser in CSS pixels; they do not confirm the panel's native resolution. Viewport is the browser's CSS layout area. Physical size is the diagonal measurement in inches or centimeters. A 14-inch laptop can use different panel resolutions, and the browser viewport may still be much smaller because of scaling.</p>
+                    <div class="olab-table-wrap">
+                        <table class="olab-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="laptop_term_column">Term</th>
+                                    <th data-i18n="laptop_what_it_means_column">What it means</th>
+                                    <th data-i18n="laptop_how_to_use_column">How to use it</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-i18n="laptop_term_resolution">Reported screen dimensions</td>
+                                    <td data-i18n="laptop_term_resolution_meaning">The width and height exposed by the browser in CSS pixels, such as 1920 x 1080 or 2560 x 1600. They do not confirm the panel's native resolution.</td>
+                                    <td data-i18n="laptop_term_resolution_use">Useful for layout checks, screenshots, video capture, and comparing the current browser session; confirm native display settings separately.</td>
+                                </tr>
+                                <tr>
+                                    <td data-i18n="laptop_term_viewport">Browser viewport</td>
+                                    <td data-i18n="laptop_term_viewport_meaning">The CSS pixel area available to a web page inside the browser window.</td>
+                                    <td data-i18n="laptop_term_viewport_use">Use it for responsive design, breakpoints, layout QA, and browser zoom checks.</td>
+                                </tr>
+                                <tr>
+                                    <td data-i18n="laptop_term_physical">Physical screen size</td>
+                                    <td data-i18n="laptop_term_physical_meaning">The active display diagonal, normally listed as 13.3, 14, 15.6, 16, or 17.3 inches.</td>
+                                    <td data-i18n="laptop_term_physical_use">Use it for buying bags, replacement panels, external monitor comparisons, and comfort planning.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
-        </div>
+        </section>
 
-        <h2 data-i18n="laptop_terms_heading">Screen Dimensions, Viewport, and Physical Size</h2>
-        <p data-i18n="laptop_terms_intro">These three numbers answer different questions. Reported screen dimensions are the width and height exposed by the browser in CSS pixels; they do not confirm the panel's native resolution. Viewport is the browser's CSS layout area. Physical size is the diagonal measurement in inches or centimeters. A 14-inch laptop can use different panel resolutions, and the browser viewport may still be much smaller because of scaling.</p>
+        <section class="olab-section">
+            <div class="olab-card">
+                <header class="olab-card-head">
+                    <div class="olab-card-title-wrap">
+                        <span class="olab-eyebrow" data-i18n="olabCalcB.laptopEyebrow5">SIZE CLASSES · 05</span>
+                        <h2 class="olab-card-title" data-i18n="laptop_common_sizes_heading">Example Laptop Screen Sizes &amp; Physical Dimensions</h2>
+                    </div>
+                    <span class="olab-status-pill"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabCalcB.laptopStatusSizes">5 size classes</span></span>
+                </header>
+                <div class="olab-card-body">
+                    <div class="olab-table-wrap">
+                        <table class="olab-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="laptop_size_column">Size</th>
+                                    <th data-i18n="laptop_portability_column">Portability</th>
+                                    <th data-i18n="laptop_best_for_column">Typical fit</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>11.6" - 12.5"</td>
+                                    <td data-i18n="laptop_size_12_portability">Very portable</td>
+                                    <td data-i18n="laptop_size_12_best">Travel, school, light browsing</td>
+                                </tr>
+                                <tr>
+                                    <td>13.3" - 14"</td>
+                                    <td data-i18n="laptop_size_14_portability">Portable</td>
+                                    <td data-i18n="laptop_size_14_best">Everyday work, commuting, writing, coding</td>
+                                </tr>
+                                <tr>
+                                    <td>15" - 15.6"</td>
+                                    <td data-i18n="laptop_size_15_portability">Balanced</td>
+                                    <td data-i18n="laptop_size_15_best">Home office, study, gaming laptops, mixed use</td>
+                                </tr>
+                                <tr>
+                                    <td>16"</td>
+                                    <td data-i18n="laptop_size_16_portability">Medium-large</td>
+                                    <td data-i18n="laptop_size_16_best">Creative work, coding, premium productivity laptops</td>
+                                </tr>
+                                <tr>
+                                    <td>17" - 17.3"</td>
+                                    <td data-i18n="laptop_size_17_portability">Desk-first</td>
+                                    <td data-i18n="laptop_size_17_best">Gaming, CAD, video editing, desktop replacement</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-        <div class="table-container">
-            <table class="device-table">
-                <thead>
-                    <tr>
-                        <th data-i18n="laptop_term_column">Term</th>
-                        <th data-i18n="laptop_what_it_means_column">What it means</th>
-                        <th data-i18n="laptop_how_to_use_column">How to use it</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td data-i18n="laptop_term_resolution">Reported screen dimensions</td>
-                        <td data-i18n="laptop_term_resolution_meaning">The width and height exposed by the browser in CSS pixels, such as 1920 x 1080 or 2560 x 1600. They do not confirm the panel's native resolution.</td>
-                        <td data-i18n="laptop_term_resolution_use">Useful for layout checks, screenshots, video capture, and comparing the current browser session; confirm native display settings separately.</td>
-                    </tr>
-                    <tr>
-                        <td data-i18n="laptop_term_viewport">Browser viewport</td>
-                        <td data-i18n="laptop_term_viewport_meaning">The CSS pixel area available to a web page inside the browser window.</td>
-                        <td data-i18n="laptop_term_viewport_use">Use it for responsive design, breakpoints, layout QA, and browser zoom checks.</td>
-                    </tr>
-                    <tr>
-                        <td data-i18n="laptop_term_physical">Physical screen size</td>
-                        <td data-i18n="laptop_term_physical_meaning">The active display diagonal, normally listed as 13.3, 14, 15.6, 16, or 17.3 inches.</td>
-                        <td data-i18n="laptop_term_physical_use">Use it for buying bags, replacement panels, external monitor comparisons, and comfort planning.</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+        <section class="olab-section">
+            <div class="olab-card">
+                <header class="olab-card-head">
+                    <div class="olab-card-title-wrap">
+                        <span class="olab-eyebrow" data-i18n="olabCalcB.laptopEyebrow6">PANEL RESOLUTIONS · 06</span>
+                        <h2 class="olab-card-title" data-i18n="laptop_common_resolutions_heading">Example Laptop Resolutions</h2>
+                    </div>
+                    <span class="olab-status-pill"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabCalcB.laptopStatusFormats">6 formats</span></span>
+                </header>
+                <div class="olab-card-body">
+                    <div class="olab-table-wrap">
+                        <table class="olab-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="resolution">Resolution</th>
+                                    <th data-i18n="aspect_ratio">Aspect Ratio</th>
+                                    <th data-i18n="common_usage">Common Use</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1366 x 768</td>
+                                    <td>16:9</td>
+                                    <td data-i18n="laptop_resolution_1366_use">A legacy or lower-resolution format still seen in some laptops; it may provide less workspace.</td>
+                                </tr>
+                                <tr>
+                                    <td>1920 x 1080</td>
+                                    <td>16:9</td>
+                                    <td data-i18n="laptop_resolution_1080_use">A 16:9 Full HD format for work, school, and gaming.</td>
+                                </tr>
+                                <tr>
+                                    <td>1920 x 1200</td>
+                                    <td>16:10</td>
+                                    <td data-i18n="laptop_resolution_1200_use">A 16:10 format with extra vertical pixels for documents and code.</td>
+                                </tr>
+                                <tr>
+                                    <td>2560 x 1600</td>
+                                    <td>16:10</td>
+                                    <td data-i18n="laptop_resolution_1600_use">A higher-density 16:10 format used in some 13-16 inch laptops; scaling depends on the panel and operating system.</td>
+                                </tr>
+                                <tr>
+                                    <td>2880 x 1800</td>
+                                    <td>16:10</td>
+                                    <td data-i18n="laptop_resolution_1800_use">A high-density 16:10 format; operating-system scaling may help with legibility.</td>
+                                </tr>
+                                <tr>
+                                    <td>3840 x 2160</td>
+                                    <td>16:9</td>
+                                    <td data-i18n="laptop_resolution_4k_use">A 4K 16:9 format used in some creative-focused laptops; it may increase graphics and battery demands.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-        <h2 data-i18n="laptop_common_sizes_heading">Example Laptop Screen Sizes</h2>
-        <div class="table-container">
-            <table class="device-table">
-                <thead>
-                    <tr>
-                        <th data-i18n="laptop_size_column">Size</th>
-                        <th data-i18n="laptop_portability_column">Portability</th>
-                        <th data-i18n="laptop_best_for_column">Typical fit</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>11.6" - 12.5"</td>
-                        <td data-i18n="laptop_size_12_portability">Very portable</td>
-                        <td data-i18n="laptop_size_12_best">Travel, school, light browsing</td>
-                    </tr>
-                    <tr>
-                        <td>13.3" - 14"</td>
-                        <td data-i18n="laptop_size_14_portability">Portable</td>
-                        <td data-i18n="laptop_size_14_best">Everyday work, commuting, writing, coding</td>
-                    </tr>
-                    <tr>
-                        <td>15" - 15.6"</td>
-                        <td data-i18n="laptop_size_15_portability">Balanced</td>
-                        <td data-i18n="laptop_size_15_best">Home office, study, gaming laptops, mixed use</td>
-                    </tr>
-                    <tr>
-                        <td>16"</td>
-                        <td data-i18n="laptop_size_16_portability">Medium-large</td>
-                        <td data-i18n="laptop_size_16_best">Creative work, coding, premium productivity laptops</td>
-                    </tr>
-                    <tr>
-                        <td>17" - 17.3"</td>
-                        <td data-i18n="laptop_size_17_portability">Desk-first</td>
-                        <td data-i18n="laptop_size_17_best">Gaming, CAD, video editing, desktop replacement</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+        <section class="olab-section">
+            <div class="olab-card">
+                <header class="olab-card-head">
+                    <div class="olab-card-title-wrap">
+                        <span class="olab-eyebrow" data-i18n="olabCalcB.laptopEyebrow7">RESPONSIVE BREAKPOINTS · 07</span>
+                        <h2 class="olab-card-title" data-i18n="laptop_design_heading">Laptop Breakpoints for Web Design</h2>
+                    </div>
+                    <span class="olab-status-pill"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabCalcB.laptopStatusViewports">CSS viewports</span></span>
+                </header>
+                <div class="olab-card-body">
+                    <p data-i18n="laptop_design_text">For web design, do not build for a laptop's physical inch size. Build around viewport ranges. A typical laptop viewport may sit around 1280 to 1536 CSS pixels wide, but browser zoom, OS scaling, split-screen windows, and sidebars can change it quickly. Test flexible layouts around 1024, 1280, 1366, 1440, and 1536 CSS pixels.</p>
+                    <p class="olab-callout" style="margin-bottom: 0;"><span data-i18n="laptop_related_prefix">Need to compare a laptop against an external display? Try the</span> <a href="{{lang_prefix}}/devices/compare" data-i18n="laptop_related_compare">screen size comparison tool</a> <span data-i18n="laptop_related_middle">or check the</span> <a href="{{lang_prefix}}/devices/standard-resolutions" data-i18n="laptop_related_standard">standard resolution chart</a><span> | </span><a href="{{lang_prefix}}/resolution-test" data-resolution-context-link="laptop-related" data-i18n="resolution_test_tool">screen resolution checker</a>.</p>
+                </div>
+            </div>
+        </section>
 
-        <h2 data-i18n="laptop_common_resolutions_heading">Example Laptop Resolutions</h2>
-        <div class="table-container">
-            <table class="device-table">
-                <thead>
-                    <tr>
-                        <th data-i18n="resolution">Resolution</th>
-                        <th data-i18n="aspect_ratio">Aspect Ratio</th>
-                        <th data-i18n="common_usage">Common Use</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>1366 x 768</td>
-                        <td>16:9</td>
-                        <td data-i18n="laptop_resolution_1366_use">A legacy or lower-resolution format still seen in some laptops; it may provide less workspace.</td>
-                    </tr>
-                    <tr>
-                        <td>1920 x 1080</td>
-                        <td>16:9</td>
-                        <td data-i18n="laptop_resolution_1080_use">A 16:9 Full HD format for work, school, and gaming.</td>
-                    </tr>
-                    <tr>
-                        <td>1920 x 1200</td>
-                        <td>16:10</td>
-                        <td data-i18n="laptop_resolution_1200_use">A 16:10 format with extra vertical pixels for documents and code.</td>
-                    </tr>
-                    <tr>
-                        <td>2560 x 1600</td>
-                        <td>16:10</td>
-                        <td data-i18n="laptop_resolution_1600_use">A higher-density 16:10 format used in some 13-16 inch laptops; scaling depends on the panel and operating system.</td>
-                    </tr>
-                    <tr>
-                        <td>2880 x 1800</td>
-                        <td>16:10</td>
-                        <td data-i18n="laptop_resolution_1800_use">A high-density 16:10 format; operating-system scaling may help with legibility.</td>
-                    </tr>
-                    <tr>
-                        <td>3840 x 2160</td>
-                        <td>16:9</td>
-                        <td data-i18n="laptop_resolution_4k_use">A 4K 16:9 format used in some creative-focused laptops; it may increase graphics and battery demands.</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+        <section class="olab-section olab-faq-hub" data-olab-faq aria-labelledby="laptop-faq-heading">
+            <div class="olab-card">
+                <header class="olab-card-head olab-faq-head">
+                    <div class="olab-card-title-wrap">
+                        <span class="olab-eyebrow"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabCalcB.faqKbEyebrow">OPTICAL KNOWLEDGE BASE</span></span>
+                        <h2 id="laptop-faq-heading" class="olab-card-title" data-i18n="laptop_faq_heading">Laptop Screen Size FAQ</h2>
+                    </div>
+                    <span class="olab-status-pill" data-faq-count data-i18n="olabCalcB.faqCount10">10 topics</span>
+                </header>
+                <div class="olab-faq-toolbar">
+                    <div class="olab-faq-chips" role="tablist" aria-label="Filter questions by topic" data-i18n-aria-label="olabCalcB.faqFilterAria">
+                        <button type="button" class="olab-chip is-active" data-faq-chip="all" data-i18n="olabCalcB.faqChipAll">All</button>
+                        <button type="button" class="olab-chip" data-faq-chip="hardware" data-i18n="olabCalcB.laptopFaqChipHw">Hardware &amp; Panel</button>
+                        <button type="button" class="olab-chip" data-faq-chip="scaling" data-i18n="olabCalcB.laptopFaqChipScaling">OS Scaling &amp; CSS</button>
+                        <button type="button" class="olab-chip" data-faq-chip="troubleshooting" data-i18n="olabCalcB.laptopFaqChipTrouble">Troubleshooting</button>
+                    </div>
+                    <div class="olab-faq-search-wrap">
+                        <input type="search" class="olab-faq-search" data-faq-search placeholder="Filter topics (e.g. 1536x864, 16:10, bezel)..." data-i18n-placeholder="olabCalcB.laptopFaqSearchPlaceholder" aria-label="Filter technical questions" data-i18n-aria-label="olabCalcB.faqSearchAria">
+                    </div>
+                </div>
+                <div class="olab-faq-list" itemscope itemtype="https://schema.org/FAQPage">
+                    <details class="olab-faq-item" data-faq-cat="hardware" open itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                        <summary class="olab-faq-summary">
+                            <span class="olab-faq-q" itemprop="name" data-i18n="laptop_faq_q1">Can a website detect my laptop screen size in inches?</span>
+                            <span class="olab-faq-tag" data-i18n="olabCalcB.laptopFaqTagHw">Hardware</span>
+                        </summary>
+                        <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                            <div itemprop="text">
+                                <p class="olab-faq-lead" data-i18n="laptop_faq_a1">No. A browser only receives CSS pixels, viewport dimensions, and device pixel ratio (DPR), not physical inches or PPI. Check your laptop's model sticker, OS display settings, or measure the lit panel diagonally with a tape measure.</p>
+                            </div>
+                        </div>
+                    </details>
 
-        <h2 data-i18n="laptop_design_heading">Laptop Breakpoints for Web Design</h2>
-        <p data-i18n="laptop_design_text">For web design, do not build for a laptop's physical inch size. Build around viewport ranges. A typical laptop viewport may sit around 1280 to 1536 CSS pixels wide, but browser zoom, OS scaling, split-screen windows, and sidebars can change it quickly. Test flexible layouts around 1024, 1280, 1366, 1440, and 1536 CSS pixels.</p>
-        <p><span data-i18n="laptop_related_prefix">Need to compare a laptop against an external display? Try the</span> <a href="compare.html" data-i18n="laptop_related_compare">screen size comparison tool</a> <span data-i18n="laptop_related_middle">or check the</span> <a href="standard-resolutions.html" data-i18n="laptop_related_standard">standard resolution chart</a><span> | </span><a href="../resolution-test.html" data-resolution-context-link="laptop-related" data-i18n="resolution_test_tool">screen resolution checker</a>.</p>
+                    <details class="olab-faq-item" data-faq-cat="hardware" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                        <summary class="olab-faq-summary">
+                            <span class="olab-faq-q" itemprop="name" data-i18n="olabCalcB.laptopFaqQ2">How do I measure a laptop screen diagonally?</span>
+                            <span class="olab-faq-tag" data-i18n="olabCalcB.laptopFaqTagHw">Hardware</span>
+                        </summary>
+                        <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                            <div itemprop="text">
+                                <p class="olab-faq-lead"><strong data-i18n="olabCalcB.laptopFaqA2Lead">Active glass only:</strong> <span data-i18n="olabCalcB.laptopFaqA2Body1">Measure from the bottom-left corner of the lit pixels to the top-right corner using a soft tape measure.</span></p>
+                                <p data-i18n="olabCalcB.laptopFaqA2Body2">Never include the black plastic border, aluminum lid, or webcam bezel in the diagonal measurement.</p>
+                            </div>
+                        </div>
+                    </details>
 
-        <h2 data-i18n="laptop_faq_heading">Laptop Screen Size FAQ</h2>
-        <h3 data-i18n="laptop_faq_q1">Can a website detect my laptop screen size in inches?</h3>
-        <p data-i18n="laptop_faq_a1">No. A browser can report screen dimensions, viewport size, DPR, and related display data, but it cannot reliably determine the physical diagonal size or confirm the panel's native resolution. Check the model specs or display settings, or measure the active display.</p>
-        <h3 data-i18n="laptop_faq_q2">Why is my viewport smaller than my laptop's reported screen dimensions?</h3>
-        <p data-i18n="laptop_faq_a2">The viewport is reduced by browser UI, scrollbars, zoom, operating-system scaling, and window size. A high-resolution laptop may expose a smaller CSS viewport so text and controls stay readable.</p>
-        <h3 data-i18n="laptop_faq_q3">What is the most common laptop screen size?</h3>
-        <p data-i18n="laptop_faq_a3">There is no single size that is most common across every market and laptop category. 13-14 inch models prioritize portability, while 15-16 inch models provide more workspace; check the exact model when size matters.</p>
-        <h3 data-i18n="laptop_faq_q4">Does laptop screen size include the bezel?</h3>
-        <p data-i18n="laptop_faq_a4">No. Laptop screen size refers to the active display area, measured diagonally. The bezel and laptop body are not included.</p>
-        <h3 data-i18n="laptop_faq_q5">What laptop resolution is best?</h3>
-        <p data-i18n="laptop_faq_a5">There is no single best laptop resolution. 1920 x 1200 and 2560 x 1600 are examples of 16:10 formats; comfort depends on panel size, scaling, workload, battery, graphics, and budget. 4K is sharper for creative work, but it can use more battery and usually needs scaling.</p>
+                    <details class="olab-faq-item" data-faq-cat="scaling" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                        <summary class="olab-faq-summary">
+                            <span class="olab-faq-q" itemprop="name" data-i18n="olabCalcB.laptopFaqQ3">Why does my 15.6-inch 1080p laptop show 1536×864 in the browser?</span>
+                            <span class="olab-faq-tag" data-i18n="olabCalcB.laptopFaqTagScaling">Scaling</span>
+                        </summary>
+                        <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                            <div itemprop="text">
+                                <p class="olab-faq-lead"><strong data-i18n="olabCalcB.laptopFaqA3Lead">Windows 125% scaling:</strong> <span data-i18n="olabCalcB.laptopFaqA3Body1">Dividing 1920 ÷ 1.25 and 1080 ÷ 1.25 produces 1536×864 CSS pixels.</span></p>
+                                <p data-i18n="olabCalcB.laptopFaqA3Body2">Windows defaults most 15.6-inch 1920×1080 laptops to 125% display scaling (DPR = 1.25) so text and UI controls stay legible without shrinking.</p>
+                            </div>
+                        </div>
+                    </details>
+
+                    <details class="olab-faq-item" data-faq-cat="hardware" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                        <summary class="olab-faq-summary">
+                            <span class="olab-faq-q" itemprop="name" data-i18n="olabCalcB.laptopFaqQ4">What are the exact width and height of 13.3", 14", 15.6", and 16" laptops?</span>
+                            <span class="olab-faq-tag" data-i18n="olabCalcB.laptopFaqTagHw">Hardware</span>
+                        </summary>
+                        <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                            <div itemprop="text">
+                                <p class="olab-faq-lead"><strong data-i18n="olabCalcB.laptopFaqA4Lead">11.6×6.5" to 13.6×8.5":</strong> <span data-i18n="olabCalcB.laptopFaqA4Body1">Active panel dimensions depend on both diagonal and aspect ratio.</span></p>
+                                <p><span data-i18n="olabCalcB.laptopFaqA4Prefix">A 13.3" 16:9 panel is 11.6" × 6.5" (29.4 × 16.5 cm), a 14" 16:10 panel is 11.9" × 7.4" (30.2 × 18.9 cm), a 15.6" 16:9 panel is 13.6" × 7.6" (34.5 × 19.4 cm), and a 16" 16:10 panel is 13.6" × 8.5" (34.5 × 21.5 cm). Compare any two sizes side by side on our</span> <a href="{{lang_prefix}}/devices/compare" data-i18n="olabCalcB.laptopFaqA4Link">screen size comparison tool</a>.</p>
+                            </div>
+                        </div>
+                    </details>
+
+                    <details class="olab-faq-item" data-faq-cat="hardware" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                        <summary class="olab-faq-summary">
+                            <span class="olab-faq-q" itemprop="name" data-i18n="olabCalcB.laptopFaqQ5">Why did laptops switch from 16:9 to 16:10?</span>
+                            <span class="olab-faq-tag" data-i18n="olabCalcB.laptopFaqTagHw">Hardware</span>
+                        </summary>
+                        <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                            <div itemprop="text">
+                                <p class="olab-faq-lead"><strong data-i18n="olabCalcB.laptopFaqA5Lead">+11% vertical workspace:</strong> <span data-i18n="olabCalcB.laptopFaqA5Body1">Moving from 1920×1080 to 1920×1200 adds 120 vertical pixel rows in the same chassis width.</span></p>
+                                <p data-i18n="olabCalcB.laptopFaqA5Body2">Slimmer bottom bezels let laptop makers fit taller 16:10 panels for code editors, spreadsheets, and document workflows.</p>
+                            </div>
+                        </div>
+                    </details>
+
+                    <details class="olab-faq-item" data-faq-cat="scaling" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                        <summary class="olab-faq-summary">
+                            <span class="olab-faq-q" itemprop="name" data-i18n="laptop_faq_q2">Why is my viewport smaller than my laptop's reported screen dimensions?</span>
+                            <span class="olab-faq-tag" data-i18n="olabCalcB.laptopFaqTagScaling">Scaling</span>
+                        </summary>
+                        <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                            <div itemprop="text">
+                                <p class="olab-faq-lead" data-i18n="laptop_faq_a2">The browser viewport excludes the OS taskbar or Dock, window title bar, address bar, bookmarks bar, and scrollbars. Unmaximized windows or browser zoom above 100% reduce CSS viewport dimensions further.</p>
+                            </div>
+                        </div>
+                    </details>
+
+                    <details class="olab-faq-item" data-faq-cat="hardware" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                        <summary class="olab-faq-summary">
+                            <span class="olab-faq-q" itemprop="name" data-i18n="laptop_faq_q3">What is the most common laptop screen size?</span>
+                            <span class="olab-faq-tag" data-i18n="olabCalcB.laptopFaqTagHw">Hardware</span>
+                        </summary>
+                        <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                            <div itemprop="text">
+                                <p class="olab-faq-lead" data-i18n="laptop_faq_a3">14-inch laptops dominate ultraportable business and student machines, while 15.6-inch (16:9) and 16-inch (16:10) models lead creator and gaming laptops. 13.3–13.6" models remain popular for frequent travel.</p>
+                            </div>
+                        </div>
+                    </details>
+
+                    <details class="olab-faq-item" data-faq-cat="hardware" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                        <summary class="olab-faq-summary">
+                            <span class="olab-faq-q" itemprop="name" data-i18n="laptop_faq_q4">Does laptop screen size include the bezel?</span>
+                            <span class="olab-faq-tag" data-i18n="olabCalcB.laptopFaqTagHw">Hardware</span>
+                        </summary>
+                        <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                            <div itemprop="text">
+                                <p class="olab-faq-lead" data-i18n="laptop_faq_a4">No. Advertised laptop screen sizes measure only the active illuminated display area from corner to corner, excluding the surrounding frame and hinge.</p>
+                            </div>
+                        </div>
+                    </details>
+
+                    <details class="olab-faq-item" data-faq-cat="troubleshooting" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                        <summary class="olab-faq-summary">
+                            <span class="olab-faq-q" itemprop="name" data-i18n="laptop_faq_q5">What laptop resolution is best?</span>
+                            <span class="olab-faq-tag" data-i18n="olabCalcB.laptopFaqTagTrouble">Troubleshooting</span>
+                        </summary>
+                        <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                            <div itemprop="text">
+                                <p class="olab-faq-lead" data-i18n="laptop_faq_a5">For 13–14 inch laptops, 1920×1200 balances sharp text and long battery life, while 2560×1600 or 2880×1800 shines on 14–16 inch screens for coding and photo editing. 4K (3840×2160) on a 15-inch laptop drains battery faster and requires 200% scaling.</p>
+                            </div>
+                        </div>
+                    </details>
+
+                    <details class="olab-faq-item" data-faq-cat="troubleshooting" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                        <summary class="olab-faq-summary">
+                            <span class="olab-faq-q" itemprop="name" data-i18n="olabCalcB.laptopFaqQ10">How do I test laptop responsive breakpoints on a desktop monitor?</span>
+                            <span class="olab-faq-tag" data-i18n="olabCalcB.laptopFaqTagTrouble">Troubleshooting</span>
+                        </summary>
+                        <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                            <div itemprop="text">
+                                <p class="olab-faq-lead"><strong data-i18n="olabCalcB.laptopFaqA10Lead">1280px, 1366px, 1440px, 1536px:</strong> <span data-i18n="olabCalcB.laptopFaqA10Body1">Simulate common scaled CSS widths without resizing your OS display.</span></p>
+                                <p><span data-i18n="olabCalcB.laptopFaqA10Prefix">Test 1280×720, 1366×768, 1440×900, and 1536×864 CSS widths in our</span> <a href="{{lang_prefix}}/devices/responsive-tester" data-i18n="olabCalcB.laptopFaqA10Link">responsive design tester</a> <span data-i18n="olabCalcB.laptopFaqA10Suffix">to catch navbar wrapping or clipped hero cards.</span></p>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+                <p class="olab-faq-empty" data-faq-empty hidden data-i18n="olabCalcB.faqEmpty">No matching technical topics found. Clear the filter to view all entries.</p>
+            </div>
+        </section>
     </div>
 </section>
 
 {{component:internal-links}}
 
+<script>
+(function() {
+    const CHASSIS = {
+        '13.3': { label: '13.3" · 16:9', wIn: 11.59, hIn: 6.52, wCm: 29.44, hCm: 16.56, res: '1920×1080 · 166 PPI', scale: 0.77 },
+        '14':   { label: '14.0" · 16:10', wIn: 11.87, hIn: 7.42, wCm: 30.15, hCm: 18.85, res: '1920×1200 · 162 PPI', scale: 0.84 },
+        '15.6': { label: '15.6" · 16:9', wIn: 13.60, hIn: 7.65, wCm: 34.54, hCm: 19.43, res: '1920×1080 · 141 PPI', scale: 0.90 },
+        '16':   { label: '16.0" · 16:10', wIn: 13.57, hIn: 8.48, wCm: 34.47, hCm: 21.54, res: '2560×1600 · 189 PPI', scale: 0.94 },
+        '17.3': { label: '17.3" · 16:9', wIn: 15.08, hIn: 8.48, wCm: 38.30, hCm: 21.54, res: '2560×1440 · 170 PPI', scale: 1.00 }
+    };
+    const tabs = document.getElementById('laptop-chassis-tabs');
+    if (!tabs) return;
+    const panel = document.getElementById('chassis-panel-box');
+    const badge = document.getElementById('chassis-diag-badge');
+    const tag = document.getElementById('chassis-dim-tag');
+    const wEl = document.getElementById('chassis-width-val');
+    const hEl = document.getElementById('chassis-height-val');
+    const aEl = document.getElementById('chassis-area-val');
+    const rEl = document.getElementById('chassis-res-val');
+
+    function renderChassis(id) {
+        const d = CHASSIS[id];
+        if (!d) return;
+        tabs.querySelectorAll('.olab-chip').forEach(btn => {
+            btn.classList.toggle('is-active', btn.dataset.chassisId === id);
+        });
+        const areaIn = (d.wIn * d.hIn).toFixed(1);
+        const areaCm = Math.round(d.wCm * d.hCm);
+        if (badge) badge.textContent = d.label;
+        if (tag) tag.textContent = `${d.wCm.toFixed(1)} × ${d.hCm.toFixed(1)} cm`;
+        if (wEl) wEl.textContent = `${d.wIn.toFixed(2)}" / ${d.wCm.toFixed(2)} cm`;
+        if (hEl) hEl.textContent = `${d.hIn.toFixed(2)}" / ${d.hCm.toFixed(2)} cm`;
+        if (aEl) aEl.textContent = `${areaIn} in² / ${areaCm} cm²`;
+        if (rEl) rEl.textContent = d.res;
+        if (panel) {
+            const wPct = Math.round((d.wIn / 15.08) * 100);
+            const ratio = (d.wIn / d.hIn).toFixed(3);
+            panel.style.width = `${wPct}%`;
+            panel.style.aspectRatio = ratio;
+        }
+    }
+
+    tabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-chassis-id]');
+        if (btn) renderChassis(btn.dataset.chassisId);
+    });
+    renderChassis('14');
+})();
+</script>
+
 <style>
-.laptop-note {
-    margin: var(--spacing-xl) 0;
-    padding: var(--spacing-lg);
-    border: 1px solid var(--border-color);
-    border-left: 4px solid var(--primary-color);
-    border-radius: var(--radius-md);
-    background: var(--background-card);
+.olab-section-heading {
+    margin: 20px 0 12px;
+    font-family: var(--olab-font-display, inherit);
+    font-size: 1.25rem;
 }
 
 .laptop-note h2 {
     margin-top: 0;
+    font-size: 1.05rem;
+}
+
+.laptop-note p {
+    margin-bottom: 0;
 }
 
 .laptop-results-grid {
-    margin: var(--spacing-lg) 0 var(--spacing-xl);
+    margin: 12px 0 22px;
 }
 
-.laptop-results-grid .info-list {
-    margin-top: var(--spacing-md);
-    padding-left: 1.25rem;
+.laptop-telemetry-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
 }
 
-.laptop-results-grid .info-list li {
-    margin-bottom: var(--spacing-sm);
+.laptop-featured-well {
+    grid-column: 1 / -1;
 }
 
-@media (max-width: 640px) {
-    .laptop-note {
-        padding: var(--spacing-md);
+.laptop-subcard-title {
+    margin: 0 0 8px;
+    font-size: 1rem;
+    color: var(--olab-text, var(--text-primary));
+}
+
+.laptop-subcard-text {
+    margin: 0;
+    color: var(--olab-text-secondary, var(--text-secondary));
+    font-size: 0.94rem;
+    line-height: 1.6;
+}
+
+.chassis-stage-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 18px;
+    align-items: center;
+    margin-top: 14px;
+}
+
+.chassis-visual-frame {
+    min-height: 210px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    border-radius: var(--olab-radius-md, 12px);
+    background: var(--olab-surface, #fff);
+    border: 1px dashed var(--olab-border-strong, #b9c7dc);
+}
+
+.chassis-panel-box {
+    max-width: 100%;
+    min-height: 110px;
+    border-radius: 10px;
+    border: 2px solid var(--olab-accent, #0f52ba);
+    background: var(--olab-accent-soft, rgba(15, 82, 186, 0.09));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px;
+    transition: width 0.22s ease, aspect-ratio 0.22s ease;
+}
+
+.chassis-diag-badge {
+    font-family: var(--olab-font-sans, inherit);
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--olab-accent, #0f52ba);
+}
+
+.chassis-dim-tag {
+    font-family: var(--olab-font-sans, inherit);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.85rem;
+    color: var(--olab-text-secondary, var(--text-secondary));
+}
+
+@media (max-width: 768px) {
+    .laptop-telemetry-grid,
+    .chassis-stage-grid {
+        grid-template-columns: 1fr;
     }
 }
 </style>

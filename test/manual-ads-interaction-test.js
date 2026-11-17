@@ -24,18 +24,19 @@ function resolveBrowserExecutable() {
     return candidates.find(candidate => fs.existsSync(candidate));
 }
 
-function fixtureHtml({ slotId = '123456', clientId = 'ca-pub-9212629010224868' } = {}) {
+function fixtureHtml({ slotId = '123456', clientId = 'ca-pub-9212629010224868', position = '', contentWidth = '320px', contentHeight = '250px' } = {}) {
+    const posAttr = position ? ` data-manual-ad-position="${position}"` : '';
     return `<!doctype html>
 <html><head><meta charset="utf-8"></head><body>
-<aside id="manual-ad" data-manual-ad-slot="${slotId}" data-ad-client="${clientId}" aria-label="Advertisement">
-    <div class="manual-ad-label">Advertisement</div><div data-manual-ad-content style="width:320px;height:250px"></div>
+<aside id="manual-ad" data-manual-ad-slot="${slotId}"${posAttr} data-ad-client="${clientId}" aria-label="Advertisement">
+    <div class="manual-ad-label">Advertisement</div><div data-manual-ad-content style="width:${contentWidth};height:${contentHeight}"></div>
 </aside>
 </body></html>`;
 }
 
-async function createPage(browser, { production = false, allowed = true, slotId, clientId, throwPush = false } = {}) {
-    const page = await browser.newPage();
-    const html = fixtureHtml({ slotId, clientId });
+async function createPage(browser, { production = false, allowed = true, slotId, clientId, position = '', contentWidth, contentHeight, viewport, throwPush = false } = {}) {
+    const page = await browser.newPage(viewport ? { viewport } : undefined);
+    const html = fixtureHtml({ slotId, clientId, position, contentWidth, contentHeight });
 
     if (production) {
         await page.route('**/*', route => {
@@ -53,7 +54,10 @@ async function createPage(browser, { production = false, allowed = true, slotId,
         await page.setContent(html);
     }
 
-    await page.evaluate(({ initialAllowed, shouldThrow }) => {
+    await page.evaluate(({ initialAllowed, shouldThrow, enableMockBypass }) => {
+        if (enableMockBypass) {
+            window.__SSC_TEST_MOCK_ADS__ = true;
+        }
         window.__adAllowed = initialAllowed;
         window.__adPushes = 0;
         window.ScreenSizeConsent = {
@@ -65,7 +69,7 @@ async function createPage(browser, { production = false, allowed = true, slotId,
             if (shouldThrow) throw new Error('simulated adsbygoogle failure');
             return window.__adPushes;
         };
-    }, { initialAllowed: allowed, shouldThrow: throwPush });
+    }, { initialAllowed: allowed, shouldThrow: throwPush, enableMockBypass: true });
 
     await page.addScriptTag({ content: manualAdsSource });
     await page.waitForTimeout(50);
@@ -134,6 +138,47 @@ async function testPushFailure(browser) {
     }
 }
 
+async function testTopLeaderboardBreakpointRemoval(browser) {
+    const page = await createPage(browser, {
+        allowed: true,
+        slotId: '9628050259',
+        position: 'ssc_top_leaderboard',
+        contentWidth: '970px',
+        contentHeight: '90px',
+        viewport: { width: 1280, height: 800 }
+    });
+    try {
+        assert.strictEqual(await page.locator('#manual-ad').getAttribute('data-manual-ad-initialized'), 'true');
+        const insHeight = await page.locator('#manual-ad ins.adsbygoogle').evaluate(el => el.style.height);
+        assert.strictEqual(insHeight, '90px', 'ssc_top_leaderboard must render 90px height at 1280px viewport');
+
+        await page.setViewportSize({ width: 390, height: 844 });
+        await page.waitForTimeout(50);
+        assert.strictEqual(await page.locator('#manual-ad').count(), 0, 'ssc_top_leaderboard must be removed from DOM when resized to 390px');
+    } finally {
+        await page.close();
+    }
+}
+
+async function testWebdriverAndLocalhostShield(browser) {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    try {
+        await page.setContent(fixtureHtml({ slotId: '8314968580', position: 'ssc_below_workspace' }));
+        await page.evaluate(() => {
+            window.__adPushes = 0;
+            window.ScreenSizeConsent = { canUseAdvertising: () => true };
+            window.adsbygoogle = [];
+            window.adsbygoogle.push = function () { window.__adPushes += 1; };
+        });
+        await page.addScriptTag({ content: manualAdsSource });
+        await page.waitForTimeout(50);
+        assert.strictEqual(await page.evaluate(() => window.__adPushes), 0, 'manual-ads must never push adsbygoogle on non-prod/webdriver without test mock opt-in');
+        assert.strictEqual(await page.locator('#manual-ad ins.adsbygoogle').count(), 0);
+    } finally {
+        await page.close();
+    }
+}
+
 async function main() {
     const executablePath = resolveBrowserExecutable();
     assert.ok(executablePath, 'Chromium, Chrome, or Edge is required for this test.');
@@ -143,6 +188,8 @@ async function main() {
         await testConsentTransition(browser);
         await testEmptyAndInvalidSlots(browser);
         await testPushFailure(browser);
+        await testTopLeaderboardBreakpointRemoval(browser);
+        await testWebdriverAndLocalhostShield(browser);
     } finally {
         await browser.close();
     }

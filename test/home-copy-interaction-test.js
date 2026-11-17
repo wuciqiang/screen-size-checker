@@ -178,6 +178,43 @@ async function run() {
             ]
         );
 
+        await page.click('#copy-all-info');
+        const copyAllResult = await page.evaluate(() => ({
+            writesCount: window.__clipboardWrites.length,
+            lastWrite: window.__clipboardWrites[window.__clipboardWrites.length - 1] || '',
+            lastEvent: window.__copyEvents[window.__copyEvents.length - 1] || null
+        }));
+        assert.strictEqual(copyAllResult.writesCount, expectedWrites.length + 1, 'Expected #copy-all-info to write summary to clipboard');
+        assert.ok(copyAllResult.lastWrite.includes('1280') && copyAllResult.lastWrite.includes('800'), `Expected #copy-all-info summary to include viewport dimensions, got: ${copyAllResult.lastWrite}`);
+        assert.deepStrictEqual(
+            copyAllResult.lastEvent && {
+                toolAction: copyAllResult.lastEvent.tool_action,
+                resultType: copyAllResult.lastEvent.result_type
+            },
+            { toolAction: 'copy_all', resultType: 'device_summary' }
+        );
+
+        const initialSvgWidth = await page.$eval('#bento-svg-viewport', el => Number(el.getAttribute('width')));
+        await page.setViewportSize({ width: 920, height: 640 });
+        await page.waitForFunction(() => (
+            document.getElementById('viewport-display')?.textContent.trim() === '920 × 640' &&
+            (document.getElementById('bento-svg-viewport-label')?.textContent || '').includes('920')
+        ));
+        const resizedState = await page.evaluate(() => ({
+            viewportText: document.getElementById('viewport-display')?.textContent.trim() || '',
+            svgLabelText: document.getElementById('bento-svg-viewport-label')?.textContent.trim() || '',
+            svgWidth: Number(document.getElementById('bento-svg-viewport')?.getAttribute('width'))
+        }));
+        assert.strictEqual(resizedState.viewportText, '920 × 640');
+        assert.ok(
+            resizedState.svgLabelText.includes('920') && resizedState.svgLabelText.includes('640'),
+            `Expected SVG viewport label to include 920 and 640, got: ${resizedState.svgLabelText}`
+        );
+        assert.ok(
+            resizedState.svgWidth < initialSvgWidth,
+            `Expected #bento-svg-viewport width to shrink on resize (${resizedState.svgWidth} < ${initialSvgWidth})`
+        );
+
         await page.setViewportSize({ width: 320, height: 720 });
         const mobileLayout = await page.evaluate(ids => ({
             viewportWidth: document.documentElement.clientWidth,

@@ -1,5 +1,5 @@
 ---
-title: "Como Verificar a Resolução de Tela: Guia Completo (2025)"
+title: "Como Verificar a Resolução de Tela no Windows 11 e Mac"
 description: "Aprenda como verificar a resolução da tela no Windows, Mac, Linux e dispositivos móveis. Métodos fáceis e dicas para configurações ideais."
 slug: "how-to-check-screen-resolution"
 date: "2025-01-19"
@@ -9,8 +9,6 @@ tags: ["resolucao-de-tela", "configuracoes-de-exibicao", "como-fazer", "basico"]
 featuredImage: "how-to-check-screen-resolution.jpg"
 keywords: "como verificar resolução de tela, encontrar resolução de tela, verificar resolução de display, configurações de resolução de tela, resolução de monitor, propriedades de exibição"
 ---
-
-# Como Verificar a Resolução de Tela: Guia Completo (2025)
 
 Saber a resolução da sua tela é essencial para otimizar suas configurações de exibição, escolher os papéis de parede certos, configurar monitores duplos e garantir que o software seja exibido corretamente. Esteja você usando Windows, Mac, Linux ou dispositivos móveis, existem várias maneiras de verificar a resolução da sua tela de forma rápida e fácil.
 

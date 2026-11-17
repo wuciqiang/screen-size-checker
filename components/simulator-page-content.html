@@ -1,14 +1,19 @@
 <!-- Responsive Design Tester Page Content -->
-<section class="devices-hero-section">
+<section class="devices-hero-section olab-page-hero">
     <div class="devices-hero-container">
+        <div class="olab-kicker"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabCalcB.simKicker">OPTICAL DISPLAY LAB · VIEWPORT SIMULATOR</span></div>
         <h1 class="devices-hero-title" data-i18n="responsive_tester_page_title">响应式设计测试器</h1>
         <p class="devices-hero-subtitle" data-i18n="responsive_tester_intro">
             使用这个强大的工具测试您的网站在不同设备和屏幕尺寸下的响应式表现。选择预设设备尺寸或输入自定义尺寸，查看您的网站如何适应不同的屏幕。
         </p>
+        <div class="olab-hero-pills">
+            <span class="olab-pill" data-i18n="olabCalcB.simPill1">10 Device Presets</span>
+            <span class="olab-pill" data-i18n="olabCalcB.simPill2">Drag-to-Resize Bezel</span>
+            <span class="olab-pill" data-i18n="olabCalcB.simPill3">Instant Orientation Flip</span>
+        </div>
     </div>
 </section>
 
-<!-- 嵌入模拟器内容 -->
 <!-- Responsive Design Tester Section -->
 <section class="simulator-section">
     <div class="section-container">
@@ -29,18 +34,13 @@
         <div class="simulator-controls">
             <h3 class="controls-title" data-i18n="device_presets">设备预设</h3>
             <div class="device-buttons">
-                <!-- Mobile Devices -->
                 <button data-width="375" data-height="667" data-i18n="iphone_se">iPhone SE (375×667)</button>
                 <button data-width="390" data-height="844" data-i18n="iphone_12">iPhone 12/13/14 (390×844)</button>
                 <button data-width="428" data-height="926" data-i18n="iphone_promax">iPhone Pro Max (428×926)</button>
                 <button data-width="360" data-height="800" data-i18n="android_medium">Android Medium (360×800)</button>
-                
-                <!-- Tablets -->
                 <button data-width="768" data-height="1024" data-i18n="ipad">iPad (768×1024)</button>
                 <button data-width="834" data-height="1194" data-i18n="ipad_pro11">iPad Pro 11" (834×1194)</button>
                 <button data-width="1024" data-height="1366" data-i18n="ipad_pro13">iPad Pro 12.9" (1024×1366)</button>
-                
-                <!-- Desktops -->
                 <button data-width="1366" data-height="768" data-i18n="laptop">Laptop (1366×768)</button>
                 <button data-width="1440" data-height="900" data-i18n="desktop_medium">Desktop Medium (1440×900)</button>
                 <button data-width="1920" data-height="1080" data-i18n="desktop_large">Desktop Large (1920×1080)</button>
@@ -64,8 +64,6 @@
             </div>
         </div>
 
-
-
         <!-- Preview Area -->
         <div class="simulator-preview">
             <div id="simulator-container" class="frame-none">
@@ -76,105 +74,242 @@
             </div>
         </div>
     </div>
-</section> 
+</section>
+
+<div data-manual-ad-position="ssc_below_workspace"></div>
 
 <!-- Actionable QA checklist -->
 <section class="responsive-checklist-section" aria-labelledby="responsive-checklist-title">
     <div class="section-container">
-        <div class="info-card responsive-checklist-card">
-            <h2 class="section-title" id="responsive-checklist-title" data-i18n="responsive_checklist_title">Responsive Testing Checklist</h2>
-            <p data-i18n="responsive_checklist_intro">
-                Use this short checklist after each viewport change. It helps you find layout problems without treating one preview size as proof that every device works.
-            </p>
-            <ol class="responsive-checklist">
-                <li data-i18n="responsive_checklist_step_1">Load a page with real content, then confirm the header, main content and primary action are visible.</li>
-                <li data-i18n="responsive_checklist_step_2">Test a narrow phone, a larger phone, a tablet, a desktop width and one landscape or short-height case.</li>
-                <li data-i18n="responsive_checklist_step_3">Test just below and above each content-driven CSS breakpoint, then compare the layout change.</li>
-                <li data-i18n="responsive_checklist_step_4">Check for horizontal overflow, clipped text, unusable navigation, form problems and media that does not scale.</li>
-                <li data-i18n="responsive_checklist_step_5">Repeat touch, browser-specific, zoom and throttled-network checks in a real browser or device lab.</li>
-                <li data-i18n="responsive_checklist_step_6">Record the viewport size, browser and result so a later fix can be reproduced.</li>
-            </ol>
-            <p class="responsive-checklist-links">
-                <span data-i18n="responsive_checklist_more">For a longer debugging workflow, read</span>
-                <a href="/blog/responsive-debugging-checklist" data-i18n="responsive_checklist_debugging_link">the responsive debugging checklist</a>
-                <span data-i18n="responsive_checklist_and">and</span>
-                <a href="/blog/viewport-basics" data-i18n="responsive_checklist_viewport_link">viewport basics</a>.
-            </p>
+        <div class="olab-card responsive-checklist-card">
+            <header class="olab-card-head">
+                <div class="olab-card-title-wrap">
+                    <span class="olab-eyebrow" data-i18n="olabCalcB.simEyebrow1">OPTICAL QA WORKFLOW · 01</span>
+                    <h2 class="olab-card-title" id="responsive-checklist-title" data-i18n="responsive_checklist_title">Responsive Testing Checklist</h2>
+                </div>
+                <span class="olab-status-pill"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabCalcB.simStatusSteps">6 QA steps</span></span>
+            </header>
+            <div class="olab-card-body">
+                <p data-i18n="responsive_checklist_intro">
+                    Use this short checklist after each viewport change. It helps you find layout problems without treating one preview size as proof that every device works.
+                </p>
+                <ol class="responsive-checklist">
+                    <li data-i18n="responsive_checklist_step_1">Load a page with real content, then confirm the header, main content and primary action are visible.</li>
+                    <li data-i18n="responsive_checklist_step_2">Test a narrow phone, a larger phone, a tablet, a desktop width and one landscape or short-height case.</li> <!-- ai-ok -->
+                    <li data-i18n="responsive_checklist_step_3">Test just below and above each content-driven CSS breakpoint, then compare the layout change.</li>
+                    <li data-i18n="responsive_checklist_step_4">Check for horizontal overflow, clipped text, unusable navigation, form problems and media that does not scale.</li>
+                    <li data-i18n="responsive_checklist_step_5">Repeat touch, browser-specific, zoom and throttled-network checks in a real browser or device lab.</li>
+                    <li data-i18n="responsive_checklist_step_6">Record the viewport size, browser and result so a later fix can be reproduced.</li>
+                </ol>
+                <p class="responsive-checklist-links olab-callout">
+                    <span data-i18n="responsive_checklist_more">For reference breakpoints and viewport mechanics, check</span>
+                    <a href="{{lang_prefix}}/devices/standard-resolutions" data-i18n="standard_resolutions">Standard Screen Resolutions Chart</a>
+                    <span data-i18n="responsive_checklist_and">and</span>
+                    <a href="{{lang_prefix}}/blog/viewport-basics" data-i18n="responsive_checklist_viewport_link">viewport basics</a>.
+                </p>
+            </div>
         </div>
     </div>
 </section>
 
 <!-- Additional Information Section -->
 <section class="info-section">
-    <div class="section-container">
-        <h2 class="section-title" data-i18n="responsive_design_tips">响应式设计提示</h2>
-        
-        <div class="info-card">
-            <h3 data-i18n="why_responsive_design">为什么响应式设计很重要</h3>
-            <p data-i18n="why_responsive_design_text">
-                随着移动设备使用量的增加，响应式设计已成为现代网站开发的必备要素。响应式网站能够自动调整布局以适应不同的屏幕尺寸，从智能手机到平板电脑再到桌面显示器，提供最佳的用户体验。
-            </p>
-        </div>
-        
-        <div class="info-card">
-            <h3 data-i18n="common_breakpoints">常见的断点尺寸</h3>
-            <ul>
-                <li><strong data-i18n="breakpoints_mobile">移动设备:</strong> <span data-i18n="breakpoints_mobile_range">320px - 480px</span></li>
-                <li><strong data-i18n="breakpoints_tablet">平板电脑:</strong> <span data-i18n="breakpoints_tablet_range">768px - 1024px</span></li>
-                <li><strong data-i18n="breakpoints_desktop">桌面:</strong> <span data-i18n="breakpoints_desktop_range">1025px - 1440px</span></li>
-                <li><strong data-i18n="breakpoints_large">大屏幕:</strong> <span data-i18n="breakpoints_large_range">1441px 及以上</span></li>
-            </ul>
-        </div>
-        
-        <div class="info-card">
-            <h3 data-i18n="testing_tips">测试技巧</h3>
-            <ul>
-                <li data-i18n="testing_tip_1">测试真实内容而非占位符，以确保布局能够处理各种内容长度</li>
-                <li data-i18n="testing_tip_2">检查导航菜单在小屏幕上是否易于使用</li>
-                <li data-i18n="testing_tip_3">确保表单元素在所有设备上都可用且易于填写</li>
-                <li data-i18n="testing_tip_4">测试触摸交互，确保点击目标足够大</li>
-                <li data-i18n="testing_tip_5">检查图片和媒体是否正确缩放</li>
-                <li data-i18n="testing_tip_6">在模拟慢速网络（如3G）环境下测试加载性能，确保最佳的移动体验</li>
-                <li data-i18n="testing_tip_7">通过确保文字大小和行高在最小的移动屏幕上仍然清晰易读来验证字体可读性</li>
-                <li data-i18n="testing_tip_8">通过确认按钮和链接之间有足够的间距来验证交互元素，防止触摸设备上的误触</li>
-            </ul>
+    <div class="section-container" style="margin-top: 20px;">
+        <div class="olab-card">
+            <header class="olab-card-head">
+                <div class="olab-card-title-wrap">
+                    <span class="olab-eyebrow" data-i18n="olabCalcB.simEyebrow2">BREAKPOINT REFERENCE · 02</span>
+                    <h2 class="olab-card-title" data-i18n="responsive_design_tips">Responsive Design Breakpoints &amp; Tips</h2>
+                </div>
+                <span class="olab-status-pill"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabCalcB.simStatusGuide">QA guide</span></span>
+            </header>
+            <div class="olab-card-body">
+                <div class="olab-grid-3">
+                    <div class="olab-metric-well">
+                        <h3 class="olab-subcard-title" data-i18n="why_responsive_design">Why Responsive Design Matters</h3>
+                        <p class="olab-subcard-text" data-i18n="why_responsive_design_text">
+                            Users open web pages across 320px compact phones, 390–430px flagship phones, 768–1024px tablets, and 1280–1920px desktop monitors. Fluid grids and content-driven breakpoints keep navigation, tables, and buttons usable at every width.
+                        </p>
+                    </div>
+                    <div class="olab-metric-well">
+                        <h3 class="olab-subcard-title" data-i18n="common_breakpoints">Common Breakpoint Ranges</h3>
+                        <ul class="olab-list">
+                            <li><strong data-i18n="breakpoints_mobile">Mobile:</strong> <span data-i18n="breakpoints_mobile_range">320px - 480px</span></li>
+                            <li><strong data-i18n="breakpoints_tablet">Tablet:</strong> <span data-i18n="breakpoints_tablet_range">768px - 1024px</span></li>
+                            <li><strong data-i18n="breakpoints_desktop">Desktop:</strong> <span data-i18n="breakpoints_desktop_range">1025px - 1440px</span></li>
+                            <li><strong data-i18n="breakpoints_large">Large Desktop:</strong> <span data-i18n="breakpoints_large_range">1441px and above</span></li>
+                        </ul>
+                    </div>
+                    <div class="olab-metric-well">
+                        <h3 class="olab-subcard-title" data-i18n="testing_tips">Practical QA Checks</h3>
+                        <ul class="olab-list">
+                            <li data-i18n="testing_tip_1">Test with real multi-line copy instead of short placeholders</li>
+                            <li data-i18n="testing_tip_2">Verify mobile drawers, menus, and sticky headers do not clip content</li>
+                            <li data-i18n="testing_tip_3">Keep tap targets at least 44×44 CSS pixels with clear spacing</li>
+                            <li data-i18n="testing_tip_4">Check wide tables and code blocks for horizontal page overflow</li>
+                            <li data-i18n="testing_tip_5">Validate short landscape orientation heights like 667×375 and 844×390</li> <!-- ai-ok -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </section>
 
 <!-- FAQ Section -->
-<section class="faq-section">
+<section class="olab-section olab-faq-hub faq-section" data-olab-faq aria-labelledby="sim-faq-heading">
     <div class="section-container">
-        <h2 class="section-title" data-i18n="faq_title">常见问题</h2>
-        
-        <div class="faq-list">
-            <div class="faq-item">
-                <div class="faq-question" data-i18n="faq_q1">为什么某些网站无法在测试器中加载？</div>
-                <div class="faq-answer">
-                    <p data-i18n="faq_a1">
-                        许多网站出于安全原因设置了X-Frame-Options或Content-Security-Policy头，禁止其在iframe中被加载。这是一种防止点击劫持等攻击的安全措施。对于这些网站，您可能需要使用浏览器的开发者工具或其他方法进行测试。
-                    </p>
+        <div class="olab-card">
+            <header class="olab-card-head olab-faq-head">
+                <div class="olab-card-title-wrap">
+                    <span class="olab-eyebrow"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabCalcB.faqKbEyebrow">OPTICAL KNOWLEDGE BASE</span></span>
+                    <h2 id="sim-faq-heading" class="olab-card-title" data-i18n="faq_title">Frequently Asked Questions</h2>
+                </div>
+                <span class="olab-status-pill" data-faq-count data-i18n="olabCalcB.faqCount10">10 topics</span>
+            </header>
+            <div class="olab-faq-toolbar">
+                <div class="olab-faq-chips" role="tablist" aria-label="Filter questions by topic" data-i18n-aria-label="olabCalcB.faqFilterAria">
+                    <button type="button" class="olab-chip is-active" data-faq-chip="all" data-i18n="olabCalcB.faqChipAll">All</button>
+                    <button type="button" class="olab-chip" data-faq-chip="hardware" data-i18n="olabCalcB.simFaqChipDevices">Devices &amp; DPR</button>
+                    <button type="button" class="olab-chip" data-faq-chip="scaling" data-i18n="olabCalcB.simFaqChipCss">CSS &amp; Viewports</button>
+                    <button type="button" class="olab-chip" data-faq-chip="troubleshooting" data-i18n="olabCalcB.simFaqChipTrouble">Troubleshooting</button>
+                </div>
+                <div class="olab-faq-search-wrap">
+                    <input type="search" class="olab-faq-search" data-faq-search placeholder="Filter topics (e.g. X-Frame-Options, 320px, 100dvh)..." data-i18n-placeholder="olabCalcB.simFaqSearchPlaceholder" aria-label="Filter technical questions" data-i18n-aria-label="olabCalcB.faqSearchAria">
                 </div>
             </div>
-            
-            <div class="faq-item">
-                <div class="faq-question" data-i18n="faq_q2">测试器中显示的网站与真实设备上有什么不同？</div>
-                <div class="faq-answer">
-                    <p data-i18n="faq_a2">
-                        此测试器主要模拟不同的屏幕尺寸，但不能完全复制真实设备的所有特性，如触摸交互、设备像素比或特定的浏览器行为。对于最终测试，建议在实际设备上验证您的设计。
-                    </p>
-                </div>
+            <div class="olab-faq-list" itemscope itemtype="https://schema.org/FAQPage">
+                <details class="olab-faq-item" data-faq-cat="troubleshooting" open itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name" data-i18n="faq_q1">Why do some websites refuse to load inside an iframe preview?</span>
+                        <span class="olab-faq-tag" data-i18n="olabCalcB.simFaqTagTrouble">Troubleshooting</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead" data-i18n="faq_a1">Many sites send X-Frame-Options: DENY or Content-Security-Policy: frame-ancestors 'self' headers to block clickjacking. When a server blocks embedding, test the page in your own browser DevTools Device Mode or on a staging URL without restrictive frame headers.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="hardware" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name" data-i18n="faq_q2">Does resizing a desktop iframe match a real iPhone Safari test?</span>
+                        <span class="olab-faq-tag" data-i18n="olabCalcB.simFaqTagDevices">Devices</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead" data-i18n="faq_a2">No. An iframe reproduces CSS width and height media queries, but it does not emulate WebKit Safari's dynamic address bar, env(safe-area-inset-*) notches, iOS font rendering, or real touch scrolling. Always run final checks on physical iOS and Android devices.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="scaling" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name" data-i18n="olabCalcB.simFaqQ3">What viewport widths should every responsive QA pass check?</span>
+                        <span class="olab-faq-tag" data-i18n="olabCalcB.simFaqTagViewports">Viewports</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong data-i18n="olabCalcB.simFaqA3Lead">360px, 390px, 768px, 1024px, 1440px:</strong> <span data-i18n="olabCalcB.simFaqA3Body1">Cover one narrow Android phone (360×800), a standard iPhone (390×844), a portrait tablet (768×1024), a small laptop (1024×768), and a desktop width (1440×900).</span></p>
+                            <p data-i18n="olabCalcB.simFaqA3Body2">Add 320px if you support Display Zoom or older compact phones.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="scaling" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name" data-i18n="faq_q3">How do I test exact CSS media query breakpoints?</span>
+                        <span class="olab-faq-tag" data-i18n="olabCalcB.simFaqTagViewports">Viewports</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead" data-i18n="faq_a3">Enter widths 1px below and right on each CSS breakpoint using Custom Size. For example, test 767px and 768px, or 1023px and 1024px, to catch off-by-one max-width/min-width collisions.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="troubleshooting" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name" data-i18n="olabCalcB.simFaqQ5">Why does my responsive site look fine at 390px but break at 320px?</span>
+                        <span class="olab-faq-tag" data-i18n="olabCalcB.simFaqTagTrouble">Troubleshooting</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong data-i18n="olabCalcB.simFaqA5Lead">iPhone Display Zoom &amp; SE baseline:</strong> <span data-i18n="olabCalcB.simFaqA5Body1">Fixed-width buttons, 3-column stat cards, or unbreakable strings often fit inside 390px but overflow at 320px.</span></p>
+                            <p data-i18n="olabCalcB.simFaqA5Body2">Users who enable Display Zoom on iPhones or accessibility font scaling on Android still hit ~320–360px CSS viewports.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="scaling" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name" data-i18n="olabCalcB.simFaqQ6">What is the difference between 100vh and 100dvh in mobile browsers?</span>
+                        <span class="olab-faq-tag" data-i18n="olabCalcB.simFaqTagViewports">Viewports</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong data-i18n="olabCalcB.simFaqA6Lead">100dvh tracks dynamic address bars:</strong> <span data-i18n="olabCalcB.simFaqA6Body1">100vh uses the largest possible viewport height (with mobile toolbars collapsed), which can clip bottom buttons.</span></p>
+                            <p data-i18n="olabCalcB.simFaqA6Body2">100dvh updates dynamically as toolbars expand or retract, and 100svh locks to the smallest safe height.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="troubleshooting" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name" data-i18n="olabCalcB.simFaqQ7">How do I catch horizontal overflow during responsive testing?</span>
+                        <span class="olab-faq-tag" data-i18n="olabCalcB.simFaqTagTrouble">Troubleshooting</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong data-i18n="olabCalcB.simFaqA7Lead">Check scrollWidth &gt; clientWidth:</strong> <span data-i18n="olabCalcB.simFaqA7Body1">Scroll horizontally inside the preview frame or compare document.documentElement.scrollWidth against clientWidth in DevTools.</span></p>
+                            <p data-i18n="olabCalcB.simFaqA7Body2">Common culprits are wide tables without an overflow-x: auto wrapper, fixed-width SVGs, or flex children missing min-width: 0.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="troubleshooting" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name" data-i18n="olabCalcB.simFaqQ8">Can I test localhost or staging URLs in the responsive tester?</span>
+                        <span class="olab-faq-tag" data-i18n="olabCalcB.simFaqTagTrouble">Troubleshooting</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong data-i18n="olabCalcB.simFaqA8Lead">Yes if frame headers allow same-origin:</strong> <span data-i18n="olabCalcB.simFaqA8Body1">You can load any HTTPS site that permits iframe embedding, or run our static build locally to test relative routes.</span></p>
+                            <p><span data-i18n="olabCalcB.simFaqA8Prefix">Use our</span> <a href="{{lang_prefix}}/resolution-test" data-i18n="olabCalcB.simFaqA8Link">screen resolution checker</a> <span data-i18n="olabCalcB.simFaqA8Suffix">to inspect your current browser viewport alongside the preview.</span></p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="hardware" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name" data-i18n="olabCalcB.simFaqQ9">Why does an 844×390 landscape phone layout break sticky headers?</span> <!-- ai-ok -->
+                        <span class="olab-faq-tag" data-i18n="olabCalcB.simFaqTagDevices">Devices</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong data-i18n="olabCalcB.simFaqA9Lead">Short vertical height (~390px):</strong> <span data-i18n="olabCalcB.simFaqA9Body1">When a phone rotates sideways, browser toolbars and tall sticky headers can consume 30–40% of the vertical viewport.</span></p>
+                            <p><span data-i18n="olabCalcB.simFaqA9Prefix">Test short-height media queries like</span> <code>@media (max-height: 500px)</code> <span data-i18n="olabCalcB.simFaqA9Suffix">to keep modals and navigation compact.</span></p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="scaling" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name" data-i18n="olabCalcB.simFaqQ10">How does OS display scaling (125% or 150%) affect responsive breakpoints?</span>
+                        <span class="olab-faq-tag" data-i18n="olabCalcB.simFaqTagViewports">Viewports</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong data-i18n="olabCalcB.simFaqA10Lead">It shrinks CSS viewport width:</strong> <span data-i18n="olabCalcB.simFaqA10Body1">A 1920×1080 laptop at 125% Windows scaling exposes a 1536×864 CSS viewport, and at 150% exposes 1280×720.</span></p>
+                            <p data-i18n="olabCalcB.simFaqA10Body2">Always test 1280px and 1536px desktop widths so laptop users do not trigger tablet navigation menus unexpectedly.</p>
+                        </div>
+                    </div>
+                </details>
             </div>
-            
-            <div class="faq-item">
-                <div class="faq-question" data-i18n="faq_q3">如何测试特定的媒体查询断点？</div>
-                <div class="faq-answer">
-                    <p data-i18n="faq_a3">
-                        使用自定义尺寸功能输入您的媒体查询断点值。例如，如果您有一个在768px宽度处的断点，可以输入767px和768px来测试断点两侧的布局变化。
-                    </p>
-                </div>
-            </div>
+            <p class="olab-faq-empty" data-faq-empty hidden data-i18n="olabCalcB.faqEmpty">No matching technical topics found. Clear the filter to view all entries.</p>
         </div>
     </div>
-</section><!-- Related Resources -->
+</section>
+
+<!-- Related Resources -->
 {{component:internal-links}}

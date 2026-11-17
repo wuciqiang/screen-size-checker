@@ -120,7 +120,7 @@ async function runDesktopFlow(browser, origin) {
         assert.strictEqual(await page.locator('.responsive-checklist').locator('li').count(), 6);
         assert.deepStrictEqual(
             await page.locator('.responsive-checklist-links a').evaluateAll(links => links.map(link => link.href)),
-            [`${origin}/blog/responsive-debugging-checklist`, `${origin}/blog/viewport-basics`]
+            [`${origin}/devices/standard-resolutions`, `${origin}/blog/viewport-basics`]
         );
         assert.strictEqual(await page.evaluate(() => window.__responsiveEvents?.length || 0), 0, 'initial render must not count as a test start');
 

@@ -1,5 +1,5 @@
 ---
-title: "Comment vérifier la résolution de son écran : guide complet (2025)"
+title: "Comment Vérifier la Résolution d'Écran sur Windows 11 & Mac"
 description: "Apprenez à vérifier la résolution de votre écran sur Windows, Mac, Linux et mobile. Méthodes simples, explications des résolutions et conseils pour des réglages optimaux."
 slug: "comment-verifier-resolution-ecran"
 date: "2025-01-19"
@@ -9,8 +9,6 @@ tags: ["résolution-écran", "paramètres-affichage", "tutoriel", "bases"]
 featuredImage: "how-to-check-screen-resolution.jpg"
 keywords: "vérifier résolution écran, trouver résolution écran, résolution affichage, paramètres résolution, résolution moniteur, propriétés affichage"
 ---
-
-# Comment vérifier la résolution de son écran : guide complet (2025)
 
 Connaître la résolution de votre écran est utile pour régler votre affichage, choisir un fond d'écran adapté, configurer un double écran ou vérifier qu'un logiciel s'affiche correctement. Que vous soyez sur Windows, Mac, Linux ou mobile, il existe plusieurs façons de vérifier votre résolution rapidement.
 

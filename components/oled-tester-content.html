@@ -1,0 +1,734 @@
+<div class="oled-page" data-oled-tester>
+    <section class="devices-hero-section olab-page-hero oled-hero" aria-labelledby="oled-title">
+        <div class="devices-hero-container">
+            <span class="olab-kicker"><span class="olab-rgb-pip" aria-hidden="true"></span>OPTICAL EMISSIVE SUBPIXEL &amp; IRE LAB</span>
+            <h1 id="oled-title" class="devices-hero-title">OLED Tester — Check Burn-In, Black Level &amp; Uniformity</h1>
+            <p class="devices-hero-subtitle">Inspect OLED, AMOLED, QD-OLED, and WOLED screens for true pixel-off black, near-black vertical banding, color tint, and permanent burn-in.</p>
+            <div class="olab-hero-pills">
+                <span class="olab-pill">0%–20% IRE Near-Black</span>
+                <span class="olab-pill">WOLED &amp; QD-OLED Subpixel Sweeps</span>
+                <span class="olab-pill">3×3 Zone Uniformity Logger</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="oled-workspace olab-card" aria-label="OLED diagnostic suite">
+        <div class="oled-readout-bar" aria-live="polite">
+            <div class="oled-readout-item olab-metric-well">
+                <span class="oled-readout-label olab-metric-label">Active Pattern</span>
+                <strong class="oled-readout-value olab-metric-value" data-oled="pattern-name">0% Pure Black</strong>
+            </div>
+            <div class="oled-readout-item olab-metric-well">
+                <span class="oled-readout-label olab-metric-label">RGB / Hex</span>
+                <strong class="oled-readout-value olab-metric-value" data-oled="pattern-hex">#000000 (rgb(0,0,0))</strong>
+            </div>
+            <div class="oled-readout-item olab-metric-well">
+                <span class="oled-readout-label olab-metric-label">Suite Step</span>
+                <strong class="oled-readout-value olab-metric-value" data-oled="step-index">1 / 13</strong>
+            </div>
+            <div class="oled-readout-item olab-metric-well">
+                <span class="oled-readout-label olab-metric-label">Auto Cycle</span>
+                <strong class="oled-readout-value olab-metric-value" data-oled="cycle-status">Manual</strong>
+            </div>
+        </div>
+
+        <div class="oled-grid">
+            <div class="oled-preview-card">
+                <div class="oled-preview-swatch" data-oled="preview-box" style="background:#000000">
+                    <span class="oled-preview-tag" data-oled="preview-tag">0% IRE — #000000</span>
+                </div>
+                <div class="oled-preview-actions">
+                    <button class="oled-btn oled-btn-primary" type="button" data-oled-action="open-fullscreen">Launch Fullscreen Test</button>
+                    <button class="oled-btn oled-btn-secondary" type="button" data-oled-action="toggle-cycle" aria-pressed="false">Auto 10s Cycle: Off</button>
+                </div>
+                <p class="oled-hint">In fullscreen: use Left/Right arrows or tap to step, press <strong>H</strong> to hide the HUD so it leaves zero image retention, and <strong>Esc</strong> to exit.</p>
+            </div>
+
+            <div class="oled-controls-card">
+                <div class="oled-control-block">
+                    <h2>1. Pure Black &amp; Near-Black Grayscale (IRE)</h2>
+                    <p>Check pixel-off black and near-black vertical banding ("dirty screen effect") in a dim room.</p>
+                    <div class="oled-step-row" role="group" aria-label="Near-black grayscale steps">
+                        <button class="oled-chip is-selected" type="button" data-oled-pattern="ire-0">0% Black</button>
+                        <button class="oled-chip" type="button" data-oled-pattern="ire-2">2% IRE</button>
+                        <button class="oled-chip" type="button" data-oled-pattern="ire-5">5% IRE</button>
+                        <button class="oled-chip" type="button" data-oled-pattern="ire-10">10% IRE</button>
+                        <button class="oled-chip" type="button" data-oled-pattern="ire-20">20% IRE</button>
+                    </div>
+                </div>
+
+                <div class="oled-control-block">
+                    <h2>2. Burn-In &amp; Image Retention Sweeps</h2>
+                    <p>Expose worn subpixels, taskbar shadows, and navigation bar ghosts across full-field colors.</p>
+                    <div class="oled-swatch-grid" role="group" aria-label="Burn-in color sweeps">
+                        <button class="oled-swatch-btn" type="button" data-oled-pattern="color-red"><span class="oled-dot" style="background:#ff0000"></span>Red</button>
+                        <button class="oled-swatch-btn" type="button" data-oled-pattern="color-green"><span class="oled-dot" style="background:#00ff00"></span>Green</button>
+                        <button class="oled-swatch-btn" type="button" data-oled-pattern="color-blue"><span class="oled-dot" style="background:#0000ff"></span>Blue</button>
+                        <button class="oled-swatch-btn" type="button" data-oled-pattern="color-cyan"><span class="oled-dot" style="background:#00ffff"></span>Cyan</button>
+                        <button class="oled-swatch-btn" type="button" data-oled-pattern="color-magenta"><span class="oled-dot" style="background:#ff00ff"></span>Magenta</button>
+                        <button class="oled-swatch-btn" type="button" data-oled-pattern="color-yellow"><span class="oled-dot" style="background:#ffff00"></span>Yellow</button>
+                        <button class="oled-swatch-btn" type="button" data-oled-pattern="color-gray50"><span class="oled-dot" style="background:#808080"></span>50% Gray</button>
+                        <button class="oled-swatch-btn" type="button" data-oled-pattern="color-white"><span class="oled-dot" style="background:#ffffff"></span>White</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="oled-uniformity-card">
+            <div class="oled-uniformity-head">
+                <div>
+                    <h2>3. 3x3 Panel Uniformity Self-Check</h2>
+                    <p>Click any zone below to cycle its status while inspecting 5% IRE or 50% Gray, then read the recommendation.</p>
+                </div>
+                <button class="oled-btn oled-btn-secondary" type="button" data-oled-action="reset-uniformity">Reset 3x3 Grid</button>
+            </div>
+
+            <div class="oled-zone-grid" data-oled="zone-grid" role="group" aria-label="3 by 3 panel uniformity zones">
+                <button class="oled-zone" type="button" data-zone="0" data-status="clean"><span>Top-Left</span><strong>Clean</strong></button>
+                <button class="oled-zone" type="button" data-zone="1" data-status="clean"><span>Top-Center</span><strong>Clean</strong></button>
+                <button class="oled-zone" type="button" data-zone="2" data-status="clean"><span>Top-Right</span><strong>Clean</strong></button>
+                <button class="oled-zone" type="button" data-zone="3" data-status="clean"><span>Mid-Left</span><strong>Clean</strong></button>
+                <button class="oled-zone" type="button" data-zone="4" data-status="clean"><span>Center</span><strong>Clean</strong></button>
+                <button class="oled-zone" type="button" data-zone="5" data-status="clean"><span>Mid-Right</span><strong>Clean</strong></button>
+                <button class="oled-zone" type="button" data-zone="6" data-status="clean"><span>Bottom-Left</span><strong>Clean</strong></button>
+                <button class="oled-zone" type="button" data-zone="7" data-status="clean"><span>Bottom-Center</span><strong>Clean</strong></button>
+                <button class="oled-zone" type="button" data-zone="8" data-status="clean"><span>Bottom-Right</span><strong>Clean</strong></button>
+            </div>
+
+            <div class="oled-summary" data-oled="uniformity-summary" aria-live="polite">
+                <strong>Diagnosis: Normal OLED variance</strong>
+                <span>All 9 zones are marked Clean. If you only notice faint texture at 2% or 5% IRE in a pitch-black room, that is normal OLED near-black behavior.</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="olab-section oled-section" aria-labelledby="oled-how-title">
+        <div class="olab-card">
+            <header class="olab-card-head">
+                <div class="olab-card-title-wrap">
+                    <span class="olab-eyebrow">EMISSIVE PROTOCOL · 01</span>
+                    <h2 id="oled-how-title" class="olab-card-title">How to Inspect OLED, AMOLED, QD-OLED &amp; WOLED Panels</h2>
+                </div>
+                <span class="olab-status-pill"><span class="olab-rgb-pip" aria-hidden="true"></span>3-Step Guide</span>
+            </header>
+            <div class="olab-card-body">
+                <ol class="olab-steps oled-steps">
+                    <li><strong>Verify true black at 0% IRE:</strong> Darken the room and launch fullscreen on 0% Pure Black. On an OLED display, every pixel turns off completely and blends into the bezel. Any faint gray glow means either an LCD panel, Windows HDR lifting sRGB black, or an RGB limited/full range mismatch.</li>
+                    <li><strong>Scan 2%, 5%, and 10% IRE for banding:</strong> Step up through near-black gray levels. Faint vertical stripes on WOLED TVs or monitors often smooth out after the first 4 to 8 hours of cumulative use and one automatic compensation cycle.</li>
+                    <li><strong>Run full-field RGB and 50% Gray sweeps for burn-in:</strong> Watch Red, Magenta, Yellow, and 50% Gray closely. Because blue and red emitters age differently from green, static logos, Windows taskbars, and phone status icons show up first as darker outlines on solid red, yellow, or gray fields.</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <section class="olab-section oled-section" aria-labelledby="oled-diff-title">
+        <div class="olab-card">
+            <header class="olab-card-head">
+                <div class="olab-card-title-wrap">
+                    <span class="olab-eyebrow">SUBPIXEL ARCHITECTURE · 02</span>
+                    <h2 id="oled-diff-title" class="olab-card-title">WOLED vs QD-OLED Subpixels, Banding &amp; Burn-In</h2>
+                </div>
+                <span class="olab-status-pill">Diagnosis</span>
+            </header>
+            <div class="olab-card-body">
+                <div class="olab-grid-2">
+                    <div class="olab-callout">
+                        <strong>WOLED (RWBG) &amp; Near-Black Banding</strong>
+                        <p>WOLED panels add a white subpixel alongside RGB. At 2%–5% IRE, thin-film transistor threshold variance can show faint vertical banding that improves after standby pixel-compensation cycles.</p>
+                    </div>
+                    <div class="olab-callout">
+                        <strong>QD-OLED (Triangular RGB) &amp; ABL</strong>
+                        <p>QD-OLED uses blue emitters with red/green quantum dots in a triangular grid. Automatic Brightness Limiter (ABL) dims full-field White compared to 50% Gray, and pixel-shift moves the active frame by a few pixels to protect edges.</p>
+                    </div>
+                </div>
+                <ul>
+                    <li><strong>Temporary image retention:</strong> Faint ghost outlines that fade within 10 to 30 minutes of normal video playback or after one short pixel-refresh cycle.</li>
+                    <li><strong>Permanent burn-in:</strong> Sharp, fixed shadows of HUD elements, browser tabs, or keyboard outlines that stay visible on 50% Gray, Red, or White even after maintenance.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="olab-section olab-faq-hub oled-section" data-olab-faq aria-labelledby="oled-faq-title">
+        <div class="olab-card">
+            <header class="olab-card-head olab-faq-head">
+                <div class="olab-card-title-wrap">
+                    <span class="olab-eyebrow"><span class="olab-rgb-pip" aria-hidden="true"></span>OPTICAL KNOWLEDGE BASE</span>
+                    <h2 id="oled-faq-title" class="olab-card-title">OLED Tester FAQ</h2>
+                </div>
+                <span class="olab-status-pill" data-faq-count>11 topics</span>
+            </header>
+            <div class="olab-faq-toolbar">
+                <div class="olab-faq-chips" role="tablist" aria-label="Filter questions by topic">
+                    <button type="button" class="olab-chip is-active" data-faq-chip="all">All</button>
+                    <button type="button" class="olab-chip" data-faq-chip="hardware">Panels &amp; Subpixels</button>
+                    <button type="button" class="olab-chip" data-faq-chip="scaling">HDR &amp; Gamma</button>
+                    <button type="button" class="olab-chip" data-faq-chip="troubleshooting">Burn-In &amp; Care</button>
+                </div>
+                <div class="olab-faq-search-wrap">
+                    <input type="search" class="olab-faq-search" data-faq-search placeholder="Filter topics (e.g. 5% IRE, HDR, QD-OLED, ABL)..." aria-label="Filter technical questions">
+                </div>
+            </div>
+            <div class="olab-faq-list" itemscope itemtype="https://schema.org/FAQPage">
+                <details class="olab-faq-item" data-faq-cat="hardware" open itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">How do I verify true pixel-off black at 0% IRE (#000000)?</span>
+                        <span class="olab-faq-tag">0% IRE</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> Turn off room lights, launch fullscreen on 0% Pure Black, and press H to hide the HUD.</p>
+                            <p>On a calibrated OLED, every self-emissive pixel shuts off completely so the active screen blends into the black bezel. Any faint gray glow points to an LCD backlight or lifted HDR/gamma settings.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="hardware" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">Why does 5% IRE (#0d0d0d) show vertical banding on a brand-new OLED?</span>
+                        <span class="olab-faq-tag">5% Gray</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> Brand-new WOLED and QD-OLED panels often show faint vertical banding before their first compensation cycle.</p>
+                            <p>Run 4 to 8 hours of normal mixed content, let the monitor or TV complete its automatic standby pixel refresh, and recheck 5% IRE in a dark room.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="scaling" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">Why does 0% Pure Black look slightly gray when Windows HDR is turned on?</span>
+                        <span class="olab-faq-tag">Windows HDR</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> Windows 11 HDR maps SDR sRGB blacks through a piece-wise transfer curve that lifts #000000 above zero.</p>
+                            <p>Toggle HDR off with <code>Win+Alt+B</code> before testing true pixel-off black and near-black 2%–5% IRE uniformity.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="troubleshooting" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">How do I tell temporary image retention from permanent burn-in?</span>
+                        <span class="olab-faq-tag">Burn-In</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> Temporary retention fades within 10–30 minutes or after one short pixel-refresh cycle.</p>
+                            <p>Permanent burn-in leaves sharp taskbar, browser tab, or game HUD outlines on 50% Gray and Red even after running panel maintenance.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="troubleshooting" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">Which colors expose OLED burn-in and worn subpixels fastest?</span>
+                        <span class="olab-faq-tag">Sweeps</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> Red, Yellow, Magenta, and 50% Gray reveal worn subpixels and HUD shadows fastest.</p>
+                            <p>Red and blue OLED emitters wear faster than green under static bright UI elements, so darkened logo shadows stand out immediately on solid Red, Yellow, and 50% Gray fields.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="troubleshooting" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">Does hiding the HUD with H prevent retention during long checks?</span>
+                        <span class="olab-faq-tag">HUD</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> Yes — pressing H removes all static text and buttons from the fullscreen panel.</p>
+                            <p>With the HUD hidden, no bright static labels sit on the pixels while you inspect 5% IRE or 50% Gray. Press H again or Esc whenever you want controls back.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="hardware" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">Why do I see a pink or green tint on 50% Gray or White?</span>
+                        <span class="olab-faq-tag">Tint</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> Mild off-axis color shift is normal on WOLED and QD-OLED subpixel stacks.</p>
+                            <p>Judge uniformity straight-on from your normal seating distance. If a strong pink or green band stays visible head-on, mark those zones in the 3×3 grid above.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="scaling" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">Why does 2% IRE look completely black on my OLED screen?</span>
+                        <span class="olab-faq-tag">Gamma</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> Ambient room light or aggressive black crush hides 2% luminance steps (#050505).</p>
+                            <p>Turn off overhead lights and toggle between 0% Black, 2% IRE, and 5% IRE. If 2% still looks identical to 0% in a dark room, your display gamma is crushing near-black shadow detail.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="troubleshooting" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">Can this OLED test fix permanent burn-in?</span>
+                        <span class="olab-faq-tag">Repair</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> No — browser patterns diagnose wear but cannot restore degraded organic emitters.</p>
+                            <p>Use your monitor or TV's built-in Pixel Refresh utility for temporary retention, or test LCD monitors for bezel light leak on our <a href="/devices/backlight-bleed-test">backlight bleed test</a>.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="hardware" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">Why does full-field White look dimmer than a small white window on OLED?</span>
+                        <span class="olab-faq-tag">ABL</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> Automatic Brightness Limiter (ABL) caps full-screen luminance to protect OLED power and thermal limits.</p>
+                            <p>A 10% white window can hit 600–1000 nits in HDR, whereas 100% full-field White drops to 150–250 nits. That dimming is normal hardware protection, not a panel defect.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="hardware" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">Why does Pixel Shift move the image slightly off-center on my OLED?</span>
+                        <span class="olab-faq-tag">Pixel Shift</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> Pixel Shift nudges the active frame by a few pixels periodically to spread wear across static edges.</p>
+                            <p>When inspecting 1-pixel borders or edge uniformity, one bezel may appear slightly thicker than the opposite side depending on the current shift offset.</p>
+                        </div>
+                    </div>
+                </details>
+            </div>
+            <p class="olab-faq-empty" data-faq-empty hidden>No matching technical topics found. Clear the filter to view all entries.</p>
+        </div>
+    </section>
+
+    {{component:internal-links}}
+</div>
+
+<div id="oled-fs-overlay" class="oled-fs-overlay" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Fullscreen OLED test pattern" tabindex="-1">
+    <div class="oled-fs-hud" data-oled="fs-hud">
+        <div class="oled-fs-meta">
+            <strong data-oled="fs-name">0% Pure Black</strong>
+            <span data-oled="fs-code">#000000 · 1 / 13</span>
+        </div>
+        <div class="oled-fs-actions">
+            <button type="button" data-oled-action="fs-prev" aria-label="Previous pattern">Prev</button>
+            <button type="button" data-oled-action="fs-next" aria-label="Next pattern">Next</button>
+            <button type="button" data-oled-action="fs-cycle">Auto 10s: Off</button>
+            <button type="button" data-oled-action="fs-hide-hud">Hide HUD (H)</button>
+            <button type="button" data-oled-action="fs-exit">Exit (Esc)</button>
+        </div>
+    </div>
+</div>
+
+<style>
+.oled-page {
+    --oled-accent: var(--olab-accent, #0f52ba);
+    --oled-panel: var(--olab-surface, var(--background-card, #ffffff));
+    --oled-muted: var(--olab-well, var(--background-secondary, #eef2f8));
+    --oled-border: var(--olab-border, var(--border-color, #d8e1ee));
+    --oled-text: var(--olab-text, var(--text-primary, #0b1220));
+    --oled-text-secondary: var(--olab-text-secondary, var(--text-secondary, #475569));
+    --oled-text-muted: var(--olab-text-muted, #526075);
+    max-width: 1280px;
+    margin: 0 auto;
+    color: var(--oled-text);
+}
+
+[data-theme="dark"] .oled-page {
+    --oled-accent: var(--olab-accent, #60a5fa);
+    --oled-panel: var(--olab-surface, var(--background-card, #0e1422));
+    --oled-muted: var(--olab-well, var(--background-secondary, #090d17));
+    --oled-border: var(--olab-border, var(--border-color, #1e293b));
+    --oled-text: var(--olab-text, var(--text-primary, #f1f5f9));
+    --oled-text-secondary: var(--olab-text-secondary, var(--text-secondary, #cbd5e1));
+    --oled-text-muted: var(--olab-text-muted, #94a3b8);
+}
+
+.oled-page *,
+.oled-page *::before,
+.oled-page *::after {
+    box-sizing: border-box;
+}
+
+.oled-hero {
+    padding: 6px 0 14px;
+}
+
+.oled-workspace {
+    padding: 16px;
+    border: 1px solid var(--oled-border);
+    border-radius: var(--olab-radius-lg, 18px);
+    background: var(--oled-panel);
+    box-shadow: var(--olab-shadow, 0 12px 32px -12px rgba(15, 23, 42, 0.08));
+}
+
+.oled-readout-bar {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.oled-readout-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    padding: 12px 14px;
+    border-radius: var(--olab-radius-md, 12px);
+    background: var(--oled-muted);
+    border: 1px solid var(--oled-border);
+}
+
+.oled-readout-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--oled-text-muted);
+}
+
+.oled-readout-value {
+    font-family: var(--olab-font-sans, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--oled-accent);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.oled-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.oled-preview-card,
+.oled-controls-card,
+.oled-uniformity-card {
+    padding: 16px;
+    border: 1px solid var(--oled-border);
+    border-radius: 14px;
+    background: var(--oled-muted);
+}
+
+.oled-preview-swatch {
+    height: 220px;
+    border-radius: 10px;
+    border: 1px solid var(--oled-border);
+    display: flex;
+    align-items: flex-end;
+    padding: 12px;
+}
+
+.oled-preview-tag {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(7, 10, 17, 0.82);
+    color: #f1f5f9;
+    font-family: var(--olab-font-sans, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif);
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.oled-preview-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.oled-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.oled-btn-primary {
+    background: var(--oled-accent);
+    border-color: var(--oled-accent);
+    color: #ffffff;
+}
+
+[data-theme="dark"] .oled-btn-primary {
+    color: #070a11;
+}
+
+.oled-btn-primary:hover {
+    background: var(--olab-accent-hover, #0a3d8f);
+}
+
+.oled-btn-secondary {
+    background: var(--oled-panel);
+    border-color: var(--oled-border);
+    color: var(--oled-text);
+}
+
+.oled-hint {
+    margin: 10px 0 0;
+    font-size: 0.85rem;
+    color: var(--oled-text-secondary);
+    line-height: 1.5;
+}
+
+.oled-control-block + .oled-control-block {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--oled-border);
+}
+
+.oled-control-block h2,
+.oled-uniformity-head h2 {
+    margin: 0 0 4px;
+    font-size: 1.05rem;
+    color: var(--oled-text);
+}
+
+.oled-control-block p,
+.oled-uniformity-head p {
+    margin: 0 0 10px;
+    font-size: 0.875rem;
+    color: var(--oled-text-secondary);
+}
+
+.oled-step-row,
+.oled-swatch-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.oled-chip,
+.oled-swatch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--oled-border);
+    background: var(--oled-panel);
+    color: var(--oled-text);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.oled-chip.is-selected,
+.oled-swatch-btn.is-selected {
+    border-color: var(--oled-accent);
+    box-shadow: 0 0 0 2px rgba(15, 82, 186, 0.25);
+}
+
+.oled-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid rgba(128, 128, 128, 0.45);
+    flex-shrink: 0;
+}
+
+.oled-uniformity-card {
+    margin-top: 16px;
+}
+
+.oled-uniformity-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.oled-zone-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.oled-zone {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--oled-border);
+    background: var(--oled-panel);
+    color: var(--oled-text);
+    font: inherit;
+    cursor: pointer;
+    text-align: left;
+}
+
+.oled-zone span {
+    font-size: 0.78rem;
+    color: var(--oled-text-secondary);
+}
+
+.oled-zone strong {
+    font-size: 0.9rem;
+}
+
+.oled-zone[data-status="banding"] {
+    border-color: var(--olab-amber, #b45309);
+    background: rgba(180, 83, 9, 0.12);
+}
+
+.oled-zone[data-status="tint"] {
+    border-color: #db2777;
+    background: rgba(219, 39, 119, 0.12);
+}
+
+.oled-zone[data-status="burnin"] {
+    border-color: var(--olab-rose, #be123c);
+    background: rgba(190, 18, 60, 0.14);
+}
+
+.oled-summary {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--oled-border);
+    background: var(--oled-panel);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.oled-section {
+    margin-top: 24px;
+    line-height: 1.65;
+}
+
+.oled-section p,
+.oled-section li {
+    color: var(--oled-text-secondary);
+}
+
+.oled-section code {
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--oled-muted);
+    font-size: 0.9em;
+}
+
+.oled-fs-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #000000;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 20px;
+}
+
+.oled-fs-overlay[hidden] {
+    display: none;
+}
+
+.oled-fs-hud {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: rgba(7, 10, 17, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #f1f5f9;
+    max-width: 720px;
+    width: 100%;
+}
+
+.oled-fs-hud[hidden] {
+    display: none;
+}
+
+.oled-fs-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.oled-fs-meta span {
+    font-size: 0.82rem;
+    color: #94a3b8;
+    font-variant-numeric: tabular-nums;
+}
+
+.oled-fs-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.oled-fs-actions button {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: #0e1422;
+    color: #ffffff;
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+@media (max-width: 900px) {
+    .oled-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .oled-readout-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .oled-workspace {
+        padding: 12px;
+    }
+
+    .oled-zone-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .oled-zone {
+        padding: 8px;
+    }
+}
+</style>
+
+<script src="{{js_path}}/oled-tester.js?v=20261116" defer></script>

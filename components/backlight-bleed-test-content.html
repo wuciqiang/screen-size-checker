@@ -1,0 +1,788 @@
+<div class="bbl-page" data-backlight-bleed-test>
+    <section class="devices-hero-section olab-page-hero bbl-hero" aria-labelledby="bbl-title">
+        <div class="devices-hero-container">
+            <span class="olab-kicker"><span class="olab-rgb-pip" aria-hidden="true"></span>OPTICAL DARKROOM &amp; POLARIZER LAB</span>
+            <h1 id="bbl-title" class="devices-hero-title">Backlight Bleed Test — Check Your Screen for Light Leak &amp; IPS Glow</h1>
+            <p class="devices-hero-subtitle">Inspect LCD, IPS, VA, and Mini-LED displays for bezel light leak, separate normal IPS glow from true backlight bleed, and rate whether a panel is worth keeping.</p>
+            <div class="olab-hero-pills">
+                <span class="olab-pill">0%–12% Darkroom Stepper</span>
+                <span class="olab-pill">30° Polarizer Angle Check</span>
+                <span class="olab-pill">1–5 RMA Severity Matrix</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="bbl-workspace olab-card" aria-label="Dark-room backlight bleed inspection suite">
+        <div class="bbl-readout-bar" aria-live="polite">
+            <div class="bbl-readout-item olab-metric-well">
+                <span class="bbl-readout-label olab-metric-label">Test Level</span>
+                <strong class="bbl-readout-value olab-metric-value" data-bbl="level-name">Pure Black (#000000)</strong>
+            </div>
+            <div class="bbl-readout-item olab-metric-well">
+                <span class="bbl-readout-label olab-metric-label">Step</span>
+                <strong class="bbl-readout-value olab-metric-value" data-bbl="step-index">1 / 4</strong>
+            </div>
+            <div class="bbl-readout-item olab-metric-well">
+                <span class="bbl-readout-label olab-metric-label">Angle Check</span>
+                <strong class="bbl-readout-value olab-metric-value" data-bbl="angle-result">Pending</strong>
+            </div>
+            <div class="bbl-readout-item olab-metric-well">
+                <span class="bbl-readout-label olab-metric-label">Severity Verdict</span>
+                <strong class="bbl-readout-value olab-metric-value" data-bbl="verdict-short">Rate 1–5 below</strong>
+            </div>
+        </div>
+
+        <div class="bbl-readiness" aria-label="Pre-test readiness steps">
+            <div class="bbl-ready-step">
+                <span class="bbl-ready-num">1</span>
+                <div>
+                    <strong>Dim room lights</strong>
+                    <p>Turn off overhead lamps and close curtains so reflections do not mask faint edge leaks.</p>
+                </div>
+            </div>
+            <div class="bbl-ready-step">
+                <span class="bbl-ready-num">2</span>
+                <div>
+                    <strong>Test at desk brightness first</strong>
+                    <p>Check at your normal 120–160 nits setting before running a 100% brightness stress check.</p>
+                </div>
+            </div>
+            <div class="bbl-ready-step bbl-ready-action">
+                <span class="bbl-ready-num">3</span>
+                <div>
+                    <strong>Enter fullscreen black</strong>
+                    <p>Step through 0% to 12% dark gray with Left/Right arrow keys.</p>
+                </div>
+                <button class="bbl-btn bbl-btn-primary" type="button" data-bbl-action="start-fullscreen">Start Fullscreen Black Test</button>
+            </div>
+        </div>
+
+        <div class="bbl-stepper-card">
+            <div class="bbl-stepper-head">
+                <h2>Dark-Level Stepper</h2>
+                <div class="bbl-level-pills" role="group" aria-label="Dark test levels">
+                    <button class="bbl-pill is-selected" type="button" data-bbl-level="0">#000000 Pure Black</button>
+                    <button class="bbl-pill" type="button" data-bbl-level="1">#080808 (3% Dark Gray)</button>
+                    <button class="bbl-pill" type="button" data-bbl-level="2">#121212 (7% Dim Gray)</button>
+                    <button class="bbl-pill" type="button" data-bbl-level="3">#1f1f1f (12% Shadow Detail)</button>
+                </div>
+            </div>
+            <div class="bbl-preview" data-bbl="preview" style="background:#000000">
+                <span class="bbl-preview-badge" data-bbl="preview-label">Pure Black · #000000</span>
+            </div>
+        </div>
+
+        <div class="bbl-diagnosis-grid">
+            <div class="bbl-card">
+                <h2>IPS Glow vs Backlight Bleed Angle Check</h2>
+                <p class="bbl-card-desc">Does the bright corner shift when you move your head 30° left/right or step back?</p>
+                <div class="bbl-radio-group" role="radiogroup" aria-label="Viewing angle shift check">
+                    <label class="bbl-radio-card">
+                        <input type="radio" name="bbl-angle" value="ips-glow">
+                        <span>
+                            <strong>Yes, it moves with viewing angle</strong>
+                            <small>Normal IPS Glow — caused by off-axis light passing through liquid crystals.</small>
+                        </span>
+                    </label>
+                    <label class="bbl-radio-card">
+                        <input type="radio" name="bbl-angle" value="bleed">
+                        <span>
+                            <strong>No, stays fixed at a bezel pinch point</strong>
+                            <small>Backlight Bleed — physical light leak between the panel and frame.</small>
+                        </span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="bbl-card">
+                <h2>1–5 Severity Self-Rating</h2>
+                <p class="bbl-card-desc">Rate how visible the bright spot is at your normal desk brightness during dark movies or games.</p>
+                <div class="bbl-severity-row" role="radiogroup" aria-label="Backlight bleed severity rating">
+                    <button class="bbl-sev-btn" type="button" data-bbl-sev="1"><strong>1</strong><span>Invisible in normal use</span></button>
+                    <button class="bbl-sev-btn" type="button" data-bbl-sev="2"><strong>2</strong><span>Faint corner glow only in dark room</span></button>
+                    <button class="bbl-sev-btn" type="button" data-bbl-sev="3"><strong>3</strong><span>Noticeable in black letterbox bars</span></button>
+                    <button class="bbl-sev-btn" type="button" data-bbl-sev="4"><strong>4</strong><span>Distracting in dark game scenes</span></button>
+                    <button class="bbl-sev-btn" type="button" data-bbl-sev="5"><strong>5</strong><span>Bright yellow/white leak at normal brightness</span></button>
+                </div>
+                <div class="bbl-verdict-box" data-bbl="verdict-box" aria-live="polite">
+                    <strong>Select an angle check and severity rating (1–5)</strong>
+                    <span>Your concrete recommendation will appear here.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="olab-section bbl-section" aria-labelledby="bbl-diff-title">
+        <div class="olab-card">
+            <header class="olab-card-head">
+                <div class="olab-card-title-wrap">
+                    <span class="olab-eyebrow">OPTICAL PHYSICS · 01</span>
+                    <h2 id="bbl-diff-title" class="olab-card-title">Backlight Bleed vs IPS Glow vs Clouding</h2>
+                </div>
+                <span class="olab-status-pill"><span class="olab-rgb-pip" aria-hidden="true"></span>Comparison</span>
+            </header>
+            <div class="olab-card-body">
+                <div class="olab-grid-3">
+                    <div class="olab-callout">
+                        <strong>Backlight Bleed</strong>
+                        <p>Bright yellow or white wedges leaking around a bezel edge due to uneven frame pressure. It stays pinned to the exact same physical spot even when viewed dead center.</p>
+                    </div>
+                    <div class="olab-callout">
+                        <strong>IPS Polarizer Glow</strong>
+                        <p>A silvery or warm sheen in IPS corners when viewed up close. Stepping back two feet or shifting your head 30° makes the glow move or fade.</p>
+                    </div>
+                    <div class="olab-callout">
+                        <strong>VA / LCD Clouding</strong>
+                        <p>Soft, uneven patches across the middle of a VA or IPS panel on 5%–12% dark gray screens. Lowering backlight brightness reduces it.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="olab-section bbl-section" aria-labelledby="bbl-photo-title">
+        <div class="olab-card">
+            <header class="olab-card-head">
+                <div class="olab-card-title-wrap">
+                    <span class="olab-eyebrow">EVIDENCE CAPTURE · 02</span>
+                    <h2 id="bbl-photo-title" class="olab-card-title">How to Photograph a Screen Without Overexposing</h2>
+                </div>
+                <span class="olab-status-pill">Camera Guide</span>
+            </header>
+            <div class="olab-card-body">
+                <p>Phone cameras default to long night-mode exposures that turn mild, harmless IPS glow into a blinding white flare. If you need a photo for a support ticket or exchange:</p>
+                <ol class="olab-steps bbl-steps">
+                    <li>Turn off Night Mode and Auto HDR in your camera app.</li>
+                    <li>Tap the screen in the viewfinder and drag the exposure slider down until the black background matches what your eyes actually see.</li>
+                    <li>Stand 1.5 to 2 meters back at eye level so off-axis IPS glow does not exaggerate the corners.</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <section class="olab-section olab-faq-hub bbl-section" data-olab-faq aria-labelledby="bbl-faq-title">
+        <div class="olab-card">
+            <header class="olab-card-head olab-faq-head">
+                <div class="olab-card-title-wrap">
+                    <span class="olab-eyebrow"><span class="olab-rgb-pip" aria-hidden="true"></span>OPTICAL KNOWLEDGE BASE</span>
+                    <h2 id="bbl-faq-title" class="olab-card-title">Backlight Bleed Test FAQ</h2>
+                </div>
+                <span class="olab-status-pill" data-faq-count>11 topics</span>
+            </header>
+            <div class="olab-faq-toolbar">
+                <div class="olab-faq-chips" role="tablist" aria-label="Filter questions by topic">
+                    <button type="button" class="olab-chip is-active" data-faq-chip="all">All</button>
+                    <button type="button" class="olab-chip" data-faq-chip="hardware">IPS, VA &amp; Mini-LED</button>
+                    <button type="button" class="olab-chip" data-faq-chip="scaling">Camera &amp; Room</button>
+                    <button type="button" class="olab-chip" data-faq-chip="troubleshooting">RMA &amp; Fixes</button>
+                </div>
+                <div class="olab-faq-search-wrap">
+                    <input type="search" class="olab-faq-search" data-faq-search placeholder="Filter topics (e.g. IPS glow, Mini-LED, VESA, RMA)..." aria-label="Filter technical questions">
+                </div>
+            </div>
+            <div class="olab-faq-list" itemscope itemtype="https://schema.org/FAQPage">
+                <details class="olab-faq-item" data-faq-cat="hardware" open itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">How does the 30° head-movement rule separate IPS glow from backlight bleed?</span>
+                        <span class="olab-faq-tag">30° Rule</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> IPS glow shifts with viewing angle; physical backlight bleed stays pinned to the bezel.</p>
+                            <p>Move your head 30° left or right, or step back two feet from the monitor. Normal IPS glow fades or moves across the corner as your angle changes, whereas bezel light leak stays locked to the exact same pinch point.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="scaling" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">Why do phone cameras exaggerate black-screen glow by 3–4 stops?</span>
+                        <span class="olab-faq-tag">Camera</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> Auto Night Mode boosts ISO and shutter time on dark scenes, turning mild glow into bright white flares.</p>
+                            <p>Disable Night Mode, lower exposure manually until the center black matches your eyes, and shoot from 1.5–2 meters away.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="hardware" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">What is VA clouding or "batwing" uniformity vs bezel bleed?</span>
+                        <span class="olab-faq-tag">VA Panel</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> Clouding appears mid-panel on 5%–12% dark gray rather than leaking sharply from the bezel.</p>
+                            <p>Curved VA monitors often show faint cloudy patches or an X-shaped "batwing" pattern on #080808–#1f1f1f frames due to internal diffuser tension, which softens at lower brightness.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="hardware" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">How is Mini-LED blooming different from edge backlight bleed?</span>
+                        <span class="olab-faq-tag">Mini-LED</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> Mini-LED blooming follows bright cursors and text; edge bleed stays fixed at the frame.</p>
+                            <p>Local dimming zones light up behind bright objects, creating a soft halo that moves wherever the mouse cursor goes. True backlight bleed remains at the bezel even on a pure #000000 screen with the cursor hidden.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="troubleshooting" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">When should I exchange or RMA a monitor for backlight bleed?</span>
+                        <span class="olab-faq-tag">RMA</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> Request an exchange at Severity 4–5 when yellow or white leaks wash out dark scenes at normal desk brightness.</p>
+                            <p>If bright wedges distract you in 21:9 letterbox bars or dark games at 120–160 nits, document the issue with an accurately exposed photo and contact support.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="troubleshooting" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">Can I reduce backlight bleed without returning the monitor?</span>
+                        <span class="olab-faq-tag">Fixes</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> Lower brightness to 120–160 nits, check VESA screw torque, and add 6500K bias lighting.</p>
+                            <p>Dropping brightness from 100% down to 25%–45% on the OSD cuts bezel leak sharply. Loosening an over-tightened VESA arm or adding bias lighting behind the display also improves perceived contrast.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="hardware" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">Is some backlight bleed normal on an edge-lit LCD monitor?</span>
+                        <span class="olab-faq-tag">LCD</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> Minor corner variance at 100% brightness in a pitch-black room is normal for edge-lit panels.</p>
+                            <p>Judge uniformity at your everyday brightness level rather than 100% stress settings.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="hardware" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">Why do OLED screens show zero backlight bleed or IPS glow?</span>
+                        <span class="olab-faq-tag">OLED</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> Self-emissive pixels turn completely off at #000000 with no backlight layer behind them.</p>
+                            <p>Because there is no edge-lit diffuser, bezel light leak cannot happen on OLED, QD-OLED, or AMOLED displays. To check an OLED for 5% gray banding or burn-in instead, run our <a href="/devices/oled-tester">OLED tester</a>.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="troubleshooting" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">How do I tell a bright stuck pixel from corner backlight bleed?</span>
+                        <span class="olab-faq-tag">Pixels</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> Bleed is a soft gradient wedge; a stuck subpixel is a razor-sharp pinpoint dot.</p>
+                            <p>Inspect individual subpixels across solid Red, Green, Blue, and Black fields with our <a href="/devices/lcd-screen-tester">LCD screen tester</a>.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="scaling" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">What is 6500K bias lighting and why does it reduce IPS glow?</span>
+                        <span class="olab-faq-tag">Bias Light</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> A soft neutral light behind the monitor keeps your pupils from fully dilating in a dark room.</p>
+                            <p>When your eyes adapt to a slightly lit surround at 6500K, faint corner glow and 1000:1 IPS black lift become much less noticeable without washing out image contrast.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="troubleshooting" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">Can backlight bleed worsen or improve after a few weeks of use?</span>
+                        <span class="olab-faq-tag">Break-In</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct takeaway:</strong> Mild bezel pinch pressure occasionally settles slightly as panel adhesives relax, but severe leaks rarely disappear.</p>
+                            <p>Do not wait past your retailer's return window hoping a Severity 4–5 leak will fade on its own.</p>
+                        </div>
+                    </div>
+                </details>
+            </div>
+            <p class="olab-faq-empty" data-faq-empty hidden>No matching technical topics found. Clear the filter to view all entries.</p>
+        </div>
+    </section>
+
+    {{component:internal-links}}
+</div>
+
+<div id="bbl-fs-overlay" class="bbl-fs-overlay" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Fullscreen backlight bleed test" tabindex="-1">
+    <div class="bbl-fs-hud" data-bbl="fs-hud">
+        <div class="bbl-fs-meta">
+            <strong data-bbl="fs-name">Pure Black (#000000)</strong>
+            <span data-bbl="fs-step">Step 1 / 4 · Arrow keys to step · Esc to exit</span>
+        </div>
+        <div class="bbl-fs-actions">
+            <button type="button" data-bbl-action="fs-prev">Prev</button>
+            <button type="button" data-bbl-action="fs-next">Next</button>
+            <button type="button" data-bbl-action="fs-exit">Exit (Esc)</button>
+        </div>
+    </div>
+</div>
+
+<style>
+.bbl-page {
+    --bbl-accent: var(--olab-accent, #0f52ba);
+    --bbl-panel: var(--olab-surface, var(--background-card, #ffffff));
+    --bbl-muted: var(--olab-well, var(--background-secondary, #eef2f8));
+    --bbl-border: var(--olab-border, var(--border-color, #d8e1ee));
+    --bbl-text: var(--olab-text, var(--text-primary, #0b1220));
+    --bbl-text-secondary: var(--olab-text-secondary, var(--text-secondary, #475569));
+    --bbl-text-muted: var(--olab-text-muted, #526075);
+    max-width: 1280px;
+    margin: 0 auto;
+    color: var(--bbl-text);
+}
+
+[data-theme="dark"] .bbl-page {
+    --bbl-accent: var(--olab-accent, #60a5fa);
+    --bbl-panel: var(--olab-surface, var(--background-card, #0e1422));
+    --bbl-muted: var(--olab-well, var(--background-secondary, #090d17));
+    --bbl-border: var(--olab-border, var(--border-color, #1e293b));
+    --bbl-text: var(--olab-text, var(--text-primary, #f1f5f9));
+    --bbl-text-secondary: var(--olab-text-secondary, var(--text-secondary, #cbd5e1));
+    --bbl-text-muted: var(--olab-text-muted, #94a3b8);
+}
+
+.bbl-page *,
+.bbl-page *::before,
+.bbl-page *::after {
+    box-sizing: border-box;
+}
+
+.bbl-hero {
+    padding: 6px 0 14px;
+}
+
+.bbl-workspace {
+    padding: 16px;
+    border: 1px solid var(--bbl-border);
+    border-radius: var(--olab-radius-lg, 18px);
+    background: var(--bbl-panel);
+    box-shadow: var(--olab-shadow, 0 12px 32px -12px rgba(15, 23, 42, 0.08));
+}
+
+.bbl-readout-bar {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.bbl-readout-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    padding: 12px 14px;
+    border-radius: var(--olab-radius-md, 12px);
+    background: var(--bbl-muted);
+    border: 1px solid var(--bbl-border);
+}
+
+.bbl-readout-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--bbl-text-muted);
+}
+
+.bbl-readout-value {
+    font-family: var(--olab-font-sans, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--bbl-accent);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bbl-readiness {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.bbl-ready-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--bbl-border);
+    background: var(--bbl-muted);
+    flex-wrap: wrap;
+}
+
+.bbl-ready-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--bbl-accent);
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+[data-theme="dark"] .bbl-ready-num {
+    color: #070a11;
+}
+
+.bbl-ready-step strong {
+    display: block;
+    font-size: 0.92rem;
+}
+
+.bbl-ready-step p {
+    margin: 2px 0 0;
+    font-size: 0.82rem;
+    color: var(--bbl-text-secondary);
+    line-height: 1.45;
+}
+
+.bbl-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.bbl-btn-primary {
+    background: var(--bbl-accent);
+    border-color: var(--bbl-accent);
+    color: #ffffff;
+    width: 100%;
+    margin-top: 6px;
+}
+
+[data-theme="dark"] .bbl-btn-primary {
+    color: #070a11;
+}
+
+.bbl-btn-primary:hover {
+    background: var(--olab-accent-hover, #0a3d8f);
+}
+
+.bbl-stepper-card {
+    margin-top: 14px;
+    padding: 14px;
+    border: 1px solid var(--bbl-border);
+    border-radius: 14px;
+    background: var(--bbl-muted);
+}
+
+.bbl-stepper-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.bbl-stepper-head h2,
+.bbl-card h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--bbl-text);
+}
+
+.bbl-level-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.bbl-pill {
+    min-height: 38px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--bbl-border);
+    background: var(--bbl-panel);
+    color: var(--bbl-text);
+    font: inherit;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.bbl-pill.is-selected {
+    background: var(--bbl-accent);
+    border-color: var(--bbl-accent);
+    color: #ffffff;
+}
+
+[data-theme="dark"] .bbl-pill.is-selected {
+    color: #070a11;
+}
+
+.bbl-preview {
+    margin-top: 12px;
+    height: 170px;
+    border-radius: 10px;
+    border: 1px solid var(--bbl-border);
+    display: flex;
+    align-items: flex-end;
+    padding: 12px;
+}
+
+.bbl-preview-badge {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(7, 10, 17, 0.82);
+    color: #f1f5f9;
+    font-family: var(--olab-font-sans, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif);
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.bbl-diagnosis-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 14px;
+    margin-top: 14px;
+}
+
+.bbl-card {
+    padding: 16px;
+    border: 1px solid var(--bbl-border);
+    border-radius: 14px;
+    background: var(--bbl-muted);
+}
+
+.bbl-card-desc {
+    margin: 6px 0 12px;
+    font-size: 0.875rem;
+    color: var(--bbl-text-secondary);
+    line-height: 1.5;
+}
+
+.bbl-radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.bbl-radio-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--bbl-border);
+    background: var(--bbl-panel);
+    cursor: pointer;
+}
+
+.bbl-radio-card input {
+    margin-top: 3px;
+    accent-color: var(--bbl-accent);
+}
+
+.bbl-radio-card strong {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--bbl-text);
+}
+
+.bbl-radio-card small {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.82rem;
+    color: var(--bbl-text-secondary);
+}
+
+.bbl-severity-row {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.bbl-sev-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid var(--bbl-border);
+    background: var(--bbl-panel);
+    color: var(--bbl-text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.bbl-sev-btn strong {
+    font-size: 1.05rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.bbl-sev-btn span {
+    font-size: 0.76rem;
+    line-height: 1.35;
+    color: var(--bbl-text-secondary);
+}
+
+.bbl-sev-btn.is-selected {
+    border-color: var(--bbl-accent);
+    box-shadow: 0 0 0 2px rgba(15, 82, 186, 0.25);
+}
+
+.bbl-verdict-box {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--bbl-border);
+    background: var(--bbl-panel);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.bbl-verdict-box.is-keep {
+    border-color: var(--olab-emerald, #15803d);
+}
+
+.bbl-verdict-box.is-adjust {
+    border-color: var(--olab-amber, #b45309);
+}
+
+.bbl-verdict-box.is-rma {
+    border-color: var(--olab-rose, #be123c);
+}
+
+.bbl-section {
+    margin-top: 24px;
+    line-height: 1.65;
+}
+
+.bbl-section p,
+.bbl-section li {
+    color: var(--bbl-text-secondary);
+}
+
+.bbl-fs-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #000000;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 20px;
+}
+
+.bbl-fs-overlay[hidden] {
+    display: none;
+}
+
+.bbl-fs-hud {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: rgba(7, 10, 17, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #f1f5f9;
+    max-width: 680px;
+    width: 100%;
+    transition: opacity 0.25s ease;
+}
+
+.bbl-fs-hud.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.bbl-fs-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.bbl-fs-meta span {
+    font-size: 0.82rem;
+    color: #94a3b8;
+}
+
+.bbl-fs-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.bbl-fs-actions button {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: #0e1422;
+    color: #ffffff;
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+@media (max-width: 960px) {
+    .bbl-readiness,
+    .bbl-diagnosis-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bbl-readout-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .bbl-workspace {
+        padding: 12px;
+    }
+
+    .bbl-severity-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+</style>
+
+<script src="{{js_path}}/backlight-bleed-test.js?v=20261116" defer></script>

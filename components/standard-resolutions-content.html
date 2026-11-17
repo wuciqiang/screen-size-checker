@@ -1,441 +1,630 @@
 ﻿<!-- Part 1: Hero Section -->
-<section class="devices-hero-section">
+<section class="devices-hero-section olab-page-hero">
     <div class="devices-hero-container">
+        <div class="olab-kicker"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabCalcA.stdHeroKicker">OPTICAL DISPLAY LAB · RESOLUTION MATRIX</span></div>
         <h1 class="devices-hero-title" data-i18n="standard_resolutions_page_heading">标准屏幕分辨率完整指南</h1>
         <p class="devices-hero-subtitle" data-i18n="standard_resolutions_page_intro">这份综合指南提供了标准屏幕分辨率、宽高比以及社交媒体图片尺寸的详细信息。对于网页开发者、设计师和内容创作者来说是必不可少的。</p>
         {{#if is_default_lang}}
-        <p class="devices-hero-quick-answer">Looking for the chart? <a href="#resolution-chart">Jump to the display resolution table</a> for pixel dimensions and common uses. The display resolution table is a native-resolution reference; video tables describe delivery formats, while a browser viewport is measured separately in CSS pixels.</p>
+        <p class="olab-callout devices-hero-quick-answer">Looking for the chart? <a href="#resolution-chart">Jump to the display resolution table</a> for pixel dimensions and common uses. The display resolution table is a native-resolution reference; video tables describe delivery formats, while a browser viewport is measured separately in CSS pixels.</p>
         {{/if}}
     </div>
 </section>
 
-<section class="content-section">
+<!-- Device Table Section (Above the Fold) -->
+<section id="resolution-chart" class="device-table-section">
     <div class="section-container">
-        <h2 data-i18n="standard_seo_meaning_heading">What Do These Resolutions Mean for You?</h2>
-        <p data-i18n="standard_seo_resolution_definition">Screen resolution is the number of physical pixels a display can show. A 1920 x 1080 display has 1,920 columns and 1,080 rows of pixels, while a 3840 x 2160 4K display has four times as many pixels. More pixels can make images sharper and give you more workspace, but they also require more graphics power and may need operating-system scaling.</p>
-        <p><span data-i18n="standard_seo_web_reference_prefix">For web development, resolution is only part of the story. The browser viewport, device pixel ratio, and CSS pixel size determine how a site actually renders. Use this page as a reference chart, then</span> <a href="../" data-i18n="standard_seo_check_resolution_link">check your screen resolution</a> <span data-i18n="standard_seo_web_reference_suffix">on the current device to compare the listed standards with your real viewport and DPR.</span></p>
-        <p data-i18n="standard_seo_buyer_context">For everyday buyers, the practical question is not simply whether a resolution is larger. The question is whether the pixel count fits the screen size, viewing distance, software scaling, graphics hardware, and content you use most often. A dense laptop panel can make text look crisp, but it may need 125% or 150% scaling to stay readable. A large TV can use the same 4K resolution as a desktop monitor, but the lower pixel density is acceptable because you sit farther away. A gaming monitor can look excellent at 1440p if it delivers higher frame rates than a 4K panel on the same GPU.</p>
+        <div class="olab-card">
+            <header class="olab-card-head">
+                <div class="olab-card-title-wrap">
+                    <span class="olab-eyebrow" data-i18n="olabCalcA.stdCard1Eyebrow">OPTICAL RESOLUTION MATRIX · 01</span>
+                    <h2 class="olab-card-title" data-i18n="standard_table_heading">标准分辨率表</h2>
+                </div>
+                <span class="olab-status-pill"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabCalcA.stdCard1Pill">720p – 8K</span></span>
+            </header>
+            <div class="olab-card-body">
+                <div class="olab-workbench resolution-filter-panel">
+                    <label for="resolution-filter-input" data-i18n="standard_filter_label">Filter resolutions</label>
+                    <input id="resolution-filter-input" type="search" placeholder="Search 1080p, 1440p, 4K, ultrawide" data-i18n-placeholder="standard_filter_placeholder">
+                    <div class="resolution-filter-buttons olab-chip-row" aria-label="Resolution use case filters">
+                        <button type="button" class="olab-chip resolution-filter-btn active is-active" data-filter="all" data-i18n="standard_filter_all">All</button>
+                        <button type="button" class="olab-chip resolution-filter-btn" data-filter="office" data-i18n="standard_filter_office">Office</button>
+                        <button type="button" class="olab-chip resolution-filter-btn" data-filter="gaming" data-i18n="standard_filter_gaming">Gaming</button>
+                        <button type="button" class="olab-chip resolution-filter-btn" data-filter="creative" data-i18n="standard_filter_creative">Creative</button>
+                        <button type="button" class="olab-chip resolution-filter-btn" data-filter="tv" data-i18n="standard_filter_tv">TV</button>
+                    </div>
+                </div>
 
-        <h3 data-i18n="standard_seo_web_dev_heading">Web development</h3>
-        <p data-i18n="standard_seo_web_dev_text">Developers should treat standard resolutions as testing landmarks, not fixed device buckets. A responsive layout should work at narrow mobile viewports, tablet widths, laptop widths, desktop widths, and wide screens. Test the layout at the actual CSS viewport, because a phone with a 1440 x 3120 physical panel may expose a viewport around 360 x 780 after DPR and scaling. Use the physical resolution when you need to understand image density, screenshots, canvas output, or video capture quality.</p>
+                <div class="olab-callout standard-local-note">
+                    <h3 data-i18n="standard_local_note_title">Local resolution notes</h3>
+                    <p data-i18n="standard_local_note_text">Resolution choices are local: buying terms, units, popular laptop panels, TV sizes, and gaming habits vary by language market. Use the filters below as a starting point, then compare with your real viewport and PPI.</p>
+                </div>
 
-        <h3 data-i18n="standard_seo_gaming_heading">Gaming</h3>
-        <p data-i18n="standard_seo_gaming_text">Gaming resolution directly affects GPU load. 1080p is still common for esports because it is easy to drive at 144Hz, 240Hz, or higher refresh rates. 1440p is the current PC gaming sweet spot because it looks sharper on 27" monitors without the heavy rendering cost of 4K. 4K is best for high-end GPUs, consoles, cinematic games, and larger screens where the extra detail is visible. Ultrawide resolutions such as 3440 x 1440 need more graphics power than standard 1440p, but they can add immersion in games that support wider aspect ratios.</p>
+                <!-- 显示器分辨率标准 -->
+                <h3 class="subsection-title" data-i18n="monitor_resolutions_heading">显示器分辨率标准</h3>
+                <div class="olab-table-wrap">
+                    <table class="olab-table device-table">
+                        <thead>
+                            <tr>
+                                <th data-i18n="resolution_name">标准名称</th>
+                                <th data-i18n="resolution_size">分辨率</th>
+                                <th data-i18n="total_pixels">总像素数</th>
+                                <th data-i18n="common_usage">常见用途</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr data-standard-row data-category="office tv" data-search="hd 720p 1280 720">
+                                <td data-i18n="hd">HD (720p)</td>
+                                <td>1280 × 720</td>
+                                <td><span class="olab-px-val">921,600</span><span class="olab-vol-track" aria-hidden="true"><span class="olab-vol-fill" style="width: 18%;"></span></span></td>
+                                <td data-i18n="hd_usage">入门级显示器，较旧电视</td>
+                            </tr>
+                            <tr data-standard-row data-category="office gaming tv" data-search="full hd 1080p 1920 1080">
+                                <td data-i18n="full_hd">Full HD (1080p)</td>
+                                <td>1920 × 1080</td>
+                                <td><span class="olab-px-val">2,073,600</span><span class="olab-vol-track" aria-hidden="true"><span class="olab-vol-fill" style="width: 26%;"></span></span></td>
+                                <td data-i18n="full_hd_usage">标准显示器，主流电视</td>
+                            </tr>
+                            <tr data-standard-row data-category="office creative" data-search="wuxga 1920 1200 16:10">
+                                <td data-i18n="wuxga">WUXGA</td>
+                                <td>1920 × 1200</td>
+                                <td><span class="olab-px-val">2,304,000</span><span class="olab-vol-track" aria-hidden="true"><span class="olab-vol-fill" style="width: 28%;"></span></span></td>
+                                <td data-i18n="wuxga_usage">16:10 宽屏显示器，专业笔记本</td>
+                            </tr>
+                            <tr data-standard-row data-category="gaming creative office" data-search="qhd 1440p 2560 1440">
+                                <td data-i18n="qhd">QHD (1440p)</td>
+                                <td>2560 × 1440</td>
+                                <td><span class="olab-px-val">3,686,400</span><span class="olab-vol-track" aria-hidden="true"><span class="olab-vol-fill" style="width: 35%;"></span></span></td>
+                                <td data-i18n="qhd_usage">高端游戏显示器，专业显示器</td>
+                            </tr>
+                            <tr data-standard-row data-category="gaming creative office" data-search="wqhd ultrawide 3440 1440">
+                                <td data-i18n="wqhd">WQHD</td>
+                                <td>3440 × 1440</td>
+                                <td><span class="olab-px-val">4,953,600</span><span class="olab-vol-track" aria-hidden="true"><span class="olab-vol-fill" style="width: 40%;"></span></span></td>
+                                <td data-i18n="wqhd_usage">超宽显示器，21:9 比例</td>
+                            </tr>
+                            <tr data-standard-row data-category="creative gaming tv office" data-search="uhd 4k 3840 2160">
+                                <td data-i18n="uhd_4k">UHD 4K</td>
+                                <td>3840 × 2160</td>
+                                <td><span class="olab-px-val">8,294,400</span><span class="olab-vol-track" aria-hidden="true"><span class="olab-vol-fill" style="width: 52%;"></span></span></td>
+                                <td data-i18n="uhd_4k_usage">高端电视，专业显示器，内容创作</td>
+                            </tr>
+                            <tr data-standard-row data-category="creative" data-search="dci 4k 4096 2160">
+                                <td data-i18n="dci_4k">DCI 4K</td>
+                                <td>4096 × 2160</td>
+                                <td><span class="olab-px-val">8,847,360</span><span class="olab-vol-track" aria-hidden="true"><span class="olab-vol-fill" style="width: 54%;"></span></span></td>
+                                <td data-i18n="dci_4k_usage">影院放映标准，专业电影制作</td>
+                            </tr>
+                            <tr data-standard-row data-category="creative office" data-search="5k 5120 2880">
+                                <td data-i18n="5k">5K</td>
+                                <td>5120 × 2880</td>
+                                <td><span class="olab-px-val">14,745,600</span><span class="olab-vol-track" aria-hidden="true"><span class="olab-vol-fill" style="width: 68%;"></span></span></td>
+                                <td data-i18n="5k_usage">高端专业显示器，iMac等</td>
+                            </tr>
+                            <tr data-standard-row data-category="creative tv" data-search="8k uhd 7680 4320">
+                                <td data-i18n="8k">8K UHD</td>
+                                <td>7680 × 4320</td>
+                                <td><span class="olab-px-val">33,177,600</span><span class="olab-vol-track" aria-hidden="true"><span class="olab-vol-fill" style="width: 100%;"></span></span></td>
+                                <td data-i18n="8k_usage">顶级电视，专业影视制作</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
 
-        <h3 data-i18n="standard_seo_video_heading">Video production</h3>
-        <p data-i18n="standard_seo_video_text">For video work, match your editing timeline and export target. A 1080p monitor can edit 1080p footage comfortably, but 4K editing benefits from a 4K or high-density panel so you can preview more detail while keeping room for controls. Creators who record tutorials, app demos, or gameplay should also consider audience devices. 1080p remains the safest delivery format for compatibility and file size, while 1440p and 4K are useful when detail, cropping room, or premium playback quality matters.</p>
+                <!-- 常见宽高比 -->
+                <h3 class="subsection-title" data-i18n="aspect_ratios_heading">常见宽高比</h3>
+                <div class="olab-table-wrap">
+                    <table class="olab-table device-table">
+                        <thead>
+                            <tr>
+                                <th data-i18n="aspect_ratio">宽高比</th>
+                                <th data-i18n="common_resolutions">常见分辨率</th>
+                                <th data-i18n="typical_devices">常见设备</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>16:9</td>
+                                <td>1280×720, 1920×1080, 2560×1440, 3840×2160</td>
+                                <td data-i18n="16_9_devices">现代电视，大多数显示器，笔记本电脑</td>
+                            </tr>
+                            <tr>
+                                <td>16:10</td>
+                                <td>1280×800, 1920×1200, 2560×1600</td>
+                                <td data-i18n="16_10_devices">苹果MacBook，一些专业笔记本</td>
+                            </tr>
+                            <tr>
+                                <td>21:9</td>
+                                <td>2560×1080, 3440×1440, 5120×2160</td>
+                                <td data-i18n="21_9_devices">超宽显示器，影院屏幕</td>
+                            </tr>
+                            <tr>
+                                <td>4:3</td>
+                                <td>800×600, 1024×768, 1600×1200</td>
+                                <td data-i18n="4_3_devices">传统显示器，较老的电视</td>
+                            </tr>
+                            <tr>
+                                <td>3:2</td>
+                                <td>1500×1000, 2256×1504, 3000×2000</td>
+                                <td data-i18n="3_2_devices">Surface设备，部分Chromebook</td>
+                            </tr>
+                            <tr>
+                                <td>1:1</td>
+                                <td>1080×1080, 1440×1440</td>
+                                <td data-i18n="1_1_devices">Instagram方形照片，部分专业显示器</td>
+                            </tr>
+                            <tr>
+                                <td>32:9</td>
+                                <td>3840×1080, 5120×1440</td>
+                                <td data-i18n="32_9_devices">超宽曲面显示器，双显示器替代品</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
 
-        <h3 data-i18n="standard_seo_office_heading">Office and productivity</h3>
-        <p data-i18n="standard_seo_office_text">Office workflows depend on readable text and usable workspace. 1080p works well on 22" to 24" monitors for email, spreadsheets, calls, and browser tabs. 1440p gives a 27" monitor enough room for side-by-side documents without making text too small. 4K is strongest at 27" to 32" when scaling is configured correctly, because text can remain sharp while the desktop still has more usable space than 1080p. Ultrawide monitors are especially useful for timelines, dashboards, code editors, and multiple windows.</p>
-
-        <h2 data-i18n="standard_seo_ppi_heading">Resolution vs. Monitor Size: What Looks Best?</h2>
-        <p data-i18n="standard_seo_ppi_intro">The same resolution can look sharp on one screen and soft on another. Pixel density, measured as PPI, rises when the same pixel count is packed into a smaller display.</p>
-        <div class="table-container">
-            <table class="device-table">
-                <thead>
-                    <tr>
-                        <th data-i18n="resolution">Resolution</th>
-                        <th data-i18n="standard_seo_best_display_size">Best Display Size</th>
-                        <th data-i18n="standard_seo_approx_ppi">Approx. PPI</th>
-                        <th data-i18n="standard_seo_common_use_case">Common Use Case</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>1920 x 1080</td>
-                        <td>24"</td>
-                        <td>92 PPI</td>
-                        <td data-i18n="standard_seo_use_1080p">Competitive gaming, office monitors, streaming</td>
-                    </tr>
-                    <tr>
-                        <td>2560 x 1440</td>
-                        <td>27"</td>
-                        <td>109 PPI</td>
-                        <td data-i18n="standard_seo_use_1440p">Gaming, design work, productivity</td>
-                    </tr>
-                    <tr>
-                        <td>3440 x 1440</td>
-                        <td data-i18n="standard_seo_34_ultrawide">34" ultrawide</td>
-                        <td>110 PPI</td>
-                        <td data-i18n="standard_seo_use_ultrawide">Multitasking, timelines, immersive games</td>
-                    </tr>
-                    <tr>
-                        <td>3840 x 2160</td>
-                        <td>27-32"</td>
-                        <td>163-138 PPI</td>
-                        <td data-i18n="standard_seo_use_4k">4K video, photo editing, high-detail gaming</td>
-                    </tr>
-                    <tr>
-                        <td>7680 x 4320</td>
-                        <td>55"+</td>
-                        <td>160 PPI at 55"</td>
-                        <td data-i18n="standard_seo_use_8k">8K TVs, production review, specialty workflows</td>
-                    </tr>
-                </tbody>
-            </table>
+                <!-- 视频分辨率标准 -->
+                <h3 class="subsection-title" data-i18n="video_resolutions_heading">视频分辨率标准</h3>
+                <div class="olab-table-wrap">
+                    <table class="olab-table device-table">
+                        <thead>
+                            <tr>
+                                <th data-i18n="video_standard">视频标准</th>
+                                <th data-i18n="resolution">分辨率</th>
+                                <th data-i18n="common_platforms">常用平台</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>360p</td>
+                                <td>640 × 360</td>
+                                <td data-i18n="360p_platforms">低带宽YouTube，较旧的移动视频</td>
+                            </tr>
+                            <tr>
+                                <td>480p (SD)</td>
+                                <td>640 × 480</td>
+                                <td data-i18n="480p_platforms">标清DVD，老旧视频内容</td>
+                            </tr>
+                            <tr>
+                                <td>720p (HD)</td>
+                                <td>1280 × 720</td>
+                                <td data-i18n="720p_platforms">高清视频，YouTube，直播</td>
+                            </tr>
+                            <tr>
+                                <td>1080p (Full HD)</td>
+                                <td>1920 × 1080</td>
+                                <td data-i18n="1080p_platforms">全高清视频，主流视频平台</td>
+                            </tr>
+                            <tr>
+                                <td>1440p (2K/QHD)</td>
+                                <td>2560 × 1440</td>
+                                <td data-i18n="1440p_platforms">高端YouTube视频，游戏直播</td>
+                            </tr>
+                            <tr>
+                                <td>4K (UHD)</td>
+                                <td>3840 × 2160</td>
+                                <td data-i18n="4k_platforms">Netflix 4K，YouTube 4K，UHD蓝光</td>
+                            </tr>
+                            <tr>
+                                <td>8K (UHD)</td>
+                                <td>7680 × 4320</td>
+                                <td data-i18n="8k_platforms">试验性视频，高端YouTube视频</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
-        <p data-i18n="standard_seo_ppi_rule">As a rule of thumb, keep 1080p near 24" or below for desktop use, choose 1440p around 27", and choose 4K when the display is 27" or larger or when you value text sharpness more than raw frame rate. A 32" 1440p monitor is usable, but its pixel density is close to a 24" 1080p monitor, so it will not feel dramatically sharper. A 27" 4K monitor can look extremely crisp, but many users prefer 150% scaling, which reduces the amount of extra workspace. This is why resolution, monitor size, and scaling should be evaluated together.</p>
+    </div>
+</section>
 
-        <h2 data-i18n="standard_seo_breakpoints_heading">CSS Breakpoints for Each Resolution</h2>
-        <p data-i18n="standard_seo_breakpoints_intro">Use breakpoints as layout ranges, not exact device rules. A device with a 4K panel may still expose a much smaller CSS viewport because of scaling and DPR.</p>
-        <pre><code data-i18n="standard_seo_breakpoints_code">@media (max-width: 480px) { /* small phones */ }
+<div data-manual-ad-position="ssc_below_workspace"></div>
+
+<!-- Optical Explainer Sections -->
+<section class="content-section olab-stack-section">
+    <div class="section-container">
+        <div class="olab-card">
+            <header class="olab-card-head">
+                <div class="olab-card-title-wrap">
+                    <span class="olab-eyebrow" data-i18n="olabCalcA.stdCard2Eyebrow">OPTICAL TELEMETRY · 02</span>
+                    <h2 class="olab-card-title" data-i18n="olabCalcA.stdCard2Title">Resolution × Monitor Size × PPI Pairing</h2>
+                </div>
+                <span class="olab-status-pill"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabCalcA.stdCard2Pill">5 sweet spots</span></span>
+            </header>
+            <div class="olab-card-body">
+                <div class="olab-table-wrap">
+                    <table class="olab-table device-table">
+                        <thead>
+                            <tr>
+                                <th data-i18n="olabCalcA.stdTblRes">Resolution</th>
+                                <th data-i18n="olabCalcA.stdTblSize">Best Display Size</th>
+                                <th data-i18n="olabCalcA.stdTblPpi">Approx. PPI</th>
+                                <th data-i18n="olabCalcA.stdTblUse">Common Use Case</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1920 × 1080</td>
+                                <td>24"</td>
+                                <td>92 PPI</td>
+                                <td data-i18n="olabCalcA.stdRow1Use">Competitive gaming, office monitors, streaming</td>
+                            </tr>
+                            <tr>
+                                <td>2560 × 1440</td>
+                                <td>27"</td>
+                                <td>109 PPI</td>
+                                <td data-i18n="olabCalcA.stdRow2Use">PC gaming sweet spot, design work, multitasking</td>
+                            </tr>
+                            <tr>
+                                <td>3440 × 1440</td>
+                                <td data-i18n="olabCalcA.stdRow3Size">34" ultrawide</td>
+                                <td>110 PPI</td>
+                                <td data-i18n="olabCalcA.stdRow3Use">Video timelines, code editors, immersive games</td>
+                            </tr>
+                            <tr>
+                                <td>3840 × 2160</td>
+                                <td>27"–32"</td>
+                                <td>163–138 PPI</td>
+                                <td data-i18n="olabCalcA.stdRow4Use">4K video, photo editing, crisp HiDPI text</td>
+                            </tr>
+                            <tr>
+                                <td>7680 × 4320</td>
+                                <td>55"+</td>
+                                <td data-i18n="olabCalcA.stdRow5Ppi">160 PPI at 55"</td>
+                                <td data-i18n="olabCalcA.stdRow5Use">8K TVs, production review, specialty workflows</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="olab-grid-2" style="margin-top: 16px;">
+                    <div class="olab-metric-well">
+                        <h3 class="olab-subcard-title" data-i18n="olabCalcA.stdRuleTitle">Size-to-Pixel Rule</h3>
+                        <p class="olab-subcard-text"><span data-i18n="olabCalcA.stdRulePrefix">Keep 1080p at 24" or below, pick 1440p at 27", and step up to 4K at 27"–32" when text clarity matters more than peak frame rate. Verify any custom size in our</span> <a href="{{lang_prefix}}/devices/ppi-calculator" data-i18n="olabCalcA.stdRuleLink">PPI calculator</a><span data-i18n="olabCalcA.period">.</span></p>
+                    </div>
+                    <div class="olab-metric-well">
+                        <h3 class="olab-subcard-title" data-i18n="olabCalcA.stdFootprintTitle">Compare Physical Footprint</h3>
+                        <p class="olab-subcard-text"><span data-i18n="olabCalcA.stdFootprintPrefix">A 32" 16:9 panel covers 40.6% more desk area than a 27" screen. Preview exact width and height differences in the</span> <a href="{{lang_prefix}}/devices/compare" data-i18n="olabCalcA.stdFootprintLink">screen size comparison tool</a><span data-i18n="olabCalcA.period">.</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="olab-card">
+            <header class="olab-card-head">
+                <div class="olab-card-title-wrap">
+                    <span class="olab-eyebrow" data-i18n="olabCalcA.stdCard3Eyebrow">WORKLOAD GEOMETRY · 03</span>
+                    <h2 class="olab-card-title" data-i18n="olabCalcA.stdCard3Title">Choosing by Workload &amp; Aspect Ratio</h2>
+                </div>
+                <span class="olab-status-pill"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabCalcA.stdCard3Pill">4 workloads</span></span>
+            </header>
+            <div class="olab-card-body">
+                <div class="olab-grid-2">
+                    <div class="olab-metric-well">
+                        <h3 class="olab-subcard-title" data-i18n="olabCalcA.stdWork1Title">Web Development &amp; Viewports</h3>
+                        <p class="olab-subcard-text"><span data-i18n="olabCalcA.stdWork1Prefix">Physical resolution differs from CSS viewport. A 1440×3120 phone panel often exposes a 360×780 or 390×844 CSS viewport after DPR scaling. Test layouts across breakpoints and use 2×/3×</span> <code>srcset</code> <span data-i18n="olabCalcA.stdWork1Suffix">assets for dense panels.</span></p>
+                    </div>
+                    <div class="olab-metric-well">
+                        <h3 class="olab-subcard-title" data-i18n="olabCalcA.stdWork2Title">PC &amp; Console Gaming</h3>
+                        <p class="olab-subcard-text" data-i18n="olabCalcA.stdWork2Text">1080p drives 144Hz–360Hz esports monitors easily. 1440p is the PC gaming sweet spot on 27" panels, while 4K suits high-end GPUs, consoles, and cinematic titles.</p>
+                    </div>
+                    <div class="olab-metric-well">
+                        <h3 class="olab-subcard-title" data-i18n="olabCalcA.stdWork3Title">Video &amp; Photo Editing</h3>
+                        <p class="olab-subcard-text" data-i18n="olabCalcA.stdWork3Text">Match your timeline to your panel: 1080p monitors edit 1080p footage comfortably, while 4K timelines benefit from a 4K or 5K display so preview windows stay sharp alongside toolbars.</p>
+                    </div>
+                    <div class="olab-metric-well">
+                        <h3 class="olab-subcard-title" data-i18n="olabCalcA.stdWork4Title">Office &amp; 16:10 Laptops</h3>
+                        <p class="olab-subcard-text" data-i18n="olabCalcA.stdWork4Text">Taller 16:10 resolutions (1920×1200, 2560×1600) show 11% more document and spreadsheet rows than 16:9. On desktop, 1440p and 3440×1440 ultrawides fit side-by-side windows cleanly.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="olab-card">
+            <header class="olab-card-head">
+                <div class="olab-card-title-wrap">
+                    <span class="olab-eyebrow" data-i18n="olabCalcA.stdCard4Eyebrow">CSS BREAKPOINTS · 04</span>
+                    <h2 class="olab-card-title" data-i18n="olabCalcA.stdCard4Title">Responsive CSS Breakpoints &amp; Device Classes</h2>
+                </div>
+                <span class="olab-status-pill"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabCalcA.stdCard4Pill">Mobile · Laptop · TV</span></span>
+            </header>
+            <div class="olab-card-body">
+                <div class="olab-grid-3">
+                    <div class="olab-metric-well">
+                        <h3 class="olab-subcard-title" data-i18n="olabCalcA.stdCssTitle">CSS Media Query Landmarks</h3>
+                        <pre class="olab-code-block"><code>@media (max-width: 480px) { /* small phones */ }
 @media (min-width: 481px) and (max-width: 768px) { /* large phones */ }
 @media (min-width: 769px) and (max-width: 1024px) { /* tablets */ }
 @media (min-width: 1025px) and (max-width: 1440px) { /* laptops */ }
-@media (min-width: 1441px) { /* desktop and wide screens */ }</code></pre>
-        <p data-i18n="standard_seo_breakpoints_text">These breakpoints cover the common layout shifts most sites need: single-column mobile views, wider mobile or small tablet views, tablet navigation, laptop content widths, and large desktop layouts. They should be paired with fluid containers, flexible grids, and responsive images. Avoid writing rules for every named device. Instead, check whether the content remains readable, buttons remain tappable, tables can scroll or reflow, and images do not overflow at each range.</p>
-
-        <h2 data-i18n="standard_seo_mobile_heading">Mobile Resolutions: 360p to 1080p</h2>
-        <p data-i18n="standard_seo_mobile_text">Mobile phones often report CSS viewports such as 360 x 800, 390 x 844, or 430 x 932 even when their physical panels are far denser. Older or budget phones may use physical resolutions near 720p, while mainstream phones commonly use 1080p-class panels and premium models use higher-density panels. For web layouts, the CSS viewport is more important than the marketing resolution. For images, screenshots, and app graphics, DPR matters because a 390 CSS pixel wide viewport may still need images rendered at two or three times that width to look sharp.</p>
-
-        <h2 data-i18n="standard_seo_laptop_heading">Laptop Resolutions: HD to 4K</h2>
-        <p data-i18n="standard_seo_laptop_text">Laptops commonly use 1366 x 768, 1920 x 1080, 1920 x 1200, 2560 x 1600, 2880 x 1800, 3024 x 1964, or 3840 x 2160 depending on panel size and scaling. HD laptop panels are still found in entry-level machines, but Full HD is the practical baseline for modern work. Taller 16:10 resolutions such as 1920 x 1200 and 2560 x 1600 are especially useful because they show more document, code, or spreadsheet rows. 4K laptop panels are sharp, but they can reduce battery life and usually require scaling.</p>
-
-        <h2 data-i18n="standard_seo_ultrawide_heading">Ultrawide and TV Resolutions</h2>
-        <p data-i18n="standard_seo_ultrawide_text">Ultrawide monitors usually use 2560 x 1080, 3440 x 1440, 3840 x 1600, or 5120 x 1440. They are useful when horizontal space matters more than vertical space, such as video timelines, financial dashboards, DAWs, design canvases, and side-by-side coding. TVs are dominated by 1920 x 1080 and 3840 x 2160, with 7680 x 4320 still limited to premium 8K models. A TV used as a monitor should support clean text rendering, proper chroma output, and a comfortable viewing distance; otherwise a smaller monitor with the same resolution may look clearer for desktop work.</p>
-
-        <h2 data-i18n="common_questions">Common Questions</h2>
-        <h3 data-i18n="standard_seo_faq_gaming_q">What resolution is best for gaming?</h3>
-        <p data-i18n="standard_seo_faq_gaming_a">1080p is still strong for competitive gaming because it is easy to drive at high refresh rates. 1440p is the best all-around PC gaming resolution, especially on 27" monitors. 4K is best for cinematic games, consoles, and high-end GPUs.</p>
-        <h3 data-i18n="standard_seo_faq_1080p_q">Is 1080p still worth it in 2026?</h3>
-        <p data-i18n="standard_seo_faq_1080p_a">Yes. 1080p remains useful for 24" monitors, budget laptops, streaming, and esports. It starts to look soft on 27" monitors and is not recommended for 32" desktop displays.</p>
-        <h3 data-i18n="standard_seo_faq_1440p_q">Is 1440p better than 4K?</h3>
-        <p data-i18n="standard_seo_faq_1440p_a">1440p is often better for PC gaming value because it is easier to run at high refresh rates and looks sharp on 27" monitors. 4K is better when you want maximum detail, edit high-resolution media, use a 32" monitor, or sit close enough to see the difference. The better choice depends on whether performance or detail matters more for your setup.</p>
-        <h3 data-i18n="standard_seo_faq_viewport_q">Why does a high-resolution screen still show a small viewport?</h3>
-        <p data-i18n="standard_seo_faq_viewport_a">Operating systems and browsers use scaling to keep text and controls readable. A high-density phone or laptop can have many physical pixels but expose fewer CSS pixels to the browser. That is why responsive design should test viewport width and DPR separately instead of assuming physical resolution equals layout width.</p>
-        <h3 data-i18n="standard_seo_faq_streaming_q">What resolution should I use for streaming?</h3>
-        <p data-i18n="standard_seo_faq_streaming_a">1080p remains the most compatible streaming target. It balances clarity, bandwidth, encoder load, and viewer device support. 720p is still useful for slower connections, while 1440p or 4K streaming is best reserved for high-bitrate platforms, fast upload speeds, and content where fine detail matters.</p>
-        <h3 data-i18n="standard_seo_faq_check_q">How do I check my current resolution?</h3>
-        <p><span data-i18n="standard_seo_faq_check_a_prefix">Open the</span> <a href="../resolution-test.html" data-resolution-context-link="standard-resolutions-faq" data-i18n="standard_seo_checker_link">screen resolution checker</a> <span data-i18n="standard_seo_faq_check_a_suffix">to see your physical screen resolution, browser viewport, DPR, and related display details instantly.</span></p>
-        <p><span data-i18n="standard_seo_monitor_cta_prefix">Choosing a new monitor? Use the</span> <a href="compare.html" data-i18n="standard_seo_compare_link">screen size comparison tool</a> <span data-i18n="standard_seo_monitor_cta_middle">to compare display dimensions, then read the</span> <a href="../hub/gaming-monitor-size-guide.html" data-i18n="standard_seo_gaming_guide_link">gaming monitor size guide</a> <span data-i18n="standard_seo_monitor_cta_suffix">if your main use case is gaming.</span></p>
+@media (min-width: 1441px) { /* desktop &amp; wide */ }</code></pre>
+                    </div>
+                    <div class="olab-metric-well">
+                        <h3 class="olab-subcard-title" data-i18n="olabCalcA.stdNormsTitle">Mobile, Laptop &amp; Ultrawide Norms</h3>
+                        <p class="olab-subcard-text" data-i18n="olabCalcA.stdNormsText">Phones cluster around 360×800 to 430×932 CSS pixels; laptops span 1920×1080, 1920×1200, 2560×1600, and 3024×1964; ultrawides standardize on 3440×1440 (21:9) and 5120×1440 (32:9).</p>
+                    </div>
+                    <div class="olab-metric-well">
+                        <h3 class="olab-subcard-title" data-i18n="standard_seo_faq_check_q">How do I check my current resolution?</h3>
+                        <p class="olab-subcard-text"><span data-i18n="standard_seo_faq_check_a_prefix">Open the</span> <a href="{{lang_prefix}}/resolution-test" data-resolution-context-link="standard-resolutions-faq" data-i18n="standard_seo_checker_link">screen resolution checker</a> <span data-i18n="standard_seo_faq_check_a_suffix">to see your physical screen resolution, browser viewport, DPR, and related display details instantly.</span></p>
+                        <p class="olab-subcard-text" style="margin-top: 8px;"><span data-i18n="standard_seo_monitor_cta_prefix">Choosing a new monitor? Use the</span> <a href="{{lang_prefix}}/devices/compare" data-i18n="standard_seo_compare_link">screen size comparison tool</a> <span data-i18n="standard_seo_monitor_cta_middle">to compare display dimensions{{#if is_en}}, then read the</span> <a href="/hub/gaming-monitor-size-guide" data-i18n="standard_seo_gaming_guide_link">gaming monitor size guide</a> <span data-i18n="standard_seo_monitor_cta_suffix">if your main use case is gaming.{{else}}.{{/if}}</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </section>
 
-<!-- Device Table Section -->
-<section id="resolution-chart" class="device-table-section">
+<!-- FAQ Section -->
+<section class="olab-section olab-faq-hub faq-section" data-olab-faq aria-labelledby="faq">
     <div class="section-container">
-        <h2 class="section-title" data-i18n="standard_table_heading">标准分辨率表</h2>
-
-        <div class="resolution-filter-panel">
-            <label for="resolution-filter-input" data-i18n="standard_filter_label">Filter resolutions</label>
-            <input id="resolution-filter-input" type="search" placeholder="Search 1080p, 1440p, 4K, ultrawide" data-i18n-placeholder="standard_filter_placeholder">
-            <div class="resolution-filter-buttons" aria-label="Resolution use case filters">
-                <button type="button" class="resolution-filter-btn active" data-filter="all" data-i18n="standard_filter_all">All</button>
-                <button type="button" class="resolution-filter-btn" data-filter="office" data-i18n="standard_filter_office">Office</button>
-                <button type="button" class="resolution-filter-btn" data-filter="gaming" data-i18n="standard_filter_gaming">Gaming</button>
-                <button type="button" class="resolution-filter-btn" data-filter="creative" data-i18n="standard_filter_creative">Creative</button>
-                <button type="button" class="resolution-filter-btn" data-filter="tv" data-i18n="standard_filter_tv">TV</button>
+        <div class="olab-card">
+            <header class="olab-card-head olab-faq-head">
+                <div class="olab-card-title-wrap">
+                    <span class="olab-eyebrow"><span class="olab-rgb-pip" aria-hidden="true"></span><span data-i18n="olabCalcA.faqEyebrow">OPTICAL KNOWLEDGE BASE</span></span>
+                    <h2 id="faq" class="olab-card-title" data-i18n="olabCalcA.faqTitle">Frequently Asked Questions</h2>
+                </div>
+                <span class="olab-status-pill" data-faq-count data-i18n="olabCalcA.faqCount10">10 topics</span>
+            </header>
+            <div class="olab-faq-toolbar">
+                <div class="olab-faq-chips" role="tablist" aria-label="Filter questions by topic">
+                    <button type="button" class="olab-chip is-active" data-faq-chip="all" data-i18n="olabCalcA.faqChipAll">All</button>
+                    <button type="button" class="olab-chip" data-faq-chip="hardware" data-i18n="olabCalcA.faqChipHardware">Hardware &amp; Panel</button>
+                    <button type="button" class="olab-chip" data-faq-chip="scaling" data-i18n="olabCalcA.stdFaqChipScaling">OS Scaling &amp; CSS</button>
+                    <button type="button" class="olab-chip" data-faq-chip="troubleshooting" data-i18n="olabCalcA.faqChipTroubleshooting">Troubleshooting</button>
+                </div>
+                <div class="olab-faq-search-wrap">
+                    <input type="search" class="olab-faq-search" data-faq-search placeholder="Filter topics (e.g. 1440p, 4K, DPR, 16:10)..." data-i18n-placeholder="olabCalcA.stdFaqSearchPlaceholder" aria-label="Filter technical questions">
+                </div>
             </div>
-        </div>
+            <div class="olab-faq-list" itemscope itemtype="https://schema.org/FAQPage">
+                <details class="olab-faq-item" data-faq-cat="hardware" open itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name" data-i18n="olabCalcA.stdFaq1Q">What is the most common screen resolution in 2026?</span>
+                        <span class="olab-faq-tag" data-i18n="olabCalcA.faqTagHardware">Hardware</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead" data-i18n="olabCalcA.stdFaq1Lead">1920×1080 desktop, 390×844 mobile: Full HD remains the largest desktop baseline, followed closely by 2560×1440 on gaming and office monitors.</p>
+                            <p data-i18n="olabCalcA.stdFaq1Body">On mobile web traffic, CSS viewports between 360×800 and 430×932 dominate after OS DPR scaling.</p>
+                        </div>
+                    </div>
+                </details>
 
-        <div class="standard-local-note">
-            <h3 data-i18n="standard_local_note_title">Local resolution notes</h3>
-            <p data-i18n="standard_local_note_text">Resolution choices are local: buying terms, units, popular laptop panels, TV sizes, and gaming habits vary by language market. Use the filters below as a starting point, then compare with your real viewport and PPI.</p>
-        </div>
-        
-        <!-- 显示器分辨率标准 -->
-        <h3 class="subsection-title" data-i18n="monitor_resolutions_heading">显示器分辨率标准</h3>
-        <div class="table-container">
-            <table class="device-table">
-                <thead>
-                    <tr>
-                        <th data-i18n="resolution_name">标准名称</th>
-                        <th data-i18n="resolution_size">分辨率</th>
-                        <th data-i18n="total_pixels">总像素数</th>
-                        <th data-i18n="common_usage">常见用途</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr data-standard-row data-category="office tv" data-search="hd 720p 1280 720">
-                        <td data-i18n="hd">HD (720p)</td>
-                        <td>1280 × 720</td>
-                        <td>921,600</td>
-                        <td data-i18n="hd_usage">入门级显示器，较旧电视</td>
-                    </tr>
-                    <tr data-standard-row data-category="office gaming tv" data-search="full hd 1080p 1920 1080">
-                        <td data-i18n="full_hd">Full HD (1080p)</td>
-                        <td>1920 × 1080</td>
-                        <td>2,073,600</td>
-                        <td data-i18n="full_hd_usage">标准显示器，主流电视</td>
-                    </tr>
-                    <tr data-standard-row data-category="office creative" data-search="wuxga 1920 1200 16:10">
-                        <td data-i18n="wuxga">WUXGA</td>
-                        <td>1920 × 1200</td>
-                        <td>2,304,000</td>
-                        <td data-i18n="wuxga_usage">16:10 宽屏显示器，专业笔记本</td>
-                    </tr>
-                    <tr data-standard-row data-category="gaming creative office" data-search="qhd 1440p 2560 1440">
-                        <td data-i18n="qhd">QHD (1440p)</td>
-                        <td>2560 × 1440</td>
-                        <td>3,686,400</td>
-                        <td data-i18n="qhd_usage">高端游戏显示器，专业显示器</td>
-                    </tr>
-                    <tr data-standard-row data-category="gaming creative office" data-search="wqhd ultrawide 3440 1440">
-                        <td data-i18n="wqhd">WQHD</td>
-                        <td>3440 × 1440</td>
-                        <td>4,953,600</td>
-                        <td data-i18n="wqhd_usage">超宽显示器，21:9 比例</td>
-                    </tr>
-                    <tr data-standard-row data-category="creative gaming tv office" data-search="uhd 4k 3840 2160">
-                        <td data-i18n="uhd_4k">UHD 4K</td>
-                        <td>3840 × 2160</td>
-                        <td>8,294,400</td>
-                        <td data-i18n="uhd_4k_usage">高端电视，专业显示器，内容创作</td>
-                    </tr>
-                    <tr data-standard-row data-category="creative" data-search="dci 4k 4096 2160">
-                        <td data-i18n="dci_4k">DCI 4K</td>
-                        <td>4096 × 2160</td>
-                        <td>8,847,360</td>
-                        <td data-i18n="dci_4k_usage">影院放映标准，专业电影制作</td>
-                    </tr>
-                    <tr data-standard-row data-category="creative office" data-search="5k 5120 2880">
-                        <td data-i18n="5k">5K</td>
-                        <td>5120 × 2880</td>
-                        <td>14,745,600</td>
-                        <td data-i18n="5k_usage">高端专业显示器，iMac等</td>
-                    </tr>
-                    <tr data-standard-row data-category="creative tv" data-search="8k uhd 7680 4320">
-                        <td data-i18n="8k">8K UHD</td>
-                        <td>7680 × 4320</td>
-                        <td>33,177,600</td>
-                        <td data-i18n="8k_usage">顶级电视，专业影视制作</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-        
-        <!-- 常见宽高比 -->
-        <h3 class="subsection-title" data-i18n="aspect_ratios_heading">常见宽高比</h3>
-        <div class="table-container">
-            <table class="device-table">
-                <thead>
-                    <tr>
-                        <th data-i18n="aspect_ratio">宽高比</th>
-                        <th data-i18n="common_resolutions">常见分辨率</th>
-                        <th data-i18n="typical_devices">常见设备</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>16:9</td>
-                        <td>1280×720, 1920×1080, 2560×1440, 3840×2160</td>
-                        <td data-i18n="16_9_devices">现代电视，大多数显示器，笔记本电脑</td>
-                    </tr>
-                    <tr>
-                        <td>16:10</td>
-                        <td>1280×800, 1920×1200, 2560×1600</td>
-                        <td data-i18n="16_10_devices">苹果MacBook，一些专业笔记本</td>
-                    </tr>
-                    <tr>
-                        <td>21:9</td>
-                        <td>2560×1080, 3440×1440, 5120×2160</td>
-                        <td data-i18n="21_9_devices">超宽显示器，影院屏幕</td>
-                    </tr>
-                    <tr>
-                        <td>4:3</td>
-                        <td>800×600, 1024×768, 1600×1200</td>
-                        <td data-i18n="4_3_devices">传统显示器，较老的电视</td>
-                    </tr>
-                    <tr>
-                        <td>3:2</td>
-                        <td>1500×1000, 2256×1504, 3000×2000</td>
-                        <td data-i18n="3_2_devices">Surface设备，部分Chromebook</td>
-                    </tr>
-                    <tr>
-                        <td>1:1</td>
-                        <td>1080×1080, 1440×1440</td>
-                        <td data-i18n="1_1_devices">Instagram方形照片，部分专业显示器</td>
-                    </tr>
-                    <tr>
-                        <td>32:9</td>
-                        <td>3840×1080, 5120×1440</td>
-                        <td data-i18n="32_9_devices">超宽曲面显示器，双显示器替代品</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-        
-        <!-- 视频分辨率标准 -->
-        <h3 class="subsection-title" data-i18n="video_resolutions_heading">视频分辨率标准</h3>
-        <div class="table-container">
-            <table class="device-table">
-                <thead>
-                    <tr>
-                        <th data-i18n="video_standard">视频标准</th>
-                        <th data-i18n="resolution">分辨率</th>
-                        <th data-i18n="common_platforms">常用平台</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>360p</td>
-                        <td>640 × 360</td>
-                        <td data-i18n="360p_platforms">低带宽YouTube，较旧的移动视频</td>
-                    </tr>
-                    <tr>
-                        <td>480p (SD)</td>
-                        <td>640 × 480</td>
-                        <td data-i18n="480p_platforms">标清DVD，老旧视频内容</td>
-                    </tr>
-                    <tr>
-                        <td>720p (HD)</td>
-                        <td>1280 × 720</td>
-                        <td data-i18n="720p_platforms">高清视频，YouTube，直播</td>
-                    </tr>
-                    <tr>
-                        <td>1080p (Full HD)</td>
-                        <td>1920 × 1080</td>
-                        <td data-i18n="1080p_platforms">全高清视频，主流视频平台</td>
-                    </tr>
-                    <tr>
-                        <td>1440p (2K/QHD)</td>
-                        <td>2560 × 1440</td>
-                        <td data-i18n="1440p_platforms">高端YouTube视频，游戏直播</td>
-                    </tr>
-                    <tr>
-                        <td>4K (UHD)</td>
-                        <td>3840 × 2160</td>
-                        <td data-i18n="4k_platforms">Netflix 4K，YouTube 4K，UHD蓝光</td>
-                    </tr>
-                    <tr>
-                        <td>8K (UHD)</td>
-                        <td>7680 × 4320</td>
-                        <td data-i18n="8k_platforms">试验性视频，高端YouTube视频</td>
-                    </tr>
-                </tbody>
-            </table>
+                <details class="olab-faq-item" data-faq-cat="hardware" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name" data-i18n="olabCalcA.stdFaq2Q">What resolution is best for gaming?</span>
+                        <span class="olab-faq-tag" data-i18n="olabCalcA.faqTagHardware">Hardware</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead" data-i18n="olabCalcA.stdFaq2Lead">1440p sweet spot, 1080p for esports: 2560×1440 (QHD) balances sharpness on 27-inch monitors and high frame rates on midrange GPUs.</p>
+                            <p data-i18n="olabCalcA.stdFaq2Body">Choose 1080p for 240Hz+ competitive shooters, or 3840×2160 (4K) for consoles and flagship graphics cards.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="hardware" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name" data-i18n="olabCalcA.stdFaq3Q">Is 1080p still worth it in 2026?</span>
+                        <span class="olab-faq-tag" data-i18n="olabCalcA.faqTagHardware">Hardware</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead" data-i18n="olabCalcA.stdFaq3Lead">Yes up to 24 inches: 1080p stays crisp enough on 24-inch monitors (92 PPI), budget laptops (141–166 PPI), and live streaming.</p>
+                            <p data-i18n="olabCalcA.stdFaq3Body">At 27 inches (82 PPI) or 32 inches (69 PPI), text starts looking soft, so step up to 1440p or 4K.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="hardware" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name" data-i18n="olabCalcA.stdFaq4Q">Is 1440p better than 4K for a 27-inch monitor?</span>
+                        <span class="olab-faq-tag" data-i18n="olabCalcA.faqTagHardware">Hardware</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead" data-i18n="olabCalcA.stdFaq4Lead">1440p for FPS, 4K for text: 1440p (109 PPI) runs faster in games and works cleanly at 100% Windows scaling without shrinking menus.</p>
+                            <p data-i18n="olabCalcA.stdFaq4Body">4K (163 PPI) packs 2.25× more pixels for razor-sharp code, spreadsheets, and macOS HiDPI scaling.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="scaling" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name" data-i18n="olabCalcA.stdFaq5Q">Why does a high-resolution phone show a 390px viewport?</span>
+                        <span class="olab-faq-tag" data-i18n="olabCalcA.faqTagScaling">Scaling</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead" data-i18n="olabCalcA.stdFaq5Lead">DPR scaling (2× or 3×): Browsers divide physical pixels by the device pixel ratio so buttons and text stay readable on small screens.</p>
+                            <p data-i18n="olabCalcA.stdFaq5Body">A phone with an 1170×2532 panel at 3× DPR exposes a 390×844 CSS viewport to responsive media queries.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="hardware" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name" data-i18n="olabCalcA.stdFaq6Q">What is the difference between UHD 4K and DCI 4K?</span>
+                        <span class="olab-faq-tag" data-i18n="olabCalcA.faqTagHardware">Hardware</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead" data-i18n="olabCalcA.stdFaq6Lead">3840×2160 vs 4096×2160: UHD 4K uses a 16:9 ratio for TVs, monitors, and streaming platforms.</p>
+                            <p data-i18n="olabCalcA.stdFaq6Body">DCI 4K (4096×2160) is 256 pixels wider (1.90:1) and serves digital cinema projection and film post-production.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="hardware" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name" data-i18n="olabCalcA.stdFaq7Q">Why are 16:10 laptops replacing 16:9?</span>
+                        <span class="olab-faq-tag" data-i18n="olabCalcA.faqTagHardware">Hardware</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead" data-i18n="olabCalcA.stdFaq7Lead">+11% vertical workspace: Resolutions like 1920×1200 and 2560×1600 add 120 to 160 extra vertical pixels over 1080p and 1440p.</p>
+                            <p data-i18n="olabCalcA.stdFaq7Body">This trims thick bottom bezels and displays more code lines, browser content, and spreadsheet rows.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="hardware" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name" data-i18n="olabCalcA.stdFaq8Q">What is the resolution of a 34-inch ultrawide monitor?</span>
+                        <span class="olab-faq-tag" data-i18n="olabCalcA.faqTagHardware">Hardware</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead" data-i18n="olabCalcA.stdFaq8Lead">3440×1440 (21:9 WQHD): Most 34-inch ultrawides match the 110 PPI vertical sharpness of a 27-inch 1440p monitor.</p>
+                            <p data-i18n="olabCalcA.stdFaq8Body">They add 880 horizontal pixels for side-by-side windows, timelines, and wide-field gaming.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="troubleshooting" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name" data-i18n="olabCalcA.stdFaq9Q">What resolution should I use for streaming and YouTube?</span>
+                        <span class="olab-faq-tag" data-i18n="olabCalcA.faqTagTroubleshooting">Troubleshooting</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead" data-i18n="olabCalcA.stdFaq9Lead">1080p default, 4K for detail: 1920×1080 at 60fps remains the safest live-streaming target for bandwidth and encoder load.</p>
+                            <p data-i18n="olabCalcA.stdFaq9Body">Upload recorded tutorials or cinematic footage in 1440p or 4K to trigger higher-bitrate video codecs on YouTube.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="scaling" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name" data-i18n="olabCalcA.stdFaq10Q">How do I check my current screen resolution and DPR?</span>
+                        <span class="olab-faq-tag" data-i18n="olabCalcA.faqTagScaling">Scaling</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead" data-i18n="olabCalcA.stdFaq10Lead">Use the live resolution test: Browser CSS pixels and DPR determine what web apps actually render.</p>
+                            <p><span data-i18n="olabCalcA.stdFaq10BodyPrefix">Visit our</span> <a href="{{lang_prefix}}/resolution-test" data-i18n="olabCalcA.stdFaq10Link">screen resolution test</a> <span data-i18n="olabCalcA.stdFaq10BodySuffix">to inspect your reported screen dimensions, active browser CSS viewport, and device pixel ratio in one glance.</span></p>
+                        </div>
+                    </div>
+                </details>
+            </div>
+            <p class="olab-faq-empty" data-faq-empty hidden data-i18n="olabCalcA.faqEmpty">No matching technical topics found. Clear the filter to view all entries.</p>
         </div>
     </div>
 </section>
 
-<!-- Understanding Section -->
-<section class="understanding-section">
-    <div class="section-container">
-        <h2 class="section-title" data-i18n="understanding_resolutions_heading">理解分辨率和尺寸</h2>
-        
-        <!-- 分辨率基础知识 -->
-        <div class="info-box">
-            <h3 class="subsection-title" data-i18n="resolution_basics">分辨率基础知识</h3>
-            
-            <div class="info-point">
-                <h4 data-i18n="what_is_resolution">什么是分辨率?</h4>
-                <p data-i18n="resolution_explanation">分辨率是指显示设备上水平和垂直像素的数量。分辨率越高，显示的细节越多，但需要更多的处理能力和带宽。</p>
-            </div>
-            
-            <div class="info-point">
-                <h4 data-i18n="what_is_aspect_ratio">什么是宽高比?</h4>
-                <p data-i18n="aspect_ratio_explanation">宽高比是屏幕宽度与高度的比例，表示为 x:y（例如 16:9）。它决定了显示区域的形状，影响观看体验和内容布局。</p>
-            </div>
-            
-            <div class="info-point">
-                <h4 data-i18n="resolution_vs_size">分辨率与物理尺寸的区别</h4>
-                <p data-i18n="resolution_vs_size_explanation">分辨率是像素数量，而物理尺寸是屏幕的实际大小（通常以英寸或厘米测量）。相同分辨率的屏幕可以有不同的物理尺寸，这影响了像素密度（PPI/DPI）。</p>
-            </div>
-        </div>
-        
-        <!-- 设计注意事项 -->
-        <div class="info-box">
-            <h3 class="subsection-title" data-i18n="design_considerations_heading">设计注意事项</h3>
-            
-            <ul class="info-list">
-                <li data-i18n="design_point1">设计时考虑多种分辨率和设备，不要只针对一种固定尺寸</li>
-                <li data-i18n="design_point2">利用响应式设计确保内容在不同屏幕尺寸上正确显示</li>
-                <li data-i18n="design_point3">为高分辨率显示器（如Retina屏幕）准备2x或3x图像资源</li>
-                <li data-i18n="design_point4">测试您的设计在各种常见分辨率下的表现</li>
-                <li data-i18n="design_point5">为社交媒体平台创建图像时，始终使用平台推荐的最新尺寸</li>
-            </ul>
-        </div>
-        
-        <!-- 技术实现 -->
-        <div class="info-box">
-            <h3 class="subsection-title" data-i18n="technical_implementation_heading">技术实现</h3>
-            
-            <ul class="info-list">
-                <li data-i18n="tech_point1">使用CSS媒体查询为不同屏幕尺寸调整布局</li>
-                <li data-i18n="tech_point2">实现适当的viewport meta标签以确保移动设备上正确缩放</li>
-                <li data-i18n="tech_point3">使用相对单位（如em、rem、%）而非固定像素尺寸</li>
-                <li data-i18n="tech_point4">使用CSS的srcset和picture元素加载适合不同设备像素比的图片</li>
-                <li data-i18n="tech_point5">利用CSS Grid和Flexbox创建自适应布局</li>
-            </ul>
-        </div>
-    </div>
-</section>
+<div data-manual-ad-position="ssc_content_bottom"></div>
 
 <!-- Related Resources Section -->
 {{component:internal-links}}
 
 <style>
-.resolution-filter-panel,
-.standard-local-note {
-    margin: var(--spacing-xl) 0;
-    padding: var(--spacing-lg);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-    background: var(--background-card);
+.olab-stack-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.olab-stack-section .section-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.resolution-filter-panel {
+    margin: 0 0 16px;
 }
 
 .resolution-filter-panel label {
     display: block;
-    margin-bottom: var(--spacing-sm);
+    margin-bottom: 8px;
     font-weight: 600;
-    color: var(--text-primary);
+    color: var(--olab-text, var(--text-primary));
 }
 
 #resolution-filter-input {
     width: 100%;
     min-height: 44px;
-    padding: var(--spacing-sm) var(--spacing-md);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-sm);
-    background: var(--background-primary);
-    color: var(--text-primary);
-    font-size: 1rem;
+    padding: 8px 14px;
+    border: 1px solid var(--olab-border-strong, var(--border-color));
+    border-radius: var(--olab-radius-sm, 8px);
+    background: var(--olab-surface, var(--background-primary));
+    color: var(--olab-text, var(--text-primary));
+    font-size: 0.98rem;
 }
 
 .resolution-filter-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--spacing-sm);
-    margin-top: var(--spacing-md);
+    margin-top: 12px;
 }
 
-.resolution-filter-btn {
-    min-height: 44px;
-    padding: var(--spacing-sm) var(--spacing-md);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-sm);
-    background: var(--background-primary);
-    color: var(--text-primary);
-    cursor: pointer;
-    font-size: 0.875rem;
-}
-
-.resolution-filter-btn.active,
-.resolution-filter-btn:hover,
-.resolution-filter-btn:focus {
-    border-color: var(--primary-color);
-    color: var(--primary-color);
-    outline: none;
+.standard-local-note {
+    margin: 0 0 18px;
 }
 
 .standard-local-note h3 {
-    margin-top: 0;
+    margin: 0 0 6px;
+    font-size: 1rem;
+}
+
+.standard-local-note p {
+    margin: 0;
+}
+
+.subsection-title {
+    margin: 20px 0 10px;
+    font-family: var(--olab-font-display, inherit);
+    font-size: 1.08rem;
+}
+
+.olab-px-val {
+    display: inline-block;
+    min-width: 82px;
+    font-family: var(--olab-font-sans, sans-serif);
+    font-variant-numeric: tabular-nums;
+}
+
+.olab-vol-track {
+    display: inline-block;
+    width: 84px;
+    height: 7px;
+    margin-left: 8px;
+    border-radius: 999px;
+    background: var(--olab-well-strong, #e4ebf5);
+    vertical-align: middle;
+    overflow: hidden;
+}
+
+.olab-vol-fill {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--olab-accent, #0f52ba), var(--olab-cyan, #0e7490));
+}
+
+.olab-subcard-title {
+    margin: 0 0 8px;
+    font-size: 1rem;
+    color: var(--olab-text, var(--text-primary));
+}
+
+.olab-subcard-text {
+    margin: 0;
+    color: var(--olab-text-secondary, var(--text-secondary));
+    font-size: 0.93rem;
+    line-height: 1.6;
+}
+
+.olab-code-block {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: var(--olab-radius-sm, 8px);
+    background: var(--olab-surface, #fff);
+    border: 1px solid var(--olab-border, #d8e1ee);
+    font-family: var(--olab-font-mono, monospace);
+    font-size: 0.8rem;
+    overflow-x: auto;
+    max-width: 100%;
 }
 
 @media (max-width: 480px) {
-    .resolution-filter-panel,
-    .standard-local-note {
-        padding: var(--spacing-md);
-    }
-
-    .resolution-filter-buttons {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .resolution-filter-btn {
-        width: 100%;
-        text-align: center;
+    .olab-vol-track {
+        display: none;
     }
 }
 </style>
@@ -465,7 +654,11 @@ document.addEventListener('DOMContentLoaded', function() {
     buttons.forEach(button => {
         button.addEventListener('click', () => {
             activeFilter = button.getAttribute('data-filter') || 'all';
-            buttons.forEach(item => item.classList.toggle('active', item === button));
+            buttons.forEach(item => {
+                const isMatch = item === button;
+                item.classList.toggle('active', isMatch);
+                item.classList.toggle('is-active', isMatch);
+            });
             applyFilter();
         });
     });
@@ -475,4 +668,3 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 </script>
-

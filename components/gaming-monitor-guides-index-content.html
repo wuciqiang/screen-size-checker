@@ -1,0 +1,1145 @@
+<div class="gmg-page">
+    <header class="devices-hero-section gmg-hero olab-page-hero">
+        <div class="devices-hero-container">
+            <span class="olab-kicker"><span class="olab-rgb-pip" aria-hidden="true"></span>OPTICAL GAMING DISPLAY LAB</span>
+            <h1 class="devices-hero-title">Gaming Monitor Guides</h1>
+            <p class="devices-hero-subtitle">Data-backed guides for choosing a gaming monitor: pixel density, refresh-rate frame times, panel response, and cable bandwidth. Calculate your signal load first, then pick a guide or test your current display.</p>
+            <div class="olab-hero-pills">
+                <span class="olab-pill">12 Display Guides</span>
+                <span class="olab-pill">Bandwidth &amp; DSC Explorer</span>
+                <span class="olab-pill">DP 2.1 / HDMI 2.1</span>
+                <span class="olab-pill">8 Live Screen Tools</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Interactive Workbench: Resolution x Refresh Rate Signal Bandwidth & Cable Explorer -->
+    <section class="olab-section gmg-explorer-section" aria-labelledby="gmg-bw-heading">
+        <div class="olab-card">
+            <header class="olab-card-head">
+                <div class="olab-card-title-wrap">
+                    <span class="olab-eyebrow"><span class="olab-rgb-pip" aria-hidden="true"></span>SIGNAL TELEMETRY · 01</span>
+                    <h2 id="gmg-bw-heading" class="olab-card-title">Resolution &times; Refresh Rate Signal Bandwidth &amp; Cable Explorer</h2>
+                </div>
+                <span class="olab-status-pill" data-bw-verdict-pill><span class="olab-rgb-pip" aria-hidden="true"></span>DP 1.4 DSC / HDMI 2.1</span>
+            </header>
+            <div class="olab-card-body">
+                <div class="olab-workbench gmg-bw-workbench">
+                    <div class="gmg-bw-controls">
+                        <div class="gmg-bw-group">
+                            <span class="gmg-bw-label">Resolution</span>
+                            <div class="olab-chip-row" role="group" aria-label="Select resolution">
+                                <button type="button" class="olab-chip" data-bw-res="1920x1080" data-bw-label="1080p">1080p <span>1920&times;1080</span></button>
+                                <button type="button" class="olab-chip is-active" data-bw-res="2560x1440" data-bw-label="1440p">1440p <span>2560&times;1440</span></button>
+                                <button type="button" class="olab-chip" data-bw-res="3840x2160" data-bw-label="4K">4K <span>3840&times;2160</span></button>
+                                <button type="button" class="olab-chip" data-bw-res="7680x2160" data-bw-label="Dual-4K">Dual-4K <span>7680&times;2160</span></button>
+                            </div>
+                        </div>
+
+                        <div class="gmg-bw-group">
+                            <span class="gmg-bw-label">Refresh Rate</span>
+                            <div class="olab-chip-row" role="group" aria-label="Select refresh rate">
+                                <button type="button" class="olab-chip" data-bw-hz="144">144 Hz</button>
+                                <button type="button" class="olab-chip is-active" data-bw-hz="240">240 Hz</button>
+                                <button type="button" class="olab-chip" data-bw-hz="360">360 Hz</button>
+                                <button type="button" class="olab-chip" data-bw-hz="480">480 Hz</button>
+                            </div>
+                        </div>
+
+                        <div class="gmg-bw-group">
+                            <span class="gmg-bw-label">Color Depth (RGB 4:4:4)</span>
+                            <div class="olab-chip-row" role="group" aria-label="Select color depth">
+                                <button type="button" class="olab-chip" data-bw-bpc="8">8-bit SDR <span>24 bpp</span></button>
+                                <button type="button" class="olab-chip is-active" data-bw-bpc="10">10-bit HDR <span>30 bpp</span></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="olab-telemetry-strip gmg-bw-telemetry" aria-live="polite">
+                        <div class="olab-metric-well">
+                            <span class="olab-metric-label">Uncompressed Payload</span>
+                            <strong class="olab-metric-value" data-bw-out="raw">26.54 Gbps</strong>
+                            <span class="gmg-metric-sub" data-bw-out="timing">CVT-RBv2 ~28.13 Gbps</span>
+                        </div>
+                        <div class="olab-metric-well">
+                            <span class="olab-metric-label">Frame Interval</span>
+                            <strong class="olab-metric-value" data-bw-out="frametime">4.17 ms</strong>
+                            <span class="gmg-metric-sub" data-bw-out="hz-sub">At 240 Hz refresh</span>
+                        </div>
+                        <div class="olab-metric-well">
+                            <span class="olab-metric-label">Pixel Clock</span>
+                            <strong class="olab-metric-value" data-bw-out="pxclock">884.7 Mpx/s</strong>
+                            <span class="gmg-metric-sub" data-bw-out="res-sub">2560 &times; 1440 RGB</span>
+                        </div>
+                        <div class="olab-metric-well">
+                            <span class="olab-metric-label">Minimum Recommended Link</span>
+                            <strong class="olab-metric-value gmg-bw-rec" data-bw-out="rec">HDMI 2.1 / DP 1.4 DSC</strong>
+                            <span class="gmg-metric-sub" data-bw-out="dsc-note">DSC 1.2a ~3:1 lossless</span>
+                        </div>
+                    </div>
+
+                    <div class="gmg-cable-grid" aria-label="Interface bandwidth verdicts">
+                        <div class="gmg-cable-card" data-cable="hdmi20">
+                            <div class="gmg-cable-head">
+                                <strong>HDMI 2.0</strong>
+                                <span class="gmg-cable-badge" data-cable-status>Over Limit</span>
+                            </div>
+                            <span class="gmg-cable-cap">14.40 Gbps effective data</span>
+                            <p class="gmg-cable-note" data-cable-note>Exceeds 14.40 Gbps TMDS ceiling; capped at lower Hz or 4:2:0 subsampling.</p>
+                        </div>
+                        <div class="gmg-cable-card" data-cable="dp14">
+                            <div class="gmg-cable-head">
+                                <strong>DisplayPort 1.4 (HBR3)</strong>
+                                <span class="gmg-cable-badge" data-cable-status>DSC Required</span>
+                            </div>
+                            <span class="gmg-cable-cap">25.92 Gbps raw / ~77 Gbps DSC</span>
+                            <p class="gmg-cable-note" data-cable-note>Needs DSC 1.2a compression over 25.92 Gbps native HBR3 link.</p>
+                        </div>
+                        <div class="gmg-cable-card" data-cable="hdmi21">
+                            <div class="gmg-cable-head">
+                                <strong>HDMI 2.1 (FRL6)</strong>
+                                <span class="gmg-cable-badge" data-cable-status>Native</span>
+                            </div>
+                            <span class="gmg-cable-cap">42.00 Gbps effective data</span>
+                            <p class="gmg-cable-note" data-cable-note>Fits natively without DSC on full 48 Gbps FRL6 ports.</p>
+                        </div>
+                        <div class="gmg-cable-card" data-cable="dp21">
+                            <div class="gmg-cable-head">
+                                <strong>DisplayPort 2.1 (UHBR20)</strong>
+                                <span class="gmg-cable-badge" data-cable-status>Native</span>
+                            </div>
+                            <span class="gmg-cable-cap">77.37 Gbps effective data</span>
+                            <p class="gmg-cable-note" data-cable-note>Uncompressed native headroom with zero DSC latency or GPU head limits.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guide Library with Instant Topic Filter Chips -->
+    <section class="olab-section gmg-library-section" aria-labelledby="gmg-library-heading">
+        <div class="olab-card">
+            <header class="olab-card-head">
+                <div class="olab-card-title-wrap">
+                    <span class="olab-eyebrow"><span class="olab-rgb-pip" aria-hidden="true"></span>MONITOR DECISION MATRIX · 02</span>
+                    <h2 id="gmg-library-heading" class="olab-card-title">12 Gaming Monitor Buying &amp; Calibration Guides</h2>
+                </div>
+                <span class="olab-status-pill" data-gmg-count>12 guides</span>
+            </header>
+            <div class="olab-card-body">
+                <div class="olab-chip-row gmg-filter-bar" role="tablist" aria-label="Filter gaming monitor guides">
+                    <button type="button" class="olab-chip is-active" data-gmg-filter="all">All 12 Guides</button>
+                    <button type="button" class="olab-chip" data-gmg-filter="resolution">Resolution &amp; PPI</button>
+                    <button type="button" class="olab-chip" data-gmg-filter="refresh">Refresh Rate &amp; VRR</button>
+                    <button type="button" class="olab-chip" data-gmg-filter="panel">Panel Tech &amp; HDR</button>
+                    <button type="button" class="olab-chip" data-gmg-filter="size">Form Factor &amp; Size</button>
+                </div>
+
+                <ul class="gmg-list" data-gmg-grid>
+                    <li class="gmg-guide-card" data-gmg-cat="resolution">
+                        <div class="gmg-card-top">
+                            <span class="gmg-cat-tag">Resolution &amp; PPI</span>
+                            <span class="gmg-metric-badge">1080p / 1440p / 4K</span>
+                        </div>
+                        <a href="/hub/best-gaming-resolution">Gaming Resolution Guide: 1080p vs 1440p vs 4K</a>
+                        <p>Compare 1080p, 1440p, and 4K with current display data, GPU targets, monitor sizes, and recommendations for esports, AAA, and console setups.</p>
+                    </li>
+                    <li class="gmg-guide-card" data-gmg-cat="resolution">
+                        <div class="gmg-card-top">
+                            <span class="gmg-cat-tag">Resolution &amp; PPI</span>
+                            <span class="gmg-metric-badge">82 vs 109 PPI @ 27&Prime;</span>
+                        </div>
+                        <a href="/hub/1080p-vs-1440p-gaming">1080p vs 1440p Gaming: Sharpness, FPS &amp; Monitor Size</a>
+                        <p>Compare sharpness, pixel density, GPU frame rates, and monitor sizes between Full HD and QHD gaming displays.</p>
+                    </li>
+                    <li class="gmg-guide-card" data-gmg-cat="resolution">
+                        <div class="gmg-card-top">
+                            <span class="gmg-cat-tag">Resolution &amp; PPI</span>
+                            <span class="gmg-metric-badge">109 vs 138 PPI @ 32&Prime;</span>
+                        </div>
+                        <a href="/hub/1440p-vs-4k-gaming">1440p vs 4K Gaming: GPU Cost, Monitor Size &amp; Clarity</a>
+                        <p>See when 4K beats 1440p on a 27-inch or 32-inch screen and when higher frame rates matter more than pixel count.</p>
+                    </li>
+                    <li class="gmg-guide-card" data-gmg-cat="size">
+                        <div class="gmg-card-top">
+                            <span class="gmg-cat-tag">Form Factor &amp; Size</span>
+                            <span class="gmg-metric-badge">24&Prime; / 27&Prime; / 32&Prime;</span>
+                        </div>
+                        <a href="/hub/gaming-monitor-size-guide">Gaming Monitor Size Selector 2026: 24 vs 27 vs 32 Inch</a>
+                        <p>Match 24-inch, 27-inch, 32-inch, and ultrawide monitors to your desk depth, viewing distance, resolution, and game genre.</p>
+                    </li>
+                    <li class="gmg-guide-card" data-gmg-cat="size">
+                        <div class="gmg-card-top">
+                            <span class="gmg-cat-tag">Form Factor &amp; Size</span>
+                            <span class="gmg-metric-badge">35&deg;&ndash;40&deg; FOV</span>
+                        </div>
+                        <a href="/hub/best-monitor-size-fps">Best Monitor Size for FPS Gaming: 24 vs 27 vs 32 Inch</a>
+                        <p>Compare 24-inch, 27-inch, and 32-inch monitors for competitive shooters using field of view, pixel density, and desk distance.</p>
+                    </li>
+                    <li class="gmg-guide-card" data-gmg-cat="size">
+                        <div class="gmg-card-top">
+                            <span class="gmg-cat-tag">Form Factor &amp; Size</span>
+                            <span class="gmg-metric-badge">21:9 vs 2&times; 16:9</span>
+                        </div>
+                        <a href="/hub/ultrawide-vs-dual-monitor-gaming">Ultrawide vs Dual Monitor Setup for Gaming &amp; Work</a>
+                        <p>Compare single ultrawide displays against dual-monitor setups for game compatibility, window multitasking, and desk space.</p>
+                    </li>
+                    <li class="gmg-guide-card" data-gmg-cat="panel">
+                        <div class="gmg-card-top">
+                            <span class="gmg-cat-tag">Panel Tech &amp; HDR</span>
+                            <span class="gmg-metric-badge">0.03 ms OLED vs IPS/VA</span>
+                        </div>
+                        <a href="/hub/ips-vs-tn-vs-va-gaming">IPS vs VA vs TN vs OLED: Best Monitor Panel Type for Gaming</a>
+                        <p>Compare IPS, VA, OLED, Mini-LED, and TN panels by motion clarity, contrast ratio, viewing angles, burn-in risk, and price.</p>
+                    </li>
+                    <li class="gmg-guide-card" data-gmg-cat="panel">
+                        <div class="gmg-card-top">
+                            <span class="gmg-cat-tag">Panel Tech &amp; HDR</span>
+                            <span class="gmg-metric-badge">1000R / 1800R / Flat</span>
+                        </div>
+                        <a href="/hub/curved-vs-flat-monitor-gaming">Curved vs Flat Monitor for Gaming: Pros, Cons &amp; Which to Pick</a>
+                        <p>Compare curved and flat gaming monitors across immersion, competitive accuracy, glare, viewing distance, and dual-screen fit.</p>
+                    </li>
+                    <li class="gmg-guide-card" data-gmg-cat="panel">
+                        <div class="gmg-card-top">
+                            <span class="gmg-cat-tag">Panel Tech &amp; HDR</span>
+                            <span class="gmg-metric-badge">True Black 400 / HDR1000</span>
+                        </div>
+                        <a href="/hub/hdr-gaming-monitor-guide">HDR Gaming Monitor Guide 2026: Real HDR vs Marketing HDR</a>
+                        <p>Learn how to check DisplayHDR tiers, OLED and Mini-LED local dimming, peak brightness, and whether HDR is worth the upgrade.</p>
+                    </li>
+                    <li class="gmg-guide-card" data-gmg-cat="refresh">
+                        <div class="gmg-card-top">
+                            <span class="gmg-cat-tag">Refresh Rate &amp; VRR</span>
+                            <span class="gmg-metric-badge">6.94 ms vs 4.17 ms</span>
+                        </div>
+                        <a href="/hub/144hz-vs-240hz-gaming">144Hz vs 240Hz Gaming: Frame Time, Latency &amp; Worth It?</a>
+                        <p>Decide whether 240Hz is worth it over 144Hz based on frame time, system latency, motion clarity, and GPU headroom.</p>
+                    </li>
+                    <li class="gmg-guide-card" data-gmg-cat="refresh">
+                        <div class="gmg-card-top">
+                            <span class="gmg-cat-tag">Refresh Rate &amp; VRR</span>
+                            <span class="gmg-metric-badge">G-SYNC / FreeSync / VRR</span>
+                        </div>
+                        <a href="/hub/g-sync-vs-freesync-gaming">G-Sync vs FreeSync: Differences &amp; Which One You Need</a>
+                        <p>Choose the right VRR standard for NVIDIA, AMD, and console setups using G-SYNC, FreeSync, and HDMI VRR rules.</p>
+                    </li>
+                    <li class="gmg-guide-card" data-gmg-cat="size">
+                        <div class="gmg-card-top">
+                            <span class="gmg-cat-tag">Form Factor &amp; Size</span>
+                            <span class="gmg-metric-badge">Desktop vs Couch 4K</span>
+                        </div>
+                        <a href="/hub/gaming-monitor-vs-tv">Gaming Monitor vs TV: 2026 Display Decision Guide</a>
+                        <p>Compare gaming monitors and TVs for PC, PS5, Xbox, HDMI 2.1 VRR, input lag, text clarity, and room distance.</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools to Check Your Own Screen -->
+    <section class="olab-section gmg-tools-section" aria-labelledby="gmg-tools">
+        <div class="olab-card">
+            <header class="olab-card-head">
+                <div class="olab-card-title-wrap">
+                    <span class="olab-eyebrow"><span class="olab-rgb-pip" aria-hidden="true"></span>DIAGNOSTIC BENCH · 03</span>
+                    <h2 id="gmg-tools" class="olab-card-title">Tools to Check Your Own Screen</h2>
+                </div>
+                <span class="olab-status-pill">8 Live Tests</span>
+            </header>
+            <div class="olab-card-body">
+                <p class="gmg-group-intro">Test your current display or compare physical screen dimensions before buying a new monitor.</p>
+                <ul class="gmg-list gmg-list-tools">
+                    <li>
+                        <a href="/devices/refresh-rate-test">Refresh Rate Test</a>
+                        <p>Measure your monitor's live Hz and rolling FPS in the browser with frame-interval jitter stats.</p>
+                    </li>
+                    <li>
+                        <a href="/devices/compare">Screen Size Comparison Tool</a>
+                        <p>Place two screens side by side at scale to compare physical width, height, and viewable area.</p>
+                    </li>
+                    <li>
+                        <a href="/devices/standard-resolutions">Standard Screen Resolutions</a>
+                        <p>Look up common resolutions, aspect ratios, pixel counts, and PPI context.</p>
+                    </li>
+                    <li>
+                        <a href="/devices/ppi-calculator">PPI Pixel Density Calculator</a>
+                        <p>Calculate pixels per inch and dot pitch from diagonal size and native resolution.</p>
+                    </li>
+                    <li>
+                        <a href="/devices/lcd-screen-tester">LCD Screen Tester</a>
+                        <p>Run fullscreen patterns to check for dead pixels, backlight bleed, and motion ghosting.</p>
+                    </li>
+                    <li>
+                        <a href="/devices/touch-screen-test">Touch Screen Test Online</a>
+                        <p>Scan for touch dead zones, test multi-touch finger limits, and run a 30-second ghost touch check.</p>
+                    </li>
+                    <li>
+                        <a href="/devices/oled-tester">OLED Tester</a>
+                        <p>Check pure black, near-black banding, color sweeps for burn-in, and 3x3 panel uniformity.</p>
+                    </li>
+                    <li>
+                        <a href="/devices/backlight-bleed-test">Backlight Bleed Test</a>
+                        <p>Inspect dark-room light leak, separate IPS glow from bezel bleed, and rate panel severity.</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10-Item Filterable Optical Knowledge Base / FAQ -->
+    <section class="olab-section olab-faq-hub" data-olab-faq aria-labelledby="hub-faq-heading">
+        <div class="olab-card">
+            <header class="olab-card-head olab-faq-head">
+                <div class="olab-card-title-wrap">
+                    <span class="olab-eyebrow"><span class="olab-rgb-pip" aria-hidden="true"></span>OPTICAL KNOWLEDGE BASE</span>
+                    <h2 id="hub-faq-heading" class="olab-card-title">Gaming Monitor Technical Reference &amp; Troubleshooting</h2>
+                </div>
+                <span class="olab-status-pill" data-faq-count>10 topics</span>
+            </header>
+            <div class="olab-faq-toolbar">
+                <div class="olab-faq-chips" role="tablist" aria-label="Filter questions by topic">
+                    <button type="button" class="olab-chip is-active" data-faq-chip="all">All</button>
+                    <button type="button" class="olab-chip" data-faq-chip="bandwidth">Bandwidth &amp; Cables</button>
+                    <button type="button" class="olab-chip" data-faq-chip="resolution">Resolution &amp; PPI</button>
+                    <button type="button" class="olab-chip" data-faq-chip="panel">Panel &amp; Refresh</button>
+                </div>
+                <div class="olab-faq-search-wrap">
+                    <input type="search" class="olab-faq-search" data-faq-search placeholder="Filter topics (e.g. DSC, HDMI 2.1, PPI, OLED, VRR)..." aria-label="Filter technical questions">
+                </div>
+            </div>
+            <div class="olab-faq-list" itemscope itemtype="https://schema.org/FAQPage">
+                <details class="olab-faq-item" data-faq-cat="bandwidth" open itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">When does 4K 240Hz require DisplayPort 1.4 DSC versus HDMI 2.1 or DisplayPort 2.1?</span>
+                        <span class="olab-faq-tag">Bandwidth</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct answer:</strong> Uncompressed 4K (3840&times;2160) at 240Hz 10-bit RGB requires roughly 59.7 Gbps raw payload (~63.3 Gbps with CVT-RBv2 blanking), so DisplayPort 1.4 (25.92 Gbps) and HDMI 2.1 (42.0 Gbps) both need DSC 1.2a, whereas DisplayPort 2.1 UHBR20 (77.37 Gbps) carries it uncompressed.</p>
+                            <p>Display Stream Compression (DSC 1.2a) uses visually lossless 3:1 compression with sub-microsecond line-buffer latency. On RTX 20-series or newer and RX 5000+ GPUs, DSC works reliably, though enabling it on DisplayPort 1.4 can consume two internal display heads on older NVIDIA cards when running three or more monitors.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="bandwidth" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">Why is my 144Hz or 240Hz monitor stuck at 60Hz or 120Hz in Windows?</span>
+                        <span class="olab-faq-tag">Bandwidth</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct answer:</strong> Most refresh-rate caps come from an older HDMI 1.4/2.0 cable, a monitor OSD setting that defaults to DisplayPort 1.2, or Windows defaulting to 60Hz until you change Advanced Display settings.</p>
+                            <p>Open <strong>Settings &gt; System &gt; Display &gt; Advanced display</strong> in Windows 11 and select the maximum rate under <em>Choose a refresh rate</em>. If the high Hz option is missing, verify the monitor OSD is set to DisplayPort 1.4 (with DSC enabled if above 4K 120Hz) and test with a VESA-certified DP 1.4/2.1 or Ultra High Speed HDMI 2.1 cable.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="resolution" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">What is the ideal PPI and screen size for 1440p vs 4K gaming?</span>
+                        <span class="olab-faq-tag">Resolution &amp; PPI</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct answer:</strong> 27-inch 1440p hits 108.8 PPI (the desktop sweet spot at 100% scaling), while 32-inch 4K reaches 137.7 PPI and 27-inch 4K reaches 163.2 PPI.</p>
+                            <p>At a typical 65 cm (25.5 in) desk distance, 108.8 PPI avoids visible pixel grid in games without requiring heavy Windows UI scaling. Stepping up to 32-inch 4K increases pixel density by 26.5% and sharpens fine foliage, HUD text, and subpixel edges, usually paired with 125% or 150% OS scaling.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="resolution" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">Does 27-inch 1080p look noticeably blurry compared to 24-inch 1080p?</span>
+                        <span class="olab-faq-tag">Resolution &amp; PPI</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct answer:</strong> Yes: stretching 1920&times;1080 from 24 inches (91.8 PPI) to 27 inches (81.6 PPI) enlarges each pixel by 26.6% in area, making desktop text and distant game edges look soft at normal desk depth.</p>
+                            <p>If you sit 60&ndash;70 cm away, keep 1080p at 24 to 24.5 inches for sharp competitive framing. At 27 inches, step up to 2560&times;1440 (108.8 PPI) so text rendering and anti-aliased edges hold up cleanly.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="panel" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">How much real latency difference is there between 144Hz, 240Hz, and 360Hz?</span>
+                        <span class="olab-faq-tag">Panel &amp; Refresh</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct answer:</strong> Frame intervals drop from 6.94 ms at 144Hz to 4.17 ms at 240Hz (-2.77 ms) and 2.78 ms at 360Hz (-1.39 ms), reducing sample-and-hold motion blur proportionally.</p>
+                            <p>The jump from 60Hz (16.67 ms) to 144Hz saves 9.73 ms per frame, while 144Hz to 240Hz saves 2.77 ms and improves fast target tracking in tactical shooters. Above 240Hz, OLED panels (0.03 ms pixel response) show cleaner motion than LCDs because LCD transitions still take 2&ndash;4 ms.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="panel" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">OLED vs Fast IPS vs Mini-LED VA: which panel wins for mixed gaming and work?</span>
+                        <span class="olab-faq-tag">Panel &amp; Refresh</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct answer:</strong> Fast IPS is safest for 8+ hours of static spreadsheets and code, OLED wins pure motion clarity and dark-room HDR contrast, and Mini-LED VA bridges bright-room HDR without burn-in risk.</p>
+                            <p>Modern WOLED and QD-OLED monitors deliver near-instantaneous pixel transitions and infinite contrast, though non-standard subpixel layouts can add slight text fringing under 140 PPI. If you split time between productivity and HDR games, 32-inch 4K OLED (138 PPI) or high-zone Mini-LED IPS/VA avoids visible text softness.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="panel" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">Do I still need a G-SYNC hardware module, or is FreeSync / G-SYNC Compatible enough?</span>
+                        <span class="olab-faq-tag">Panel &amp; Refresh</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct answer:</strong> Adaptive-Sync (FreeSync Premium / G-SYNC Compatible) over DisplayPort 1.4 or HDMI 2.1 VRR is enough for nearly all setups, as dedicated G-SYNC modules have largely been phased out on modern 240Hz+ and OLED displays.</p>
+                            <p>Look for a VRR floor of 48Hz or lower with Low Framerate Compensation (LFC) so frames below 48 fps double smoothly without tearing. On OLED panels with VRR enabled, cap frame rates slightly below max Hz (for example 237 fps on 240Hz) to minimize VRR gamma flicker.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="panel" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">Why does DisplayHDR 400 look washed out compared to DisplayHDR True Black 400 or HDR1000?</span>
+                        <span class="olab-faq-tag">Panel &amp; Refresh</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct answer:</strong> Standard DisplayHDR 400 does not require local dimming, so an edge-lit IPS panel with 1,000:1 native contrast lifts the entire backlight to 400 nits and turns black bars gray.</p>
+                            <p>Real HDR needs per-pixel self-emission (DisplayHDR True Black 400/500 on OLED) or 500+ Mini-LED local dimming zones (DisplayHDR 1000/1400) so bright highlights hit 800&ndash;1,400 nits while shadows stay near 0.0005&ndash;0.05 nits.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="bandwidth" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">What is the difference between 8-bit, 8-bit + FRC, and true 10-bit color bandwidth?</span>
+                        <span class="olab-faq-tag">Bandwidth</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct answer:</strong> Sending a 10-bit signal over the cable increases link bandwidth by 25% (30 bits per pixel vs 24 bpp) regardless of whether the panel is native 10-bit or 8-bit + FRC.</p>
+                            <p>Use 8-bit RGB for SDR desktop and esports play to save cable headroom and avoid DSC when close to a port limit. Switch to 10-bit RGB only when HDR is active or in color-managed grading workflows where 1,024 levels per channel eliminate sky and shadow banding.</p>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="olab-faq-item" data-faq-cat="resolution" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="olab-faq-summary">
+                        <span class="olab-faq-q" itemprop="name">Is a 34-inch 3440&times;1440 ultrawide harder on a GPU than 27-inch 1440p or 4K?</span>
+                        <span class="olab-faq-tag">Resolution &amp; PPI</span>
+                    </summary>
+                    <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <div itemprop="text">
+                            <p class="olab-faq-lead"><strong>Direct answer:</strong> 3440&times;1440 pushes 4.95 million pixels per frame—34% more than standard 2560&times;1440 (3.69M) but still 40% fewer pixels than 4K 3840&times;2160 (8.29M).</p>
+                            <p>Expect roughly 20&ndash;25% lower frame rates than standard 1440p at identical settings, making mid-to-high GPUs comfortably hold 120&ndash;165 fps. Physically, a 34-inch 21:9 panel matches the vertical height of a 27-inch 16:9 screen (~33.5 cm) while adding 34% more horizontal desk width.</p>
+                        </div>
+                    </div>
+                </details>
+            </div>
+            <p class="olab-faq-empty" data-faq-empty hidden>No matching technical topics found. Clear the filter to view all entries.</p>
+        </div>
+    </section>
+</div>
+
+<script>
+(function() {
+    var root = document.querySelector('.gmg-explorer-section');
+    if (root && !root.dataset.bwInit) {
+        root.dataset.bwInit = '1';
+        var state = { w: 2560, h: 1440, label: '1440p', hz: 240, bpc: 10 };
+
+        function fmt(n, digits) {
+            return Number(n).toFixed(digits);
+        }
+
+        function updateBandwidth() {
+            var pxPerSec = state.w * state.h * state.hz;
+            var rawGbps = (pxPerSec * 3 * state.bpc) / 1e9;
+            // CVT-RBv2 adds ~6% blanking overhead over raw active pixels
+            var cvtGbps = rawGbps * 1.06;
+            var frameMs = 1000 / state.hz;
+            var mpxPerSec = pxPerSec / 1e6;
+
+            var elRaw = root.querySelector('[data-bw-out="raw"]');
+            var elTiming = root.querySelector('[data-bw-out="timing"]');
+            var elFrame = root.querySelector('[data-bw-out="frametime"]');
+            var elHzSub = root.querySelector('[data-bw-out="hz-sub"]');
+            var elPx = root.querySelector('[data-bw-out="pxclock"]');
+            var elResSub = root.querySelector('[data-bw-out="res-sub"]');
+            var elRec = root.querySelector('[data-bw-out="rec"]');
+            var elDsc = root.querySelector('[data-bw-out="dsc-note"]');
+            var elPill = root.querySelector('[data-bw-verdict-pill]');
+
+            if (elRaw) elRaw.textContent = fmt(rawGbps, 2) + ' Gbps';
+            if (elTiming) elTiming.textContent = 'CVT-RBv2 ~' + fmt(cvtGbps, 2) + ' Gbps';
+            if (elFrame) elFrame.textContent = fmt(frameMs, 2) + ' ms';
+            if (elHzSub) elHzSub.textContent = 'At ' + state.hz + ' Hz refresh';
+            if (elPx) elPx.textContent = fmt(mpxPerSec, 1) + ' Mpx/s';
+            if (elResSub) elResSub.textContent = state.w + ' \u00d7 ' + state.h + ' RGB';
+
+            var recText = 'HDMI 2.0 / DP 1.4';
+            var dscText = 'Native uncompressed fit';
+            if (cvtGbps > 77.37) {
+                recText = 'DP 2.1 UHBR20 + DSC';
+                dscText = 'Exceeds 77.37 Gbps; DSC required';
+            } else if (cvtGbps > 42.0) {
+                recText = 'DP 2.1 UHBR20 / DSC';
+                dscText = 'DP 1.4 & HDMI 2.1 need DSC';
+            } else if (cvtGbps > 25.92) {
+                recText = 'HDMI 2.1 / DP 1.4 DSC';
+                dscText = 'DSC 1.2a ~3:1 lossless on DP 1.4';
+            } else if (cvtGbps > 14.4) {
+                recText = 'DP 1.4 Native';
+                dscText = 'Uncompressed on DP 1.4 & HDMI 2.1';
+            }
+            if (elRec) elRec.textContent = recText;
+            if (elDsc) elDsc.textContent = dscText;
+            if (elPill) {
+                elPill.innerHTML = '<span class="olab-rgb-pip" aria-hidden="true"></span>' + recText;
+            }
+
+            // Interface verdicts (effective payload ceilings in Gbps)
+            var interfaces = [
+                { key: 'hdmi20', nativeMax: 14.40, dscMax: 0, capLabel: '14.40 Gbps effective data', overNote: 'Exceeds 14.40 Gbps TMDS ceiling; capped at lower Hz or 4:2:0 chroma.' },
+                { key: 'dp14', nativeMax: 25.92, dscMax: 77.0, capLabel: '25.92 Gbps raw / ~77 Gbps DSC', overNote: 'Exceeds DP 1.4 HBR3 even with 3:1 DSC compression.' },
+                { key: 'hdmi21', nativeMax: 42.00, dscMax: 120.0, capLabel: '42.00 Gbps effective data', overNote: 'Exceeds 48 Gbps FRL6 link even with DSC.' },
+                { key: 'dp21', nativeMax: 77.37, dscMax: 230.0, capLabel: '77.37 Gbps effective data', overNote: 'Exceeds UHBR20 link limits.' }
+            ];
+
+            interfaces.forEach(function(iface) {
+                var card = root.querySelector('[data-cable="' + iface.key + '"]');
+                if (!card) return;
+                var statusEl = card.querySelector('[data-cable-status]');
+                var noteEl = card.querySelector('[data-cable-note]');
+                card.classList.remove('is-native', 'is-dsc', 'is-over');
+
+                if (cvtGbps <= iface.nativeMax) {
+                    card.classList.add('is-native');
+                    if (statusEl) statusEl.textContent = 'Native';
+                    if (noteEl) noteEl.textContent = 'Fits uncompressed within ' + iface.capLabel + '.';
+                } else if (iface.dscMax > 0 && cvtGbps <= iface.dscMax) {
+                    card.classList.add('is-dsc');
+                    if (statusEl) statusEl.textContent = 'DSC Required';
+                    if (noteEl) noteEl.textContent = 'Runs full ' + state.label + ' ' + state.hz + 'Hz using visually lossless DSC 1.2a.';
+                } else {
+                    card.classList.add('is-over');
+                    if (statusEl) statusEl.textContent = 'Over Limit';
+                    if (noteEl) noteEl.textContent = iface.overNote;
+                }
+            });
+        }
+
+        root.addEventListener('click', function(e) {
+            var btn = e.target.closest('button.olab-chip');
+            if (!btn) return;
+            var group = btn.closest('.olab-chip-row');
+            if (group) {
+                group.querySelectorAll('.olab-chip').forEach(function(c) { c.classList.remove('is-active'); });
+                btn.classList.add('is-active');
+            }
+            if (btn.dataset.bwRes) {
+                var parts = btn.dataset.bwRes.split('x');
+                state.w = Number(parts[0]);
+                state.h = Number(parts[1]);
+                state.label = btn.dataset.bwLabel || btn.dataset.bwRes;
+            } else if (btn.dataset.bwHz) {
+                state.hz = Number(btn.dataset.bwHz);
+            } else if (btn.dataset.bwBpc) {
+                state.bpc = Number(btn.dataset.bwBpc);
+            }
+            updateBandwidth();
+        });
+
+        updateBandwidth();
+    }
+
+    // Topic Filter Chips for 12 Guides
+    var lib = document.querySelector('.gmg-library-section');
+    if (lib && !lib.dataset.gmgFilterInit) {
+        lib.dataset.gmgFilterInit = '1';
+        var chips = lib.querySelectorAll('[data-gmg-filter]');
+        var cards = lib.querySelectorAll('.gmg-guide-card');
+        var countEl = lib.querySelector('[data-gmg-count]');
+
+        chips.forEach(function(chip) {
+            chip.addEventListener('click', function() {
+                var cat = chip.dataset.gmgFilter;
+                chips.forEach(function(c) { c.classList.remove('is-active'); });
+                chip.classList.add('is-active');
+                var visible = 0;
+                cards.forEach(function(card) {
+                    var match = cat === 'all' || card.dataset.gmgCat === cat;
+                    card.hidden = !match;
+                    if (match) visible += 1;
+                });
+                if (countEl) {
+                    countEl.textContent = visible + (visible === 1 ? ' guide' : ' guides');
+                }
+            });
+        });
+    }
+
+    // Guarded FAQ filter/search fallback (idempotent with global mega-menu.js hydration)
+    var faqRoot = document.querySelector('.gmg-page [data-olab-faq]');
+    if (faqRoot && !faqRoot.dataset.olabFaqBound) {
+        faqRoot.dataset.olabFaqBound = '1';
+        var faqChips = faqRoot.querySelectorAll('[data-faq-chip]');
+        var faqSearch = faqRoot.querySelector('[data-faq-search]');
+        var faqItems = faqRoot.querySelectorAll('.olab-faq-item');
+        var faqCount = faqRoot.querySelector('[data-faq-count]');
+        var faqEmpty = faqRoot.querySelector('[data-faq-empty]');
+        var activeCat = 'all';
+
+        function applyFaqFilter() {
+            var q = (faqSearch ? faqSearch.value : '').trim().toLowerCase();
+            var shown = 0;
+            faqItems.forEach(function(item) {
+                var catMatch = activeCat === 'all' || item.dataset.faqCat === activeCat;
+                var textMatch = !q || item.textContent.toLowerCase().indexOf(q) !== -1;
+                var show = catMatch && textMatch;
+                item.hidden = !show;
+                if (show) shown += 1;
+            });
+            if (faqCount) faqCount.textContent = shown + (shown === 1 ? ' topic' : ' topics');
+            if (faqEmpty) faqEmpty.hidden = shown > 0;
+        }
+
+        faqChips.forEach(function(chip) {
+            chip.addEventListener('click', function() {
+                activeCat = chip.dataset.faqChip || 'all';
+                faqChips.forEach(function(c) { c.classList.remove('is-active'); });
+                chip.classList.add('is-active');
+                applyFaqFilter();
+            });
+        });
+        if (faqSearch) {
+            faqSearch.addEventListener('input', applyFaqFilter);
+        }
+    }
+})();
+</script>
+
+<style>
+.gmg-page {
+    max-width: 1280px;
+    margin: 0 auto;
+    color: var(--olab-text, var(--text-primary, #0b1220));
+    font-family: var(--olab-font-sans, 'Manrope', system-ui, sans-serif);
+}
+
+.gmg-page * {
+    box-sizing: border-box;
+}
+
+.gmg-hero {
+    padding: 8px 0 18px;
+}
+
+.gmg-page .olab-kicker,
+.gmg-page .olab-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--olab-font-sans, sans-serif);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--olab-accent, #0f52ba);
+}
+
+.gmg-page .olab-rgb-pip {
+    display: inline-block;
+    width: 13px;
+    height: 11px;
+    flex: none;
+    background: linear-gradient(90deg, #ef4444 0 3px, transparent 3px 5px, #22c55e 5px 8px, transparent 8px 10px, #3b82f6 10px 13px);
+    border-radius: 1px;
+}
+
+.gmg-page .olab-hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.gmg-page .olab-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 9999px;
+    border: 1px solid var(--olab-border, #d8e1ee);
+    background: var(--olab-surface, #ffffff);
+    color: var(--olab-text-secondary, #475569);
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.gmg-page .olab-section {
+    margin-top: 24px;
+}
+
+.gmg-page .olab-card {
+    background: var(--olab-surface, #ffffff);
+    border: 1px solid var(--olab-border, #d8e1ee);
+    border-radius: var(--olab-radius-lg, 18px);
+    box-shadow: var(--olab-shadow, 0 12px 32px -12px rgba(15, 23, 42, 0.08));
+    overflow: hidden;
+}
+
+.gmg-page .olab-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--olab-border, #d8e1ee);
+    background: var(--olab-surface-elevated, var(--olab-surface, #ffffff));
+}
+
+.gmg-page .olab-card-title-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.gmg-page .olab-card-title {
+    margin: 0;
+    font-family: var(--olab-font-display, 'Space Grotesk', 'Manrope', sans-serif);
+    font-size: clamp(1.15rem, 2vw, 1.45rem);
+    font-weight: 700;
+    color: var(--olab-text, #0b1220);
+    line-height: 1.25;
+}
+
+.gmg-page .olab-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    background: var(--olab-well, #eef2f8);
+    border: 1px solid var(--olab-border, #d8e1ee);
+    color: var(--olab-text, #0b1220);
+    font-family: var(--olab-font-sans, sans-serif);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.gmg-page .olab-card-body {
+    padding: 20px 22px 24px;
+}
+
+.gmg-page .olab-workbench {
+    background: var(--olab-well, #eef2f8);
+    border: 1px solid var(--olab-border, #d8e1ee);
+    border-radius: var(--olab-radius-lg, 18px);
+    padding: 18px;
+}
+
+.gmg-bw-controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.gmg-bw-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.gmg-bw-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--olab-text-muted, #526075);
+}
+
+.gmg-page .olab-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.gmg-page .olab-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 7px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--olab-border, #d8e1ee);
+    background: var(--olab-surface, #ffffff);
+    color: var(--olab-text-secondary, #475569);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.gmg-page .olab-chip span {
+    font-family: var(--olab-font-sans, sans-serif);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.75rem;
+    color: var(--olab-text-muted, #526075);
+}
+
+.gmg-page .olab-chip:hover {
+    border-color: var(--olab-accent, #0f52ba);
+    color: var(--olab-text, #0b1220);
+}
+
+.gmg-page .olab-chip.is-active {
+    background: var(--olab-accent-soft, rgba(15, 82, 186, 0.09));
+    border-color: var(--olab-accent, #0f52ba);
+    color: var(--olab-accent, #0f52ba);
+}
+
+.gmg-page .olab-chip.is-active span {
+    color: var(--olab-accent, #0f52ba);
+}
+
+.gmg-bw-telemetry {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.gmg-page .olab-metric-well {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: var(--olab-surface, #ffffff);
+    border: 1px solid var(--olab-border, #d8e1ee);
+    border-radius: var(--olab-radius-md, 12px);
+    padding: 14px 16px;
+    min-width: 0;
+}
+
+.gmg-page .olab-metric-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--olab-text-muted, #526075);
+}
+
+.gmg-page .olab-metric-value {
+    font-family: var(--olab-font-sans, sans-serif);
+    font-variant-numeric: tabular-nums;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--olab-text, #0b1220);
+    line-height: 1.2;
+}
+
+.gmg-bw-rec {
+    color: var(--olab-accent, #0f52ba) !important;
+}
+
+.gmg-metric-sub {
+    font-size: 0.78rem;
+    color: var(--olab-text-muted, #526075);
+}
+
+.gmg-cable-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.gmg-cable-card {
+    background: var(--olab-surface, #ffffff);
+    border: 1px solid var(--olab-border, #d8e1ee);
+    border-radius: var(--olab-radius-md, 12px);
+    padding: 13px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.gmg-cable-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.gmg-cable-head strong {
+    font-size: 0.875rem;
+    color: var(--olab-text, #0b1220);
+}
+
+.gmg-cable-badge {
+    font-family: var(--olab-font-sans, sans-serif);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    white-space: nowrap;
+}
+
+.gmg-cable-card.is-native .gmg-cable-badge {
+    background: rgba(21, 128, 61, 0.12);
+    color: var(--olab-emerald, #15803d);
+}
+
+.gmg-cable-card.is-dsc .gmg-cable-badge {
+    background: rgba(180, 83, 9, 0.12);
+    color: var(--olab-amber, #b45309);
+}
+
+.gmg-cable-card.is-over .gmg-cable-badge {
+    background: rgba(190, 18, 60, 0.11);
+    color: var(--olab-rose, #be123c);
+}
+
+.gmg-cable-cap {
+    font-family: var(--olab-font-sans, sans-serif);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.75rem;
+    color: var(--olab-text-muted, #526075);
+}
+
+.gmg-cable-note {
+    margin: 2px 0 0;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: var(--olab-text-secondary, #475569);
+}
+
+.gmg-filter-bar {
+    margin-bottom: 16px;
+}
+
+.gmg-group-intro {
+    margin: 0 0 14px;
+    color: var(--olab-text-secondary, #475569);
+    font-size: 0.925rem;
+    line-height: 1.5;
+}
+
+.gmg-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.gmg-list li {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 18px;
+    border: 1px solid var(--olab-border, #d8e1ee);
+    border-radius: var(--olab-radius-md, 12px);
+    background: var(--olab-well, #eef2f8);
+    transition: border-color 0.15s ease, transform 0.15s ease, background-color 0.15s ease;
+    min-width: 0;
+}
+
+.gmg-list li[hidden] {
+    display: none;
+}
+
+.gmg-list li:hover {
+    border-color: var(--olab-accent, #0f52ba);
+    background: var(--olab-surface, #ffffff);
+    transform: translateY(-2px);
+}
+
+.gmg-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.gmg-cat-tag {
+    font-family: var(--olab-font-sans, sans-serif);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--olab-accent, #0f52ba);
+}
+
+.gmg-metric-badge {
+    font-family: var(--olab-font-sans, sans-serif);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--olab-surface, #ffffff);
+    border: 1px solid var(--olab-border, #d8e1ee);
+    color: var(--olab-text-secondary, #475569);
+}
+
+.gmg-list a {
+    display: inline-block;
+    color: var(--olab-text, #0b1220);
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    line-height: 1.35;
+}
+
+.gmg-list a:hover,
+.gmg-list a:focus-visible {
+    color: var(--olab-accent, #0f52ba);
+    text-decoration: underline;
+}
+
+.gmg-list p {
+    margin: 0;
+    color: var(--olab-text-secondary, #475569);
+    font-size: 0.875rem;
+    line-height: 1.55;
+}
+
+/* FAQ Toolbar & List */
+.gmg-page .olab-faq-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--olab-border, #d8e1ee);
+    background: var(--olab-well, #eef2f8);
+}
+
+.gmg-page .olab-faq-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.gmg-page .olab-faq-search-wrap {
+    flex: 1 1 240px;
+    max-width: 340px;
+}
+
+.gmg-page .olab-faq-search {
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--olab-border, #d8e1ee);
+    background: var(--olab-surface, #ffffff);
+    color: var(--olab-text, #0b1220);
+    font-family: inherit;
+    font-size: 0.875rem;
+}
+
+.gmg-page .olab-faq-list {
+    padding: 16px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.gmg-page .olab-faq-item {
+    border: 1px solid var(--olab-border, #d8e1ee);
+    border-radius: var(--olab-radius-md, 12px);
+    background: var(--olab-surface, #ffffff);
+    overflow: hidden;
+}
+
+.gmg-page .olab-faq-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 700;
+    color: var(--olab-text, #0b1220);
+}
+
+.gmg-page .olab-faq-summary::-webkit-details-marker {
+    display: none;
+}
+
+.gmg-page .olab-faq-tag {
+    flex: none;
+    font-family: var(--olab-font-sans, sans-serif);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 9999px;
+    background: var(--olab-well, #eef2f8);
+    color: var(--olab-text-secondary, #475569);
+}
+
+.gmg-page .olab-faq-answer {
+    padding: 0 18px 16px;
+    border-top: 1px solid var(--olab-border, #d8e1ee);
+    color: var(--olab-text-secondary, #475569);
+    font-size: 0.925rem;
+    line-height: 1.65;
+}
+
+.gmg-page .olab-faq-answer p {
+    margin: 10px 0 0;
+}
+
+.gmg-page .olab-faq-empty {
+    padding: 18px 22px;
+    margin: 0;
+    color: var(--olab-text-muted, #526075);
+}
+
+@media (max-width: 1024px) {
+    .gmg-bw-controls {
+        grid-template-columns: 1fr;
+    }
+    .gmg-bw-telemetry,
+    .gmg-cable-grid,
+    .gmg-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .gmg-page .olab-card-head,
+    .gmg-page .olab-card-body,
+    .gmg-page .olab-faq-toolbar,
+    .gmg-page .olab-faq-list {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+    .gmg-page .olab-workbench {
+        padding: 12px;
+    }
+    .gmg-bw-telemetry,
+    .gmg-cable-grid,
+    .gmg-list {
+        grid-template-columns: 1fr;
+    }
+    .gmg-page .olab-faq-search-wrap {
+        max-width: none;
+    }
+}
+</style>

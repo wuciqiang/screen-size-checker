@@ -100,6 +100,10 @@ async function run() {
         await page.addScriptTag({ url: `${origin}/js/screen-comparison-fixed.js` });
         await page.waitForFunction(() => document.getElementById('compare-btn')?.dataset.initialized === 'true');
 
+        const initialActual1 = await page.locator('#comp-actual1').innerText();
+        assert.match(initialActual1, /11\.11% smaller/, 'initial bare load must populate #comp-actual1 before clicking #compare-btn');
+        assert.strictEqual(await page.evaluate(() => window.location.search), '', 'initial bare load must not mutate URL query params');
+
         await page.click('#compare-btn');
         let result = await page.locator('#comp-actual1').innerText();
         assert.match(result, /11\.11% smaller/, '24-inch comparison should use the English smaller label');

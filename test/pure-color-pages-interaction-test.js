@@ -453,9 +453,9 @@ let browser;
                 });
                 assert.strictEqual(colors.fullscreenBackground, colors.primary);
                 assert.strictEqual(colors.fullscreenText, 'rgb(255, 255, 255)');
-                assert.strictEqual(colors.copyBackground, mode === 'dark' ? 'rgb(11, 18, 32)' : 'rgb(255, 255, 255)');
-                assert.strictEqual(colors.page, mode === 'dark' ? 'rgb(226, 232, 240)' : 'rgb(15, 23, 42)');
-                assert.strictEqual(colors.intent, mode === 'dark' ? 'rgb(148, 163, 184)' : 'rgb(71, 85, 105)');
+                assert.strictEqual(colors.copyBackground, mode === 'dark' ? 'rgb(17, 18, 22)' : 'rgb(255, 255, 255)');
+                assert.strictEqual(colors.page, mode === 'dark' ? 'rgb(244, 244, 245)' : 'rgb(9, 9, 11)');
+                assert.strictEqual(colors.intent, mode === 'dark' ? 'rgb(161, 161, 170)' : 'rgb(82, 82, 91)');
             } finally {
                 await closeContext(themed);
             }

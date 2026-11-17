@@ -144,15 +144,16 @@ function applyDeviceInfo(deviceInfo) {
         setTextContent('os-info', deviceInfo.operatingSystem);
         setTextContent('browser-info', deviceInfo.browserInfo);
         
+        const isZh = (document.documentElement.lang || 'en').toLowerCase().startsWith('zh');
         // 处理需要翻译的状态值
         const cookiesStatus = deviceInfo.cookiesEnabled ? 
-            (typeof i18next !== 'undefined' && i18next.t ? i18next.t('yes') : '是') : 
-            (typeof i18next !== 'undefined' && i18next.t ? i18next.t('no') : '否');
+            (typeof i18next !== 'undefined' && i18next.t ? i18next.t('yes') : (isZh ? '是' : 'Yes')) : 
+            (typeof i18next !== 'undefined' && i18next.t ? i18next.t('no') : (isZh ? '否' : 'No'));
         setTextContent('cookies-enabled', cookiesStatus);
         
         const touchStatus = deviceInfo.touchSupported ? 
-            (typeof i18next !== 'undefined' && i18next.t ? i18next.t('supported') : '支持') : 
-            (typeof i18next !== 'undefined' && i18next.t ? i18next.t('not_supported') : '不支持');
+            (typeof i18next !== 'undefined' && i18next.t ? i18next.t('supported') : (isZh ? '支持' : 'Supported')) : 
+            (typeof i18next !== 'undefined' && i18next.t ? i18next.t('not_supported') : (isZh ? '不支持' : 'Not supported'));
         setTextContent('touch-support', touchStatus);
         
         setTextContent('user-agent', deviceInfo.userAgent);
@@ -226,6 +227,11 @@ function updateScreenResolutionOptimized(deviceInfo) {
     // Update hero section
     const screenResolutionDisplay = document.getElementById('screen-resolution-display');
     if (screenResolutionDisplay) {
+        if (screenResolutionDisplay.dataset && screenResolutionDisplay.dataset.displayFormat === 'value') {
+            screenResolutionDisplay.removeAttribute('data-i18n');
+            screenResolutionDisplay.textContent = resolution;
+            return;
+        }
         // 检查是否存在旧的结构
         const detectingSpan = screenResolutionDisplay.querySelector('span[data-i18n="detecting"]');
         if (detectingSpan) {
@@ -446,11 +452,12 @@ export function getPerformanceMetrics() {
  */
 function setFallbackValues() {
     console.log('Setting fallback values...');
-    
+    const isZh = (document.documentElement.lang || 'en').toLowerCase().startsWith('zh');
     const fallbackText = typeof i18next !== 'undefined' && i18next.t ? 
-        i18next.t('not_available') : '不可用';
+        i18next.t('not_available') : (isZh ? '不可用' : 'Not available');
+    const failedText = isZh ? '检测失败' : 'Detection failed';
     
-    setTextContent('viewport-display', '检测失败');
+    setTextContent('viewport-display', failedText);
     setTextContent('aspect-ratio', fallbackText);
     setTextContent('dpr', fallbackText);
     setTextContent('color-depth', fallbackText);
@@ -463,10 +470,15 @@ function setFallbackValues() {
     // Update screen resolution display
     const screenResolutionDisplay = document.getElementById('screen-resolution-display');
     if (screenResolutionDisplay) {
+        if (screenResolutionDisplay.dataset && screenResolutionDisplay.dataset.displayFormat === 'value') {
+            screenResolutionDisplay.removeAttribute('data-i18n');
+            screenResolutionDisplay.textContent = failedText;
+            return;
+        }
         const valueSpan = screenResolutionDisplay.querySelector('span:last-child');
         if (valueSpan) {
             valueSpan.removeAttribute('data-i18n');
-            valueSpan.textContent = '检测失败';
+            valueSpan.textContent = failedText;
         }
     }
 } 

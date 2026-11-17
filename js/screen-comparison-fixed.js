@@ -20,6 +20,19 @@ function initializeComparison() {
 
     // 常量
     var CM_PER_INCH = 2.54;
+    var OFFLINE_EN_FALLBACKS = {
+        '更小': 'smaller',
+        '更大': 'larger',
+        '对角线': 'Diagonal',
+        '宽': 'W',
+        '高': 'H',
+        '面积': 'Area',
+        '对角线差异': 'Diagonal difference',
+        '宽度差异': 'Width difference',
+        '高度差异': 'Height difference',
+        '面积差异': 'Area difference',
+        '已复制链接!': 'Link copied!'
+    };
     var currentUnit = 'inches';
     var lastCalculatedDisplay1 = null;
     var lastCalculatedDisplay2 = null;
@@ -104,6 +117,13 @@ function initializeComparison() {
         size2Input: !!size2Input
     });
 
+    // Instant live redraw when inputs/selects change
+    var scheduleLiveCompare = debounce(function() {
+        if (validateComparisonInputs(false)) {
+            compareDisplays();
+        }
+    }, 120);
+
     // 处理"Other"选项的显示/隐藏
     if (aspect1Select) {
         aspect1Select.addEventListener('change', function() {
@@ -112,6 +132,7 @@ function initializeComparison() {
             } else if (customRatio1) {
                 customRatio1.style.display = 'none';
             }
+            scheduleLiveCompare();
         });
     }
 
@@ -122,8 +143,16 @@ function initializeComparison() {
             } else if (customRatio2) {
                 customRatio2.style.display = 'none';
             }
+            scheduleLiveCompare();
         });
     }
+
+    [size1Input, size2Input, customWidth1, customHeight1, customWidth2, customHeight2].forEach(function(input) {
+        if (input) input.addEventListener('input', scheduleLiveCompare);
+    });
+    [unit1Select, unit2Select].forEach(function(select) {
+        if (select) select.addEventListener('change', scheduleLiveCompare);
+    });
 
     // 单位切换事件
     if (unitInches) {
@@ -215,12 +244,10 @@ function initializeComparison() {
         });
     }
     
-    // 窗口大小变化时更新可视化
-    window.addEventListener('resize', debounce(function() {
-        if (lastCalculatedDisplay1 && lastCalculatedDisplay2) {
-            // 重新计算表格和可视化，适应新的窗口大小
-            updateTables(lastCalculatedDisplay1, lastCalculatedDisplay2, 
-                        calculateComparison(lastCalculatedDisplay1, lastCalculatedDisplay2));
+    var i18nListenersBound = false;
+    function rerenderVisibleComparison() {
+        if (lastCalculatedDisplay1 && lastCalculatedDisplay2 && comparisonResults && comparisonResults.classList.contains('visible')) {
+            var comparison = calculateComparison(lastCalculatedDisplay1, lastCalculatedDisplay2);
             updateTitle(
                 lastCalculatedDisplay1,
                 lastCalculatedDisplay1.aspectRatio,
@@ -228,16 +255,35 @@ function initializeComparison() {
                 lastCalculatedDisplay2.aspectRatio,
                 currentUnit
             );
+            updateTables(lastCalculatedDisplay1, lastCalculatedDisplay2, comparison);
             updateVisual(lastCalculatedDisplay1, lastCalculatedDisplay2);
+            updateReadoutStrip(lastCalculatedDisplay1, lastCalculatedDisplay2, comparison);
         }
-    }, 250));
+    }
+    function bindI18nListeners() {
+        if (i18nListenersBound || !window.i18next || typeof window.i18next.on !== 'function') {
+            return;
+        }
+        i18nListenersBound = true;
+        window.i18next.on('initialized', rerenderVisibleComparison);
+        window.i18next.on('loaded', rerenderVisibleComparison);
+        window.i18next.on('languageChanged', rerenderVisibleComparison);
+        rerenderVisibleComparison();
+    }
 
-    // 检查URL参数并初始化页面
-    var shouldShowComparisonOnLoad = false; // 默认不显示对比结果
+    // 窗口大小变化时更新可视化
+    window.addEventListener('resize', debounce(rerenderVisibleComparison, 250));
+
+    // 检查URL参数并初始化页面，并在首次加载时直接渲染默认对比（不修改URL、不触发点击埋点）
+    var shouldShowComparisonOnLoad = false;
     initializeFromURLParams();
+    bindI18nListeners();
+    document.addEventListener('i18nextInitialized', bindI18nListeners);
+    window.addEventListener('load', bindI18nListeners, { once: true });
+    compareDisplays();
 
     // 切换单位（英寸/厘米）
-    function switchUnit(unit) {
+    function switchUnit(unit, skipUrlUpdate) {
         if (unit !== 'inches' && unit !== 'cm') return;
         currentUnit = unit;
 
@@ -254,7 +300,9 @@ function initializeComparison() {
         // 如果已有比较结果，重新计算
         if (comparisonResults.classList.contains('visible')) {
             compareDisplays();
-            updateURLWithCurrentState(true);
+            if (!skipUrlUpdate) {
+                updateURLWithCurrentState(true);
+            }
         }
     }
 
@@ -321,6 +369,9 @@ function initializeComparison() {
 
         // 更新表格
         updateTables(display1, display2, comparison);
+
+        // 更新高对比度摘要条
+        updateReadoutStrip(display1, display2, comparison);
 
         // 更新可视化
         updateVisual(display1, display2);
@@ -410,6 +461,10 @@ function initializeComparison() {
             var translated = window.i18next.t(key, { defaultValue: defaultText });
             if (typeof translated !== 'string' || !translated) return defaultText;
             return hasExists || translated !== key ? translated : defaultText;
+        }
+        var docLang = (document.documentElement && document.documentElement.lang || 'en').toLowerCase();
+        if (!docLang.startsWith('zh') && Object.prototype.hasOwnProperty.call(OFFLINE_EN_FALLBACKS, defaultText)) {
+            return OFFLINE_EN_FALLBACKS[defaultText];
         }
         return defaultText;
     }
@@ -638,6 +693,29 @@ function initializeComparison() {
         comp235x1_2Cell.innerHTML = comp235x1Text2;
     }
 
+    function updateReadoutStrip(display1, display2, comparison) {
+        var d1Label = document.getElementById('readout-d1-label');
+        var d2Label = document.getElementById('readout-d2-label');
+        var d1Dims = document.getElementById('readout-d1-dims');
+        var d2Dims = document.getElementById('readout-d2-dims');
+        var areaDelta = document.getElementById('readout-area-delta');
+        if (!d1Dims || !d2Dims || !areaDelta) return;
+
+        var unit = currentUnit;
+        var factor = unit === 'cm' ? CM_PER_INCH : 1;
+        var unitShort = unit === 'cm' ? ' cm' : '″';
+
+        if (d1Label && display1Header) d1Label.textContent = display1Header.textContent;
+        if (d2Label && display2Header) d2Label.textContent = display2Header.textContent;
+
+        d1Dims.textContent = formatNumber(display1.width * factor) + ' × ' + formatNumber(display1.height * factor) + unitShort;
+        d2Dims.textContent = formatNumber(display2.width * factor) + ' × ' + formatNumber(display2.height * factor) + unitShort;
+
+        var diff = comparison && comparison.actual ? comparison.actual.areaDiff : 0;
+        var sign = diff >= 0 ? '+' : '';
+        areaDelta.textContent = sign + formatNumber(diff) + '%';
+    }
+
     // 格式化详细比较文本，包含更多对比指标
     function formatDetailedComparison(comparisonData, isSecond, isMobile) {
         // 反转第一个设备的值，使其显示为比第二个设备小/大
@@ -800,7 +878,10 @@ function initializeComparison() {
         // 确保即使是小百分比也有最小宽度
         width = Math.max(width, 3);
         
-        var color = isPositive ? '#4CAF50' : '#f44336'; // 正值为绿色，负值为红色
+        var isDarkMode = document.documentElement.getAttribute('data-theme') === 'dark';
+        var color = isPositive
+            ? (isDarkMode ? '#4ade80' : '#15803d')
+            : (isDarkMode ? '#fb7185' : '#be123c');
         
         var barStyle = 'display:inline-block; width:' + width + 'px; height:8px; ' +
                       'background-color:' + color + '; margin:0 5px; vertical-align:middle; ' +
@@ -906,16 +987,22 @@ function initializeComparison() {
         var left2 = (containerWidth - scaledWidth2) / 2;
         var top2 = (containerHeight - scaledHeight2) / 2;
 
-        // 绘制显示器2（底层）
-        ctx.fillStyle = 'rgba(60, 179, 113, 0.4)';  // 淡绿色
-        ctx.strokeStyle = 'rgba(60, 179, 113, 0.8)';
+        var isDarkTheme = document.documentElement.getAttribute('data-theme') === 'dark';
+        var d1Fill = isDarkTheme ? 'rgba(96, 165, 250, 0.24)' : 'rgba(15, 82, 186, 0.20)';
+        var d1Stroke = isDarkTheme ? 'rgba(96, 165, 250, 0.92)' : 'rgba(15, 82, 186, 0.90)';
+        var d2Fill = isDarkTheme ? 'rgba(56, 189, 248, 0.20)' : 'rgba(14, 116, 144, 0.18)';
+        var d2Stroke = isDarkTheme ? 'rgba(56, 189, 248, 0.90)' : 'rgba(14, 116, 144, 0.88)';
+
+        // 绘制显示器2（底层 — Prism Cyan）
+        ctx.fillStyle = d2Fill;
+        ctx.strokeStyle = d2Stroke;
         ctx.lineWidth = 2;
         ctx.fillRect(left2, top2, scaledWidth2, scaledHeight2);
         ctx.strokeRect(left2, top2, scaledWidth2, scaledHeight2);
         
-        // 绘制显示器1（上层）
-        ctx.fillStyle = 'rgba(70, 130, 180, 0.4)';  // 淡蓝色
-        ctx.strokeStyle = 'rgba(70, 130, 180, 0.8)';
+        // 绘制显示器1（上层 — Calibrated Sapphire）
+        ctx.fillStyle = d1Fill;
+        ctx.strokeStyle = d1Stroke;
         ctx.fillRect(left1, top1, scaledWidth1, scaledHeight1);
         ctx.strokeRect(left1, top1, scaledWidth1, scaledHeight1);
         
@@ -926,9 +1013,10 @@ function initializeComparison() {
         
         // 根据屏幕尺寸调整字体大小
         var fontSize = window.innerWidth <= 480 ? 10 : (window.innerWidth <= 768 ? 11 : 12);
+        var canvasFontFamily = 'Inter, -apple-system, Segoe UI, PingFang SC, Microsoft YaHei UI, sans-serif';
         
         ctx.fillStyle = getCanvasTextColor();
-        ctx.font = 'bold ' + fontSize + 'px Arial';
+        ctx.font = 'bold ' + fontSize + 'px ' + canvasFontFamily;
         ctx.textAlign = 'center';
         // 宽度标注
         ctx.fillText(width1Text, left1 + scaledWidth1/2, top1 - 5);
@@ -961,26 +1049,26 @@ function initializeComparison() {
         var legendFontSize = isMobile ? 10 : 12;
         
         // 显示器1图例
-        ctx.fillStyle = 'rgba(70, 130, 180, 0.4)';
-        ctx.strokeStyle = 'rgba(70, 130, 180, 0.8)';
+        ctx.fillStyle = d1Fill;
+        ctx.strokeStyle = d1Stroke;
         ctx.fillRect(legendX, legendY, legendSize, legendSize);
         ctx.strokeRect(legendX, legendY, legendSize, legendSize);
         
         ctx.fillStyle = getCanvasTextColor();
-        ctx.font = legendFontSize + 'px Arial';
+        ctx.font = legendFontSize + 'px ' + canvasFontFamily;
         ctx.textAlign = 'left';
         var display1Name = display1Header.textContent || getLocalizedText('display_1', 'Display 1');
         ctx.fillText(display1Name, legendX + legendSize + 5, legendY + legendSize - 2);
         
         // 显示器2图例
         legendY += legendSize + (isMobile ? 8 : 10);
-        ctx.fillStyle = 'rgba(60, 179, 113, 0.4)';
-        ctx.strokeStyle = 'rgba(60, 179, 113, 0.8)';
+        ctx.fillStyle = d2Fill;
+        ctx.strokeStyle = d2Stroke;
         ctx.fillRect(legendX, legendY, legendSize, legendSize);
         ctx.strokeRect(legendX, legendY, legendSize, legendSize);
         
         ctx.fillStyle = getCanvasTextColor();
-        ctx.font = legendFontSize + 'px Arial';
+        ctx.font = legendFontSize + 'px ' + canvasFontFamily;
         var display2Name = display2Header.textContent || getLocalizedText('display_2', 'Display 2');
         ctx.fillText(display2Name, legendX + legendSize + 5, legendY + legendSize - 2);
         
@@ -991,7 +1079,7 @@ function initializeComparison() {
         var diagonalLabel = getLocalizedText('diagonal', 'diagonal');
         
         // 绘制对角线 - 显示器1
-        ctx.strokeStyle = 'rgba(70, 130, 180, 0.6)';
+        ctx.strokeStyle = d1Stroke;
         ctx.beginPath();
         ctx.moveTo(left1, top1);
         ctx.lineTo(left1 + scaledWidth1, top1 + scaledHeight1);
@@ -1007,7 +1095,7 @@ function initializeComparison() {
         ctx.restore();
         
         // 绘制对角线 - 显示器2
-        ctx.strokeStyle = 'rgba(60, 179, 113, 0.6)';
+        ctx.strokeStyle = d2Stroke;
         ctx.beginPath();
         ctx.moveTo(left2, top2);
         ctx.lineTo(left2 + scaledWidth2, top2 + scaledHeight2);
@@ -1110,16 +1198,12 @@ function initializeComparison() {
         // 设置单位
         if (params.has('unit') && params.get('unit') !== 'inches' && params.get('unit') !== 'cm') invalidURLState = true;
         if (params.has('unit') && (params.get('unit') === 'inches' || params.get('unit') === 'cm')) {
-            switchUnit(params.get('unit'));
+            switchUnit(params.get('unit'), true);
         }
         
         // 检查是否应该显示比较结果
         if (!invalidURLState && params.has('compare') && params.get('compare') === 'true') {
             shouldShowComparisonOnLoad = true;
-            // 自动执行比较
-            setTimeout(function() {
-                compareDisplays();
-            }, 300);
         }
     }
     
@@ -1242,13 +1326,7 @@ function initializeComparison() {
         }
     }
 
-    // 初始化时尝试自动比较
-    setTimeout(function() {
-        // 只有在URL参数中有compare=true的情况下，才显示对比结果
-        if (shouldShowComparisonOnLoad) {
-            compareDisplays();
-        }
-    }, 500);
+    // 默认对比已在初始化时直接渲染
 }
 
 // 多种方式确保脚本能正确初始化

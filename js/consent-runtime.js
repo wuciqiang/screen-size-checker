@@ -5,6 +5,9 @@
     var GOOGLE_ANALYTICS_ID = 'G-X0Y5SZGFMX';
     var ADSENSE_CLIENT = 'ca-pub-9212629010224868';
     var STORAGE_KEY = 'screenSizeConsent';
+    var REGION_STORAGE_KEY = 'screenSizeRegion';
+    var AD_SHIELD_STORAGE_KEY = 'ssc_block_ads';
+    var REGION_PATTERN = /^[A-Z]{2}$/;
     var CMP_REGIONS = {
         AT: true, BE: true, BG: true, HR: true, CY: true, CZ: true, DK: true,
         EE: true, FI: true, FR: true, DE: true, GR: true, HU: true, IE: true,
@@ -29,6 +32,9 @@
         adsenseLoaded: false,
         clarityLoaded: false
     };
+    var tcfListenerBound = false;
+    var tcfPollAttempts = 0;
+    var tcfPollTimer = null;
 
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function gtag() {
@@ -62,12 +68,14 @@
         }
     }
 
-    function updateGoogleConsent(analytics, advertising) {
+    function updateGoogleConsent(analytics, advertising, adUserData, adPersonalization) {
+        var grantedAdUserData = typeof adUserData === 'boolean' ? adUserData : advertising;
+        var grantedAdPersonalization = typeof adPersonalization === 'boolean' ? adPersonalization : advertising;
         var values = {
             ad_storage: advertising ? 'granted' : 'denied',
             analytics_storage: analytics ? 'granted' : 'denied',
-            ad_user_data: advertising ? 'granted' : 'denied',
-            ad_personalization: advertising ? 'granted' : 'denied'
+            ad_user_data: grantedAdUserData ? 'granted' : 'denied',
+            ad_personalization: grantedAdPersonalization ? 'granted' : 'denied'
         };
         window.gtag('consent', 'update', values);
         state.analytics = analytics;
@@ -112,24 +120,52 @@
         window.gtag('config', GOOGLE_ANALYTICS_ID);
     }
 
-    function loadClarity() {
-        if (state.clarityLoaded) {
+    function syncClarityConsent(analytics, advertising) {
+        var consentPayload = {
+            ad_Storage: advertising ? 'granted' : 'denied',
+            analytics_Storage: analytics ? 'granted' : 'denied'
+        };
+        if (analytics && !state.clarityLoaded) {
+            state.clarityLoaded = true;
+            var projectId = 'xi2qv9v3dh';
+            window.clarity = window.clarity || function () {
+                (window.clarity.q = window.clarity.q || []).push(arguments);
+            };
+            window.clarity('consentv2', consentPayload);
+            appendScript('screen-size-clarity', 'https://www.clarity.ms/tag/' + projectId);
             return;
         }
-        state.clarityLoaded = true;
-        var projectId = 'xi2qv9v3dh';
-        window.clarity = window.clarity || function () {
-            (window.clarity.q = window.clarity.q || []).push(arguments);
-        };
-        window.clarity('consentv2', {
-            ad_Storage: 'denied',
-            analytics_Storage: 'granted'
-        });
-        appendScript('screen-size-clarity', 'https://www.clarity.ms/tag/' + projectId);
+        if (state.clarityLoaded && typeof window.clarity === 'function') {
+            window.clarity('consentv2', consentPayload);
+        }
+    }
+
+    function isAdsenseShielded() {
+        if (!isProductionHost()) {
+            return true;
+        }
+        if (window.__SSC_FORCE_BLOCK_ADS__ === true) {
+            return true;
+        }
+        if (window.navigator && window.navigator.webdriver === true && window.__SSC_ALLOW_WEBDRIVER_ADS_TEST__ !== true) {
+            return true;
+        }
+        try {
+            var search = String((window.location && window.location.search) || '');
+            if (/[?&](?:noads|dev_no_ads)=1(?:&|$)/.test(search)) {
+                return true;
+            }
+            if (window.localStorage && typeof window.localStorage.getItem === 'function' && window.localStorage.getItem(AD_SHIELD_STORAGE_KEY) === '1') {
+                return true;
+            }
+        } catch (error) {
+            // Ignore storage/location access errors in restricted contexts.
+        }
+        return false;
     }
 
     function loadAdsense() {
-        if (state.adsenseLoaded) {
+        if (state.adsenseLoaded || isAdsenseShielded()) {
             return;
         }
         state.adsenseLoaded = true;
@@ -140,19 +176,54 @@
 
     function parseRegion(text) {
         var match = String(text || '').match(/(?:^|\n)loc=([A-Za-z]{2})(?:\n|$)/);
-        return match ? match[1].toUpperCase() : null;
+        if (!match) {
+            return null;
+        }
+        var code = match[1].toUpperCase();
+        return code === 'XX' ? null : code;
     }
 
     function isCmpRegion(region) {
         return Boolean(region && CMP_REGIONS[region]);
     }
 
+    function readCachedRegion() {
+        try {
+            if (window.sessionStorage && typeof window.sessionStorage.getItem === 'function') {
+                var cached = window.sessionStorage.getItem(REGION_STORAGE_KEY);
+                if (cached && REGION_PATTERN.test(cached)) {
+                    return cached;
+                }
+            }
+        } catch (error) {
+            return null;
+        }
+        return null;
+    }
+
+    function writeCachedRegion(region) {
+        if (!region || !REGION_PATTERN.test(region)) {
+            return;
+        }
+        try {
+            if (window.sessionStorage && typeof window.sessionStorage.setItem === 'function') {
+                window.sessionStorage.setItem(REGION_STORAGE_KEY, region);
+            }
+        } catch (error) {
+            // Ignore storage access errors in restricted contexts.
+        }
+    }
+
     function fetchRegion() {
+        var cachedRegion = readCachedRegion();
+        if (cachedRegion) {
+            return Promise.resolve(cachedRegion);
+        }
         if (typeof window.fetch !== 'function' || typeof window.AbortController !== 'function') {
             return Promise.resolve(null);
         }
         var controller = new AbortController();
-        var timer = window.setTimeout(function () { controller.abort(); }, 3000);
+        var timer = window.setTimeout(function () { controller.abort(); }, 800);
         return window.fetch('/cdn-cgi/trace', { cache: 'no-store', signal: controller.signal })
             .then(function (response) {
                 if (!response.ok) {
@@ -160,7 +231,11 @@
                 }
                 return response.text();
             })
-            .then(parseRegion)
+            .then(function (text) {
+                var region = parseRegion(text);
+                writeCachedRegion(region);
+                return region;
+            })
             .catch(function () { return null; })
             .finally(function () { window.clearTimeout(timer); });
     }
@@ -224,6 +299,94 @@
         return true;
     }
 
+    function hasPurpose(consents, id) {
+        return Boolean(consents && (consents[id] === true || consents[String(id)] === true));
+    }
+
+    function handleTcfEvent(tcData, success) {
+        if (!success || !tcData) {
+            return;
+        }
+        var status = tcData.eventStatus || tcData.tcStatus;
+        if (status !== 'tcloaded' && status !== 'useractioncomplete') {
+            return;
+        }
+        var analytics = false;
+        var adStorage = false;
+        var adUserData = false;
+        var adPersonalization = false;
+        if (tcData.gdprApplies === false) {
+            analytics = true;
+            adStorage = true;
+            adUserData = true;
+            adPersonalization = true;
+        } else {
+            var consents = (tcData.purpose && tcData.purpose.consents) || {};
+            var hasP1 = hasPurpose(consents, 1);
+            adStorage = hasP1;
+            adUserData = Boolean(hasP1 && hasPurpose(consents, 7));
+            adPersonalization = Boolean(hasP1 && hasPurpose(consents, 3) && hasPurpose(consents, 4));
+            analytics = Boolean(hasP1 && (hasPurpose(consents, 8) || (hasPurpose(consents, 9) && hasPurpose(consents, 10))));
+        }
+        updateGoogleConsent(analytics, adStorage, adUserData, adPersonalization);
+        syncClarityConsent(analytics, adPersonalization);
+        if (analytics) {
+            loadGoogleAnalytics();
+        }
+        if (adStorage) {
+            loadAdsense();
+        }
+    }
+
+    function tryBindTcf() {
+        if (tcfListenerBound) {
+            if (tcfPollTimer) {
+                window.clearTimeout(tcfPollTimer);
+                tcfPollTimer = null;
+            }
+            return true;
+        }
+        if (typeof window.__tcfapi === 'function') {
+            tcfListenerBound = true;
+            if (tcfPollTimer) {
+                window.clearTimeout(tcfPollTimer);
+                tcfPollTimer = null;
+            }
+            try {
+                window.__tcfapi('addEventListener', 2, handleTcfEvent);
+            } catch (error) {
+                tcfListenerBound = false;
+            }
+            return tcfListenerBound;
+        }
+        return false;
+    }
+
+    function pollForTcf() {
+        if (tryBindTcf() || tcfPollAttempts >= 50) {
+            tcfPollTimer = null;
+            return;
+        }
+        tcfPollAttempts += 1;
+        tcfPollTimer = window.setTimeout(pollForTcf, 200);
+    }
+
+    function setupCmpTcfListener() {
+        if (tryBindTcf()) {
+            return;
+        }
+        window.googlefc = window.googlefc || {};
+        window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
+        window.googlefc.callbackQueue.push({
+            CONSENT_API_READY: tryBindTcf,
+            CONSENT_DATA_READY: tryBindTcf
+        });
+        if (!tcfPollTimer && typeof window.setTimeout === 'function') {
+            tcfPollAttempts = 0;
+            tcfPollTimer = window.setTimeout(pollForTcf, 200);
+        }
+    }
+
     function updatePreferences(analytics, advertising) {
         if (isCmpRegion(state.region) || !state.region || state.gpc) {
             return false;
@@ -233,8 +396,8 @@
         updateGoogleConsent(state.explicit.analytics, state.explicit.advertising);
         if (state.analytics) {
             loadGoogleAnalytics();
-            loadClarity();
         }
+        syncClarityConsent(state.analytics, state.advertising);
         if (state.advertising) {
             loadAdsense();
         }
@@ -251,13 +414,14 @@
             updateGoogleConsent(false, false);
             loadGoogleAnalytics();
             loadAdsense();
+            setupCmpTcfListener();
         } else {
             state.explicit = readSavedChoice();
             var choice = state.explicit || { analytics: true, advertising: true };
             updateGoogleConsent(choice.analytics, choice.advertising);
             if (state.analytics) {
                 loadGoogleAnalytics();
-                loadClarity();
+                syncClarityConsent(state.analytics, state.advertising);
             }
             if (state.advertising) {
                 loadAdsense();
@@ -271,7 +435,8 @@
 
     window.ScreenSizeConsent = {
         canUseAnalytics: function () { return state.analytics; },
-        canUseAdvertising: function () { return state.advertising; },
+        canUseAdvertising: function () { return state.advertising && !isAdsenseShielded(); },
+        isAdsenseShielded: isAdsenseShielded,
         getState: getPublicState,
         openPrivacyChoices: openPrivacyChoices,
         updatePreferences: updatePreferences

@@ -73,7 +73,7 @@ Comfort rule: if you need to move your head to check the minimap, ammo, health, 
 
 ## GPU and Refresh Target
 
-The diagonal does not reduce FPS by itself; the resolution usually does. Size often pushes you toward higher resolution, so pair the screen with the frame rate you actually want.
+The diagonal does not reduce FPS by itself; the resolution usually does. Size often pushes you toward higher resolution, so pair the screen with the frame rate you actually want. Before you plan around a spec sheet, [test your monitor's refresh rate](/devices/refresh-rate-test) to see what your browser reports.
 
 | Target | Better match | Avoid |
 | --- | --- | --- |

@@ -128,9 +128,17 @@ export function initializeResolutionTest() {
 
     update();
     trackView();
+    const bindI18nextListener = () => {
+        if (window.i18next && typeof window.i18next.on === 'function') {
+            window.i18next.on('languageChanged', update);
+        }
+        update();
+    };
     if (window.i18next && typeof window.i18next.on === 'function') {
         window.i18next.on('languageChanged', update);
     }
+    document.addEventListener('i18nextInitialized', bindI18nextListener);
+    window.addEventListener('languageChanged', update);
     window.addEventListener('resize', update);
     window.addEventListener('orientationchange', update);
     root.addEventListener('click', async event => {
