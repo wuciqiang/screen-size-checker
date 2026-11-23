@@ -636,7 +636,8 @@ function getMissingTranslationFallbackPath(pagePath, targetLang) {
         return '';
     }
 
-    if (pagePath.startsWith('blog/')) {
+    const blogEnabledLangs = ['en', 'zh', 'de', 'es', 'pt', 'fr'];
+    if (pagePath.startsWith('blog/') && blogEnabledLangs.includes(targetLang)) {
         return targetLang === 'en' ? '/blog/' : `/${targetLang}/blog/`;
     }
 

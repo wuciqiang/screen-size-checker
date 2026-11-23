@@ -201,7 +201,7 @@ function updateDisplay() {
         applyDeviceInfo(deviceInfo);
         deviceInfoCache = deviceInfo;
         cacheTimestamp = Date.now();
-        if (window.ScreenSizeAnalytics && /^\/(?:zh|de|es|pt|fr)?\/?$/.test(window.location.pathname.replace(/\/index\.html$/, '/'))) {
+        if (window.ScreenSizeAnalytics && /^\/(?:zh|de|es|pt|fr|ja)?\/?$/.test(window.location.pathname.replace(/\/index\.html$/, '/'))) {
             window.ScreenSizeAnalytics.trackToolResult({
                 page_id: 'home',
                 tool_name: 'screen_size_checker',
@@ -402,6 +402,36 @@ const OLAB_UI_I18N = {
         portrait: 'Portrait',
         square: 'Carré',
         areaWord: 'surface'
+    },
+    ja: {
+        live: 'リアルタイム計測中',
+        canvasIdle: '描画テスト：待機中 (CPU 0%)',
+        canvasActive: '描画テスト：動作中',
+        pointer: (x, y, px, py, hz) => `マウス座標：${x}, ${y} CSS (${px}×${py} 物理) · ${hz} Hz`,
+        calibrated: n => `${n} / 5 完了`,
+        sampling: '計測中...',
+        hzLocked: hz => `${hz} Hz 検出済み`,
+        hzRes: (hz, avg, dev) => `${hz} Hz 確定 · ${avg} ms/フレーム · 揺らぎ ±${dev} ms`,
+        subpixelActive: hex => `単色チェック中：${hex}（クリックで切替）`,
+        subpixelClean: 'RGBW・黒の単色目視チェック完了。',
+        hdrHigh: 'HDR 対応',
+        hdrSdr: 'SDR 標準',
+        gamutRes: (g, h, d) => `検出色域：${g} · ダイナミックレンジ：${h} · ${d}-bit`,
+        reflexRes: hz => `マウス／タッチ最大応答レート：${hz} Hz`,
+        reflexPeak: hz => `最大 ${hz} Hz`,
+        exportedPng: '1200×675 PNG スペックカードを保存しました',
+        copiedBadge: 'X・Discord用スペックバッジをコピーしました',
+        copyFailed: 'コピーに失敗しました',
+        inUnit: 'インチ',
+        cmUnit: 'cm',
+        retinaTag: '（Retina相当）',
+        scaleNote: (pctScale, dpr, pctW, cssW) => `OSスケーリング ${pctScale}%（DPR ${dpr}）では、CSSビューポート幅が ${pctW}%（${cssW} px）になり文字がより滑らかに表示されます。`,
+        screenWord: '画面',
+        viewportWord: 'ビューポート',
+        wide: '横向き',
+        portrait: '縦向き',
+        square: '正方形',
+        areaWord: '占有率'
     }
 };
 
@@ -1259,20 +1289,20 @@ async function copyToClipboard(text) {
 
 
 const COPY_TEXT_FALLBACKS = {
-    copied_success: { en: 'Copied!', zh: 'Copied!', de: 'Kopiert!', es: 'Copiado!' },
-    copy_failed: { en: 'Copy failed', zh: 'Copy failed', de: 'Kopieren fehlgeschlagen', es: 'Error al copiar' },
-    all_info_copied: { en: 'All information copied!', zh: 'All information copied!', de: 'Alle Informationen kopiert!', es: 'Toda la informacion copiada!' },
-    copy_all_failed: { en: 'Copy failed', zh: 'Copy failed', de: 'Kopieren fehlgeschlagen', es: 'Error al copiar' },
-    screen_resolution: { en: 'Screen Resolution', zh: 'Screen Resolution', de: 'Bildschirmaufloesung', es: 'Resolucion de Pantalla' },
-    viewport_size: { en: 'Viewport Size', zh: 'Viewport Size', de: 'Viewport-Groesse', es: 'Tamano del Viewport' },
-    aspect_ratio: { en: 'Aspect Ratio', zh: 'Aspect Ratio', de: 'Seitenverhaeltnis', es: 'Relacion de Aspecto' },
-    device_pixel_ratio: { en: 'Device Pixel Ratio (DPR)', zh: 'Device Pixel Ratio (DPR)', de: 'Device Pixel Ratio (DPR)', es: 'Relacion de Pixeles del Dispositivo (DPR)' },
-    color_depth: { en: 'Color Depth', zh: 'Color Depth', de: 'Farbtiefe', es: 'Profundidad de Color' },
-    operating_system: { en: 'Operating System', zh: 'Operating System', de: 'Betriebssystem', es: 'Sistema Operativo' },
-    browser: { en: 'Browser', zh: 'Browser', de: 'Browser', es: 'Navegador' },
-    cookies_enabled: { en: 'Cookies Enabled', zh: 'Cookies Enabled', de: 'Cookies aktiviert', es: 'Cookies Habilitadas' },
-    touch_support: { en: 'Touch Support', zh: 'Touch Support', de: 'Touch-Unterstuetzung', es: 'Soporte Tactil' },
-    user_agent: { en: 'User Agent', zh: 'User Agent', de: 'User Agent', es: 'User Agent' }
+    copied_success: { en: 'Copied!', zh: 'Copied!', de: 'Kopiert!', es: 'Copiado!', ja: 'コピーしました！' },
+    copy_failed: { en: 'Copy failed', zh: 'Copy failed', de: 'Kopieren fehlgeschlagen', es: 'Error al copiar', ja: 'コピーに失敗しました' },
+    all_info_copied: { en: 'All information copied!', zh: 'All information copied!', de: 'Alle Informationen kopiert!', es: 'Toda la informacion copiada!', ja: 'すべての画面情報をコピーしました！' },
+    copy_all_failed: { en: 'Copy failed', zh: 'Copy failed', de: 'Kopieren fehlgeschlagen', es: 'Error al copiar', ja: 'コピーに失敗しました' },
+    screen_resolution: { en: 'Screen Resolution', zh: 'Screen Resolution', de: 'Bildschirmaufloesung', es: 'Resolucion de Pantalla', ja: '画面解像度' },
+    viewport_size: { en: 'Viewport Size', zh: 'Viewport Size', de: 'Viewport-Groesse', es: 'Tamano del Viewport', ja: 'ビューポートサイズ' },
+    aspect_ratio: { en: 'Aspect Ratio', zh: 'Aspect Ratio', de: 'Seitenverhaeltnis', es: 'Relacion de Aspecto', ja: 'アスペクト比' },
+    device_pixel_ratio: { en: 'Device Pixel Ratio (DPR)', zh: 'Device Pixel Ratio (DPR)', de: 'Device Pixel Ratio (DPR)', es: 'Relacion de Pixeles del Dispositivo (DPR)', ja: 'デバイスピクセル比（DPR）' },
+    color_depth: { en: 'Color Depth', zh: 'Color Depth', de: 'Farbtiefe', es: 'Profundidad de Color', ja: '色深度' },
+    operating_system: { en: 'Operating System', zh: 'Operating System', de: 'Betriebssystem', es: 'Sistema Operativo', ja: 'OS' },
+    browser: { en: 'Browser', zh: 'Browser', de: 'Browser', es: 'Navegador', ja: 'ブラウザ' },
+    cookies_enabled: { en: 'Cookies Enabled', zh: 'Cookies Enabled', de: 'Cookies aktiviert', es: 'Cookies Habilitadas', ja: 'Cookie有効' },
+    touch_support: { en: 'Touch Support', zh: 'Touch Support', de: 'Touch-Unterstuetzung', es: 'Soporte Tactil', ja: 'タッチ対応' },
+    user_agent: { en: 'User Agent', zh: 'User Agent', de: 'User Agent', es: 'User Agent', ja: 'ユーザーエージェント' }
 };
 
 function normalizeCopyLang(rawLang) {
@@ -1493,7 +1523,8 @@ function navigateToLanguage(newLang) {
             const hasAnyHreflang = Boolean(document.querySelector('link[rel="alternate"][hreflang]'));
             const hasTargetHreflang = Boolean(document.querySelector(`link[rel="alternate"][hreflang="${newLang}"]`));
             if (hasAnyHreflang && !hasTargetHreflang) {
-                if (pagePath.startsWith('blog/')) {
+                const blogEnabledLangs = ['en', 'zh', 'de', 'es', 'pt', 'fr'];
+                if (pagePath.startsWith('blog/') && blogEnabledLangs.includes(newLang)) {
                     fallbackPath = newLang === 'en' ? '/blog/' : `/${newLang}/blog/`;
                 } else {
                     fallbackPath = newLang === 'en' ? '/' : `/${newLang}/`;

@@ -27,15 +27,25 @@ const PURE_COLOR_UI_LABELS = Object.fromEntries(
 );
 
 class MultiLangBuilder extends ComponentBuilder {
-    getColorScreensLink(lang) {
-        if (!this.enabledLanguages.includes(lang) || !PURE_COLOR_UI_LABELS[lang]) {
+    getColorScreensLink(lang, context = 'footer') {
+        if (!this.enabledLanguages.includes(lang)) {
             throw new Error(`Missing pure-color UI locale: ${lang}`);
+        }
+        if (!PURE_COLOR_LANGS.includes(lang) || !PURE_COLOR_UI_LABELS[lang]) {
+            const fallbackLabels = {
+                ja: context === 'header' ? '単色画面テスト' : 'ホワイトスクリーン・単色テスト'
+            };
+            const label = fallbackLabels[lang];
+            if (!label) {
+                throw new Error(`Missing pure-color UI locale: ${lang}`);
+            }
+            return `<li><a href="/white-screen">${label}</a></li>`;
         }
         const prefix = lang === 'en' ? '' : `/${lang}`;
         return `<li><a href="${prefix}/white-screen">${PURE_COLOR_UI_LABELS[lang]}</a></li>`;
     }
-    getColorScreensFooterLink(lang) { return this.getColorScreensLink(lang); }
-    getColorScreensHeaderLink(lang) { return this.getColorScreensLink(lang); }
+    getColorScreensFooterLink(lang) { return this.getColorScreensLink(lang, 'footer'); }
+    getColorScreensHeaderLink(lang) { return this.getColorScreensLink(lang, 'header'); }
 
     getColorPages(config) {
         const definitions = [
@@ -52,10 +62,10 @@ class MultiLangBuilder extends ComponentBuilder {
             if (matches.length !== 1) throw new Error(`Invalid pure-color page: ${name}`);
             const page = matches[0];
             const required = page.config || {};
-            if (page.output !== `${name}.html` || page.page_content !== 'pure-color-screen-content' || JSON.stringify(page.enabled_languages) !== JSON.stringify(this.enabledLanguages) || required.page_family !== 'pure-color' || required.canonical_url !== `https://screensizechecker.com/${name}` || required.hex !== hex || required.rgb !== rgb) throw new Error(`Invalid pure-color metadata: ${name}`);
+            if (page.output !== `${name}.html` || page.page_content !== 'pure-color-screen-content' || JSON.stringify(page.enabled_languages) !== JSON.stringify(PURE_COLOR_LANGS) || required.page_family !== 'pure-color' || required.canonical_url !== `https://screensizechecker.com/${name}` || required.hex !== hex || required.rgb !== rgb) throw new Error(`Invalid pure-color metadata: ${name}`);
             if (!required.page_title || !required.description || !required.color_name || !required.intent_note || !required.color_intro || !required.technical || !required.how_to_title || !required.datePublished || !required.dateModified || !Array.isArray(required.sections) || required.sections.length !== 3 || !Array.isArray(required.faqs) || required.faqs.length !== 3) throw new Error(`Incomplete pure-color config: ${name}`);
             if (!required.locales || typeof required.locales !== 'object') throw new Error(`Missing pure-color locales: ${name}`);
-            this.enabledLanguages.slice(1).forEach(lang => {
+            PURE_COLOR_LANGS.slice(1).forEach(lang => {
                 const overlay = required.locales[lang];
                 if (!overlay || typeof overlay !== 'object') throw new Error(`Missing pure-color locale ${lang}: ${name}`);
                 ['page_title', 'og_title', 'og_description', 'description', 'page_keywords', 'page_heading', 'color_name', 'intent_note', 'color_intro', 'technical', 'how_to_title'].forEach(key => { if (typeof overlay[key] !== 'string' || !overlay[key].trim()) throw new Error(`Missing pure-color locale field ${lang}.${key}: ${name}`); });
@@ -125,7 +135,8 @@ class MultiLangBuilder extends ComponentBuilder {
         super();
         this.supportedLanguages = ['en', 'zh', 'fr', 'de', 'es', 'ja', 'ko', 'ru', 'pt', 'it'];
         this.defaultLanguage = 'en';
-        this.enabledLanguages = ['en', 'zh', 'de', 'es', 'pt', 'fr']; // 鐟滅増鎸告晶鐘诲触椤栨粍鏆忛柣銊ュ椤曘垻鎳涢埀顒勬晬濮樺啿顏伴柡鍌氭储閳ь兛妞掗懙鎴﹀棘閸ャ儮鍋撴担鍝ユ閻犲浂鍘归埀顑挎祰閵堝潡鎮甸鐘差潻閻?
+        this.fullLanguages = ['en', 'zh', 'de', 'es', 'pt', 'fr'];
+        this.enabledLanguages = ['en', 'zh', 'de', 'es', 'pt', 'fr', 'ja'];
         this.translations = new Map();
         this.internalLinksProcessor = new InternalLinksProcessor();
         
@@ -648,15 +659,17 @@ class MultiLangBuilder extends ComponentBuilder {
                     // 濞ｅ浂鍠楅娓別scription婵炲鍔岄崣鍡涙焻閺勫繒甯嗛柨娑樻湰閺侇噣骞愭担鍝ャ偟濠靛倹顨堥悙鏇犳嫚閹达附鏆?
                     if (page.template === 'color-page') {
                         pageData.description = page.config.description;
-                    } else if (translations['description']) {
-                        pageData.description = translations['description'];
                     } else if (pageData.page_description_key) {
                         const descriptionValue = this.getNestedTranslation(translations, pageData.page_description_key);
                         if (descriptionValue) {
                             pageData.description = descriptionValue;
+                        } else if (translations['description']) {
+                            pageData.description = translations['description'];
                         } else {
                             pageData.description = pageData.og_description || '';
                         }
+                    } else if (translations['description']) {
+                        pageData.description = translations['description'];
                     } else {
                         pageData.description = pageData.og_description || '';
                     }
@@ -715,6 +728,8 @@ class MultiLangBuilder extends ComponentBuilder {
                         if (lang === this.defaultLanguage) {
                             // 闁兼槒椴搁弸鍐础濮橆剦鍚傞柛锔哄妽閻楁挳鎯勯鑲╃Э /blog/
                             pageData.blog_url = depth === 0 ? 'blog/' : '../'.repeat(depth) + 'blog/';
+                        } else if (!this.fullLanguages.includes(lang)) {
+                            pageData.blog_url = '/blog/';
                         } else {
                             // 闁稿繑婀圭划顒傛嫚椤撯檧鏋呴柛妤佽壘椤撳綊宕烽妸銉﹀€楅柤濂変簽濞堟垹鎷犻鈾€鏋呴柣鈺婂枛缂嶅秵绋?/zh/blog/, /de/blog/, /es/blog/
                             pageData.blog_url = depth === 0 ? 'blog/' : '../'.repeat(depth) + 'blog/';
@@ -771,7 +786,8 @@ class MultiLangBuilder extends ComponentBuilder {
                         'de': 'de_DE',
                         'es': 'es_ES',
                         'fr': 'fr_FR',
-                        'pt': 'pt_BR'
+                        'pt': 'pt_BR',
+                        'ja': 'ja_JP'
                     };
                     pageData.og_locale = localeMap[lang] || 'en_US';
                     
@@ -811,6 +827,8 @@ class MultiLangBuilder extends ComponentBuilder {
                         if (page.template !== 'color-page') pageData.hreflang_fr_url = `https://screensizechecker.com/fr${pageData.page_path}`;
 
                         if (page.template !== 'color-page') pageData.hreflang_pt_url = `https://screensizechecker.com/pt${pageData.page_path}`;
+
+                        if (page.template !== 'color-page') pageData.hreflang_ja_url = `https://screensizechecker.com/ja${pageData.page_path}`;
                     }
 
                     pageData.hreflang_tags = this.generateHreflangTags(config, page, pageData, lang);
@@ -849,6 +867,9 @@ class MultiLangBuilder extends ComponentBuilder {
                     // 濞ｅ浂鍠栭ˇ鏌ユ濞嗘劏鍋撴担鐣屻偒婵犙勫姌閻儳顕?
                     const fullOutputPath = lang === this.defaultLanguage ? page.output : path.join(lang, page.output);
                     html = this.fixStaticResourcePaths(html, fullOutputPath);
+                    if (!this.fullLanguages.includes(lang)) {
+                        html = this.rewritePartialLanguageLinks(html, config, lang, page.output);
+                    }
                     
                     // 闁告劖鐟ラ崣鍡涘棘閸ワ附顐?
                     const finalOutputPath = path.join(langDir, page.output);
@@ -1726,7 +1747,7 @@ class MultiLangBuilder extends ComponentBuilder {
             return null;
         }
 
-        const supportedLangs = PURE_COLOR_LANGS;
+        const supportedLangs = this.enabledLanguages;
         const hasLangPrefix = supportedLangs.includes(rawSegments[0]);
         const langPrefix = hasLangPrefix ? `/${rawSegments[0]}` : '';
         const segments = hasLangPrefix ? rawSegments.slice(1) : rawSegments;
@@ -2035,6 +2056,80 @@ class MultiLangBuilder extends ComponentBuilder {
         });
     }
 
+    rewritePartialLanguageLinks(html, config, lang, pageOutput) {
+        if (!html || !lang || this.fullLanguages.includes(lang)) {
+            return html;
+        }
+
+        const allowedPaths = new Set([`/${lang}`, `/${lang}/`]);
+        if (config && Array.isArray(config.pages)) {
+            config.pages.forEach(p => {
+                if (!p || !p.output) return;
+                if (Array.isArray(p.enabled_languages) && !p.enabled_languages.includes(lang)) return;
+                const cleanOut = String(p.output).replace(/\\/g, '/').replace(/^\/+/, '');
+                if (cleanOut === 'index.html') {
+                    allowedPaths.add(`/${lang}`);
+                    allowedPaths.add(`/${lang}/`);
+                } else if (cleanOut.endsWith('/index.html')) {
+                    const dirPath = cleanOut.slice(0, -'/index.html'.length);
+                    allowedPaths.add(`/${lang}/${dirPath}`);
+                    allowedPaths.add(`/${lang}/${dirPath}/`);
+                } else {
+                    allowedPaths.add(`/${lang}/${cleanOut.replace(/\.html$/i, '')}`);
+                }
+            });
+        }
+
+        const normalizedOutput = String(pageOutput || 'index.html').replace(/\\/g, '/').replace(/^\/+/, '');
+        const pageBaseUrl = normalizedOutput === 'index.html'
+            ? `https://screensizechecker.com/${lang}/`
+            : `https://screensizechecker.com/${lang}/${normalizedOutput}`;
+
+        return html.replace(/<a\b([^>]*?)\bhref=(["'])(.*?)\2([^>]*)>/gi, (match, before, quote, href, after) => {
+            if (!href || /^(#|mailto:|tel:|javascript:|data:)/i.test(href)) {
+                return match;
+            }
+            if (/^[a-z][a-z0-9+.-]*:/i.test(href) && !/^https?:\/\/screensizechecker\.com(\/|$)/i.test(href)) {
+                return match;
+            }
+
+            let resolved;
+            try {
+                resolved = new URL(href, pageBaseUrl);
+            } catch (error) {
+                return match;
+            }
+
+            if (resolved.origin !== 'https://screensizechecker.com') {
+                return match;
+            }
+
+            const rawPathname = resolved.pathname;
+            if (rawPathname !== `/${lang}` && !rawPathname.startsWith(`/${lang}/`)) {
+                return match;
+            }
+
+            let lookupPath = rawPathname;
+            if (lookupPath.endsWith('/index.html')) {
+                lookupPath = lookupPath.slice(0, -'index.html'.length);
+            } else if (lookupPath.endsWith('.html')) {
+                lookupPath = lookupPath.slice(0, -'.html'.length);
+            }
+            const lookupTrimmed = lookupPath.length > 1 && lookupPath.endsWith('/')
+                ? lookupPath.slice(0, -1)
+                : lookupPath;
+
+            if (allowedPaths.has(lookupPath) || allowedPaths.has(lookupTrimmed)) {
+                return match;
+            }
+
+            const enPath = lookupPath.slice(lang.length + 1) || '/';
+            const suffix = `${resolved.search || ''}${resolved.hash || ''}`;
+            const rewrittenHref = `${enPath}${suffix}`;
+            return `<a${before}href=${quote}${rewrittenHref}${quote}${after}>`;
+        });
+    }
+
     // 濞ｅ浂鍠栭ˇ鏌ユ濞嗘劏鍋撴担鐣屻偒婵犙勫姌閻儳顕?
     fixStaticResourcePaths(html, outputPath) {
         // 閻犱緤绱曢悾濠氭儎缁嬫鍤犻悹渚灠缁剁偛菐閸楃偛顔?- 闁哄秴娲ら崳顖炲礌閺嶎剛鐔呯€垫澘瀚崹搴ㄦ⒕閺冨偆鍎婂☉鎾跺劋椤掓粓寮鍕祮
@@ -2146,6 +2241,7 @@ class MultiLangBuilder extends ComponentBuilder {
                 rootPageData.hreflang_es_url = `https://screensizechecker.com/es${rootPageData.page_path}`;
                 rootPageData.hreflang_fr_url = `https://screensizechecker.com/fr${rootPageData.page_path}`;
                 rootPageData.hreflang_pt_url = `https://screensizechecker.com/pt${rootPageData.page_path}`;
+                rootPageData.hreflang_ja_url = `https://screensizechecker.com/ja${rootPageData.page_path}`;
                 rootPageData.hreflang_tags = this.generateHreflangTags(config, page, rootPageData, 'en');
                 rootPageData.current_i18n_attr = this.generateI18nAttribute(rootPageData.current_key, rootPageData.current_name);
                 
@@ -2265,6 +2361,7 @@ class MultiLangBuilder extends ComponentBuilder {
                 rootPageData.hreflang_es_url = `https://screensizechecker.com/es${rootPageData.page_path}`;
                 rootPageData.hreflang_fr_url = `https://screensizechecker.com/fr${rootPageData.page_path}`;
                 rootPageData.hreflang_pt_url = `https://screensizechecker.com/pt${rootPageData.page_path}`;
+                rootPageData.hreflang_ja_url = `https://screensizechecker.com/ja${rootPageData.page_path}`;
                 rootPageData.hreflang_tags = this.generateHreflangTags(config, page, rootPageData, 'en');
                 rootPageData.current_i18n_attr = this.generateI18nAttribute(rootPageData.current_key, rootPageData.current_name);
                 
@@ -2392,6 +2489,7 @@ class MultiLangBuilder extends ComponentBuilder {
         rootPageData.hreflang_es_url = 'https://screensizechecker.com/es/';
         rootPageData.hreflang_fr_url = 'https://screensizechecker.com/fr/';
         rootPageData.hreflang_pt_url = 'https://screensizechecker.com/pt/';
+        rootPageData.hreflang_ja_url = 'https://screensizechecker.com/ja/';
         rootPageData.hreflang_tags = this.generateHreflangTags(config, indexPageConfig, rootPageData, 'en');
         rootPageData.current_i18n_attr = this.generateI18nAttribute(rootPageData.current_key, rootPageData.current_name);
         
@@ -2588,7 +2686,8 @@ ${languageCards}
         
         const currentDate = new Date().toISOString().split('T')[0];
         const baseUrl = 'https://screensizechecker.com';
-        const enabledLanguages = ['en', 'zh', 'de', 'es', 'pt', 'fr']; // 闁告瑯浜滅€垫﹢宕ラ銏″剻闁活潿鍔庡▓鎴犳嫚椤撯檧鏋?
+        const enabledLanguages = this.enabledLanguages;
+        const fullLanguages = this.fullLanguages;
         const cleanSitemapPath = (pagePath) => {
             const normalizedPath = pagePath.startsWith('/') ? pagePath : `/${pagePath}`;
             return normalizedPath.replace(/\.html$/, '');
@@ -2723,7 +2822,15 @@ ${languageCards}
     </url>`;
         });
         
+        const getCorePageEnabledLanguages = (pagePath) => {
+            const expectedOutput = pagePath === '' ? 'index.html' : `${pagePath.replace(/^\//, '')}.html`;
+            const cfgPage = pagesConfig.pages.find(p => p.output === expectedOutput);
+            if (!cfgPage) return fullLanguages;
+            return Array.isArray(cfgPage.enabled_languages) ? cfgPage.enabled_languages : enabledLanguages;
+        };
+
         // 闁告瑯浜欑拹鐔兼閻愯泛顏伴柡鍌氭川濞堟垿宕ラ婊勬殢閻犲浂鍙€閳诲牓鎮介悢绋跨亣URL闁挎稑鐗愮€氭娊寮崶褍鍤掗柛锔哄妽閻楁挳鎯勯鑲╃Э閿?
+        let languageCoreAndBlogUrls = 0;
         enabledLanguages.forEach(lang => {
             // 閻犲搫鐤囩换鍐嚐鏉堛劍鐎柨娑樿嫰濞叉粍绋夋ウ鍨伆闁哄倸娲ㄦ晶妤呭嫉椤掆偓閸戯紕绱掕箛鎾磋含闁哄秴婀卞ú鎷屻亹?
             if (lang === 'en') {
@@ -2732,6 +2839,10 @@ ${languageCards}
             
             // 婵烇綀顕ф慨鐐哄春閾忚鏀ㄥ銈囨暬濞?
             pages.forEach(page => {
+                if (!getCorePageEnabledLanguages(page.path).includes(lang)) {
+                    return;
+                }
+                languageCoreAndBlogUrls++;
                 if (page.path === '') {
                     // 閻犲浂鍙€閳诲牊锛冮弽顓溾偓?
                     sitemapContent += `
@@ -2754,7 +2865,11 @@ ${languageCards}
             });
             
             // 婵烇綀顕ф慨鐐哄础濮橆剦鍚傚銈囨暬濞?
-            [blogIndexPage, ...blogPostPagesByLanguage.get(lang)].forEach(page => {
+            const langBlogPages = fullLanguages.includes(lang)
+                ? [blogIndexPage, ...blogPostPagesByLanguage.get(lang)]
+                : blogPostPagesByLanguage.get(lang);
+            langBlogPages.forEach(page => {
+                languageCoreAndBlogUrls++;
                 sitemapContent += `
     <url>
         <loc>${baseUrl}/${lang}${page.path}</loc>
@@ -2783,7 +2898,7 @@ ${languageCards}
         });
 
         this.getColorPages(pagesConfig).forEach(page => {
-            enabledLanguages.forEach(lang => {
+            PURE_COLOR_LANGS.forEach(lang => {
                 const colorPath = cleanSitemapPath(page.config.canonical_url.replace(baseUrl, ''));
                 const localizedPath = lang === 'en' ? colorPath : `/${lang}${colorPath}`;
                 sitemapContent += `
@@ -2813,12 +2928,9 @@ ${languageCards}
         // 閻犱緤绱曢悾濠氬箑缁┌L闁轰椒鍗抽崳鐚寸窗
         // 1濞戞搩浜濋悧鎾儎椤旇偐绉?+ 闁哄秴婀卞ú鎷屻亹閺囩姵鐣遍悹浣瑰劤椤︻剚銇勯悽鍛婃〃 + 闁哄秴婀卞ú鎷屻亹閺囩姵鐣遍柛妤佽壘椤撹銇勯悽鍛婃〃 + Hub濡炪倗鏁诲?+ 1濞戞搩浜ｉ銏㈡嚊閳ь剟鏌呮径瀣仴濡炪倗鏁诲?+ 1濞戞搩浜▓锝囩矓娴ｈ鏉虹紒娑欑墵閵嗗妫?
         // + 閻犲浂鍙€閳诲牓鎮ч崼鐔告嫳濡炪倗鏁诲?+ 濞戞搩鍘介弸鍐偋鐟欏嫭绠掑銈囨暬濞?
-        const nonEnglishLanguageCount = enabledLanguages.length - 1;
         const rootUrls = 1 + (pages.length - 1) + 1 + blogPostPagesByLanguage.get('en').length + hubPagesEn.length + enOnlyDevicePages.length + this.getColorPages(pagesConfig).length;
         const colorPageCount = this.getColorPages(pagesConfig).length;
-        const languageUrls = enabledLanguages
-            .filter(lang => lang !== 'en')
-            .reduce((total, lang) => total + pages.length + 1 + blogPostPagesByLanguage.get(lang).length + colorPageCount, 0);
+        const languageUrls = languageCoreAndBlogUrls + (PURE_COLOR_LANGS.length - 1) * colorPageCount;
         const hubUrls = pagesConfig.pages.filter(p =>
             p.template === 'hub-page' &&
             p.enabled_languages &&
@@ -2891,7 +3003,7 @@ ${languageCards}
         if (!pagesConfig || !Array.isArray(pagesConfig.pages)) {
             throw new Error('Redirect generation requires validated pages config.');
         }
-        const colorRedirects = this.getColorPages(pagesConfig).flatMap(page => this.enabledLanguages.map(lang => {
+        const colorRedirects = this.getColorPages(pagesConfig).flatMap(page => PURE_COLOR_LANGS.map(lang => {
             const prefix = lang === 'en' ? '' : `/${lang}`;
             return `/${lang === 'en' ? '' : `${lang}/`}${page.name}.html                         ${prefix}/${page.name}                       301`;
         })).join('\n');
@@ -3020,6 +3132,10 @@ ${colorRedirects}
 /fr/devices/projection-calculator.html    /fr/devices/projection-calculator   301
 /fr/devices/lcd-screen-tester.html        /fr/devices/lcd-screen-tester       301
 
+# ===== .html redirects for Japanese pilot pages =====
+/ja/devices/compare.html                  /ja/devices/compare                 301
+/ja/devices/standard-resolutions.html     /ja/devices/standard-resolutions    301
+
 # ===== 闁告鑹鹃?.html 闁告艾娴风槐鎴︽煂瀹ュ懐鏆伴柛?=====
 /blog/index.html                          /blog/                              301
 /zh/blog/index.html                       /zh/blog/                           301
@@ -3048,6 +3164,7 @@ ${colorRedirects}
 /es/index.html                            /es/                                301
 /pt/index.html                            /pt/                                301
 /fr/index.html                            /fr/                                301
+/ja/index.html                            /ja/                                301
 
 # ===== 闁稿繑婀圭划顒併亜閻㈠憡妗ㄩ梺鎻掔Т閻ｉ箖宕?=====
 /privacy-policy.html                      /privacy-policy                     301

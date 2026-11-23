@@ -299,10 +299,12 @@
         if (document.getElementById('optical-cmd-palette')) return;
 
         const rawLang = (document.documentElement.lang || 'en').toLowerCase().split('-')[0];
-        const supportedLangs = ['en', 'zh', 'de', 'es', 'pt', 'fr'];
+        const supportedLangs = ['en', 'zh', 'de', 'es', 'pt', 'fr', 'ja'];
+        const fullLangs = ['en', 'zh', 'de', 'es', 'pt', 'fr'];
         const lang = supportedLangs.includes(rawLang) ? rawLang : 'en';
         const isEn = lang === 'en';
         const prefix = isEn ? '' : `/${lang}`;
+        const fullPrefix = fullLangs.includes(lang) ? prefix : '';
         const homeHref = isEn ? '/' : `/${lang}/`;
 
         const cmdI18n = {
@@ -467,28 +469,55 @@
                     'Écran noir pur (fuites et OLED)',
                     'Blog d\'ingénierie d\'affichage'
                 ]
+            },
+            ja: {
+                ariaLabel: 'クイックコマンドパレット',
+                placeholder: '画面サイズ・解像度・比較ツールを検索...',
+                searchAria: 'ツールとガイドを検索',
+                empty: '該当するツールが見つかりません。',
+                footHint: '↑ ↓ で選択 · Enter で開く',
+                cats: { home: 'ホーム', checkup: '診断', tool: 'ツール', panel: 'パネル', calc: '計算', dev: '開発', ref: '一覧', devices: '端末', color: '単色', blog: 'ブログ' },
+                titles: [
+                    '画面サイズ・解像度リアルタイム確認',
+                    '60秒 5項目ディスプレイ診断',
+                    '画面解像度テスト・詳細チェッカー',
+                    'LCD ドット抜け・色ムラテスト',
+                    'モニター・画面サイズ比較（インチ / cm）',
+                    'PPI 画素密度・Retina距離計算ツール',
+                    'アスペクト比計算ツール',
+                    'プロジェクター投射距離計算ツール',
+                    'レスポンシブ・ビューポート確認ツール',
+                    '画面解像度一覧（FHD・WQHD・4K・16:9）',
+                    'iPhone 画面サイズ・ビューポート一覧',
+                    'iPad 画面サイズ・ビューポート一覧',
+                    'Android・折りたたみ端末 ビューポート一覧',
+                    'ノートPC 画面サイズ確認ツール',
+                    'ホワイトスクリーン（単色・ドット抜け確認）',
+                    'ブラックスクリーン（光漏れ・OLED確認）',
+                    'ディスプレイ技術ブログ'
+                ]
             }
         };
         const tCmd = cmdI18n[lang] || cmdI18n.en;
 
         const items = [
-            { title: tCmd.titles[0], cat: tCmd.cats.home, url: homeHref, kw: 'home screen resolution viewport dpr display pass 屏幕 分辨率 视口' },
-            { title: tCmd.titles[1], cat: tCmd.cats.checkup, url: `${homeHref}#display-pass-lab`, kw: '5d pass hz subpixel hdr touch export card 体检 刷新率' },
-            { title: tCmd.titles[2], cat: tCmd.cats.tool, url: `${prefix}/resolution-test`, kw: 'resolution test 4k 1440p 1080p aspect ratio 分辨率 测试' },
-            { title: tCmd.titles[3], cat: tCmd.cats.panel, url: `${prefix}/devices/lcd-screen-tester`, kw: 'lcd dead pixel stuck pixel uniformity ghosting 坏点 漏光' },
-            { title: tCmd.titles[4], cat: tCmd.cats.calc, url: `${prefix}/devices/compare`, kw: 'compare monitors dimensions physical width height 对比 尺寸' },
-            { title: tCmd.titles[5], cat: tCmd.cats.calc, url: `${prefix}/devices/ppi-calculator`, kw: 'ppi pixels per inch dot pitch retina ppd 像素密度 视网膜' },
-            { title: tCmd.titles[6], cat: tCmd.cats.calc, url: `${prefix}/devices/aspect-ratio-calculator`, kw: 'aspect ratio 16:9 21:9 4:3 ultrawide 宽高比' },
-            { title: tCmd.titles[7], cat: tCmd.cats.calc, url: `${prefix}/devices/projection-calculator`, kw: 'projector throw ratio lumens screen size 投影仪' },
-            { title: tCmd.titles[8], cat: tCmd.cats.dev, url: `${prefix}/devices/responsive-tester`, kw: 'responsive breakpoints mobile tablet desktop 响应式' },
-            { title: tCmd.titles[9], cat: tCmd.cats.ref, url: `${prefix}/devices/standard-resolutions`, kw: 'hd fhd qhd uhd 4k 5k 8k 标准分辨率' },
-            { title: tCmd.titles[10], cat: tCmd.cats.devices, url: `${prefix}/devices/iphone-viewport-sizes`, kw: 'iphone ios css viewport dpr 苹果' },
-            { title: tCmd.titles[11], cat: tCmd.cats.devices, url: `${prefix}/devices/ipad-viewport-sizes`, kw: 'ipad tablet viewport stage manager 平板' },
-            { title: tCmd.titles[12], cat: tCmd.cats.devices, url: `${prefix}/devices/android-viewport-sizes`, kw: 'android galaxy pixel foldable dp 安卓 折叠屏' },
-            { title: tCmd.titles[13], cat: tCmd.cats.devices, url: `${prefix}/devices/laptop-screen-size-checker`, kw: 'macbook laptop 13 14 15 16 inch 笔记本' },
-            { title: tCmd.titles[14], cat: tCmd.cats.color, url: `${prefix}/white-screen`, kw: 'white screen dead pixel lighting 纯白' },
-            { title: tCmd.titles[15], cat: tCmd.cats.color, url: `${prefix}/black-screen`, kw: 'black screen bleed oled glow 纯黑' },
-            { title: tCmd.titles[16], cat: tCmd.cats.blog, url: isEn ? '/blog/' : `/${lang}/blog/`, kw: 'articles guides dpi scaling 博客 文章' }
+            { title: tCmd.titles[0], cat: tCmd.cats.home, url: homeHref, kw: 'home screen resolution viewport dpr display pass 屏幕 分辨率 视口 画面サイズ 解像度 確認 ビューポート' },
+            { title: tCmd.titles[1], cat: tCmd.cats.checkup, url: `${homeHref}#display-pass-lab`, kw: '5d pass hz subpixel hdr touch export card 体检 刷新率 診断 リフレッシュレート' },
+            { title: tCmd.titles[2], cat: tCmd.cats.tool, url: `${fullPrefix}/resolution-test`, kw: 'resolution test 4k 1440p 1080p aspect ratio 分辨率 测试 解像度 テスト' },
+            { title: tCmd.titles[3], cat: tCmd.cats.panel, url: `${fullPrefix}/devices/lcd-screen-tester`, kw: 'lcd dead pixel stuck pixel uniformity ghosting 坏点 漏光 ドット抜け テスト' },
+            { title: tCmd.titles[4], cat: tCmd.cats.calc, url: `${prefix}/devices/compare`, kw: 'compare monitors dimensions physical width height 对比 尺寸 モニター サイズ 比較 インチ cm' },
+            { title: tCmd.titles[5], cat: tCmd.cats.calc, url: `${fullPrefix}/devices/ppi-calculator`, kw: 'ppi pixels per inch dot pitch retina ppd 像素密度 视网膜 画素密度' },
+            { title: tCmd.titles[6], cat: tCmd.cats.calc, url: `${fullPrefix}/devices/aspect-ratio-calculator`, kw: 'aspect ratio 16:9 21:9 4:3 ultrawide 宽高比 アスペクト比' },
+            { title: tCmd.titles[7], cat: tCmd.cats.calc, url: `${fullPrefix}/devices/projection-calculator`, kw: 'projector throw ratio lumens screen size 投影仪 プロジェクター' },
+            { title: tCmd.titles[8], cat: tCmd.cats.dev, url: `${fullPrefix}/devices/responsive-tester`, kw: 'responsive breakpoints mobile tablet desktop 响应式 レスポンシブ' },
+            { title: tCmd.titles[9], cat: tCmd.cats.ref, url: `${prefix}/devices/standard-resolutions`, kw: 'hd fhd qhd wqhd uhd 4k 5k 8k 标准分辨率 解像度 一覧 モニター' },
+            { title: tCmd.titles[10], cat: tCmd.cats.devices, url: `${fullPrefix}/devices/iphone-viewport-sizes`, kw: 'iphone ios css viewport dpr 苹果' },
+            { title: tCmd.titles[11], cat: tCmd.cats.devices, url: `${fullPrefix}/devices/ipad-viewport-sizes`, kw: 'ipad tablet viewport stage manager 平板' },
+            { title: tCmd.titles[12], cat: tCmd.cats.devices, url: `${fullPrefix}/devices/android-viewport-sizes`, kw: 'android galaxy pixel foldable dp 安卓 折叠屏' },
+            { title: tCmd.titles[13], cat: tCmd.cats.devices, url: `${fullPrefix}/devices/laptop-screen-size-checker`, kw: 'macbook laptop 13 14 15 16 inch 笔记本 ノートパソコン' },
+            { title: tCmd.titles[14], cat: tCmd.cats.color, url: `${fullPrefix}/white-screen`, kw: 'white screen dead pixel lighting 纯白 ホワイトスクリーン' },
+            { title: tCmd.titles[15], cat: tCmd.cats.color, url: `${fullPrefix}/black-screen`, kw: 'black screen bleed oled glow 纯黑 ブラックスクリーン' },
+            { title: tCmd.titles[16], cat: tCmd.cats.blog, url: fullPrefix ? `${fullPrefix}/blog/` : '/blog/', kw: 'articles guides dpi scaling 博客 文章 ブログ' }
         ];
 
         if (isEn) {
@@ -672,9 +701,12 @@
                         de: shown === 1 ? 'Thema' : 'Themen',
                         es: shown === 1 ? 'tema' : 'temas',
                         pt: shown === 1 ? 'tópico' : 'tópicos',
-                        fr: shown === 1 ? 'sujet' : 'sujets'
+                        fr: shown === 1 ? 'sujet' : 'sujets',
+                        ja: '問'
                     };
-                    countEl.textContent = `${shown} ${topicLabels[faqLang] || topicLabels.en}`;
+                    countEl.textContent = faqLang === 'ja'
+                        ? `${shown}${topicLabels.ja}`
+                        : `${shown} ${topicLabels[faqLang] || topicLabels.en}`;
                 }
                 if (emptyEl) {
                     emptyEl.hidden = shown > 0;

@@ -571,7 +571,7 @@ let browser;
         try {
             await language.page.locator('#language-modal-trigger').click();
             assert.strictEqual(await language.page.locator('#language-modal').evaluate(element => element.classList.contains('show')), true);
-            assert.strictEqual(await language.page.locator('.language-card.active').count(), 6);
+            assert.strictEqual(await language.page.locator('.language-card.active').count(), 7);
             await language.page.locator('.language-card[data-lang="de"]').click();
             await language.page.waitForURL('**/de/white-screen');
             await language.page.waitForFunction(() => document.documentElement.lang === 'de');
@@ -592,7 +592,7 @@ let browser;
             assert.ok(selectorRect.height >= 44);
             await mobileLanguage.page.locator('#language-modal-trigger').click();
             assert.strictEqual(await mobileLanguage.page.locator('#language-modal').evaluate(element => element.classList.contains('show')), true);
-            assert.strictEqual(await mobileLanguage.page.locator('.language-card.active').count(), 6);
+            assert.strictEqual(await mobileLanguage.page.locator('.language-card.active').count(), 7);
         } finally {
             await closeContext(mobileLanguage);
         }

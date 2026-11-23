@@ -46,7 +46,7 @@
             }
         }
 
-        if (/^\/(?:zh|de|es|pt|fr)?\/?$/.test(normalizedPath) || normalizedPath === '/') {
+        if (/^\/(?:zh|de|es|pt|fr|ja)?\/?$/.test(normalizedPath) || normalizedPath === '/') {
             return {
                 page_id: 'home',
                 tool_name: 'screen_size_checker',

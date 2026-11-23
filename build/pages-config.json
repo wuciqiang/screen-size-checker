@@ -5,6 +5,15 @@
       "template": "base",
       "output": "index.html",
       "page_content": "home-content",
+      "enabled_languages": [
+        "en",
+        "zh",
+        "de",
+        "es",
+        "pt",
+        "fr",
+        "ja"
+      ],
       "config": {
         "page_title_key": "page_title",
         "page_description_key": "page_description",
@@ -88,6 +97,14 @@
       "template": "device-page",
       "output": "devices/iphone-viewport-sizes.html",
       "page_content": "iphone-content",
+      "enabled_languages": [
+        "en",
+        "zh",
+        "de",
+        "es",
+        "pt",
+        "fr"
+      ],
       "config": {
         "page_title_key": "iphone_page_title",
         "page_description_key": "iphone_page_description",
@@ -140,6 +157,14 @@
       "template": "device-page",
       "output": "resolution-test.html",
       "page_content": "resolution-test-content",
+      "enabled_languages": [
+        "en",
+        "zh",
+        "de",
+        "es",
+        "pt",
+        "fr"
+      ],
       "config": {
         "page_title_key": "resolution_test_page_title",
         "page_description_key": "resolution_test_page_description",
@@ -187,6 +212,14 @@
       "template": "device-page",
       "output": "devices/ipad-viewport-sizes.html",
       "page_content": "ipad-content",
+      "enabled_languages": [
+        "en",
+        "zh",
+        "de",
+        "es",
+        "pt",
+        "fr"
+      ],
       "config": {
         "page_title_key": "ipad_page_title",
         "page_description_key": "ipad_page_description",
@@ -239,6 +272,14 @@
       "template": "device-page",
       "output": "devices/android-viewport-sizes.html",
       "page_content": "android-content",
+      "enabled_languages": [
+        "en",
+        "zh",
+        "de",
+        "es",
+        "pt",
+        "fr"
+      ],
       "config": {
         "page_title_key": "android_page_title",
         "page_description_key": "android_page_description",
@@ -291,6 +332,15 @@
       "template": "device-page",
       "output": "devices/compare.html",
       "page_content": "compare-content",
+      "enabled_languages": [
+        "en",
+        "zh",
+        "de",
+        "es",
+        "pt",
+        "fr",
+        "ja"
+      ],
       "config": {
         "is_compare": true,
         "page_title_key": "compare_page_title",
@@ -338,6 +388,14 @@
       "template": "device-page",
       "output": "devices/laptop-screen-size-checker.html",
       "page_content": "laptop-screen-size-checker-content",
+      "enabled_languages": [
+        "en",
+        "zh",
+        "de",
+        "es",
+        "pt",
+        "fr"
+      ],
       "config": {
         "page_title_key": "laptop_page_title",
         "page_description_key": "laptop_page_description",
@@ -386,6 +444,15 @@
       "template": "device-page",
       "output": "devices/standard-resolutions.html",
       "page_content": "standard-resolutions-content",
+      "enabled_languages": [
+        "en",
+        "zh",
+        "de",
+        "es",
+        "pt",
+        "fr",
+        "ja"
+      ],
       "config": {
         "page_title_key": "standard_resolutions_page_title",
         "page_description_key": "standard_resolutions_page_description",
@@ -453,6 +520,14 @@
       "template": "device-page",
       "output": "devices/responsive-tester.html",
       "page_content": "simulator-page-content",
+      "enabled_languages": [
+        "en",
+        "zh",
+        "de",
+        "es",
+        "pt",
+        "fr"
+      ],
       "config": {
         "page_title_key": "responsive_tester_title",
         "page_description_key": "responsive_tester_description",
@@ -499,6 +574,14 @@
       "template": "device-page",
       "output": "devices/ppi-calculator.html",
       "page_content": "ppi-calculator-content",
+      "enabled_languages": [
+        "en",
+        "zh",
+        "de",
+        "es",
+        "pt",
+        "fr"
+      ],
       "config": {
         "page_title_key": "ppiCalculator.pageTitle",
         "page_description_key": "ppiCalculator.pageDescription",
@@ -558,6 +641,14 @@
       "template": "device-page",
       "output": "devices/aspect-ratio-calculator.html",
       "page_content": "aspect-ratio-calculator-content",
+      "enabled_languages": [
+        "en",
+        "zh",
+        "de",
+        "es",
+        "pt",
+        "fr"
+      ],
       "config": {
         "page_title_key": "aspectRatioCalculator.pageTitle",
         "page_description_key": "aspectRatioCalculator.pageDescription",
@@ -617,6 +708,14 @@
       "template": "device-page",
       "output": "devices/projection-calculator.html",
       "page_content": "projection-calculator-content",
+      "enabled_languages": [
+        "en",
+        "zh",
+        "de",
+        "es",
+        "pt",
+        "fr"
+      ],
       "config": {
         "page_title_key": "projectionCalculator.pageTitle",
         "page_description_key": "projectionCalculator.pageDescription",
@@ -676,6 +775,14 @@
       "template": "device-page",
       "output": "devices/lcd-screen-tester.html",
       "page_content": "lcd-screen-tester-content",
+      "enabled_languages": [
+        "en",
+        "zh",
+        "de",
+        "es",
+        "pt",
+        "fr"
+      ],
       "config": {
         "page_title_key": "lcdTester.pageTitle",
         "page_description_key": "lcdTester.pageDescription",

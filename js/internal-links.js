@@ -150,6 +150,8 @@ export class InternalLinksManager {
             this.currentLanguage = 'pt';
         } else if (path.includes('/fr/')) {
             this.currentLanguage = 'fr';
+        } else if (path.includes('/ja/')) {
+            this.currentLanguage = 'ja';
         } else {
             // 默认语言检测
             this.currentLanguage = document.documentElement.lang || 'en';
@@ -362,7 +364,7 @@ export class InternalLinksManager {
     }
 
     normalizePageContext(rawPageId) {
-        let id = String(rawPageId || '').trim().replace(/-(en|zh|de|es|pt|fr)$/, '');
+        let id = String(rawPageId || '').trim().replace(/-(en|zh|de|es|pt|fr|ja)$/, '');
         if (!id || id === 'index' || id === 'index-root') {
             return { selfId: 'home', clusterKey: 'home', clusterTargets: null };
         }

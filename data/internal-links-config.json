@@ -12,7 +12,8 @@
         "de": "",
         "es": "",
         "pt": "",
-        "fr": ""
+        "fr": "",
+        "ja": ""
       },
       "titleKey": "internal_link_home_title",
       "descriptionKey": "internal_link_home_desc"
@@ -124,7 +125,8 @@
         "de": "devices/compare",
         "es": "devices/compare",
         "pt": "devices/compare",
-        "fr": "devices/compare"
+        "fr": "devices/compare",
+        "ja": "devices/compare"
       },
       "titleKey": "compare_tool",
       "descriptionKey": "compare_page_description"
@@ -140,7 +142,8 @@
         "de": "devices/standard-resolutions",
         "es": "devices/standard-resolutions",
         "pt": "devices/standard-resolutions",
-        "fr": "devices/standard-resolutions"
+        "fr": "devices/standard-resolutions",
+        "ja": "devices/standard-resolutions"
       },
       "titleKey": "standard_resolutions",
       "descriptionKey": "standard_resolutions_page_description"

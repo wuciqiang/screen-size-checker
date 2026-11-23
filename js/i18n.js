@@ -126,7 +126,7 @@ export function initializeI18next() {
                 .init({
                     lng: defaultLng,
                     fallbackLng: 'en',
-                    supportedLngs: ['en', 'zh', 'de', 'es', 'pt', 'fr'],
+                    supportedLngs: ['en', 'zh', 'de', 'es', 'pt', 'fr', 'ja'],
                     backend: {
                         loadPath: getLocalesPath(),
                         allowMultiLoading: true,
@@ -188,7 +188,7 @@ function detectUserLanguage() {
         
         // 2. 从HTML标签检测语言
         const htmlLang = document.documentElement.lang;
-        if (htmlLang && ['en', 'zh', 'de', 'es', 'pt', 'fr'].includes(htmlLang)) {
+        if (htmlLang && ['en', 'zh', 'de', 'es', 'pt', 'fr', 'ja'].includes(htmlLang)) {
             console.log('Language detected from HTML lang attribute:', htmlLang);
             return htmlLang;
         }
@@ -209,7 +209,7 @@ function detectBrowserLanguage() {
     try {
         const browserLang = navigator.language || navigator.userLanguage;
         const langCode = browserLang.split('-')[0].toLowerCase();
-        const detected = ['en', 'zh', 'de', 'es', 'pt', 'fr'].includes(langCode) ? langCode : 'en';
+        const detected = ['en', 'zh', 'de', 'es', 'pt', 'fr', 'ja'].includes(langCode) ? langCode : 'en';
         console.log('Language detected from browser:', detected);
         return detected;
     } catch (error) {
@@ -294,7 +294,7 @@ export function formatDate(date, options = {}) {
  * Preload other supported languages
  */
 function preloadOtherLanguages() {
-    const supportedLngs = ['en', 'zh', 'de', 'es', 'pt', 'fr'];
+    const supportedLngs = ['en', 'zh', 'de', 'es', 'pt', 'fr', 'ja'];
     const currentLng = i18next.language;
     
     supportedLngs.forEach(lng => {
@@ -929,7 +929,8 @@ function getLanguageName(code) {
         de: 'Deutsch',
         es: 'Español',
         pt: 'Português',
-        fr: 'Français'
+        fr: 'Français',
+        ja: '日本語'
     };
     return languages[code] || code;
 }
@@ -938,7 +939,7 @@ function getLanguageName(code) {
  * 预加载翻译资源（优化版本）
  * @param {Array} languages - 要预加载的语言列表
  */
-export async function preloadTranslations(languages = ['en', 'zh', 'de', 'es', 'pt', 'fr']) {
+export async function preloadTranslations(languages = ['en', 'zh', 'de', 'es', 'pt', 'fr', 'ja']) {
     const currentLng = i18next.language;
     const preloadPromises = [];
     

@@ -68,7 +68,7 @@ class InternalLinksProcessor {
     }
 
     normalizePageContext(rawPageId) {
-        let id = String(rawPageId || '').trim().replace(/-(en|zh|de|es|pt|fr)$/, '');
+        let id = String(rawPageId || '').trim().replace(/-(en|zh|de|es|pt|fr|ja)$/, '');
         if (!id || id === 'index' || id === 'index-root') {
             return { selfId: 'home', clusterKey: 'home', clusterTargets: null };
         }

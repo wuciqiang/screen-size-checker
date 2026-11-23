@@ -113,7 +113,8 @@ class LanguageModal {
      */
     getComingSoonText() {
         if (typeof i18next !== 'undefined' && i18next.language) {
-            return i18next.language === 'zh' ? '即将推出' : 'Coming Soon';
+            if (i18next.language === 'zh') return '即将推出';
+            if (i18next.language === 'ja') return '近日公開';
         }
         return 'Coming Soon';
     }
@@ -293,7 +294,8 @@ class LanguageModal {
             return '';
         }
 
-        if (pagePath.startsWith('blog/')) {
+        const blogEnabledLangs = ['en', 'zh', 'de', 'es', 'pt', 'fr'];
+        if (pagePath.startsWith('blog/') && blogEnabledLangs.includes(targetLang)) {
             return targetLang === 'en' ? '/blog/' : `/${targetLang}/blog/`;
         }
 
@@ -324,6 +326,9 @@ class LanguageModal {
     getLoadingText(langName) {
         if (typeof i18next !== 'undefined' && i18next.language === 'zh') {
             return `正在切换到 ${langName}...`;
+        }
+        if (typeof i18next !== 'undefined' && i18next.language === 'ja') {
+            return `${langName} に切り替え中...`;
         }
         return `Switching to ${langName}...`;
     }
