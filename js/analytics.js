@@ -8,7 +8,11 @@
         { match: /\/devices\/aspect-ratio-calculator(?:\/|$)?/, pageId: 'aspect-ratio-calculator', toolName: 'aspect_ratio_calculator', resultType: 'aspect_ratio' },
         { match: /\/devices\/projection-calculator(?:\/|$)?/, pageId: 'projection-calculator', toolName: 'projection_calculator', resultType: 'projection' },
         { match: /\/devices\/responsive-tester(?:\/|$)?/, pageId: 'responsive-tester', toolName: 'responsive_tester', resultType: 'viewport' },
-        { match: /\/resolution-test(?:\/|$)?/, pageId: 'resolution-test', toolName: 'resolution_test', resultType: 'screen_info' }
+        { match: /\/resolution-test(?:\/|$)?/, pageId: 'resolution-test', toolName: 'resolution_test', resultType: 'screen_info' },
+        { match: /\/devices\/refresh-rate-test(?:\/|$)?/, pageId: 'refresh-rate-test', toolName: 'refresh_rate_test', resultType: 'refresh_rate' },
+        { match: /\/devices\/touch-screen-test(?:\/|$)?/, pageId: 'touch-screen-test', toolName: 'touch_screen_test', resultType: 'touch_screen' },
+        { match: /\/devices\/oled-tester(?:\/|$)?/, pageId: 'oled-tester', toolName: 'oled_tester', resultType: 'oled_panel' },
+        { match: /\/devices\/backlight-bleed-test(?:\/|$)?/, pageId: 'backlight-bleed-test', toolName: 'backlight_bleed_test', resultType: 'backlight_bleed' }
     ];
 
     var sentOnce = Object.create(null);

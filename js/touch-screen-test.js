@@ -63,6 +63,16 @@
             ghostHits: 0
         };
 
+        function trackTouchEvent(eventName, action, resultType, options) {
+            if (!window.ScreenSizeAnalytics || typeof window.ScreenSizeAnalytics.track !== 'function') {
+                return;
+            }
+            window.ScreenSizeAnalytics.track(eventName, {
+                tool_action: action,
+                result_type: resultType
+            }, options);
+        }
+
         function isDarkTheme() {
             return document.documentElement.getAttribute('data-theme') === 'dark';
         }
@@ -103,7 +113,13 @@
 
         tabs.forEach(function (tab) {
             tab.addEventListener('click', function () {
-                switchMode(tab.getAttribute('data-tst-mode'));
+                var targetMode = tab.getAttribute('data-tst-mode');
+                switchMode(targetMode);
+                if (targetMode) {
+                    trackTouchEvent('screen_test_started', 'switch_mode', targetMode, {
+                        onceKey: 'touch_screen_test:mode:' + targetMode
+                    });
+                }
             });
         });
 
@@ -119,6 +135,9 @@
             if (total > 0 && cleared >= total) {
                 els.gridStatus.textContent = 'All cells responsive — 0 dead zones detected';
                 els.gridStatus.className = 'tst-badge is-pass';
+                trackTouchEvent('screen_test_completed', 'grid_cleared', 'dead_zone_grid', {
+                    onceKey: 'touch_screen_test:grid_completed'
+                });
             } else {
                 var remaining = Math.max(0, total - cleared);
                 els.gridStatus.textContent = remaining + ' cells remaining';
@@ -217,6 +236,11 @@
             var key = row + ',' + col;
             if (!state.clearedCells.has(key)) {
                 state.clearedCells.add(key);
+                if (state.clearedCells.size === 1) {
+                    trackTouchEvent('screen_test_started', 'grid_scan', 'dead_zone_grid', {
+                        onceKey: 'touch_screen_test:grid_started'
+                    });
+                }
                 updateGridStatus();
             }
             return { x: x, y: y };
@@ -413,6 +437,9 @@
             }
             var pt = getMultiPoint(e);
             state.activePointers.set(e.pointerId, pt);
+            trackTouchEvent('screen_test_started', 'multitouch_touch', 'multitouch', {
+                onceKey: 'touch_screen_test:multi_started'
+            });
             var trail = { id: e.pointerId, color: getColorForPointer(e.pointerId), points: [pt] };
             state.multiTrails.push(trail);
             if (state.multiTrails.length > 40) {
@@ -429,6 +456,9 @@
             e.preventDefault();
             var pt = getMultiPoint(e);
             state.activePointers.set(e.pointerId, pt);
+            trackTouchEvent('screen_test_started', 'multitouch_touch', 'multitouch', {
+                onceKey: 'touch_screen_test:multi_started'
+            });
             for (var i = state.multiTrails.length - 1; i >= 0; i--) {
                 if (state.multiTrails[i].id === e.pointerId) {
                     state.multiTrails[i].points.push(pt);
@@ -492,12 +522,14 @@
                 els.ghostStatus.className = 'tst-badge is-pass';
                 els.ghostVerdict.textContent = '0 phantom touches in 30s — pass';
                 els.ghostVerdict.className = 'tst-ghost-verdict is-pass';
+                trackTouchEvent('screen_test_completed', 'ghost_complete', 'ghost_pass');
             } else {
                 els.ghostZone.classList.add('is-fail');
                 els.ghostStatus.textContent = state.ghostHits + ' ghost touch(es) detected';
                 els.ghostStatus.className = 'tst-badge is-fail';
                 els.ghostVerdict.textContent = 'Ghost touch detected (check charger/cable interference or screen protector)';
                 els.ghostVerdict.className = 'tst-ghost-verdict is-fail';
+                trackTouchEvent('screen_test_completed', 'ghost_complete', 'ghost_detected');
             }
         }
 
@@ -521,6 +553,7 @@
             resetGhostTest();
             state.ghostRunning = true;
             state.ghostStartTs = performance.now();
+            trackTouchEvent('screen_test_started', 'ghost_start', 'ghost_touch');
             els.ghostZone.classList.add('is-running');
             els.ghostPrompt.textContent = 'Do not touch the screen. Monitoring for phantom inputs...';
             state.ghostRaf = window.requestAnimationFrame(tickGhostTest);

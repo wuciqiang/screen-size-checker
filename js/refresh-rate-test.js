@@ -101,6 +101,7 @@
 
             var snap = null;
             if (med && state.intervals.length >= MIN_INTERVALS) {
+                var firstLock = !state.hzLockedFirstRender;
                 state.hzLockedFirstRender = true;
                 snap = snapRate(1000 / med);
                 els.hz.textContent = String(snap.value);
@@ -108,6 +109,12 @@
                     ? 'Hz (estimated, rounded to standard display rate)'
                     : 'Hz (estimated, unrounded)';
                 els.interval.textContent = med.toFixed(2) + ' ms';
+                if (firstLock && window.ScreenSizeAnalytics && typeof window.ScreenSizeAnalytics.trackToolResult === 'function') {
+                    window.ScreenSizeAnalytics.trackToolResult({
+                        tool_action: 'hz_locked',
+                        result_type: snap.snapped ? 'standard_hz' : 'unrounded_hz'
+                    }, { onceKey: 'refresh_rate_test:hz_locked' });
+                }
             } else if (med) {
                 els.hz.textContent = '--';
                 els.note.textContent = 'Hz (estimated) - collecting samples';
@@ -250,6 +257,12 @@
         }
 
         els.reset.addEventListener('click', function () {
+            if (window.ScreenSizeAnalytics && typeof window.ScreenSizeAnalytics.track === 'function') {
+                window.ScreenSizeAnalytics.track('screen_test_started', {
+                    tool_action: 'restart',
+                    result_type: 'refresh_rate'
+                });
+            }
             stop();
             clearReadout();
             state = freshState();

@@ -64,6 +64,16 @@
             zoneStatuses: new Array(9).fill('clean')
         };
 
+        function trackOledEvent(eventName, action, resultType, options) {
+            if (!window.ScreenSizeAnalytics || typeof window.ScreenSizeAnalytics.track !== 'function') {
+                return;
+            }
+            window.ScreenSizeAnalytics.track(eventName, {
+                tool_action: action,
+                result_type: resultType
+            }, options);
+        }
+
         function renderPattern() {
             var p = PATTERNS[state.currentIndex];
             els.patternName.textContent = p.name;
@@ -105,6 +115,9 @@
                 state.cycleTimer = window.setInterval(function () {
                     stepPattern(1);
                 }, CYCLE_INTERVAL_MS);
+                trackOledEvent('screen_test_started', 'auto_cycle', 'oled_cycle', {
+                    onceKey: 'oled_tester:auto_cycle'
+                });
             }
             var label = enabled ? 'Auto 10s Cycle: On' : 'Auto 10s Cycle: Off';
             els.toggleCycleBtn.textContent = label;
@@ -123,14 +136,19 @@
                 overlay.requestFullscreen().catch(function () {});
             }
             overlay.focus();
+            trackOledEvent('screen_test_started', 'open_fullscreen', 'oled_fullscreen');
         }
 
         function closeFullscreen() {
+            var wasOpen = state.fsOpen;
             state.fsOpen = false;
             overlay.hidden = true;
             overlay.setAttribute('aria-hidden', 'true');
             if (document.fullscreenElement) {
                 document.exitFullscreen().catch(function () {});
+            }
+            if (wasOpen) {
+                trackOledEvent('screen_test_exited', 'exit_fullscreen', 'oled_fullscreen');
             }
         }
 
@@ -142,7 +160,15 @@
         // Pattern buttons
         patternButtons.forEach(function (btn) {
             btn.addEventListener('click', function () {
-                selectPatternById(btn.getAttribute('data-oled-pattern'));
+                var patternId = btn.getAttribute('data-oled-pattern') || '';
+                selectPatternById(patternId);
+                var bucket = patternId.indexOf('ire-') === 0 ? 'near_black_ire' : 'burnin_color_sweep';
+                if (window.ScreenSizeAnalytics && typeof window.ScreenSizeAnalytics.trackToolResult === 'function') {
+                    window.ScreenSizeAnalytics.trackToolResult({
+                        tool_action: 'select_pattern',
+                        result_type: bucket
+                    }, { onceKey: 'oled_tester:pattern:' + bucket });
+                }
             });
         });
 
@@ -245,6 +271,9 @@
                 btn.setAttribute('data-status', next.key);
                 btn.querySelector('strong').textContent = next.label;
                 updateUniformitySummary();
+                trackOledEvent('screen_test_completed', 'uniformity_check', 'uniformity_3x3', {
+                    onceKey: 'oled_tester:uniformity'
+                });
             });
         });
 

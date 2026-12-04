@@ -700,11 +700,21 @@ function initHomeInteractiveExtras() {
     const passLab = document.getElementById('display-pass-lab');
     if (passLab) {
         const doneState = { 1: true, 2: false, 3: false, 4: false, 5: false };
+        const stageNames = { 2: 'hz', 3: 'subpixel', 4: 'gamut', 5: 'reflex' };
         const passMeta = {
             hz: `${homeLastHz} Hz`,
             gamut: 'sRGB',
             hdr: 'SDR',
             pointerHz: '-- Hz'
+        };
+
+        const trackPassEvent = (eventName, params, options) => {
+            if (!window.ScreenSizeAnalytics || typeof window.ScreenSizeAnalytics.track !== 'function') {
+                return;
+            }
+            window.ScreenSizeAnalytics.track(eventName, Object.assign({
+                tool_name: 'display_pass_5d'
+            }, params || {}), options);
         };
 
         const updatePassScore = () => {
@@ -736,10 +746,29 @@ function initHomeInteractiveExtras() {
         };
 
         const markDone = num => {
+            const wasDone = Boolean(doneState[num]);
             doneState[num] = true;
             const el = document.getElementById(`pass-stage-${num}`);
             if (el) el.classList.add('is-done');
             updatePassScore();
+            if (!wasDone && stageNames[num]) {
+                const stageKey = stageNames[num];
+                trackPassEvent('screen_test_started', {
+                    tool_action: 'start_pass',
+                    result_type: stageKey
+                }, { onceKey: 'display_pass_5d:started' });
+                trackPassEvent('tool_result_view', {
+                    tool_action: 'stage_complete',
+                    result_type: stageKey
+                }, { onceKey: `display_pass_5d:stage:${stageKey}` });
+                const totalDone = Object.values(doneState).filter(Boolean).length;
+                if (totalDone === 5) {
+                    trackPassEvent('screen_test_completed', {
+                        tool_action: 'complete_all',
+                        result_type: 'display_pass_5d'
+                    }, { onceKey: 'display_pass_5d:completed' });
+                }
+            }
         };
 
         const runHzBtn = document.getElementById('pass-run-hz');
@@ -884,6 +913,10 @@ function initHomeInteractiveExtras() {
                 link.download = `display-pass-${screen.width}x${screen.height}.png`;
                 link.href = c.toDataURL('image/png');
                 link.click();
+                trackPassEvent('download_result', {
+                    tool_action: 'export_png',
+                    result_type: 'display_pass_card'
+                });
                 showToast(ui.exportedPng);
             });
         }
@@ -894,6 +927,13 @@ function initHomeInteractiveExtras() {
                 const rank = document.getElementById('pass-rank-badge')?.textContent || 'B';
                 const summary = `[Display Pass ${rank}] Screen ${screen.width}×${screen.height} | Viewport ${window.innerWidth}×${window.innerHeight} | DPR ${formatDpr(window.devicePixelRatio || 1)} | ${passMeta.hz} | ${passMeta.gamut} ${passMeta.hdr} — screensizechecker.com`;
                 const ok = await copyToClipboard(summary);
+                if (ok && window.ScreenSizeAnalytics && typeof window.ScreenSizeAnalytics.trackCopy === 'function') {
+                    window.ScreenSizeAnalytics.trackCopy({
+                        tool_name: 'display_pass_5d',
+                        tool_action: 'copy_badge',
+                        result_type: 'display_pass_badge'
+                    });
+                }
                 showToast(ok ? ui.copiedBadge : ui.copyFailed);
             });
         }
@@ -925,6 +965,15 @@ function initHomeInteractiveExtras() {
             if (ppdOut) ppdOut.textContent = `${Math.round(ppd)} PPD${ppd >= 60 ? ui.retinaTag : ''}`;
             if (minOut) minOut.textContent = `${minRetinaCm} ${ui.cmUnit}`;
         };
+        const trackRetinaInteraction = () => {
+            if (window.ScreenSizeAnalytics && typeof window.ScreenSizeAnalytics.trackCalculatorCompleted === 'function') {
+                window.ScreenSizeAnalytics.trackCalculatorCompleted({
+                    tool_name: 'retina_acuity_lab',
+                    tool_action: 'adjust',
+                    result_type: 'retina_ppd'
+                }, { onceKey: 'home:retina_acuity_lab' });
+            }
+        };
         document.querySelectorAll('[data-retina-res]').forEach(btn => {
             btn.addEventListener('click', () => {
                 const [w, h] = (btn.getAttribute('data-retina-res') || '1920x1080').split('x').map(Number);
@@ -932,15 +981,56 @@ function initHomeInteractiveExtras() {
                 resH = h || 1080;
                 document.querySelectorAll('[data-retina-res]').forEach(b => b.classList.toggle('is-active', b === btn));
                 updateRetina();
+                trackRetinaInteraction();
             });
         });
-        diagRange.addEventListener('input', updateRetina);
-        distRange.addEventListener('input', updateRetina);
+        diagRange.addEventListener('input', () => {
+            updateRetina();
+            trackRetinaInteraction();
+        });
+        distRange.addEventListener('input', () => {
+            updateRetina();
+            trackRetinaInteraction();
+        });
         updateRetina();
     }
 
     // 5. Act 3B: OS Scaling Live CSS Viewport Simulator
     const scaleChips = document.querySelectorAll('[data-sim-scale]');
+    if (scaleChips.length > 0) {
+        scaleChips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                if (window.ScreenSizeAnalytics && typeof window.ScreenSizeAnalytics.trackToolResult === 'function') {
+                    window.ScreenSizeAnalytics.trackToolResult({
+                        tool_name: 'os_scaling_sim',
+                        tool_action: 'select_scale',
+                        result_type: 'css_viewport_scale'
+                    }, { onceKey: 'home:os_scaling_sim' });
+                }
+            });
+        });
+    }
+
+    // 6. Homepage Tool Matrix & Context Internal Link Click Tracking (low-cardinality slug)
+    const homeMatrixLinks = document.querySelectorAll('.olab-tool-matrix .olab-tool-tile, [data-resolution-context-link]');
+    if (homeMatrixLinks.length > 0) {
+        homeMatrixLinks.forEach(anchor => {
+            anchor.addEventListener('click', () => {
+                if (!window.ScreenSizeAnalytics || typeof window.ScreenSizeAnalytics.track !== 'function') {
+                    return;
+                }
+                const rawHref = anchor.getAttribute('href') || '';
+                const cleanPath = rawHref.split('?')[0].split('#')[0].replace(/\/+$/, '');
+                const targetSlug = cleanPath.split('/').filter(Boolean).pop() || 'home';
+                window.ScreenSizeAnalytics.track('internal_link_click', {
+                    tool_name: 'home_tool_matrix',
+                    tool_action: 'open_tool',
+                    result_type: targetSlug
+                }, { dedupeMs: 0 });
+            });
+        });
+    }
+
     if (scaleChips.length > 0) {
         const updateScaleSim = scale => {
             const physW = Math.max(1280, (window.screen && window.screen.width ? window.screen.width : 1920) * (window.devicePixelRatio || 1));

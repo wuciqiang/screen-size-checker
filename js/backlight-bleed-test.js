@@ -46,6 +46,16 @@
             hudTimer: null
         };
 
+        function trackBleedEvent(eventName, action, resultType, options) {
+            if (!window.ScreenSizeAnalytics || typeof window.ScreenSizeAnalytics.track !== 'function') {
+                return;
+            }
+            window.ScreenSizeAnalytics.track(eventName, {
+                tool_action: action,
+                result_type: resultType
+            }, options);
+        }
+
         function renderLevel() {
             var lv = LEVELS[state.levelIndex];
             els.levelName.textContent = lv.name;
@@ -88,9 +98,11 @@
             }
             revealHudTemporarily();
             overlay.focus();
+            trackBleedEvent('screen_test_started', 'open_fullscreen', 'bleed_fullscreen');
         }
 
         function closeFullscreen() {
+            var wasOpen = state.fsOpen;
             state.fsOpen = false;
             if (state.hudTimer) {
                 window.clearTimeout(state.hudTimer);
@@ -100,6 +112,9 @@
             overlay.setAttribute('aria-hidden', 'true');
             if (document.fullscreenElement) {
                 document.exitFullscreen().catch(function () {});
+            }
+            if (wasOpen) {
+                trackBleedEvent('screen_test_exited', 'exit_fullscreen', 'bleed_fullscreen');
             }
         }
 
@@ -149,6 +164,12 @@
                 if (!isNaN(idx)) {
                     state.levelIndex = idx;
                     renderLevel();
+                    if (window.ScreenSizeAnalytics && typeof window.ScreenSizeAnalytics.trackToolResult === 'function') {
+                        window.ScreenSizeAnalytics.trackToolResult({
+                            tool_action: 'select_level',
+                            result_type: 'dark_level'
+                        }, { onceKey: 'backlight_bleed:select_level' });
+                    }
                 }
             });
         });
@@ -158,6 +179,12 @@
                 if (radio.checked) {
                     state.angleType = radio.value;
                     updateDiagnosis();
+                    if (window.ScreenSizeAnalytics && typeof window.ScreenSizeAnalytics.trackToolResult === 'function') {
+                        window.ScreenSizeAnalytics.trackToolResult({
+                            tool_action: 'angle_check',
+                            result_type: state.angleType === 'ips-glow' ? 'ips_glow' : 'backlight_bleed'
+                        }, { onceKey: 'backlight_bleed:angle:' + state.angleType });
+                    }
                 }
             });
         });
@@ -171,6 +198,10 @@
                         b.classList.toggle('is-selected', b === btn);
                     });
                     updateDiagnosis();
+                    var verdictCode = (sev <= 2 || (state.angleType === 'ips-glow' && sev <= 3))
+                        ? 'keep'
+                        : (sev === 3 ? 'adjust' : 'rma');
+                    trackBleedEvent('screen_test_completed', 'severity_verdict', verdictCode);
                 }
             });
         });
