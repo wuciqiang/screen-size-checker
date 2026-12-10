@@ -2729,7 +2729,7 @@ ${languageCards}
 
         const blogPostPagesByLanguage = new Map(enabledLanguages.map(lang => [lang, []]));
         pagesConfig.pages
-            .filter(page => page.template === 'blog-post' && page.output && Array.isArray(page.enabled_languages))
+            .filter(page => page.template === 'blog-post' && page.output && Array.isArray(page.enabled_languages) && !String(page.config?.robots_directives || '').toLowerCase().includes('noindex'))
             .forEach(page => {
                 const blogPath = cleanSitemapPath(page.output);
                 const blogMeta = blogPriorityByPath.get(blogPath) || { priority: '0.8', changefreq: 'monthly' };

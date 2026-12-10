@@ -1202,6 +1202,25 @@ class BlogBuilder {
                         });
                     }
 
+                    // Batch B1 Content Pruning (2026-12-10): 0-click outdated/translated posts
+                    const prunedNoindexKeys = new Set([
+                        'en:monitor-buying-guide-2025',
+                        'de:monitor-buying-guide-2025',
+                        'es:monitor-buying-guide-2025',
+                        'fr:monitor-buying-guide-2025',
+                        'pt:monitor-buying-guide-2025',
+                        'zh:monitor-buying-guide-2025',
+                        'de:android-17-foldables-multi-window-adaptation',
+                        'es:android-17-foldables-multi-window-adaptation',
+                        'fr:android-17-foldables-multi-window-adaptation',
+                        'pt:android-17-foldables-multi-window-adaptation',
+                        'zh:android-17-foldables-multi-window-adaptation',
+                        'de:device-pixel-ratio',
+                        'es:device-pixel-ratio',
+                        'fr:device-pixel-ratio',
+                        'pt:device-pixel-ratio',
+                    ]);
+
                     // 遍历文章添加配置
                     Array.from(this.blogPosts.entries())
                         .filter(([key]) => key.startsWith(`${lang}:`))
@@ -1212,6 +1231,7 @@ class BlogBuilder {
                             const existingDatePublished = existingPage?.config?.structured_data?.datePublished;
                             const postDate = post.date instanceof Date ? post.date.toISOString() : post.date;
                             const postDateModified = post.dateModified || post.lastModified || post.updated || postDate;
+                            const isPrunedNoindex = prunedNoindexKeys.has(`${lang}:${post.slug}`);
 
                             generatedPages.push({
                                 name: pageName,
@@ -1223,7 +1243,7 @@ class BlogBuilder {
                                     page_title: `${post.title} | Screen Size Checker Blog`,
                                     page_description: post.description,
                                     page_keywords: post.tags.join(', '),
-                                    robots_directives: 'index, follow',
+                                    robots_directives: isPrunedNoindex ? 'noindex, follow' : 'index, follow',
                                     canonical_url: `https://screensizechecker.com/${lang === 'en' ? '' : lang + '/'}blog/${post.slug}`,
                                     og_title: post.title,
                                     og_description: post.description,
