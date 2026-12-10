@@ -3381,6 +3381,8 @@ Disallow: /*debug*
 Disallow: /package.json
 Disallow: /package-lock.json
 Disallow: /missing-*.json
+Disallow: /*-report.json
+Disallow: /lastmod-state.json
 Disallow: /*.md$
 
 Sitemap: https://screensizechecker.com/sitemap.xml
