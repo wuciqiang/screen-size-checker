@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const renderDeviceReferenceTable = require('./device-reference-table');
 const { getConfig: getAffiliateConfig, renderAffiliateProducts } = require('./affiliate-products');
+const RETIRED_COMPONENTS = new Set(['affiliate-product-recommendations']);
 const { getSlot: getManualAdSlot, getClient: getManualAdClient, escapeAttribute } = require('./manual-ad-config');
 
 class ComponentBuilder {
@@ -131,11 +132,13 @@ class ComponentBuilder {
             iterations++;
 
             result = result.replace(/<div\s+data-affiliate-product-component="([^"]+)"\s*><\/div>/g, (match, context) => {
+                const cards = renderAffiliateProducts(context);
+                if (!cards) return '';
                 const component = this.components.get('affiliate-product-recommendations');
                 if (!component) return '<!-- Component not found: affiliate-product-recommendations -->';
                 const contextPageData = {
                     ...pageData,
-                    affiliate_product_cards: renderAffiliateProducts(context),
+                    affiliate_product_cards: cards,
                     affiliate_product_module_id: `${context.replace(/[^a-z0-9]+/gi, '_')}_products`,
                     affiliate_product_placement: context === 'compare' ? 'comparison_results' : 'post_buying_guidance'
                 };
@@ -157,6 +160,9 @@ class ComponentBuilder {
             result = result.replace(/\{\{component:\{\{(\w+)\}\}\}\}/g, (match, variableName) => {
                 if (pageData[variableName]) {
                     const componentName = pageData[variableName];
+                    if (RETIRED_COMPONENTS.has(componentName)) {
+                        return '';
+                    }
                     const component = this.components.get(componentName);
                     if (component) {
                         return this.processAllComponents(component, pageData, depth + 1);
@@ -184,7 +190,11 @@ class ComponentBuilder {
                 if (actualComponentName.includes('{{')) {
                     return match;
                 }
-                
+
+                if (RETIRED_COMPONENTS.has(actualComponentName)) {
+                    return '';
+                }
+
                 const component = this.components.get(actualComponentName);
                 if (component) {
                     return this.processAllComponents(component, pageData, depth + 1);
@@ -204,9 +214,16 @@ class ComponentBuilder {
                     return renderDeviceReferenceTable.render({ rootPath: this.rootPath, family, lang: pageData.lang || 'en' });
                 }
 
+                if (RETIRED_COMPONENTS.has(componentName)) {
+                    return '';
+                }
+
                 // 检查是否是变量引用
                 if (pageData[componentName]) {
                     const actualComponentName = pageData[componentName];
+                    if (RETIRED_COMPONENTS.has(actualComponentName)) {
+                        return '';
+                    }
                     const component = this.components.get(actualComponentName);
                     if (component) {
                         return this.processAllComponents(component, pageData, depth + 1);

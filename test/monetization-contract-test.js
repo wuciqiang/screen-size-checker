@@ -8,7 +8,22 @@ const products = JSON.parse(read('data/affiliate-products.json'));
 const manualAds = JSON.parse(read('data/manual-ad-slots.json'));
 const analyticsSource = read('js/analytics.js');
 const manualAdConfig = require('../build/manual-ad-config');
+const ComponentBuilder = require('../build/component-builder');
 const affiliateSource = read('components/affiliate-product-recommendations.html');
+
+function collectFiles(dir, extensions) {
+    const results = [];
+    if (!fs.existsSync(dir)) return results;
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const fullPath = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+            results.push(...collectFiles(fullPath, extensions));
+        } else if (extensions.some(ext => entry.name.endsWith(ext))) {
+            results.push(fullPath);
+        }
+    }
+    return results;
+}
 
 assert.strictEqual(products.marketplace, 'amazon.com');
 assert.strictEqual(products.affiliateTag, 'screensizechecker-20');
@@ -17,7 +32,7 @@ assert.deepStrictEqual(products.contexts.compare, products.contexts['best-monito
 assert.strictEqual(products.contexts.compare.length, 3);
 
 for (const product of Object.values(products.products)) {
-    assert.strictEqual(product.enabled, true);
+    assert.strictEqual(product.enabled, false, `${product.id} must stay disabled while Amazon Associates is retired`);
     assert.match(product.asin, /^B[A-Z0-9]{9}$/);
     assert.strictEqual(new URL(product.affiliateUrl).searchParams.get('tag'), products.affiliateTag);
     assert.ok(product.model && product.specs.length && product.bestFor && product.reason && product.limitation);
@@ -26,12 +41,56 @@ for (const product of Object.values(products.products)) {
 
 const compareSource = read('components/compare-content.html');
 const fpsSource = read('hub-content/best-monitor-size-fps.md');
-assert.ok(compareSource.includes('data-affiliate-product-component="compare"'));
-assert.ok(fpsSource.includes('data-affiliate-product-component="best-monitor-size-fps"'));
+assert.ok(!compareSource.includes('data-affiliate-product-component='), 'compare-content.html must not embed Amazon affiliate module');
+assert.ok(!fpsSource.includes('data-affiliate-product-component='), 'best-monitor-size-fps.md must not embed Amazon affiliate module');
 assert.ok(compareSource.includes('data-manual-ad-position="compare_results_after"'));
 assert.ok(fpsSource.includes('data-manual-ad-position="best_monitor_size_fps_after_guidance"'));
 assert.ok(affiliateSource.includes('tag={{affiliate_tag}}'));
 assert.strictEqual((affiliateSource.match(/data-affiliate-marketplace="amazon\.com"/g) || []).length, 2);
+
+// Guard all source directories against re-introducing affiliate component mounts or direct includes.
+for (const dir of ['components', 'hub-content', 'blog-content']) {
+    for (const filePath of collectFiles(path.join(ROOT, dir), ['.html', '.md'])) {
+        const rel = path.relative(ROOT, filePath).replace(/\\/g, '/');
+        if (rel === 'components/affiliate-product-recommendations.html') continue;
+        const src = fs.readFileSync(filePath, 'utf8');
+        assert.ok(!src.includes('data-affiliate-product-component='), `${rel} must not embed data-affiliate-product-component`);
+        assert.ok(!src.includes('affiliate-product-recommendations'), `${rel} must not reference affiliate-product-recommendations`);
+    }
+}
+
+// Guard ComponentBuilder against direct or variable-based rendering of retired affiliate component.
+const builder = new ComponentBuilder();
+builder.loadComponents();
+for (const template of [
+    '<div data-affiliate-product-component="compare"></div>',
+    '{{component:affiliate-product-recommendations}}',
+    '{{component:{{slot}}}}',
+    '{{component:affiliate-{{suffix}}}}'
+]) {
+    const rendered = builder.processAllComponents(template, {
+        slot: 'affiliate-product-recommendations',
+        suffix: 'product-recommendations',
+        affiliate_tag: products.affiliateTag
+    });
+    assert.strictEqual(rendered.trim(), '', `Retired affiliate template "${template}" must render empty`);
+}
+
+// Guard public output: retired build-only product JSON must never be published.
+assert.ok(
+    !fs.existsSync(path.join(ROOT, 'multilang-build', 'data', 'affiliate-products.json')),
+    'multilang-build/data/affiliate-products.json must not be copied to public output'
+);
+
+// Guard every published HTML and JSON artifact under multilang-build/.
+const bannedOutputPattern = /amazon\.com\/|amzn\.to|screensizechecker-20|qianshuixia-20|As an Amazon Associate|data-affiliate-module|data-affiliate-link|data-affiliate-product-id/i;
+const publicArtifacts = collectFiles(path.join(ROOT, 'multilang-build'), ['.html', '.json']);
+assert.ok(publicArtifacts.length > 0, 'Expected generated public HTML/JSON artifacts under multilang-build/');
+for (const filePath of publicArtifacts) {
+    const rel = path.relative(ROOT, filePath).replace(/\\/g, '/');
+    const content = fs.readFileSync(filePath, 'utf8');
+    assert.ok(!bannedOutputPattern.test(content), `Published artifact ${rel} must not contain Amazon affiliate links, tags, or disclosures`);
+}
 
 const compareOutput = read('multilang-build/devices/compare.html');
 const fpsOutput = read('multilang-build/hub/best-monitor-size-fps.html');
@@ -41,15 +100,10 @@ for (const [output, slot] of [
     [compareOutput, manualAds.slots.compare_results_after],
     [fpsOutput, manualAds.slots.best_monitor_size_fps_after_guidance]
 ]) {
-    assert.strictEqual((output.match(/data-affiliate-product-id=/g) || []).length, 3);
-    assert.strictEqual((output.match(/data-affiliate-link-id="amazon_product_/g) || []).length, 3);
     assert.ok(!output.includes('data-ad-slot=""')); // empty slots use data-manual-ad-slot, never a fake ad request
     assert.match(slot, /^[1-9]\d*$/);
     assert.ok(output.includes(`data-manual-ad-slot="${slot}"`));
     assert.match(output, /data-ad-client="ca-pub-9212629010224868"/);
-    assert.strictEqual((output.match(/data-affiliate-marketplace="amazon\.com"/g) || []).length, 5);
-    assert.ok(output.includes('?tag=screensizechecker-20'));
-    assert.ok(!output.includes('qianshuixia-20'));
     assert.ok(!output.includes('aggregateRating'));
     assert.ok(!output.includes('itemprop="review"'));
     assert.ok(!output.includes('itemprop="offers"'));

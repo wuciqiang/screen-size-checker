@@ -144,7 +144,6 @@ Geometry links size and distance directly: a 27 inch monitor at **67.5 cm** occu
 
 Compare panel tradeoffs in our [144 Hz vs 240 Hz guide](/hub/144hz-vs-240hz-gaming), or run the [browser refresh rate test](/devices/refresh-rate-test) to verify what Hz your current display actually outputs.
 
-<div data-affiliate-product-component="best-monitor-size-fps"></div>
 <div data-manual-ad-position="best_monitor_size_fps_after_guidance"></div>
 
 ## Frequently Asked Questions

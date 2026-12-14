@@ -1062,6 +1062,14 @@ class MultiLangBuilder extends ComponentBuilder {
 
         // Legacy CSS files above are unreferenced (merged into core-optimized.css /
         // mobile-unified.css or superseded); sources stay in css/ but skip the output.
+        // Build-only data files below must never be published into public /data/.
+        const excludedDataFiles = new Set([
+            'affiliate-products.json',
+        ]);
+        const excludedDirFiles = {
+            css: deadCssFiles,
+            data: excludedDataFiles,
+        };
         const resourcesToCopy = [
             'css',
             'js',
@@ -1103,7 +1111,7 @@ class MultiLangBuilder extends ComponentBuilder {
             if (fs.existsSync(sourcePath)) {
                 try {
                     if (fs.statSync(sourcePath).isDirectory()) {
-                        this.copyDirectoryRecursive(sourcePath, targetPath, resource === 'css' ? deadCssFiles : null);
+                        this.copyDirectoryRecursive(sourcePath, targetPath, excludedDirFiles[resource] || null);
                         console.log(`[OK] Copied directory: ${resource}`);
                     } else {
                         fs.copyFileSync(sourcePath, targetPath);
@@ -1132,6 +1140,43 @@ class MultiLangBuilder extends ComponentBuilder {
         this.generateRobotsFile(outputDir);
     }
 
+    assertNoRetiredAffiliateOutput(outputDir) {
+        const retiredDataPath = path.join(outputDir, 'data', 'affiliate-products.json');
+        if (fs.existsSync(retiredDataPath)) {
+            throw new Error(`Retired affiliate data file leaked into build output: ${retiredDataPath}`);
+        }
+        const bannedMarkupPattern = /amazon\.com\/|amzn\.to|screensizechecker-20|qianshuixia-20|As an Amazon Associate|data-affiliate-module|data-affiliate-link|data-affiliate-product-id/i;
+        const bannedScriptPattern = /amazon\.com\/|amzn\.to|screensizechecker-20|qianshuixia-20|As an Amazon Associate/i;
+        const markupExtensions = new Set(['.html', '.json', '.xml', '.txt']);
+        const scriptExtensions = new Set(['.js', '.mjs', '.cjs']);
+        const violations = [];
+        const walk = (dir) => {
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+                const fullPath = path.join(dir, entry.name);
+                if (entry.isDirectory()) {
+                    walk(fullPath);
+                } else {
+                    const ext = path.extname(entry.name).toLowerCase();
+                    const pattern = markupExtensions.has(ext)
+                        ? bannedMarkupPattern
+                        : scriptExtensions.has(ext)
+                            ? bannedScriptPattern
+                            : null;
+                    if (!pattern) continue;
+                    const content = fs.readFileSync(fullPath, 'utf8');
+                    if (pattern.test(content)) {
+                        violations.push(path.relative(outputDir, fullPath).replace(/\\/g, '/'));
+                    }
+                }
+            }
+        };
+        walk(outputDir);
+        if (violations.length > 0) {
+            throw new Error(`Retired Amazon affiliate output detected in ${violations.length} file(s): ${violations.slice(0, 10).join(', ')}`);
+        }
+        console.log('[OK] Verified build output contains zero retired Amazon affiliate links or disclosures');
+    }
+
     // 闂侇偅甯掔紞濠冨緞瀹ュ懎鐓戦柣鈺婂枛缂?
     copyDirectoryRecursive(source, dest, excludeFiles = null) {
         if (!fs.existsSync(dest)) {
@@ -1147,6 +1192,9 @@ class MultiLangBuilder extends ComponentBuilder {
             if (fs.statSync(sourcePath).isDirectory()) {
                 this.copyDirectoryRecursive(sourcePath, destPath, excludeFiles);
             } else if (excludeFiles && excludeFiles.has(item)) {
+                if (fs.existsSync(destPath)) {
+                    fs.rmSync(destPath, { force: true });
+                }
                 return;
             } else {
                 fs.copyFileSync(sourcePath, destPath);
@@ -3489,6 +3537,9 @@ if (require.main === module) {
             if (lastmodRun.status !== 0) {
                 throw new Error('sitemap lastmod step failed');
             }
+
+            // Step 4: verify published artifacts contain zero retired Amazon affiliate output
+            builder.assertNoRetiredAffiliateOutput(path.join(builder.rootPath, 'multilang-build'));
         }
     })().catch(error => {
         console.error('[ERROR] Build process failed:', error);

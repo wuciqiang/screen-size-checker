@@ -16,7 +16,7 @@
       "image": null,
       "imageLicenseSource": null,
       "verifiedAt": "2026-09-30",
-      "enabled": true,
+      "enabled": false,
       "evidence": [
         "https://www.dell.com/en-us/shop/alienware-25-gaming-monitor-aw2524hf/apd/210-bhft/monitors-monitor-accessories",
         "https://www.rtings.com/monitor/reviews/dell/alienware-aw2524h",
@@ -40,7 +40,7 @@
       "image": null,
       "imageLicenseSource": null,
       "verifiedAt": "2026-09-30",
-      "enabled": true,
+      "enabled": false,
       "evidence": [
         "https://www.lg.com/us/monitors/lg-27gp850-b-gaming-monitor",
         "https://www.rtings.com/monitor/reviews/lg/27gp850-b",
@@ -64,7 +64,7 @@
       "image": null,
       "imageLicenseSource": null,
       "verifiedAt": "2026-09-30",
-      "enabled": true,
+      "enabled": false,
       "evidence": [
         "https://www.ergotron.com/en-us/products/product-details/45-241-224",
         "https://www.amazon.com/dp/B00358RIRC"
