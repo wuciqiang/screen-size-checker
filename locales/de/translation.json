@@ -1134,6 +1134,7 @@
   "privacy_choices": "Datenschutzeinstellungen",
   "device_data_status_title": "Datenstatus:",
   "device_data_status_updated": "Datenprüfung: 2026-09-24 (UTC). Das Abrufdatum jeder Quelle steht in den Tabellendetails.",
+  "iphone_data_status_updated": "iPhone-Datenprüfung: 2026-12-18 (UTC), inkl. Apple-Modelle 2026 (iPhone 18 Pro Max, iPhone 18 Pro, iPhone Duo, iPhone 17e). Abrufdaten je Quelle in den Tabellendetails.",
   "device_data_status_sources_label": "Quellen:",
   "device_data_status_sources_value": "Jeder Quellenlink belegt nur die in den Details zitierten Hardwareangaben. Fehlende Angaben sind als ungeprüft gekennzeichnet.",
   "device_data_status_method_label": "Methode:",

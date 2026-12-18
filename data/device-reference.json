@@ -1,12 +1,355 @@
 {
   "data_as_of": "2026-09-24",
+  "family_data_as_of": {
+    "iphone": "2026-12-18"
+  },
   "schema_version": 1,
   "methodology": "Only explicitly quoted manufacturer hardware fields are verified. CSS and DPR candidates are isolated as unverified references. Null means evidence not established.",
   "evidence_inputs": {
     "G6-3-apple-compare-evidence.json": "d6445de83ec30f6e007857f01f9a218adbd68f4f49ca2b236763bdc961384cda",
-    "G6-3-android-official-evidence.json": "e448382d61de64fa15c2248b36f7e78e67be02fcc44b55ba01b7f5ff967a5a8c"
+    "G6-3-android-official-evidence.json": "e448382d61de64fa15c2248b36f7e78e67be02fcc44b55ba01b7f5ff967a5a8c",
+    "apple-compare-2026-12-18.html": "d6c6221b5f5937a62751ed7e1653044f433d98a55c208fede1a9515b181e97f1"
   },
   "rows": [
+    {
+      "id": "iphone-18-pro-max",
+      "family": "iphone",
+      "model": "iPhone 18 Pro Max",
+      "previous_model_label": "iPhone 18 Pro Max",
+      "manufacturer": "Apple",
+      "release_year": null,
+      "legacy_release_year": 2026,
+      "states": [
+        {
+          "id": "default",
+          "native_resolution_px": [
+            1320,
+            2868
+          ],
+          "physical_diagonal_in": 6.9,
+          "ppi": 460.0,
+          "physical_dimensions_mm": [
+            78.0,
+            163.4,
+            8.75
+          ],
+          "viewport_css_px": null,
+          "dpr": null,
+          "reference_viewport": "440 × 956",
+          "reference_dpr": "3",
+          "reference_status": "unverified",
+          "reference_source": "Apple compare specs / @3x logical layout reference",
+          "source_url": "https://www.apple.com/iphone/compare/",
+          "source_locator": "Display & Size and Weight > iPhone 18 Pro Max",
+          "verified_at": "2026-12-18T03:46:00Z",
+          "field_provenance": {
+            "native_resolution_px": {
+              "source_url": "https://www.apple.com/iphone/compare/",
+              "locator": "Display > iPhone 18 Pro Max > native_resolution",
+              "quote": "2868-by-1320-pixel resolution at 460 ppi",
+              "snapshot_sha256": "d6c6221b5f5937a62751ed7e1653044f433d98a55c208fede1a9515b181e97f1",
+              "accessed_at": "2026-12-18T03:46:00Z"
+            },
+            "ppi": {
+              "source_url": "https://www.apple.com/iphone/compare/",
+              "locator": "Display > iPhone 18 Pro Max > ppi",
+              "quote": "2868-by-1320-pixel resolution at 460 ppi",
+              "snapshot_sha256": "d6c6221b5f5937a62751ed7e1653044f433d98a55c208fede1a9515b181e97f1",
+              "accessed_at": "2026-12-18T03:46:00Z"
+            },
+            "physical_diagonal_in": {
+              "source_url": "https://www.apple.com/iphone/compare/",
+              "locator": "Display > iPhone 18 Pro Max > physical_display_size",
+              "quote": "6.9-inch (diagonal) all-screen OLED display 1",
+              "snapshot_sha256": "d6c6221b5f5937a62751ed7e1653044f433d98a55c208fede1a9515b181e97f1",
+              "accessed_at": "2026-12-18T03:46:00Z"
+            },
+            "physical_dimensions_mm": {
+              "source_url": "https://www.apple.com/iphone/compare/",
+              "locator": "Size and Weight > iPhone 18 Pro Max",
+              "quote": "6.43 inches (163.4 mm); 3.07 inches (78.0 mm); 0.34 inch (8.75 mm)",
+              "snapshot_sha256": "d6c6221b5f5937a62751ed7e1653044f433d98a55c208fede1a9515b181e97f1",
+              "accessed_at": "2026-12-18T03:46:00Z"
+            }
+          },
+          "note": null,
+          "confidence": "high-for-cited-hardware-only",
+          "orientation": "short-edge-first",
+          "viewport_type": "estimated",
+          "conflict_status": "unresolved",
+          "conflict_note": "CSS viewport and DPR references lack independent measurement evidence."
+        }
+      ]
+    },
+    {
+      "id": "iphone-18-pro",
+      "family": "iphone",
+      "model": "iPhone 18 Pro",
+      "previous_model_label": "iPhone 18 Pro",
+      "manufacturer": "Apple",
+      "release_year": null,
+      "legacy_release_year": 2026,
+      "states": [
+        {
+          "id": "default",
+          "native_resolution_px": [
+            1206,
+            2622
+          ],
+          "physical_diagonal_in": 6.3,
+          "ppi": 460.0,
+          "physical_dimensions_mm": [
+            71.9,
+            150.0,
+            8.75
+          ],
+          "viewport_css_px": null,
+          "dpr": null,
+          "reference_viewport": "402 × 874",
+          "reference_dpr": "3",
+          "reference_status": "unverified",
+          "reference_source": "Apple compare specs / @3x logical layout reference",
+          "source_url": "https://www.apple.com/iphone/compare/",
+          "source_locator": "Display & Size and Weight > iPhone 18 Pro",
+          "verified_at": "2026-12-18T03:46:00Z",
+          "field_provenance": {
+            "native_resolution_px": {
+              "source_url": "https://www.apple.com/iphone/compare/",
+              "locator": "Display > iPhone 18 Pro > native_resolution",
+              "quote": "2622-by-1206-pixel resolution at 460 ppi",
+              "snapshot_sha256": "d6c6221b5f5937a62751ed7e1653044f433d98a55c208fede1a9515b181e97f1",
+              "accessed_at": "2026-12-18T03:46:00Z"
+            },
+            "ppi": {
+              "source_url": "https://www.apple.com/iphone/compare/",
+              "locator": "Display > iPhone 18 Pro > ppi",
+              "quote": "2622-by-1206-pixel resolution at 460 ppi",
+              "snapshot_sha256": "d6c6221b5f5937a62751ed7e1653044f433d98a55c208fede1a9515b181e97f1",
+              "accessed_at": "2026-12-18T03:46:00Z"
+            },
+            "physical_diagonal_in": {
+              "source_url": "https://www.apple.com/iphone/compare/",
+              "locator": "Display > iPhone 18 Pro > physical_display_size",
+              "quote": "6.3-inch (diagonal) all-screen OLED display 1",
+              "snapshot_sha256": "d6c6221b5f5937a62751ed7e1653044f433d98a55c208fede1a9515b181e97f1",
+              "accessed_at": "2026-12-18T03:46:00Z"
+            },
+            "physical_dimensions_mm": {
+              "source_url": "https://www.apple.com/iphone/compare/",
+              "locator": "Size and Weight > iPhone 18 Pro",
+              "quote": "5.91 inches (150.0 mm); 2.83 inches (71.9 mm); 0.34 inch (8.75 mm)",
+              "snapshot_sha256": "d6c6221b5f5937a62751ed7e1653044f433d98a55c208fede1a9515b181e97f1",
+              "accessed_at": "2026-12-18T03:46:00Z"
+            }
+          },
+          "note": null,
+          "confidence": "high-for-cited-hardware-only",
+          "orientation": "short-edge-first",
+          "viewport_type": "estimated",
+          "conflict_status": "unresolved",
+          "conflict_note": "CSS viewport and DPR references lack independent measurement evidence."
+        }
+      ]
+    },
+    {
+      "id": "iphone-duo",
+      "family": "iphone",
+      "model": "iPhone Duo",
+      "previous_model_label": "iPhone Duo",
+      "manufacturer": "Apple",
+      "release_year": null,
+      "legacy_release_year": 2026,
+      "states": [
+        {
+          "id": "cover",
+          "native_resolution_px": [
+            1398,
+            2034
+          ],
+          "physical_diagonal_in": 5.4,
+          "ppi": 460.0,
+          "physical_dimensions_mm": [
+            84.1,
+            117.8,
+            11.3
+          ],
+          "viewport_css_px": null,
+          "dpr": null,
+          "reference_viewport": null,
+          "reference_dpr": null,
+          "reference_status": "pending",
+          "reference_source": null,
+          "source_url": "https://www.apple.com/iphone/compare/",
+          "source_locator": "Display (id=GLHJuvTh) & Size and Weight (id=sVjRSrEp, id=pW0xaYnp) > iPhone Duo (closed)",
+          "verified_at": "2026-12-18T03:46:00Z",
+          "field_provenance": {
+            "native_resolution_px": {
+              "source_url": "https://www.apple.com/iphone/compare/",
+              "locator": "Display > iPhone Duo (id=GLHJuvTh) > native_resolution",
+              "quote": "Outer display: 1398-by-2034-pixel resolution at 460 ppi",
+              "snapshot_sha256": "d6c6221b5f5937a62751ed7e1653044f433d98a55c208fede1a9515b181e97f1",
+              "accessed_at": "2026-12-18T03:46:00Z"
+            },
+            "ppi": {
+              "source_url": "https://www.apple.com/iphone/compare/",
+              "locator": "Display > iPhone Duo (id=GLHJuvTh) > ppi",
+              "quote": "Outer display: 1398-by-2034-pixel resolution at 460 ppi",
+              "snapshot_sha256": "d6c6221b5f5937a62751ed7e1653044f433d98a55c208fede1a9515b181e97f1",
+              "accessed_at": "2026-12-18T03:46:00Z"
+            },
+            "physical_diagonal_in": {
+              "source_url": "https://www.apple.com/iphone/compare/",
+              "locator": "Display > iPhone Duo > outer_display_size",
+              "quote": "5.4-inch Super Retina XDR outer display 1",
+              "snapshot_sha256": "d6c6221b5f5937a62751ed7e1653044f433d98a55c208fede1a9515b181e97f1",
+              "accessed_at": "2026-12-18T03:46:00Z"
+            },
+            "physical_dimensions_mm": {
+              "source_url": "https://www.apple.com/iphone/compare/",
+              "locator": "Size and Weight > iPhone Duo (closed, id=sVjRSrEp, id=pW0xaYnp)",
+              "quote": "4.64 inches (117.8 mm) closed; 3.31 inches (84.1 mm) closed; 0.44 inch (11.3 mm) closed",
+              "snapshot_sha256": "d6c6221b5f5937a62751ed7e1653044f433d98a55c208fede1a9515b181e97f1",
+              "accessed_at": "2026-12-18T03:46:00Z"
+            }
+          },
+          "note": "Outer display (closed). CSS viewport and DPR await direct iOS Safari measurement.",
+          "confidence": "high-for-cited-hardware-only",
+          "orientation": "short-edge-first",
+          "viewport_type": "unmeasured",
+          "conflict_status": "unresolved",
+          "conflict_note": "Foldable outer display browser CSS viewport awaits direct Safari verification."
+        },
+        {
+          "id": "main",
+          "native_resolution_px": [
+            1878,
+            2670
+          ],
+          "physical_diagonal_in": 7.6,
+          "ppi": 430.0,
+          "physical_dimensions_mm": [
+            164.6,
+            117.8,
+            5.2
+          ],
+          "viewport_css_px": null,
+          "dpr": null,
+          "reference_viewport": null,
+          "reference_dpr": null,
+          "reference_status": "pending",
+          "reference_source": null,
+          "source_url": "https://www.apple.com/iphone/compare/",
+          "source_locator": "Display (id=TyHuOl8r) & Size and Weight (id=sVjRSrEp, id=pW0xaYnp) > iPhone Duo (open)",
+          "verified_at": "2026-12-18T03:46:00Z",
+          "field_provenance": {
+            "native_resolution_px": {
+              "source_url": "https://www.apple.com/iphone/compare/",
+              "locator": "Display > iPhone Duo (id=TyHuOl8r) > native_resolution",
+              "quote": "Inner display: 1878-by-2670-pixel resolution at 430 ppi",
+              "snapshot_sha256": "d6c6221b5f5937a62751ed7e1653044f433d98a55c208fede1a9515b181e97f1",
+              "accessed_at": "2026-12-18T03:46:00Z"
+            },
+            "ppi": {
+              "source_url": "https://www.apple.com/iphone/compare/",
+              "locator": "Display > iPhone Duo (id=TyHuOl8r) > ppi",
+              "quote": "Inner display: 1878-by-2670-pixel resolution at 430 ppi",
+              "snapshot_sha256": "d6c6221b5f5937a62751ed7e1653044f433d98a55c208fede1a9515b181e97f1",
+              "accessed_at": "2026-12-18T03:46:00Z"
+            },
+            "physical_diagonal_in": {
+              "source_url": "https://www.apple.com/iphone/compare/",
+              "locator": "Display > iPhone Duo > inner_display_size",
+              "quote": "7.6-inch Super Retina XDR folding display with nano-texture 1",
+              "snapshot_sha256": "d6c6221b5f5937a62751ed7e1653044f433d98a55c208fede1a9515b181e97f1",
+              "accessed_at": "2026-12-18T03:46:00Z"
+            },
+            "physical_dimensions_mm": {
+              "source_url": "https://www.apple.com/iphone/compare/",
+              "locator": "Size and Weight > iPhone Duo (open, id=sVjRSrEp, id=pW0xaYnp)",
+              "quote": "4.64 inches (117.8 mm) open; 6.48 inches (164.6 mm) open; 0.21 inch (5.2 mm) open",
+              "snapshot_sha256": "d6c6221b5f5937a62751ed7e1653044f433d98a55c208fede1a9515b181e97f1",
+              "accessed_at": "2026-12-18T03:46:00Z"
+            }
+          },
+          "note": "Inner folding display (open). CSS viewport and DPR await direct iOS Safari measurement; Apple prints 0.21 inch (5.2 mm) verbatim on its compare page.",
+          "confidence": "high-for-cited-hardware-only",
+          "orientation": "short-edge-first",
+          "viewport_type": "unmeasured",
+          "conflict_status": "unresolved",
+          "conflict_note": "Foldable inner display browser CSS viewport awaits direct Safari verification."
+        }
+      ]
+    },
+    {
+      "id": "iphone-17e",
+      "family": "iphone",
+      "model": "iPhone 17e",
+      "previous_model_label": "iPhone 17e",
+      "manufacturer": "Apple",
+      "release_year": null,
+      "legacy_release_year": 2026,
+      "states": [
+        {
+          "id": "default",
+          "native_resolution_px": [
+            1170,
+            2532
+          ],
+          "physical_diagonal_in": 6.1,
+          "ppi": 460.0,
+          "physical_dimensions_mm": [
+            71.5,
+            146.7,
+            7.8
+          ],
+          "viewport_css_px": null,
+          "dpr": null,
+          "reference_viewport": "390 × 844",
+          "reference_dpr": "3",
+          "reference_status": "unverified",
+          "reference_source": "Apple compare specs / @3x logical layout reference",
+          "source_url": "https://www.apple.com/iphone/compare/",
+          "source_locator": "Display & Size and Weight > iPhone 17e",
+          "verified_at": "2026-12-18T03:46:00Z",
+          "field_provenance": {
+            "native_resolution_px": {
+              "source_url": "https://www.apple.com/iphone/compare/",
+              "locator": "Display > iPhone 17e > native_resolution",
+              "quote": "2532-by-1170-pixel resolution at 460 ppi",
+              "snapshot_sha256": "d6c6221b5f5937a62751ed7e1653044f433d98a55c208fede1a9515b181e97f1",
+              "accessed_at": "2026-12-18T03:46:00Z"
+            },
+            "ppi": {
+              "source_url": "https://www.apple.com/iphone/compare/",
+              "locator": "Display > iPhone 17e > ppi",
+              "quote": "2532-by-1170-pixel resolution at 460 ppi",
+              "snapshot_sha256": "d6c6221b5f5937a62751ed7e1653044f433d98a55c208fede1a9515b181e97f1",
+              "accessed_at": "2026-12-18T03:46:00Z"
+            },
+            "physical_diagonal_in": {
+              "source_url": "https://www.apple.com/iphone/compare/",
+              "locator": "Display > iPhone 17e > physical_display_size",
+              "quote": "6.1-inch (diagonal) all-screen OLED display 1",
+              "snapshot_sha256": "d6c6221b5f5937a62751ed7e1653044f433d98a55c208fede1a9515b181e97f1",
+              "accessed_at": "2026-12-18T03:46:00Z"
+            },
+            "physical_dimensions_mm": {
+              "source_url": "https://www.apple.com/iphone/compare/",
+              "locator": "Size and Weight > iPhone 17e",
+              "quote": "5.78 inches (146.7 mm); 2.82 inches (71.5 mm); 0.31 inch (7.80 mm)",
+              "snapshot_sha256": "d6c6221b5f5937a62751ed7e1653044f433d98a55c208fede1a9515b181e97f1",
+              "accessed_at": "2026-12-18T03:46:00Z"
+            }
+          },
+          "note": null,
+          "confidence": "high-for-cited-hardware-only",
+          "orientation": "short-edge-first",
+          "viewport_type": "estimated",
+          "conflict_status": "unresolved",
+          "conflict_note": "CSS viewport and DPR references lack independent measurement evidence."
+        }
+      ]
+    },
     {
       "id": "iphone-17-pro-max",
       "family": "iphone",

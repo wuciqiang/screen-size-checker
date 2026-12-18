@@ -1235,6 +1235,7 @@
   "privacy_choices": "Choix de confidentialité",
   "device_data_status_title": "État des données :",
   "device_data_status_updated": "Révision des données : 2026-09-24 (UTC). La date de consultation de chaque source figure dans les détails du tableau.",
+  "iphone_data_status_updated": "Révision des données iPhone : 2026-12-18 (UTC), incluant les modèles Apple 2026 (iPhone 18 Pro Max, iPhone 18 Pro, iPhone Duo, iPhone 17e). Dates par source dans le tableau.",
   "device_data_status_sources_label": "Sources :",
   "device_data_status_sources_value": "Chaque lien ne justifie que les caractéristiques matérielles citées dans ses détails. Les données sans source sont signalées comme non vérifiées.",
   "device_data_status_method_label": "Méthode :",

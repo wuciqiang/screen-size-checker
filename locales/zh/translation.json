@@ -1215,6 +1215,7 @@
   "privacy_choices": "隐私选择",
   "device_data_status_title": "数据状态：",
   "device_data_status_updated": "本批数据复核日期：2026-09-24（UTC）。各来源的访问日期见表格详情。",
+  "iphone_data_status_updated": "iPhone 数据复核日期：2026-12-18（UTC），已收录 2026 新款（iPhone 18 Pro Max、iPhone 18 Pro、iPhone Duo、iPhone 17e），各来源访问日期见表格详情。",
   "device_data_status_sources_label": "数据来源：",
   "device_data_status_sources_value": "每个来源链接只支持详情中引用的硬件字段；缺少依据的规格会标为待核实。",
   "device_data_status_method_label": "计算口径：",

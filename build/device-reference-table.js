@@ -157,6 +157,8 @@ function render({ rootPath, family, lang }) {
         </tr>`;
     })).join('\n');
 
+    const dataAsOf = (data.family_data_as_of && data.family_data_as_of[family]) || data.data_as_of || '';
+
     return `<section class="device-reference" data-device-reference>
         <div class="drt-controls" hidden>
             <label>${label('search_label')}<input type="search" data-drt-search autocomplete="off"></label>
@@ -164,7 +166,7 @@ function render({ rootPath, family, lang }) {
             <button type="button" data-drt-reset>${label('reset')}</button>
         </div>
         <p class="drt-count" aria-live="polite"><span data-drt-count>${rows.reduce((count, row) => count + row.states.length, 0)}</span> ${label('count')}</p>
-        <p class="drt-data-as-of">${label('data_as_of')}: ${escapeHtml(data.data_as_of || '')}</p>
+        <p class="drt-data-as-of">${label('data_as_of')}: ${escapeHtml(dataAsOf)}</p>
         <p class="drt-scroll-hint">${label('scroll_hint')}</p>
         <div class="drt-scroll" tabindex="0" role="region" aria-label="${label('table_region')}">
             <table class="drt-table">

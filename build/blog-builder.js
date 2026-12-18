@@ -270,6 +270,7 @@ class BlogBuilder {
                         title: data.title,
                         description: data.description || '',
                         date: this.resolvePostDate(filePath, data.date),
+                        dateModified: data.dateModified || data.lastModified || data.updated || '',
                         author: data.author || 'Screen Size Checker Team',
                         category: data.category || 'uncategorized',
                         tags: data.tags || [],
