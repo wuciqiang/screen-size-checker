@@ -23,11 +23,11 @@
             <header class="olab-card-head">
                 <div class="olab-card-title-wrap">
                     <span class="olab-eyebrow" data-i18n="olabCalcA.cmpCard1Eyebrow">OPTICAL DUAL-BEZEL COMPARISON STAGE · 01</span>
-                    <h2 class="olab-card-title comparison-title" id="comparison-title">24 inch 16x9 display vs 27 inch 16x9 display</h2>
+                    <h2 class="olab-card-title comparison-title" id="comparison-title">{{#if is_ja}}24インチ（16:9）vs 27インチ（16:9）{{else}}24 inch 16x9 display vs 27 inch 16x9 display{{/if}}</h2>
                 </div>
                 <div class="unit-toggle" role="group" aria-label="Measurement unit">
-                    <button id="unit-inches" class="active" aria-pressed="true" data-i18n="unit_toggle_inches">Inches</button>
-                    <button id="unit-cm" aria-pressed="false" data-i18n="unit_toggle_cm">Use cm</button>
+                    <button id="unit-inches" {{#if is_ja}}aria-pressed="false"{{else}}class="active" aria-pressed="true"{{/if}} data-i18n="unit_toggle_inches">Inches</button>
+                    <button id="unit-cm" {{#if is_ja}}class="active" aria-pressed="true"{{else}}aria-pressed="false"{{/if}} data-i18n="unit_toggle_cm">Use cm</button>
                 </div>
             </header>
             <div class="olab-card-body">
@@ -38,16 +38,16 @@
 
                         <div class="olab-telemetry-strip compare-readout-strip" id="compare-readout-strip">
                             <div class="olab-metric-well compare-readout-item">
-                                <span class="olab-metric-label compare-readout-d1" id="readout-d1-label">Display 1</span>
-                                <strong class="olab-metric-value compare-readout-value" id="readout-d1-dims">--</strong>
+                                <span class="olab-metric-label compare-readout-d1" id="readout-d1-label">{{#if is_ja}}24インチ（16:9）{{else}}24 inch 16x9{{/if}}</span>
+                                <strong class="olab-metric-value compare-readout-value" id="readout-d1-dims">{{#if is_ja}}53.13 × 29.89 cm{{else}}20.92 × 11.77″{{/if}}</strong>
                             </div>
                             <div class="olab-metric-well compare-readout-item">
-                                <span class="olab-metric-label compare-readout-d2" id="readout-d2-label">Display 2</span>
-                                <strong class="olab-metric-value compare-readout-value" id="readout-d2-dims">--</strong>
+                                <span class="olab-metric-label compare-readout-d2" id="readout-d2-label">{{#if is_ja}}27インチ（16:9）{{else}}27 inch 16x9{{/if}}</span>
+                                <strong class="olab-metric-value compare-readout-value" id="readout-d2-dims">{{#if is_ja}}59.77 × 33.62 cm{{else}}23.53 × 13.24″{{/if}}</strong>
                             </div>
                             <div class="olab-metric-well compare-readout-item compare-readout-delta">
                                 <span class="olab-metric-label" data-i18n="stats_area">Area</span>
-                                <strong class="olab-metric-value compare-readout-value" id="readout-area-delta">--</strong>
+                                <strong class="olab-metric-value compare-readout-value" id="readout-area-delta">+26.56%</strong>
                             </div>
                         </div>
                     </div>
@@ -148,40 +148,40 @@
                         <thead>
                             <tr>
                                 <th id="stats-table-label" scope="col" data-i18n="stats_header">Stats</th>
-                                <th id="display1-header">24 inch 16x9</th>
-                                <th id="display2-header">27 inch 16x9</th>
+                                <th id="display1-header">{{#if is_ja}}24インチ（16:9）{{else}}24 inch 16x9{{/if}}</th>
+                                <th id="display2-header">{{#if is_ja}}27インチ（16:9）{{else}}27 inch 16x9{{/if}}</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
                                 <td data-i18n="stats_width">Width</td>
-                                <td id="width1">---</td>
-                                <td id="width2">---</td>
+                                <td id="width1">{{#if is_ja}}53.13 cm{{else}}20.92 inches{{/if}}</td>
+                                <td id="width2">{{#if is_ja}}59.77 cm{{else}}23.53 inches{{/if}}</td>
                             </tr>
                             <tr>
                                 <td data-i18n="stats_height">Height</td>
-                                <td id="height1">---</td>
-                                <td id="height2">---</td>
+                                <td id="height1">{{#if is_ja}}29.89 cm{{else}}11.77 inches{{/if}}</td>
+                                <td id="height2">{{#if is_ja}}33.62 cm{{else}}13.24 inches{{/if}}</td>
                             </tr>
                             <tr>
                                 <td data-i18n="stats_area">Area</td>
-                                <td id="area1">---</td>
-                                <td id="area2">---</td>
+                                <td id="area1">{{#if is_ja}}1587.9 cm²{{else}}246.12 inches²{{/if}}</td>
+                                <td id="area2">{{#if is_ja}}2009.68 cm²{{else}}311.5 inches²{{/if}}</td>
                             </tr>
                             <tr>
                                 <td data-i18n="stats_as_4x3">As a 4:3 Display</td>
-                                <td id="as-4x3-1">---</td>
-                                <td id="as-4x3-2">---</td>
+                                <td id="as-4x3-1">{{#if is_ja}}57.52 cm{{else}}22.64 inches{{/if}}</td>
+                                <td id="as-4x3-2">{{#if is_ja}}64.71 cm{{else}}25.47 inches{{/if}}</td>
                             </tr>
                             <tr>
                                 <td data-i18n="stats_as_16x9">As a 16:9 Display</td>
-                                <td id="as-16x9-1">---</td>
-                                <td id="as-16x9-2">---</td>
+                                <td id="as-16x9-1">{{#if is_ja}}60.96 cm{{else}}24 inches{{/if}}</td>
+                                <td id="as-16x9-2">{{#if is_ja}}68.58 cm{{else}}27 inches{{/if}}</td>
                             </tr>
                             <tr>
                                 <td data-i18n="stats_as_235x1">As a 2.35:1 Display</td>
-                                <td id="as-235x1-1">---</td>
-                                <td id="as-235x1-2">---</td>
+                                <td id="as-235x1-1">{{#if is_ja}}66.39 cm{{else}}26.14 inches{{/if}}</td>
+                                <td id="as-235x1-2">{{#if is_ja}}74.69 cm{{else}}29.4 inches{{/if}}</td>
                             </tr>
                         </tbody>
                     </table>
@@ -192,30 +192,30 @@
                         <thead>
                             <tr>
                                 <th id="comparison-table-label" scope="col" data-i18n="comparison_header">In Comparison</th>
-                                <th id="comparison1-header">24 inch 16x9</th>
-                                <th id="comparison2-header">27 inch 16x9</th>
+                                <th id="comparison1-header">{{#if is_ja}}24インチ（16:9）{{else}}24 inch 16x9{{/if}}</th>
+                                <th id="comparison2-header">{{#if is_ja}}27インチ（16:9）{{else}}27 inch 16x9{{/if}}</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
                                 <td data-i18n="comparison_actual_ratio">Actual Aspect Ratios</td>
-                                <td id="comp-actual1">---</td>
-                                <td id="comp-actual2">---</td>
+                                <td id="comp-actual1">{{#if is_ja}}対角線: 11.11% 小さい · 面積: 20.99% 小さい{{else}}Diagonal: 11.11% smaller · Area: 20.99% smaller{{/if}}</td>
+                                <td id="comp-actual2">{{#if is_ja}}対角線: 12.5% 大きい · 面積: 26.56% 大きい{{else}}Diagonal: 12.5% larger · Area: 26.56% larger{{/if}}</td>
                             </tr>
                             <tr>
                                 <td data-i18n="comparison_as_4x3">As a 4:3 Display</td>
-                                <td id="comp-4x3-1">---</td>
-                                <td id="comp-4x3-2">---</td>
+                                <td id="comp-4x3-1">{{#if is_ja}}対角線 11.11% 小さい · 面積 20.99% 小さい{{else}}11.11% smaller diagonal · 20.99% smaller area{{/if}}</td>
+                                <td id="comp-4x3-2">{{#if is_ja}}対角線 12.5% 大きい · 面積 26.56% 大きい{{else}}12.5% larger diagonal · 26.56% larger area{{/if}}</td>
                             </tr>
                             <tr>
                                 <td data-i18n="comparison_as_16x9">As a 16:9 Display</td>
-                                <td id="comp-16x9-1">---</td>
-                                <td id="comp-16x9-2">---</td>
+                                <td id="comp-16x9-1">{{#if is_ja}}対角線 11.11% 小さい · 面積 20.99% 小さい{{else}}11.11% smaller diagonal · 20.99% smaller area{{/if}}</td>
+                                <td id="comp-16x9-2">{{#if is_ja}}対角線 12.5% 大きい · 面積 26.56% 大きい{{else}}12.5% larger diagonal · 26.56% larger area{{/if}}</td>
                             </tr>
                             <tr>
                                 <td data-i18n="comparison_as_235x1">As a 2.35:1 Display</td>
-                                <td id="comp-235x1-1">---</td>
-                                <td id="comp-235x1-2">---</td>
+                                <td id="comp-235x1-1">{{#if is_ja}}対角線 11.11% 小さい · 面積 20.99% 小さい{{else}}11.11% smaller diagonal · 20.99% smaller area{{/if}}</td>
+                                <td id="comp-235x1-2">{{#if is_ja}}対角線 12.5% 大きい · 面積 26.56% 大きい{{else}}12.5% larger diagonal · 26.56% larger area{{/if}}</td>
                             </tr>
                         </tbody>
                     </table>
@@ -425,7 +425,7 @@
                 </summary>
                 <div class="olab-faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
                     <div itemprop="text">
-                        <p class="olab-faq-lead" data-i18n="olabCalcA.cmpFaq1Lead">+26.6% more screen area: At 16:9, a 27-inch monitor measures 59.8 × 33.6 cm (201.0 in²), compared to 53.1 × 29.9 cm (158.8 in²) on a 24-inch panel.</p>
+                        <p class="olab-faq-lead" data-i18n="olabCalcA.cmpFaq1Lead">+26.6% more screen area: At 16:9, a 27-inch monitor measures 23.5 × 13.2 in / 59.8 × 33.6 cm (311.5 in² / 2,010 cm²), compared to 20.9 × 11.8 in / 53.1 × 29.9 cm (246.1 in² / 1,588 cm²) on a 24-inch panel.</p>
                         <p data-i18n="olabCalcA.cmpFaq1Body">That extra 6.7 cm of width and 3.7 cm of height gives side-by-side documents breathing room, especially when paired with 1440p resolution.</p>
                     </div>
                 </div>
