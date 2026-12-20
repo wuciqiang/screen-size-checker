@@ -47,3 +47,6 @@ Thumbs.db
 # 内部增长计划、项目专属 Agent 技能与运营日志（仅留本地，不入公开仓）
 docs/growth/
 .agent/
+/.agents/skills
+/.claude/skills
+
