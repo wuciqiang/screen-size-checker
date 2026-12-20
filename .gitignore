@@ -43,3 +43,6 @@ Thumbs.db
 # 临时文件
 *.tmp
 *.temp 
+
+# 内部增长计划与运营日志（仅留本地，不入公开仓）
+docs/growth/
