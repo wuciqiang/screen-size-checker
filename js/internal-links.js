@@ -293,7 +293,10 @@ export class InternalLinksManager {
                         en: 'devices/lcd-screen-tester',
                         zh: 'devices/lcd-screen-tester',
                         de: 'devices/lcd-screen-tester',
-                        es: 'devices/lcd-screen-tester'
+                        es: 'devices/lcd-screen-tester',
+                        pt: 'devices/lcd-screen-tester',
+                        fr: 'devices/lcd-screen-tester',
+                        ja: 'devices/lcd-screen-tester'
                     },
                     titleKey: 'lcd_screen_tester',
                     descriptionKey: 'lcdTester.pageDescription'

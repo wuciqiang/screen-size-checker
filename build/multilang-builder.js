@@ -3183,6 +3183,7 @@ ${colorRedirects}
 # ===== .html redirects for Japanese pilot pages =====
 /ja/devices/compare.html                  /ja/devices/compare                 301
 /ja/devices/standard-resolutions.html     /ja/devices/standard-resolutions    301
+/ja/devices/lcd-screen-tester.html        /ja/devices/lcd-screen-tester       301
 
 # ===== 闁告鑹鹃?.html 闁告艾娴风槐鎴︽煂瀹ュ懐鏆伴柛?=====
 /blog/index.html                          /blog/                              301

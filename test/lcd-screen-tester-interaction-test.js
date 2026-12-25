@@ -833,7 +833,7 @@ async function runLanguageFlow(browser, origin) {
     });
     const page = await context.newPage();
     const diagnostics = preparePage(page);
-    const languages = ['en', 'zh', 'de', 'es', 'pt', 'fr'];
+    const languages = ['en', 'zh', 'de', 'es', 'pt', 'fr', 'ja'];
     const englishTranslations = JSON.parse(fs.readFileSync(
         path.join(repoRoot, 'locales', 'en', 'translation.json'),
         'utf8'
@@ -953,7 +953,7 @@ async function run() {
         await new Promise(resolve => server.close(resolve));
     }
 
-    console.log('LCD layout, content paths, workbench interactions, fullscreen state, DPR rendering, analytics, and six locales passed.');
+    console.log('LCD layout, content paths, workbench interactions, fullscreen state, DPR rendering, analytics, and seven locales passed.');
 }
 
 run().catch(error => {

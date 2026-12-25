@@ -96,6 +96,7 @@ async function run() {
         .sort();
     const expectedJaFiles = [
         'ja/devices/compare.html',
+        'ja/devices/lcd-screen-tester.html',
         'ja/devices/standard-resolutions.html',
         'ja/index.html'
     ];
@@ -124,6 +125,13 @@ async function run() {
             canonical: 'https://screensizechecker.com/ja/devices/standard-resolutions',
             expectedTitle: '画面解像度一覧｜FHD・WQHD・4K・16:9モニター解像度まとめ',
             expectedH1: '画面解像度一覧（PC・モニター・スマホ）'
+        },
+        {
+            relPath: 'ja/devices/lcd-screen-tester.html',
+            enRelPath: 'devices/lcd-screen-tester.html',
+            canonical: 'https://screensizechecker.com/ja/devices/lcd-screen-tester',
+            expectedTitle: 'ドット抜けチェック・液晶画面テスト｜色ムラ・光漏れ・残像を確認',
+            expectedH1: '液晶画面テスト（ドット抜けチェック）'
         }
     ];
 
@@ -137,7 +145,10 @@ async function run() {
         'Why Diagonal Inches Mislead',
         'Choose Language',
         'Standard Resolutions Table',
-        'INSTRUMENT DIRECTORY'
+        'INSTRUMENT DIRECTORY',
+        'Screen Test Workbench',
+        'Run Guided Test',
+        '8 questions'
     ];
 
     for (const spec of pilotSpecs) {
@@ -219,6 +230,7 @@ async function run() {
     assert.deepStrictEqual(jaSitemapLocs, [
         'https://screensizechecker.com/ja/',
         'https://screensizechecker.com/ja/devices/compare',
+        'https://screensizechecker.com/ja/devices/lcd-screen-tester',
         'https://screensizechecker.com/ja/devices/standard-resolutions'
     ], `Unexpected /ja/ sitemap URLs: ${JSON.stringify(jaSitemapLocs)}`);
     passedAssertions += 1;
@@ -227,6 +239,7 @@ async function run() {
     check(redirects.includes('/ja/index.html'), '_redirects missing /ja/index.html');
     check(redirects.includes('/ja/devices/compare.html'), '_redirects missing /ja/devices/compare.html');
     check(redirects.includes('/ja/devices/standard-resolutions.html'), '_redirects missing /ja/devices/standard-resolutions.html');
+    check(redirects.includes('/ja/devices/lcd-screen-tester.html'), '_redirects missing /ja/devices/lcd-screen-tester.html');
     check(!redirects.includes('/ja/devices/ppi-calculator.html'), '_redirects must not contain non-pilot /ja/devices/ppi-calculator.html');
     check(!redirects.includes('/ja/white-screen.html'), '_redirects must not contain non-pilot /ja/white-screen.html');
 
@@ -395,6 +408,44 @@ window.i18nextBrowserLanguageDetector = {};
             check(visibleRows >= 1 && visibleRows < 9, `standard-resolutions filter failed: visibleRows=${visibleRows}`);
         });
 
+        // LCD Screen Tester (/ja/devices/lcd-screen-tester)
+        await checkPageRuntime('/ja/devices/lcd-screen-tester', async page => {
+            const lang = await page.evaluate(() => document.documentElement.lang);
+            check(lang === 'ja', '/ja/devices/lcd-screen-tester runtime html lang should be ja');
+            const previewName = (await page.locator('#lcd-preview-name').textContent() || '').trim();
+            check(previewName === '黒', `/ja/devices/lcd-screen-tester preview name should be Japanese "黒", got "${previewName}"`);
+            const statusText = (await page.locator('#lcd-status-text').textContent() || '').trim();
+            check(statusText.includes('テスト準備完了'), `/ja/devices/lcd-screen-tester status should be Japanese, got "${statusText}"`);
+            const vpText = (await page.locator('#lcd-viewport-value').textContent() || '').trim();
+            check(/\d+\s*[×x]\s*\d+/.test(vpText), `/ja/devices/lcd-screen-tester viewport did not populate: "${vpText}"`);
+            await page.locator('#lcd-tab-pixels').click();
+            await page.waitForTimeout(100);
+            await page.locator('[data-mode="solid-red"]').click();
+            await page.waitForTimeout(100);
+            const redName = (await page.locator('#lcd-preview-name').textContent() || '').trim();
+            check(redName === '赤', `/ja/devices/lcd-screen-tester red swatch should update preview to "赤", got "${redName}"`);
+            await page.locator('[data-action="start-guided"]').first().click();
+            await page.waitForTimeout(200);
+            const overlayHidden = await page.locator('#lcd-test-overlay').getAttribute('aria-hidden');
+            check(overlayHidden === 'false', '/ja/devices/lcd-screen-tester guided overlay did not open');
+            await page.keyboard.press('Escape');
+            await page.waitForTimeout(150);
+            const overlayClosed = await page.locator('#lcd-test-overlay').getAttribute('aria-hidden');
+            check(overlayClosed === 'true', '/ja/devices/lcd-screen-tester Escape did not close overlay');
+        });
+
+        // Switching from /devices/lcd-screen-tester to ja must land on /ja/devices/lcd-screen-tester
+        await checkPageRuntime('/devices/lcd-screen-tester', async page => {
+            await page.locator('#language-modal-trigger').click();
+            await page.locator('#language-modal.show .language-card[data-lang="ja"]').waitFor({ state: 'visible' });
+            await Promise.all([
+                page.waitForNavigation({ waitUntil: 'networkidle' }),
+                page.locator('#language-modal.show .language-card[data-lang="ja"]').click()
+            ]);
+            const finalPath = new URL(page.url()).pathname;
+            check(finalPath === '/ja/devices/lcd-screen-tester', `Switching from /devices/lcd-screen-tester to ja navigated to "${finalPath}" instead of "/ja/devices/lcd-screen-tester"`);
+        });
+
         // Switching from /blog/ and /blog/device-pixel-ratio to ja must land on /ja/ (NOT 404 /ja/blog/)
         for (const blogUrl of ['/blog/', '/blog/device-pixel-ratio']) {
             await checkPageRuntime(blogUrl, async page => {
@@ -413,7 +464,7 @@ window.i18nextBrowserLanguageDetector = {};
         server.close();
     }
 
-    console.log(`PASS: Japanese 3-page pilot validation (${passedAssertions} assertions passed)`);
+    console.log(`PASS: Japanese 4-page validation (${passedAssertions} assertions passed)`);
 }
 
 run().catch(err => {

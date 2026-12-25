@@ -504,7 +504,7 @@
             { title: tCmd.titles[0], cat: tCmd.cats.home, url: homeHref, kw: 'home screen resolution viewport dpr display pass 屏幕 分辨率 视口 画面サイズ 解像度 確認 ビューポート' },
             { title: tCmd.titles[1], cat: tCmd.cats.checkup, url: `${homeHref}#display-pass-lab`, kw: '5d pass hz subpixel hdr touch export card 体检 刷新率 診断 リフレッシュレート' },
             { title: tCmd.titles[2], cat: tCmd.cats.tool, url: `${fullPrefix}/resolution-test`, kw: 'resolution test 4k 1440p 1080p aspect ratio 分辨率 测试 解像度 テスト' },
-            { title: tCmd.titles[3], cat: tCmd.cats.panel, url: `${fullPrefix}/devices/lcd-screen-tester`, kw: 'lcd dead pixel stuck pixel uniformity ghosting 坏点 漏光 ドット抜け テスト' },
+            { title: tCmd.titles[3], cat: tCmd.cats.panel, url: `${prefix}/devices/lcd-screen-tester`, kw: 'lcd dead pixel stuck pixel uniformity ghosting 坏点 漏光 ドット抜け テスト' },
             { title: tCmd.titles[4], cat: tCmd.cats.calc, url: `${prefix}/devices/compare`, kw: 'compare monitors dimensions physical width height 对比 尺寸 モニター サイズ 比較 インチ cm' },
             { title: tCmd.titles[5], cat: tCmd.cats.calc, url: `${fullPrefix}/devices/ppi-calculator`, kw: 'ppi pixels per inch dot pitch retina ppd 像素密度 视网膜 画素密度' },
             { title: tCmd.titles[6], cat: tCmd.cats.calc, url: `${fullPrefix}/devices/aspect-ratio-calculator`, kw: 'aspect ratio 16:9 21:9 4:3 ultrawide 宽高比 アスペクト比' },
