@@ -110,8 +110,8 @@ async function collectDeviceInfo() {
         browserInfo: null
     };
     
-    // 计算宽高比
-    info.aspectRatio = formatAspectRatioDisplay(info.viewportWidth, info.viewportHeight);
+    // 计算屏幕宽高比（基于屏幕分辨率而非浏览器视口）
+    info.aspectRatio = formatAspectRatioDisplay(info.screenWidth, info.screenHeight);
     
     // 检测操作系统（优化版本）
     info.operatingSystem = detectOperatingSystemOptimized();
@@ -200,11 +200,13 @@ function performViewportUpdate() {
         viewportDisplay.textContent = viewport;
     }
     
-    // 同时更新缓存中的视口信息
+    // 同时更新缓存中的视口与屏幕信息
     if (deviceInfoCache) {
+        deviceInfoCache.screenWidth = window.screen.width;
+        deviceInfoCache.screenHeight = window.screen.height;
         deviceInfoCache.viewportWidth = width;
         deviceInfoCache.viewportHeight = height;
-        deviceInfoCache.aspectRatio = formatAspectRatioDisplay(width, height);
+        deviceInfoCache.aspectRatio = formatAspectRatioDisplay(deviceInfoCache.screenWidth, deviceInfoCache.screenHeight);
         
         // 更新宽高比显示
         setTextContent('aspect-ratio', deviceInfoCache.aspectRatio);

@@ -80,6 +80,9 @@ const DISPLAY_COMMON_RATIOS = [
 ];
 
 function formatAspectRatioDisplay(width, height) {
+    if (!(width > 0 && height > 0)) {
+        return '--';
+    }
     const ratio = calculateAspectRatio(width, height);
     if (ratio === '--') {
         return ratio;
@@ -139,7 +142,7 @@ function collectDeviceInfo() {
         touchSupported: 'ontouchstart' in window || navigator.maxTouchPoints > 0
     };
 
-    info.aspectRatio = formatAspectRatioDisplay(info.viewportWidth, info.viewportHeight);
+    info.aspectRatio = formatAspectRatioDisplay(info.screenWidth, info.screenHeight);
     info.operatingSystem = detectOperatingSystem();
     info.browserInfo = detectBrowser();
 
@@ -891,7 +894,7 @@ function initHomeInteractiveExtras() {
 
                 const rows = [
                     ['CSS Viewport', `${window.innerWidth} × ${window.innerHeight}`],
-                    ['Aspect Ratio', formatAspectRatioDisplay(window.innerWidth, window.innerHeight)],
+                    ['Screen Aspect Ratio', formatAspectRatioDisplay(screen.width, screen.height)],
                     ['Refresh Rate', passMeta.hz],
                     ['Color Gamut / HDR', `${passMeta.gamut} · ${passMeta.hdr} (${screen.colorDepth}-bit)`],
                     ['Input Polling', passMeta.pointerHz],
@@ -1479,6 +1482,7 @@ async function handleCopyClick(event) {
  * 濠电姰鍨煎▔娑氱矓閹绢喖鏄ユ俊銈呮噹缁犮儵鏌嶈閸撶喎顕ｉ崹顐㈢窞濠㈣泛顦辩粻姘舵⒑? */
 async function copyAllInfo() {
     try {
+        updateViewportDisplay();
         const info = [];
 
         const dataElements = [
@@ -1842,7 +1846,9 @@ function setupBasicEventListeners() {
 
     setupBasicLanguageSelector();
 
-    window.addEventListener('resize', debounce(updateViewportDisplay, 100));
+    const debouncedDisplayRefresh = debounce(updateViewportDisplay, 100);
+    window.addEventListener('resize', debouncedDisplayRefresh);
+    window.addEventListener('focus', debouncedDisplayRefresh);
 
     setupFAQToggles();
     setupNavigationActiveState();
@@ -2424,7 +2430,7 @@ function updateViewportDisplay() {
         }
     }
 
-    updateElementText('aspect-ratio', formatAspectRatioDisplay(width, height));
+    updateElementText('aspect-ratio', formatAspectRatioDisplay(screenWidth, screenHeight));
     updateElementText('dpr', formatDpr(window.devicePixelRatio || 1));
     updateBentoDashboard({
         screenWidth,

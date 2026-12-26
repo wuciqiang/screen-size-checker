@@ -24,12 +24,13 @@ const TESTS = {
     monetizationContract: 'test/monetization-contract-test.js',
     manualAdsInteraction: 'test/manual-ads-interaction-test.js',
     refreshRateAndHub: 'test/refresh-rate-and-hub-test.js',
-    compareAccuracyAndSchema: 'test/compare-accuracy-and-schema-guard-test.js'
+    compareAccuracyAndSchema: 'test/compare-accuracy-and-schema-guard-test.js',
+    aspectRatioDisplay: 'test/aspect-ratio-display-test.js'
 };
 
 function resolveSelectedTests(args) {
     if (args.includes('--smoke')) {
-        return ['validation', 'seo', 'links', 'cleanUrls', 'languageUrls', 'canonicalLinks', 'blogLanguageModal', 'languageSwitchMenu', 'homeCopy', 'comparisonLocalization', 'lcdScreenTester', 'styleSystem', 'resolutionTest', 'responsiveTester', 'pureColorPages', 'pureColorInteraction', 'consentRuntime', 'monetizationContract', 'manualAdsInteraction', 'refreshRateAndHub', 'compareAccuracyAndSchema'];
+        return ['validation', 'seo', 'links', 'cleanUrls', 'languageUrls', 'canonicalLinks', 'blogLanguageModal', 'languageSwitchMenu', 'homeCopy', 'comparisonLocalization', 'lcdScreenTester', 'styleSystem', 'resolutionTest', 'responsiveTester', 'pureColorPages', 'pureColorInteraction', 'consentRuntime', 'monetizationContract', 'manualAdsInteraction', 'refreshRateAndHub', 'compareAccuracyAndSchema', 'aspectRatioDisplay'];
     }
 
     const namedArgs = args

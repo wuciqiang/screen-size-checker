@@ -66,6 +66,9 @@ const DISPLAY_COMMON_RATIOS = [
 ];
 
 export function formatAspectRatioDisplay(width, height) {
+    if (!(width > 0 && height > 0)) {
+        return '--';
+    }
     const ratio = calculateAspectRatio(width, height);
     if (ratio === '--') {
         return ratio;

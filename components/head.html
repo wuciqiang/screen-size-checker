@@ -434,8 +434,8 @@ html, body {
         const dpr = window.devicePixelRatio || 1;
         // formatAspectRatioDisplay is exposed by core-optimized.js (deferred); fall back to the decimal ratio until it loads
         const aspectRatio = typeof window.formatAspectRatioDisplay === 'function'
-            ? window.formatAspectRatioDisplay(window.innerWidth, window.innerHeight)
-            : (window.innerWidth / window.innerHeight).toFixed(2) + ':1';
+            ? window.formatAspectRatioDisplay(screen.width, screen.height)
+            : (screen.width > 0 && screen.height > 0 ? (screen.width / screen.height).toFixed(2) + ':1' : '--');
 
         // Only update viewport if it changed (avoid unnecessary DOM updates)
         if (elements.viewport && viewport !== lastViewport) {
