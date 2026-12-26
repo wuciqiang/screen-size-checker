@@ -414,6 +414,39 @@ async function run() {
             );
         }
 
+        // 4. Localized Hub template chrome check (60 non-EN hubs localized, EN hubs preserved verbatim)
+        const HubBuilder = require('../build/hub-builder');
+        const hubBuilderInstance = new HubBuilder();
+        assert.strictEqual(hubBuilderInstance.formatCategory('unknown', 'de'), 'Unknown', 'Unknown category must fall back cleanly');
+
+        const enHubHtml = fs.readFileSync(path.join(buildRoot, 'hub', 'best-gaming-resolution.html'), 'utf8');
+        assert.ok(enHubHtml.includes('OPTICAL DISPLAY GUIDE'), 'EN hub kicker preserved');
+        assert.ok(enHubHtml.includes('min read'), 'EN hub reading time preserved');
+        assert.ok(enHubHtml.includes('<h2>Related Content</h2>'), 'EN hub related title preserved');
+        assert.ok(enHubHtml.includes('Read More →'), 'EN hub read-more CTA preserved');
+
+        const localizedHubExpectations = [
+            ['zh', '显示器与画面指南', '分钟阅读', '<h2>相关内容</h2>', '阅读全文 →'],
+            ['de', 'DISPLAY-RATGEBER', 'Min. Lesezeit', '<h2>Verwandte Inhalte</h2>', 'Weiterlesen →'],
+            ['es', 'GUÍA DE PANTALLAS', 'min de lectura', '<h2>Contenido relacionado</h2>', 'Leer más →'],
+            ['pt', 'GUIA DE MONITORES', 'min de leitura', '<h2>Conteúdo relacionado</h2>', 'Ler mais →'],
+            ['fr', 'GUIDE D’AFFICHAGE', 'min de lecture', '<h2>Contenus associés</h2>', 'Lire la suite →']
+        ];
+        for (const [lang, kicker, readTime, relTitle, readMore] of localizedHubExpectations) {
+            const hubHtml = fs.readFileSync(path.join(buildRoot, lang, 'hub', 'best-gaming-resolution.html'), 'utf8');
+            assert.ok(!hubHtml.includes('OPTICAL DISPLAY GUIDE'), `/${lang}/hub/ must not leak English kicker`);
+            assert.ok(!hubHtml.includes('min read'), `/${lang}/hub/ must not leak English reading time`);
+            assert.ok(!hubHtml.includes('<h2>Related Content</h2>'), `/${lang}/hub/ must not leak English Related Content heading`);
+            assert.ok(!hubHtml.includes('Read More →'), `/${lang}/hub/ must not leak English Read More CTA`);
+            assert.ok(hubHtml.includes(kicker), `/${lang}/hub/ missing localized kicker`);
+            assert.ok(hubHtml.includes(readTime), `/${lang}/hub/ missing localized reading time`);
+            assert.ok(hubHtml.includes(relTitle), `/${lang}/hub/ missing localized related title`);
+            assert.ok(hubHtml.includes(readMore), `/${lang}/hub/ missing localized read-more CTA`);
+        }
+        const frHubHtml = fs.readFileSync(path.join(buildRoot, 'fr', 'hub', 'best-gaming-resolution.html'), 'utf8');
+        assert.ok(!frHubHtml.includes('April 30, 2026'), '/fr/hub/best-gaming-resolution must format date in fr-FR rather than en-US');
+        assert.ok(frHubHtml.includes('avril'), '/fr/hub/best-gaming-resolution must display French month name');
+
         assert.deepStrictEqual(pageErrors, [], `Page errors detected: ${pageErrors.join(' | ')}`);
         assert.deepStrictEqual(consoleErrors, [], `Console errors detected: ${consoleErrors.join(' | ')}`);
     } finally {

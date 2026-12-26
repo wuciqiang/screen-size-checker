@@ -207,9 +207,79 @@ class HubBuilder {
     }
     
     /**
+     * 获取 Hub 页面多语种 UI 模板文案（EN 严格保持原有输出不变）
+     */
+    getUiCopy(lang) {
+        const copies = {
+            en: {
+                kicker: 'OPTICAL DISPLAY GUIDE',
+                readingTime: (m) => `${m} min read`,
+                relatedTitle: 'Related Content',
+                readMore: 'Read More →',
+                homeLabel: 'Home',
+                hubLabel: 'Hub',
+                dateLocale: 'en-US',
+                categories: { gaming: 'Gaming' }
+            },
+            zh: {
+                kicker: '显示器与画面指南',
+                readingTime: (m) => `约 ${m} 分钟阅读`,
+                relatedTitle: '相关内容',
+                readMore: '阅读全文 →',
+                homeLabel: '首页',
+                hubLabel: '指南中心',
+                dateLocale: 'zh-CN',
+                categories: { gaming: '游戏显示' }
+            },
+            de: {
+                kicker: 'DISPLAY-RATGEBER',
+                readingTime: (m) => `${m} Min. Lesezeit`,
+                relatedTitle: 'Verwandte Inhalte',
+                readMore: 'Weiterlesen →',
+                homeLabel: 'Startseite',
+                hubLabel: 'Ratgeber',
+                dateLocale: 'de-DE',
+                categories: { gaming: 'Gaming' }
+            },
+            es: {
+                kicker: 'GUÍA DE PANTALLAS',
+                readingTime: (m) => `${m} min de lectura`,
+                relatedTitle: 'Contenido relacionado',
+                readMore: 'Leer más →',
+                homeLabel: 'Inicio',
+                hubLabel: 'Guías',
+                dateLocale: 'es-ES',
+                categories: { gaming: 'Gaming' }
+            },
+            pt: {
+                kicker: 'GUIA DE MONITORES',
+                readingTime: (m) => `${m} min de leitura`,
+                relatedTitle: 'Conteúdo relacionado',
+                readMore: 'Ler mais →',
+                homeLabel: 'Início',
+                hubLabel: 'Guias',
+                dateLocale: 'pt-BR',
+                categories: { gaming: 'Jogos' }
+            },
+            fr: {
+                kicker: 'GUIDE D’AFFICHAGE',
+                readingTime: (m) => `${m} min de lecture`,
+                relatedTitle: 'Contenus associés',
+                readMore: 'Lire la suite →',
+                homeLabel: 'Accueil',
+                hubLabel: 'Guides',
+                dateLocale: 'fr-FR',
+                categories: { gaming: 'Gaming' }
+            }
+        };
+        return copies[lang] || copies.en;
+    }
+
+    /**
      * 生成Hub页面的HTML内容
      */
     generateHubPageHtml(page) {
+        const ui = this.getUiCopy(page.lang);
         // 生成Schema markup
         // 生成相关内容推荐
         const relatedContent = this.generateRelatedContent(page);
@@ -220,13 +290,13 @@ class HubBuilder {
     <!-- Hero Section -->
     <header class="hub-hero">
         <div class="hub-hero-content">
-            <span class="olab-kicker"><span class="olab-rgb-pip" aria-hidden="true"></span>OPTICAL DISPLAY GUIDE</span>
+            <span class="olab-kicker"><span class="olab-rgb-pip" aria-hidden="true"></span>${ui.kicker}</span>
             <h1 class="hub-title">${page.title}</h1>
             <p class="hub-description">${page.description}</p>
             <div class="hub-meta">
                 <span class="hub-date">${this.formatDate(page.date, page.lang)}</span>
-                <span class="hub-reading-time">${page.readingTime} min read</span>
-                <span class="hub-category">${this.formatCategory(page.category)}</span>
+                <span class="hub-reading-time">${ui.readingTime(page.readingTime)}</span>
+                <span class="hub-category">${this.formatCategory(page.category, page.lang)}</span>
             </div>
         </div>
     </header>
@@ -253,18 +323,19 @@ class HubBuilder {
      */
     generateBreadcrumb(page) {
         const langPrefix = page.lang === 'en' ? '' : `/${page.lang}`;
+        const ui = this.getUiCopy(page.lang);
         
         return `<nav class="breadcrumb" aria-label="Breadcrumb">
     <ol itemscope itemtype="https://schema.org/BreadcrumbList">
         <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
             <a itemprop="item" href="${langPrefix}/">
-                <span itemprop="name">Home</span>
+                <span itemprop="name">${ui.homeLabel}</span>
             </a>
             <meta itemprop="position" content="1" />
         </li>
         <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
             <a itemprop="item" href="${langPrefix}/hub/">
-                <span itemprop="name">Hub</span>
+                <span itemprop="name">${ui.hubLabel}</span>
             </a>
             <meta itemprop="position" content="2" />
         </li>
@@ -386,15 +457,16 @@ class HubBuilder {
         if (relatedPages.length === 0) return '';
         
         const langPrefix = page.lang === 'en' ? '' : `/${page.lang}`;
+        const ui = this.getUiCopy(page.lang);
         
         return `<aside class="hub-related">
-    <h2>Related Content</h2>
+    <h2>${ui.relatedTitle}</h2>
     <div class="hub-related-grid">
         ${relatedPages.map(p => `
         <a href="${langPrefix}/hub/${p.slug}" class="hub-related-card">
             <h3>${p.title}</h3>
             <p>${p.description.substring(0, 120)}...</p>
-            <span class="hub-related-cta">Read More →</span>
+            <span class="hub-related-cta">${ui.readMore}</span>
         </a>
         `).join('')}
     </div>
@@ -407,22 +479,18 @@ class HubBuilder {
     formatDate(dateString, lang) {
         const date = new Date(dateString);
         const options = { year: 'numeric', month: 'long', day: 'numeric' };
-        
-        const locales = {
-            'en': 'en-US',
-            'zh': 'zh-CN',
-            'de': 'de-DE',
-            'es': 'es-ES',
-            'pt': 'pt-BR'
-        };
-        
-        return date.toLocaleDateString(locales[lang] || 'en-US', options);
+        const ui = this.getUiCopy(lang);
+        return date.toLocaleDateString(ui.dateLocale || 'en-US', options);
     }
     
     /**
      * 格式化分类名称
      */
-    formatCategory(category) {
+    formatCategory(category, lang = 'en') {
+        const ui = this.getUiCopy(lang);
+        if (ui.categories && ui.categories[category]) {
+            return ui.categories[category];
+        }
         return category.charAt(0).toUpperCase() + category.slice(1);
     }
     
