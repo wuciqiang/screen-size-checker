@@ -102,7 +102,7 @@ keywords: "游戏分辨率选择指南, 1080p和1440p哪个好, 1440p和4K游戏
 4. 用 [屏幕尺寸对比工具](/zh/devices/compare) 看不同尺寸的实际大小。
 5. 用 [标准分辨率表](/zh/devices/standard-resolutions) 核对具体像素数。
 
-## Frequently Asked Questions
+## 常见问题
 
 ### 2026 年还值得买 1080p 显示器吗？
 

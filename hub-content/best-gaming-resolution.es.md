@@ -62,7 +62,7 @@ Si usas 4K, asume que DLSS, FSR o XeSS pueden formar parte normal de la configur
 4. Simracing o RPG inmersivo: 3440 x 1440.
 5. Comprueba tamaño real con [comparar pantallas](/es/devices/compare) y resolución con [resoluciones estándar](/es/devices/standard-resolutions).
 
-## Frequently Asked Questions
+## Preguntas Frecuentes
 
 ### ¿Vale la pena 1440p frente a 1080p?
 

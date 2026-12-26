@@ -62,7 +62,7 @@ Achetez 4K si votre GPU est solide, si vous acceptez l'upscaling quand il est bi
 4. Simulation ou immersion : 3440 x 1440.
 5. Vérifiez avec [comparer les écrans](/fr/devices/compare) et [résolutions standard](/fr/devices/standard-resolutions).
 
-## Frequently Asked Questions
+## Questions Fréquentes
 
 ### Le 1440p vaut-il le coup face au 1080p ?
 

@@ -64,7 +64,7 @@ Compre 4K se você aceita usar DLSS, FSR ou XeSS quando necessário e se a tela 
 4. Simulador e imersão: 3440 x 1440.
 5. Compare tamanho real em [comparar telas](/pt/devices/compare) e confira a resolução em [resoluções padrão](/pt/devices/standard-resolutions).
 
-## Frequently Asked Questions
+## Perguntas Frequentes
 
 ### 1440p vale a pena para jogos?
 

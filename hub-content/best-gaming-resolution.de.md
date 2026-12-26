@@ -62,7 +62,7 @@ Wähle 1440p, wenn du einen Monitor für Gaming, Homeoffice, Browser und Medien 
 4. Racing und Simulation: 3440 x 1440 prüfen.
 5. Mit dem [Screen-Comparison-Tool](/de/devices/compare) und der [Standardauflösungen-Tabelle](/de/devices/standard-resolutions) gegenprüfen.
 
-## Frequently Asked Questions
+## Häufig gestellte Fragen
 
 ### Ist 1440p besser als 1080p?
 
