@@ -1012,7 +1012,7 @@ function initHomeInteractiveExtras() {
     }
 
     // 6. Homepage Tool Matrix & Context Internal Link Click Tracking (low-cardinality slug)
-    const homeMatrixLinks = document.querySelectorAll('.olab-tool-matrix .olab-tool-tile, [data-resolution-context-link]');
+    const homeMatrixLinks = document.querySelectorAll('.olab-tool-matrix .olab-tool-tile, [data-resolution-context-link], [data-home-size-guide]');
     if (homeMatrixLinks.length > 0) {
         homeMatrixLinks.forEach(anchor => {
             anchor.addEventListener('click', () => {
@@ -1023,7 +1023,7 @@ function initHomeInteractiveExtras() {
                 const cleanPath = rawHref.split('?')[0].split('#')[0].replace(/\/+$/, '');
                 const targetSlug = cleanPath.split('/').filter(Boolean).pop() || 'home';
                 window.ScreenSizeAnalytics.track('internal_link_click', {
-                    tool_name: 'home_tool_matrix',
+                    tool_name: anchor.hasAttribute('data-home-size-guide') ? 'home_size_guide' : 'home_tool_matrix',
                     tool_action: 'open_tool',
                     result_type: targetSlug
                 }, { dedupeMs: 0 });

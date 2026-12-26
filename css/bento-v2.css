@@ -850,6 +850,11 @@ body.bento-v2 #language-modal .lang-code {
     color: var(--olab-text-secondary);
 }
 
+.pt-home-size-answer .olab-action-btn {
+    margin-top: 10px;
+    max-width: 100%;
+}
+
 .olab-aperture-badges {
     display: flex;
     flex-wrap: wrap;

@@ -279,7 +279,8 @@ class ComponentBuilder {
                     ? data.title_i18n_key
                     : (data.page_title_key === 'page_title' ? 'page_title' : 'title'),
                 is_en: data.is_en !== undefined ? data.is_en : ((data.lang || 'en') === 'en'),
-                is_ja: data.is_ja !== undefined ? data.is_ja : ((data.lang || 'en') === 'ja')
+                is_ja: data.is_ja !== undefined ? data.is_ja : ((data.lang || 'en') === 'ja'),
+                is_pt: data.is_pt !== undefined ? data.is_pt : data.lang === 'pt'
             };
         }
         
