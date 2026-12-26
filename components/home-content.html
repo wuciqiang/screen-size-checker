@@ -8,7 +8,10 @@
                 {{#if is_pt}}<div class="pt-home-size-answer">
                     <p class="hero-subtitle">Os números abaixo mostram as dimensões da tela e da área visível do navegador em pixels CSS. Para saber o tamanho em polegadas, consulte a ficha técnica ou meça a diagonal da área visível da tela.</p>
                     <a href="{{lang_prefix}}/devices/laptop-screen-size-checker" class="olab-action-btn" data-home-size-guide>Como conferir o tamanho em polegadas</a>
-                </div>{{else}}<p class="hero-subtitle" data-i18n="hero_subtitle">Live physical screen resolution, CSS viewport dimensions, DPR scaling, and refresh rate telemetry.</p>{{/if}}
+                </div>{{/if}}{{#if is_fr}}<div class="fr-home-size-answer">
+                    <p class="hero-subtitle">Les valeurs ci-dessous indiquent les dimensions de l'écran et de la zone visible du navigateur en pixels CSS. Pour connaître la taille en pouces, consultez la fiche technique ou mesurez la zone active de l'écran en diagonale (sans le cadre).</p>
+                    <a href="{{lang_prefix}}/devices/laptop-screen-size-checker" class="olab-action-btn" data-home-size-guide>Comment vérifier la taille en pouces</a>
+                </div>{{/if}}{{#if is_default_home_size_copy}}<p class="hero-subtitle" data-i18n="hero_subtitle">Live physical screen resolution, CSS viewport dimensions, DPR scaling, and refresh rate telemetry.</p>{{/if}}
             </div>
             <div class="olab-aperture-badges">
                 <span class="olab-status-pill" id="bento-orientation-pill" data-i18n="olabShell.detectingPill">Detecting</span>
@@ -23,7 +26,7 @@
             <!-- Left: Optical Viewfinder SVG + On-Demand Canvas 2D Telemetry Overlay -->
             <div class="olab-viewfinder-wrap" id="olab-viewfinder-wrap">
                 <div class="olab-viewfinder-canvas-stage" id="olab-viewfinder-stage">
-                    <svg id="bento-screen-svg" viewBox="0 0 520 228" role="img" aria-label="{{#if is_pt}}Diagrama da tela e da área visível do navegador{{else}}Screen resolution versus browser viewport diagram{{/if}}">
+                    <svg id="bento-screen-svg" viewBox="0 0 520 228" role="img" aria-label="{{#if is_pt}}Diagrama da tela e da área visível do navegador{{/if}}{{#if is_fr}}Schéma de l'écran et de la zone visible du navigateur{{/if}}{{#if is_default_home_size_copy}}Screen resolution versus browser viewport diagram{{/if}}">
                         <!-- Corner L-bracket optical registration marks -->
                         <path d="M18 30 L18 18 L30 18 M490 18 L502 18 L502 30 M18 188 L18 200 L30 200 M490 200 L502 200 L502 188" fill="none" stroke="#475569" stroke-width="1.5" stroke-linecap="square"></path>
 
@@ -40,7 +43,7 @@
                         <circle id="bento-svg-dot-3" cx="72" cy="45" r="2.4" fill="#38bdf8"></circle>
 
                         <text id="bento-svg-viewport-label" x="236" y="112" text-anchor="middle" fill="#7dd3fc" font-size="14" font-weight="700" font-family="Inter, -apple-system, Segoe UI, PingFang SC, Microsoft YaHei UI, sans-serif">Viewport: -- × --</text>
-                        {{#if is_pt}}<text x="260" y="216" text-anchor="middle" fill="#94a3b8" font-size="10.5">Quadro externo: tela · Quadro interno: área visível do navegador</text>{{else}}<text x="260" y="216" text-anchor="middle" fill="#94a3b8" font-size="10.5" data-i18n="olabShell.svgCaption">Outer frame = physical screen · Inner frame = live CSS viewport (move pointer or resize)</text>{{/if}}
+                        {{#if is_pt}}<text x="260" y="216" text-anchor="middle" fill="#94a3b8" font-size="10.5">Quadro externo: tela · Quadro interno: área visível do navegador</text>{{/if}}{{#if is_fr}}<text x="260" y="216" text-anchor="middle" fill="#94a3b8" font-size="10.5">Cadre externe&#160;: écran · Cadre interne&#160;: viewport du navigateur</text>{{/if}}{{#if is_default_home_size_copy}}<text x="260" y="216" text-anchor="middle" fill="#94a3b8" font-size="10.5" data-i18n="olabShell.svgCaption">Outer frame = physical screen · Inner frame = live CSS viewport (move pointer or resize)</text>{{/if}}
                     </svg>
                     <canvas id="optical-telemetry-canvas" aria-hidden="true"></canvas>
                 </div>
@@ -68,10 +71,10 @@
 
                     <div class="olab-channel-card olab-channel-card--silver">
                         <div class="olab-channel-head">
-                            {{#if is_pt}}<span class="olab-channel-label">Tela (pixels CSS)</span>{{else}}<span class="olab-channel-label" data-i18n="screen_resolution">Screen Resolution</span>{{/if}}
-                            {{#if is_pt}}{{else}}<span class="olab-channel-tag" id="olab-res-tier-tag">Detect</span>{{/if}}
+                            {{#if is_pt}}<span class="olab-channel-label">Tela (pixels CSS)</span>{{/if}}{{#if is_fr}}<span class="olab-channel-label">Écran (pixels CSS)</span>{{/if}}{{#if is_default_home_size_copy}}<span class="olab-channel-label" data-i18n="screen_resolution">Screen Resolution</span>{{/if}}
+                            {{#if is_default_home_size_copy}}<span class="olab-channel-tag" id="olab-res-tier-tag">Detect</span>{{/if}}
                         </div>
-                        <button type="button" class="olab-channel-btn copy-value" id="screen-resolution-display" data-display-format="value" data-clipboard-target="screen-resolution-display" aria-label="{{#if is_pt}}Copiar dimensões da tela em pixels CSS{{else}}Copy screen resolution{{/if}}">
+                        <button type="button" class="olab-channel-btn copy-value" id="screen-resolution-display" data-display-format="value" data-clipboard-target="screen-resolution-display" aria-label="{{#if is_pt}}Copiar dimensões da tela em pixels CSS{{/if}}{{#if is_fr}}Copier les dimensions de l'écran en pixels CSS{{/if}}{{#if is_default_home_size_copy}}Copy screen resolution{{/if}}">
                             <span data-i18n="detecting">Detecting...</span>
                         </button>
                     </div>
