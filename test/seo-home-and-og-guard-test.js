@@ -61,6 +61,9 @@ function testRootEnOgTitleConsistency() {
 }
 
 function testAllSevenHomepagesIntegrity() {
+    const pagesConfig = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'build', 'pages-config.json'), 'utf8'));
+    const homeCfg = (pagesConfig.pages || []).find(p => p.name === 'index')?.config || {};
+    const expectedDateModifiedByLang = homeCfg.date_modified_by_lang || {};
     const homeSpecs = [
         { lang: 'en', rel: 'index.html', expectedCta: '/devices/laptop-screen-size-checker' },
         { lang: 'zh', rel: 'zh/index.html', expectedCta: null },
@@ -125,6 +128,24 @@ function testAllSevenHomepagesIntegrity() {
             assert.strictEqual(ogTitle, title, `${spec.rel}: og:title mismatch`);
             assert.strictEqual(twTitle, title, `${spec.rel}: twitter:title mismatch`);
         }
+
+        // 7. Homepage JSON-LD WebApplication.dateModified must match configured per-language dateModified
+        const expectedDateMod = expectedDateModifiedByLang[spec.lang];
+        assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(expectedDateMod || ''), `Missing date_modified_by_lang.${spec.lang} in build/pages-config.json`);
+        const ldBlocks = [...html.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
+        let foundWebApp = false;
+        for (const m of ldBlocks) {
+            const parsed = JSON.parse(m[1]);
+            const nodes = Array.isArray(parsed['@graph']) ? parsed['@graph'] : [parsed];
+            for (const node of nodes) {
+                if (node && node['@type'] === 'WebApplication') {
+                    foundWebApp = true;
+                    assert.strictEqual(node.inLanguage, spec.lang, `${spec.rel}: WebApplication.inLanguage mismatch`);
+                    assert.strictEqual(node.dateModified, expectedDateMod, `${spec.rel}: WebApplication.dateModified mismatch`);
+                }
+            }
+        }
+        assert.ok(foundWebApp, `${spec.rel}: missing WebApplication JSON-LD node`);
     }
 
     return homeSpecs.length;

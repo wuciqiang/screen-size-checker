@@ -1633,6 +1633,9 @@ class MultiLangBuilder extends ComponentBuilder {
                         node.inLanguage = lang;
                         node.url = pageData.canonical_url || node.url;
                         node.description = pageData.description || node.description;
+                        if (pageData.date_modified_by_lang && pageData.date_modified_by_lang[lang]) {
+                            node.dateModified = pageData.date_modified_by_lang[lang];
+                        }
                     }
                 });
                 return JSON.stringify(graphData, null, 2);

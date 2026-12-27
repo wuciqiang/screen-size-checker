@@ -31,6 +31,15 @@
         "privacy_policy_url": "privacy-policy.html",
         "device_links_base": "devices/",
         "show_breadcrumb": false,
+        "date_modified_by_lang": {
+          "en": "2026-12-27",
+          "zh": "2026-12-27",
+          "de": "2026-12-27",
+          "es": "2026-12-27",
+          "pt": "2026-12-26",
+          "fr": "2026-12-26",
+          "ja": "2026-12-25"
+        },
         "structured_data": {
           "@context": "https://schema.org",
           "@graph": [
