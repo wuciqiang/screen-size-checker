@@ -852,7 +852,9 @@ body.bento-v2 #language-modal .lang-code {
 
 .en-home-size-answer .olab-action-btn,
 .pt-home-size-answer .olab-action-btn,
-.fr-home-size-answer .olab-action-btn {
+.fr-home-size-answer .olab-action-btn,
+.de-home-size-answer .olab-action-btn,
+.es-home-size-answer .olab-action-btn {
     margin-top: 10px;
     max-width: 100%;
 }

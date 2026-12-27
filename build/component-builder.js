@@ -276,6 +276,8 @@ class ComponentBuilder {
             const isEn = data.is_en !== undefined ? data.is_en : ((data.lang || 'en') === 'en');
             const isPt = data.is_pt !== undefined ? data.is_pt : data.lang === 'pt';
             const isFr = data.is_fr !== undefined ? data.is_fr : data.lang === 'fr';
+            const isDe = data.is_de !== undefined ? data.is_de : data.lang === 'de';
+            const isEs = data.is_es !== undefined ? data.is_es : data.lang === 'es';
             data = {
                 ...data,
                 title_i18n_key: data.title_i18n_key !== undefined
@@ -285,9 +287,11 @@ class ComponentBuilder {
                 is_ja: data.is_ja !== undefined ? data.is_ja : ((data.lang || 'en') === 'ja'),
                 is_pt: isPt,
                 is_fr: isFr,
+                is_de: isDe,
+                is_es: isEs,
                 is_default_home_size_copy: data.is_default_home_size_copy !== undefined
                     ? data.is_default_home_size_copy
-                    : (!isEn && !isPt && !isFr)
+                    : (!isEn && !isPt && !isFr && !isDe && !isEs)
             };
         }
         
