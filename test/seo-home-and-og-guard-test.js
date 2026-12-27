@@ -5,15 +5,9 @@ const MultiLangBuilder = require('../build/multilang-builder');
 
 const BUILD_DIR = path.join(process.cwd(), 'multilang-build');
 
-// Pre-existing root EN pages whose pages-config.json og_title intentionally/historically differs from <title>.
-// Do NOT add new pages here; instead sync og_title in build/pages-config.json or fix root builder derivation.
-const LEGACY_EN_OG_TITLE_ALLOWLIST = new Set([
-    'devices/aspect-ratio-calculator.html',
-    'devices/compare.html',
-    'devices/laptop-screen-size-checker.html',
-    'devices/lcd-screen-tester.html',
-    'devices/standard-resolutions.html'
-]);
+// All root EN pages currently keep og:title and twitter:title aligned with <title>.
+// Keep this set empty; never allowlist new drift.
+const LEGACY_EN_OG_TITLE_ALLOWLIST = new Set([]);
 
 function readHtml(rel) {
     const full = path.join(BUILD_DIR, rel);
@@ -176,11 +170,37 @@ function testDedicatedSeoDescriptionResolution() {
     );
 }
 
+function testCoreStatusStringsParity() {
+    const coreJs = fs.readFileSync(path.join(process.cwd(), 'js', 'core-optimized.js'), 'utf8');
+    const locales = ['en', 'zh', 'de', 'es', 'pt', 'fr', 'ja'];
+    const fieldMap = [
+        ['yes', 'yes'],
+        ['no', 'no'],
+        ['supported', 'supported'],
+        ['notSupported', 'not_supported'],
+        ['notAvailable', 'not_available']
+    ];
+
+    for (const lang of locales) {
+        const blockRe = new RegExp(`\\b${lang}:\\s*\\{[\\s\\S]*?\\n\\s*\\}(?:,|\\s*\\n\\s*\\};)`);
+        const block = coreJs.match(blockRe)?.[0] || '';
+        assert.ok(block.length > 0, `Missing OLAB_UI_I18N block for ${lang} in js/core-optimized.js`);
+        const tr = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'locales', lang, 'translation.json'), 'utf8'));
+        for (const [jsField, jsonKey] of fieldMap) {
+            const valMatch = block.match(new RegExp(`${jsField}:\\s*'([^']*)'`));
+            assert.ok(valMatch, `Missing ${lang}.${jsField} in OLAB_UI_I18N`);
+            assert.strictEqual(valMatch[1], tr[jsonKey], `OLAB_UI_I18N.${lang}.${jsField} drifted from locales/${lang}/translation.json:${jsonKey}`);
+        }
+    }
+    return locales.length * fieldMap.length;
+}
+
 function run() {
     testDedicatedSeoDescriptionResolution();
+    const parityCount = testCoreStatusStringsParity();
     const enCount = testRootEnOgTitleConsistency();
     const homeCount = testAllSevenHomepagesIntegrity();
-    console.log(`[seo-home-and-og-guard] Passed (seoDescription isolation verified; ${enCount} root EN pages checked with ${LEGACY_EN_OG_TITLE_ALLOWLIST.size} legacy allowlisted; ${homeCount}/7 homepages hero/SVG/CTA integrity verified).`);
+    console.log(`[seo-home-and-og-guard] Passed (seoDescription isolation & ${parityCount}/35 status strings parity verified; ${enCount} root EN pages checked with ${LEGACY_EN_OG_TITLE_ALLOWLIST.size} legacy allowlisted; ${homeCount}/7 homepages hero/SVG/CTA integrity verified).`);
 }
 
 if (require.main === module) {

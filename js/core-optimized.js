@@ -254,7 +254,12 @@ const OLAB_UI_I18N = {
         wide: 'Wide',
         portrait: 'Portrait',
         square: 'Square',
-        areaWord: 'area'
+        areaWord: 'area',
+        yes: 'Yes',
+        no: 'No',
+        supported: 'Supported',
+        notSupported: 'Not supported',
+        notAvailable: 'Not available'
     },
     zh: {
         live: '实时',
@@ -284,7 +289,12 @@ const OLAB_UI_I18N = {
         wide: '横屏',
         portrait: '竖屏',
         square: '方形',
-        areaWord: '面积占比'
+        areaWord: '面积占比',
+        yes: '是',
+        no: '否',
+        supported: '支持',
+        notSupported: '不支持',
+        notAvailable: '不可用'
     },
     de: {
         live: 'Live',
@@ -314,7 +324,12 @@ const OLAB_UI_I18N = {
         wide: 'Querformat',
         portrait: 'Hochformat',
         square: 'Quadratisch',
-        areaWord: 'Fläche'
+        areaWord: 'Fläche',
+        yes: 'Ja',
+        no: 'Nein',
+        supported: 'Unterstützt',
+        notSupported: 'Nicht unterstützt',
+        notAvailable: 'Nicht verfügbar'
     },
     es: {
         live: 'En vivo',
@@ -344,7 +359,12 @@ const OLAB_UI_I18N = {
         wide: 'Horizontal',
         portrait: 'Vertical',
         square: 'Cuadrado',
-        areaWord: 'área'
+        areaWord: 'área',
+        yes: 'Sí',
+        no: 'No',
+        supported: 'Compatible',
+        notSupported: 'No compatible',
+        notAvailable: 'No disponible'
     },
     pt: {
         live: 'Ao vivo',
@@ -374,7 +394,12 @@ const OLAB_UI_I18N = {
         wide: 'Paisagem',
         portrait: 'Retrato',
         square: 'Quadrado',
-        areaWord: 'área'
+        areaWord: 'área',
+        yes: 'Sim',
+        no: 'Não',
+        supported: 'Suportado',
+        notSupported: 'Não suportado',
+        notAvailable: 'Indisponível'
     },
     fr: {
         live: 'En direct',
@@ -404,7 +429,12 @@ const OLAB_UI_I18N = {
         wide: 'Paysage',
         portrait: 'Portrait',
         square: 'Carré',
-        areaWord: 'surface'
+        areaWord: 'surface',
+        yes: 'Oui',
+        no: 'Non',
+        supported: 'Supporté',
+        notSupported: 'Non supporté',
+        notAvailable: 'Non disponible'
     },
     ja: {
         live: 'リアルタイム計測中',
@@ -434,13 +464,53 @@ const OLAB_UI_I18N = {
         wide: '横向き',
         portrait: '縦向き',
         square: '正方形',
-        areaWord: '占有率'
+        areaWord: '占有率',
+        yes: '有効',
+        no: '無効',
+        supported: '対応',
+        notSupported: '非対応',
+        notAvailable: '取得不可'
     }
 };
 
 function getOlabUi() {
     const lang = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
     return OLAB_UI_I18N[lang] || OLAB_UI_I18N.en;
+}
+
+function getLocalizedStatus(i18nKey, uiKey) {
+    const pageLang = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+    if (typeof i18next !== 'undefined' && i18next.isInitialized && typeof i18next.t === 'function') {
+        const hasPageBundle = typeof i18next.hasResourceBundle === 'function'
+            ? i18next.hasResourceBundle(pageLang, 'translation')
+            : ((i18next.language || '').slice(0, 2).toLowerCase() === pageLang);
+        if (hasPageBundle) {
+            const translated = i18next.t(i18nKey, { lng: pageLang, fallbackLng: false });
+            if (translated && translated !== i18nKey) {
+                return translated;
+            }
+        }
+    }
+    const ui = OLAB_UI_I18N[pageLang] || OLAB_UI_I18N.en;
+    return ui[uiKey] || OLAB_UI_I18N.en[uiKey];
+}
+
+function refreshLocalizedDeviceStatuses(info) {
+    if (!info) return;
+    const cookiesEl = document.getElementById('cookies-enabled');
+    const touchEl = document.getElementById('touch-support');
+    if (cookiesEl) cookiesEl.removeAttribute('data-status-fallback');
+    if (touchEl) touchEl.removeAttribute('data-status-fallback');
+
+    const cookiesStatus = info.cookiesEnabled
+        ? getLocalizedStatus('yes', 'yes')
+        : getLocalizedStatus('no', 'no');
+    updateElementText('cookies-enabled', cookiesStatus);
+
+    const touchStatus = info.touchSupported
+        ? getLocalizedStatus('supported', 'supported')
+        : getLocalizedStatus('not_supported', 'notSupported');
+    updateElementText('touch-support', touchStatus);
 }
 
 function initHomeInteractiveExtras() {
@@ -1196,16 +1266,8 @@ function applyDeviceInfo(deviceInfo) {
         updateElementText('color-depth', `${deviceInfo.colorDepth}-bit`);
         updateElementText('os-info', deviceInfo.operatingSystem);
         updateElementText('browser-info', deviceInfo.browserInfo);
-        // Use localized labels for cookie/touch statuses.
-        const cookiesStatus = deviceInfo.cookiesEnabled
-            ? (typeof i18next !== 'undefined' && i18next.t ? i18next.t('yes') : 'Yes')
-            : (typeof i18next !== 'undefined' && i18next.t ? i18next.t('no') : 'No');
-        updateElementText('cookies-enabled', cookiesStatus);
-
-        const touchStatus = deviceInfo.touchSupported
-            ? (typeof i18next !== 'undefined' && i18next.t ? i18next.t('supported') : 'Supported')
-            : (typeof i18next !== 'undefined' && i18next.t ? i18next.t('not_supported') : 'Not supported');
-        updateElementText('touch-support', touchStatus);
+        // Use localized labels for cookie/touch statuses (safe even before i18next loads or offline).
+        refreshLocalizedDeviceStatuses(deviceInfo);
         updateElementText('user-agent', deviceInfo.userAgent);
         updateElementText('aspect-ratio', deviceInfo.aspectRatio);
     });
@@ -1297,7 +1359,11 @@ function setFallbackValues() {
     updateElementText('color-depth', 'Not available');
     updateElementText('os-info', 'Not available');
     updateElementText('browser-info', 'Not available');
-    const notAvailable = typeof i18next !== 'undefined' && i18next.t ? i18next.t('not_available') : 'Not available';
+    const notAvailable = getLocalizedStatus('not_available', 'notAvailable');
+    const cookiesEl = document.getElementById('cookies-enabled');
+    const touchEl = document.getElementById('touch-support');
+    if (cookiesEl) cookiesEl.setAttribute('data-status-fallback', 'not_available');
+    if (touchEl) touchEl.setAttribute('data-status-fallback', 'not_available');
     updateElementText('cookies-enabled', notAvailable);
     updateElementText('touch-support', notAvailable);
     updateElementText('user-agent', 'Not available');
@@ -2470,27 +2536,24 @@ setTimeout(() => {
     }
 }, 100);
 
-// Refresh translated values after i18next initialization.
-document.addEventListener('i18nextInitialized', () => {
-    console.log('i18next initialized, updating translated values...');
-    
-    // 闁诲海鍋ｉ崐鏍磿閼测晜宕叉繝濠傜墕缁犮儳鎲搁幋锔衡偓渚€骞嬮敂鑺ユ珫閻庡厜鍋撻柍褜鍓熼崹鎯熼懡銈傛敵濠电娀娼уΛ娆撶叕?i18next 闂?updateUIElements 濠电偞鍨堕弻銊╊敄閸涙潙绠?
+// Refresh translated values after i18next initialization or runtime translation updates.
+function scheduleLocalizedStatusRefresh() {
     setTimeout(() => {
         if (deviceInfoCache) {
-            const cookiesStatus = deviceInfoCache.cookiesEnabled
-                ? (typeof i18next !== 'undefined' && i18next.t ? i18next.t('yes') : 'Yes')
-                : (typeof i18next !== 'undefined' && i18next.t ? i18next.t('no') : 'No');
-            updateElementText('cookies-enabled', cookiesStatus);
-
-            const touchStatus = deviceInfoCache.touchSupported
-                ? (typeof i18next !== 'undefined' && i18next.t ? i18next.t('supported') : 'Supported')
-                : (typeof i18next !== 'undefined' && i18next.t ? i18next.t('not_supported') : 'Not supported');
-            updateElementText('touch-support', touchStatus);
-            
-            console.log('Updated cookies and touch support after i18next');
+            refreshLocalizedDeviceStatuses(deviceInfoCache);
+            return;
+        }
+        const cookiesEl = document.getElementById('cookies-enabled');
+        const touchEl = document.getElementById('touch-support');
+        if (cookiesEl?.getAttribute('data-status-fallback') === 'not_available' || touchEl?.getAttribute('data-status-fallback') === 'not_available') {
+            const notAvailable = getLocalizedStatus('not_available', 'notAvailable');
+            if (cookiesEl?.getAttribute('data-status-fallback') === 'not_available') updateElementText('cookies-enabled', notAvailable);
+            if (touchEl?.getAttribute('data-status-fallback') === 'not_available') updateElementText('touch-support', notAvailable);
         }
     }, 100);
-});
+}
+document.addEventListener('i18nextInitialized', scheduleLocalizedStatusRefresh);
+window.addEventListener('translationsUpdated', scheduleLocalizedStatusRefresh);
 
 // ====== 闁诲海鏁搁崢褔宕甸銏犵闁靛鍎冲﹢浼存煕閹达絽袚闁?======
 
