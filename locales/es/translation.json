@@ -523,8 +523,9 @@
   "projectionCalculator": {
     "title": "Calculadora de Proyección",
     "intro": "Calcula la distancia de proyección óptima y el tamaño de pantalla. Ingresa la relación de proyección y la distancia para obtener parámetros de instalación precisos.",
-    "pageTitle": "Calculadora de Proyección - Calcula Tamaño de Pantalla y Distancia | Screen Size Checker",
+    "pageTitle": "Calculadora de Proyección para Proyector: Distancia y Tamaño",
     "pageDescription": "Calcula la distancia de proyección óptima y el tamaño de pantalla para cine en casa o salas de conferencias. Ingresa la relación de proyección y obtén parámetros de instalación precisos.",
+    "seoDescription": "Calcula distancia de proyector, tamaño de pantalla y distancia de visualización según la relación de proyección para cine en casa o salas de reuniones.",
     "pageHeading": "Calculadora de Proyección",
     "pageIntro": "Calcula la distancia de proyección óptima y el tamaño de pantalla.",
     "inputTitle": "Configuración del Proyector",

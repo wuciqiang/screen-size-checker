@@ -829,8 +829,9 @@
   "aspectRatioCalculator": {
     "title": "Seitenverhältnis-Rechner",
     "intro": "Berechnen Sie neue Abmessungen unter Beibehaltung eines bestimmten Seitenverhältnisses. Geben Sie ursprüngliche Abmessungen ein und erhalten Sie proportional skalierte neue Abmessungen.",
-    "pageTitle": "Seitenverhältnis-Rechner - Berechnen Sie proportionale Abmessungen | Screen Size Checker",
+    "pageTitle": "Seitenverhältnis-Rechner: Breite & Höhe für 16:9, 4:3, 21:9",
     "pageDescription": "Kostenloser Seitenverhältnis-Rechner zur Beibehaltung von Proportionen beim Ändern der Größe von Bildern, Videos oder Layouts. Berechnen Sie neue Abmessungen unter Beibehaltung des ursprünglichen Seitenverhältnisses.",
+    "seoDescription": "Kostenloser Seitenverhältnis-Rechner für 16:9, 4:3, 21:9 und eigene Formate: Breite, Höhe und Seitenverhältnis für Bildschirm, Bild und Video berechnen.",
     "pageHeading": "Seitenverhältnis-Rechner",
     "pageIntro": "Berechnen Sie neue Abmessungen unter Beibehaltung eines bestimmten Seitenverhältnisses. Geben Sie ursprüngliche Abmessungen ein und erhalten Sie proportional skalierte neue Abmessungen.",
     "originalRatio": "Ursprüngliches Verhältnis",
