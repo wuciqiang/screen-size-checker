@@ -208,6 +208,40 @@ class MultiLangBuilder extends ComponentBuilder {
         return typeof current === 'string' ? current : null;
     }
 
+    /**
+     * Resolve page-level SEO description while keeping shared internal-link card descriptions isolated.
+     * Checks explicit seo_description_key, then sibling *.seoDescription / *_seo_description keys
+     * (note: homepages use page_description and do not auto-map to legacy seo_description; configure
+     * seo_description_key explicitly if a homepage ever needs a dedicated description), falling back
+     * to page_description_key so untouched pages remain byte-identical.
+     */
+    resolveSeoDescription(translations, pageData) {
+        if (!translations || !pageData) return null;
+
+        if (pageData.seo_description_key) {
+            const explicitValue = this.getNestedTranslation(translations, pageData.seo_description_key);
+            if (explicitValue) return explicitValue;
+            console.warn(`[seo] Missing explicit seo_description_key "${pageData.seo_description_key}" for "${pageData.name || pageData.page_description_key || 'unknown'}", falling back to page_description_key`);
+        }
+
+        const baseKey = pageData.page_description_key;
+        if (!baseKey) return null;
+
+        let siblingKey = null;
+        if (baseKey.endsWith('.pageDescription')) {
+            siblingKey = baseKey.replace(/\.pageDescription$/, '.seoDescription');
+        } else if (baseKey.endsWith('_page_description')) {
+            siblingKey = baseKey.replace(/_page_description$/, '_seo_description');
+        }
+
+        if (siblingKey) {
+            const dedicatedValue = this.getNestedTranslation(translations, siblingKey);
+            if (dedicatedValue) return dedicatedValue;
+        }
+
+        return this.getNestedTranslation(translations, baseKey);
+    }
+
     // 缂備胶鍠嶇粩鎾儍閸曨偄瑙﹂悗璇℃暰RL闁汇垻鍠愰崹姘跺礄閼恒儲娈?- 濞戞挴鍋撻柛鏃囨珪濡楀牓鏌呴崫銉︾暠閻熸瑱绲介崰鍛村棘鐟欏嫷鏀?
     generateBlogUrl(depth, lang, isRootPage = false) {
         console.log(` Generating blog URL: depth=${depth}, lang=${lang}, isRootPage=${isRootPage}`);
@@ -659,8 +693,8 @@ class MultiLangBuilder extends ComponentBuilder {
                     // 濞ｅ浂鍠楅娓別scription婵炲鍔岄崣鍡涙焻閺勫繒甯嗛柨娑樻湰閺侇噣骞愭担鍝ャ偟濠靛倹顨堥悙鏇犳嫚閹达附鏆?
                     if (page.template === 'color-page') {
                         pageData.description = page.config.description;
-                    } else if (pageData.page_description_key) {
-                        const descriptionValue = this.getNestedTranslation(translations, pageData.page_description_key);
+                    } else if (pageData.page_description_key || pageData.seo_description_key) {
+                        const descriptionValue = this.resolveSeoDescription(translations, pageData);
                         if (descriptionValue) {
                             pageData.description = descriptionValue;
                         } else if (translations['description']) {
@@ -2307,8 +2341,8 @@ class MultiLangBuilder extends ComponentBuilder {
                 
                 rootPageData.title = rootPageData.page_title;
                 
-                if (rootPageData.page_description_key) {
-                    const descriptionValue = this.getNestedTranslation(englishTranslations, rootPageData.page_description_key);
+                if (rootPageData.page_description_key || rootPageData.seo_description_key) {
+                    const descriptionValue = this.resolveSeoDescription(englishTranslations, rootPageData);
                     if (descriptionValue) {
                         rootPageData.description = descriptionValue;
                     } else {
@@ -2427,8 +2461,8 @@ class MultiLangBuilder extends ComponentBuilder {
                 
                 rootPageData.title = rootPageData.page_title;
                 
-                if (rootPageData.page_description_key) {
-                    const descriptionValue = this.getNestedTranslation(englishTranslations, rootPageData.page_description_key);
+                if (rootPageData.page_description_key || rootPageData.seo_description_key) {
+                    const descriptionValue = this.resolveSeoDescription(englishTranslations, rootPageData);
                     if (descriptionValue) {
                         rootPageData.description = descriptionValue;
                     } else {
@@ -2556,8 +2590,8 @@ class MultiLangBuilder extends ComponentBuilder {
         // 缁绢収鍠曠换姝礽tle闁告瑦锕㈤崳鐑樼▕閻旀椿娼堕悹浣稿⒔閻?
         rootPageData.title = rootPageData.page_title;
         
-        if (rootPageData.page_description_key) {
-            const descriptionValue = this.getNestedTranslation(englishTranslations, rootPageData.page_description_key);
+        if (rootPageData.page_description_key || rootPageData.seo_description_key) {
+            const descriptionValue = this.resolveSeoDescription(englishTranslations, rootPageData);
             if (descriptionValue) {
                 rootPageData.description = descriptionValue;
             } else {
