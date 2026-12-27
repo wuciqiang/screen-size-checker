@@ -273,6 +273,7 @@ class ComponentBuilder {
 
         // Only the home page (page_title_key === 'page_title') uses the page_title i18n key for <title>
         if (data) {
+            const isEn = data.is_en !== undefined ? data.is_en : ((data.lang || 'en') === 'en');
             const isPt = data.is_pt !== undefined ? data.is_pt : data.lang === 'pt';
             const isFr = data.is_fr !== undefined ? data.is_fr : data.lang === 'fr';
             data = {
@@ -280,13 +281,13 @@ class ComponentBuilder {
                 title_i18n_key: data.title_i18n_key !== undefined
                     ? data.title_i18n_key
                     : (data.page_title_key === 'page_title' ? 'page_title' : 'title'),
-                is_en: data.is_en !== undefined ? data.is_en : ((data.lang || 'en') === 'en'),
+                is_en: isEn,
                 is_ja: data.is_ja !== undefined ? data.is_ja : ((data.lang || 'en') === 'ja'),
                 is_pt: isPt,
                 is_fr: isFr,
                 is_default_home_size_copy: data.is_default_home_size_copy !== undefined
                     ? data.is_default_home_size_copy
-                    : (!isPt && !isFr)
+                    : (!isEn && !isPt && !isFr)
             };
         }
         
