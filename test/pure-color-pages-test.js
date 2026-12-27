@@ -172,7 +172,7 @@ for (const relative of representative) {
     assert.strictEqual((html.match(/href="(?:\/|)white-screen"/g) || []).length, 2, `${relative} color family nav count`);
 }
 const protectedPages = [
-    ['index.html', 'What Is My Screen Size? Instant Screen Resolution Checker', 'What Is My Screen Size?', 'https://screensizechecker.com/'],
+    ['index.html', 'Screen Size Checker: What Is My Screen Size & Resolution?', 'What Is My Screen Size & Resolution?', 'https://screensizechecker.com/'],
     ['resolution-test.html', 'Screen Resolution Test & Checker: Live Display Check', 'Screen Resolution Test', 'https://screensizechecker.com/resolution-test'],
     ['devices/lcd-screen-tester.html', 'LCD Test Online: Dead Pixel, Color & Ghosting Screen Tester', 'LCD Test Online', 'https://screensizechecker.com/devices/lcd-screen-tester']
 ];

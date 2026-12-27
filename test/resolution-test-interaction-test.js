@@ -498,7 +498,7 @@ async function run() {
                 inToolIntro: Boolean(link?.closest('.tool-intro'))
             };
         });
-        assert.strictEqual(homepageDetails.title, 'What Is My Screen Size? Instant Screen Resolution Checker');
+        assert.strictEqual(homepageDetails.title, 'Screen Size Checker: What Is My Screen Size & Resolution?');
         assert.strictEqual(homepageDetails.canonical, 'https://screensizechecker.com/');
         assert.ok(homepageDetails.heroVisible, 'h1.hero-title must be visible');
         assert.ok(homepageDetails.staticTitle && homepageDetails.staticTitle.length > 0);
