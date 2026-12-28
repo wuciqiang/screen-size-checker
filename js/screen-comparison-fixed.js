@@ -46,10 +46,93 @@ function initializeComparison() {
         '面积差异': '面積の差',
         '已复制链接!': '比較リンクをコピーしました！'
     };
+    var COMPARE_UI_STRINGS = {
+        en: {
+            copyLink: 'Copy Link',
+            copiedLink: 'Link copied',
+            editScreens: 'Edit screens',
+            invalidNotice: 'Some shared link values were invalid. Showing the default 24" vs 27" comparison.',
+            manualCopyHint: 'Clipboard access was blocked. Copy this link manually:'
+        },
+        zh: {
+            copyLink: '复制链接',
+            copiedLink: '链接已复制',
+            editScreens: '修改屏幕尺寸',
+            invalidNotice: '分享链接中的部分参数无效，已显示默认的 24" 与 27" 对比。',
+            manualCopyHint: '浏览器未授权剪贴板，请手动复制下方链接：'
+        },
+        de: {
+            copyLink: 'Link kopieren',
+            copiedLink: 'Link kopiert',
+            editScreens: 'Bildschirme ändern',
+            invalidNotice: 'Einige Link-Parameter waren ungültig. Es wird der Standardvergleich 24" vs. 27" angezeigt.',
+            manualCopyHint: 'Zugriff auf die Zwischenablage blockiert. Link manuell kopieren:'
+        },
+        es: {
+            copyLink: 'Copiar Enlace',
+            copiedLink: 'Enlace copiado',
+            editScreens: 'Editar pantallas',
+            invalidNotice: 'Algunos parámetros del enlace no son válidos. Se muestra la comparación predeterminada de 24" vs 27".',
+            manualCopyHint: 'El portapapeles está bloqueado. Copia este enlace manualmente:'
+        },
+        pt: {
+            copyLink: 'Copiar Link',
+            copiedLink: 'Link copiado',
+            editScreens: 'Editar telas',
+            invalidNotice: 'Alguns parâmetros do link são inválidos. Exibindo a comparação padrão de 24" vs 27".',
+            manualCopyHint: 'Acesso à área de transferência bloqueado. Copie este link manualmente:'
+        },
+        fr: {
+            copyLink: 'Copier le lien',
+            copiedLink: 'Lien copié',
+            editScreens: 'Modifier les écrans',
+            invalidNotice: 'Certains paramètres du lien sont invalides. Affichage de la comparaison par défaut 24" vs 27".',
+            manualCopyHint: 'Accès au presse-papiers bloqué. Copiez ce lien manuellement :'
+        },
+        ja: {
+            copyLink: '比較URLをコピー',
+            copiedLink: 'リンクをコピーしました！',
+            editScreens: '画面サイズを変更',
+            invalidNotice: '共有リンクの一部パラメータが無効なため、既定の 24インチと27インチの比較を表示しています。',
+            manualCopyHint: 'クリップボードへのアクセスが制限されています。下のURLを手動でコピーしてください：'
+        }
+    };
+    var COMPARE_PARAM_KEYS = ['a1', 'a2', 'cw1', 'ch1', 'cw2', 'ch2', 's1', 's2', 'u1', 'u2', 'unit', 'compare'];
+    var DEFAULT_COMPARE_STATE = {
+        a1: '16x9',
+        cw1: '16',
+        ch1: '9',
+        s1: '24',
+        u1: 'inches',
+        a2: '16x9',
+        cw2: '16',
+        ch2: '9',
+        s2: '27',
+        u2: 'inches'
+    };
+    var SHARED_SESSIONS_STORAGE_KEY = 'ssc_compare_shared_sessions';
     var currentUnit = 'inches';
     var lastCalculatedDisplay1 = null;
     var lastCalculatedDisplay2 = null;
     var shouldTrackComparison = false;
+    var sharedSessionId = null;
+    var hasValidSharedEntry = false;
+    var sharedEntrySource = 'external';
+    var initialSharedSignature = '';
+    var lastSyncedSignature = '';
+    var hasTrackedSharedOpen = false;
+    var hasTrackedSharedEdit = false;
+    var pendingSharedOpen = false;
+    var pendingSharedEdit = false;
+    var consentListenersBound = false;
+    var copyRequestToken = 0;
+    var quickActionBar = null;
+    var quickCopyBtn = null;
+    var quickEditBtn = null;
+    var statusNoticeEl = null;
+    var manualCopyBoxEl = null;
+    var manualCopyInputEl = null;
+    var copyFeedbackTimers = new WeakMap();
 
     // 获取必要的DOM元素
     var compareBtn = document.getElementById('compare-btn');
@@ -130,53 +213,107 @@ function initializeComparison() {
         size2Input: !!size2Input
     });
 
-    // Instant live redraw when inputs/selects change
-    var scheduleLiveCompare = debounce(function() {
-        if (validateComparisonInputs(false)) {
-            compareDisplays();
+    function invalidateCopyFallback() {
+        copyRequestToken += 1;
+        hideManualCopyFallback();
+    }
+
+    // Instant live redraw when inputs/selects change (separates re-render recovery from URL sync)
+    function applyLiveComparisonUpdate(pushHistory) {
+        if (!validateComparisonInputs(false)) {
+            invalidateCopyFallback();
+            return;
         }
+        var nextSig = getCurrentComparisonSignature();
+        if (!nextSig) return;
+        var resultsHidden = !!(comparisonResults && !comparisonResults.classList.contains('visible'));
+        var sigChanged = nextSig !== lastSyncedSignature;
+        if (!sigChanged && !resultsHidden) {
+            return;
+        }
+        invalidateCopyFallback();
+        if (sigChanged) {
+            clearInvalidNotice();
+        }
+        if (compareDisplays()) {
+            lastSyncedSignature = nextSig;
+            if (sigChanged) {
+                updateURLWithCurrentState(true, !!pushHistory);
+                trackSharedReceiverEditIfNeeded();
+            }
+        }
+    }
+
+    var scheduleLiveCompare = debounce(function() {
+        applyLiveComparisonUpdate(false);
     }, 120);
 
     // 处理"Other"选项的显示/隐藏
     if (aspect1Select) {
         aspect1Select.addEventListener('change', function() {
+            scheduleLiveCompare.cancel();
+            invalidateCopyFallback();
             if (this.value === 'custom' && customRatio1) {
                 customRatio1.style.display = 'flex';
             } else if (customRatio1) {
                 customRatio1.style.display = 'none';
             }
-            scheduleLiveCompare();
+            applyLiveComparisonUpdate(false);
         });
     }
 
     if (aspect2Select) {
         aspect2Select.addEventListener('change', function() {
+            scheduleLiveCompare.cancel();
+            invalidateCopyFallback();
             if (this.value === 'custom' && customRatio2) {
                 customRatio2.style.display = 'flex';
             } else if (customRatio2) {
                 customRatio2.style.display = 'none';
             }
-            scheduleLiveCompare();
+            applyLiveComparisonUpdate(false);
         });
     }
 
     [size1Input, size2Input, customWidth1, customHeight1, customWidth2, customHeight2].forEach(function(input) {
-        if (input) input.addEventListener('input', scheduleLiveCompare);
+        if (!input) return;
+        input.addEventListener('input', function() {
+            invalidateCopyFallback();
+            scheduleLiveCompare();
+        });
+        input.addEventListener('blur', function() {
+            scheduleLiveCompare.cancel();
+            applyLiveComparisonUpdate(false);
+        });
     });
     [unit1Select, unit2Select].forEach(function(select) {
-        if (select) select.addEventListener('change', scheduleLiveCompare);
+        if (select) {
+            select.addEventListener('change', function() {
+                scheduleLiveCompare.cancel();
+                invalidateCopyFallback();
+                applyLiveComparisonUpdate(false);
+            });
+        }
     });
 
     // 单位切换事件
     if (unitInches) {
         unitInches.addEventListener('click', function() {
-            switchUnit('inches');
+            scheduleLiveCompare.cancel();
+            if (currentUnit === 'inches') return;
+            invalidateCopyFallback();
+            clearInvalidNotice();
+            switchUnit('inches', false, true);
         });
     }
 
     if (unitCm) {
         unitCm.addEventListener('click', function() {
-            switchUnit('cm');
+            scheduleLiveCompare.cancel();
+            if (currentUnit === 'cm') return;
+            invalidateCopyFallback();
+            clearInvalidNotice();
+            switchUnit('cm', false, true);
         });
     }
 
@@ -184,9 +321,16 @@ function initializeComparison() {
 
     presetButtons.forEach(function(button) {
         button.addEventListener('click', function() {
+            scheduleLiveCompare.cancel();
+            invalidateCopyFallback();
+            clearInvalidNotice();
             applyComparisonPreset(button);
             shouldTrackComparison = true;
-            if (compareDisplays()) updateURLWithCurrentState(true);
+            if (compareDisplays()) {
+                lastSyncedSignature = getCurrentComparisonSignature();
+                trackSharedReceiverEditIfNeeded();
+                updateURLWithCurrentState(true, true);
+            }
         });
     });
 
@@ -201,8 +345,15 @@ function initializeComparison() {
                 style: compareBtn.style.cssText
             });
             try {
+                scheduleLiveCompare.cancel();
+                invalidateCopyFallback();
+                clearInvalidNotice();
                 shouldTrackComparison = true;
-                if (compareDisplays()) updateURLWithCurrentState(true);
+                if (compareDisplays()) {
+                    lastSyncedSignature = getCurrentComparisonSignature();
+                    trackSharedReceiverEditIfNeeded();
+                    updateURLWithCurrentState(true, true);
+                }
                 // 更新URL，以便分享
             } catch (error) {
                 console.error('❌ Error in compareDisplays:', error);
@@ -223,7 +374,7 @@ function initializeComparison() {
     var shareUrlBtn = document.getElementById('share-url-btn');
     if (shareUrlBtn) {
         shareUrlBtn.addEventListener('click', function() {
-            copyCurrentUrlToClipboard();
+            copyCurrentUrlToClipboard(shareUrlBtn);
         });
     }
 
@@ -259,6 +410,7 @@ function initializeComparison() {
     
     var i18nListenersBound = false;
     function rerenderVisibleComparison() {
+        syncDynamicUILabels();
         if (lastCalculatedDisplay1 && lastCalculatedDisplay2 && comparisonResults && comparisonResults.classList.contains('visible')) {
             var comparison = calculateComparison(lastCalculatedDisplay1, lastCalculatedDisplay2);
             updateTitle(
@@ -287,41 +439,214 @@ function initializeComparison() {
     // 窗口大小变化时更新可视化
     window.addEventListener('resize', debounce(rerenderVisibleComparison, 250));
 
+    function getCurrentLangCode() {
+        var raw = ((document.documentElement && document.documentElement.lang) || 'en').toLowerCase().split('-')[0];
+        return Object.prototype.hasOwnProperty.call(COMPARE_UI_STRINGS, raw) ? raw : 'en';
+    }
+
+    function getUiString(key) {
+        var lang = getCurrentLangCode();
+        var dict = COMPARE_UI_STRINGS[lang] || COMPARE_UI_STRINGS.en;
+        return dict[key] || COMPARE_UI_STRINGS.en[key] || '';
+    }
+
     function isJapanesePage() {
-        return ((document.documentElement && document.documentElement.lang) || '').toLowerCase().startsWith('ja');
+        return getCurrentLangCode() === 'ja';
+    }
+
+    function getDefaultOutputUnit() {
+        return isJapanesePage() ? 'cm' : 'inches';
+    }
+
+    function setOutputUnitUI(unit) {
+        if (unit !== 'inches' && unit !== 'cm') return;
+        currentUnit = unit;
+        if (unit === 'inches') {
+            if (unitInches) unitInches.classList.add('active');
+            if (unitCm) unitCm.classList.remove('active');
+        } else {
+            if (unitInches) unitInches.classList.remove('active');
+            if (unitCm) unitCm.classList.add('active');
+        }
+        updateOutputUnitButtons();
+    }
+
+    function resetControlsToDefaults() {
+        if (aspect1Select) aspect1Select.value = DEFAULT_COMPARE_STATE.a1;
+        if (customWidth1) customWidth1.value = DEFAULT_COMPARE_STATE.cw1;
+        if (customHeight1) customHeight1.value = DEFAULT_COMPARE_STATE.ch1;
+        if (customRatio1) customRatio1.style.display = 'none';
+        if (size1Input) size1Input.value = DEFAULT_COMPARE_STATE.s1;
+        if (unit1Select) unit1Select.value = DEFAULT_COMPARE_STATE.u1;
+
+        if (aspect2Select) aspect2Select.value = DEFAULT_COMPARE_STATE.a2;
+        if (customWidth2) customWidth2.value = DEFAULT_COMPARE_STATE.cw2;
+        if (customHeight2) customHeight2.value = DEFAULT_COMPARE_STATE.ch2;
+        if (customRatio2) customRatio2.style.display = 'none';
+        if (size2Input) size2Input.value = DEFAULT_COMPARE_STATE.s2;
+        if (unit2Select) unit2Select.value = DEFAULT_COMPARE_STATE.u2;
+
+        setOutputUnitUI(getDefaultOutputUnit());
+    }
+
+    function ensureDynamicUIElements() {
+        var visualCard = document.querySelector('.compare-visual-card');
+        if (visualCard && !quickActionBar) {
+            quickActionBar = document.createElement('div');
+            quickActionBar.id = 'compare-quick-actions';
+            quickActionBar.className = 'compare-quick-actions';
+
+            quickCopyBtn = document.createElement('button');
+            quickCopyBtn.type = 'button';
+            quickCopyBtn.id = 'compare-quick-copy-btn';
+            quickCopyBtn.className = 'compare-quick-btn compare-quick-copy-btn';
+            quickCopyBtn.addEventListener('click', function() {
+                copyCurrentUrlToClipboard(quickCopyBtn);
+            });
+
+            quickEditBtn = document.createElement('button');
+            quickEditBtn.type = 'button';
+            quickEditBtn.id = 'compare-quick-edit-btn';
+            quickEditBtn.className = 'compare-quick-btn compare-quick-edit-btn';
+            quickEditBtn.hidden = true;
+            quickEditBtn.addEventListener('click', function() {
+                var target = document.querySelector('.comparison-selectors') || size2Input || size1Input;
+                if (target && typeof target.scrollIntoView === 'function') {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                if (size2Input && typeof size2Input.focus === 'function') {
+                    size2Input.focus({ preventScroll: true });
+                    if (typeof size2Input.select === 'function') size2Input.select();
+                }
+            });
+
+            quickActionBar.appendChild(quickCopyBtn);
+            quickActionBar.appendChild(quickEditBtn);
+            visualCard.appendChild(quickActionBar);
+        }
+
+        if (visualCard && !statusNoticeEl) {
+            statusNoticeEl = document.createElement('div');
+            statusNoticeEl.id = 'compare-url-status';
+            statusNoticeEl.className = 'compare-url-status';
+            statusNoticeEl.setAttribute('role', 'status');
+            statusNoticeEl.setAttribute('aria-live', 'polite');
+            statusNoticeEl.hidden = true;
+            visualCard.insertBefore(statusNoticeEl, visualCard.firstChild);
+        }
+
+        syncDynamicUILabels();
+    }
+
+    function syncDynamicUILabels() {
+        if (quickCopyBtn && !copyFeedbackTimers.has(quickCopyBtn)) {
+            quickCopyBtn.textContent = getLocalizedText('share_copy_link', getUiString('copyLink'));
+        }
+        if (quickEditBtn) {
+            quickEditBtn.textContent = getUiString('editScreens');
+        }
+        if (statusNoticeEl && !statusNoticeEl.hidden) {
+            statusNoticeEl.textContent = getUiString('invalidNotice');
+        }
+        if (manualCopyBoxEl && !manualCopyBoxEl.hidden) {
+            var hintEl = manualCopyBoxEl.querySelector('.compare-manual-copy-hint');
+            if (hintEl) hintEl.textContent = getUiString('manualCopyHint');
+        }
+    }
+
+    function showInvalidNotice() {
+        ensureDynamicUIElements();
+        if (statusNoticeEl) {
+            statusNoticeEl.textContent = getUiString('invalidNotice');
+            statusNoticeEl.hidden = false;
+        }
+    }
+
+    function clearInvalidNotice() {
+        if (statusNoticeEl) {
+            statusNoticeEl.hidden = true;
+            statusNoticeEl.textContent = '';
+        }
+    }
+
+    function hideManualCopyFallback() {
+        if (manualCopyBoxEl) {
+            manualCopyBoxEl.hidden = true;
+        }
+    }
+
+    function showManualCopyFallback(urlText, anchorBtn) {
+        var host = (anchorBtn && anchorBtn.parentElement) || quickActionBar || document.getElementById('share-options');
+        if (!host) return;
+        if (!manualCopyBoxEl) {
+            manualCopyBoxEl = document.createElement('div');
+            manualCopyBoxEl.id = 'compare-manual-copy-box';
+            manualCopyBoxEl.className = 'compare-manual-copy-box';
+            manualCopyBoxEl.setAttribute('role', 'status');
+
+            var hint = document.createElement('span');
+            hint.id = 'compare-manual-copy-hint';
+            hint.className = 'compare-manual-copy-hint';
+
+            manualCopyInputEl = document.createElement('input');
+            manualCopyInputEl.type = 'text';
+            manualCopyInputEl.readOnly = true;
+            manualCopyInputEl.id = 'compare-manual-copy-input';
+            manualCopyInputEl.className = 'compare-manual-copy-input';
+            manualCopyInputEl.setAttribute('aria-labelledby', 'compare-manual-copy-hint');
+            manualCopyInputEl.addEventListener('focus', function() {
+                manualCopyInputEl.select();
+            });
+
+            manualCopyBoxEl.appendChild(hint);
+            manualCopyBoxEl.appendChild(manualCopyInputEl);
+        }
+
+        if (manualCopyBoxEl.parentElement !== host) {
+            host.appendChild(manualCopyBoxEl);
+        }
+        var hintNode = manualCopyBoxEl.querySelector('.compare-manual-copy-hint');
+        if (hintNode) hintNode.textContent = getUiString('manualCopyHint');
+        manualCopyInputEl.value = urlText;
+        manualCopyBoxEl.hidden = false;
+        manualCopyInputEl.focus();
+        manualCopyInputEl.select();
+    }
+
+    function bindConsentListeners() {
+        if (consentListenersBound || typeof window.addEventListener !== 'function') return;
+        consentListenersBound = true;
+        window.addEventListener('screenSizeConsentReady', flushPendingShareAnalytics);
+        window.addEventListener('screenSizeConsentChanged', flushPendingShareAnalytics);
+        window.addEventListener('load', flushPendingShareAnalytics, { once: true });
     }
 
     // 检查URL参数并初始化页面，并在首次加载时直接渲染默认对比（不修改URL、不触发点击埋点）
-    var shouldShowComparisonOnLoad = false;
-    if (isJapanesePage()) {
-        switchUnit('cm', true);
-    }
-    initializeFromURLParams();
+    ensureDynamicUIElements();
+    bindConsentListeners();
+    applyURLStateFromLocation(true);
     bindI18nListeners();
     document.addEventListener('i18nextInitialized', bindI18nListeners);
     window.addEventListener('load', bindI18nListeners, { once: true });
-    compareDisplays();
+    window.addEventListener('popstate', function() {
+        scheduleLiveCompare.cancel();
+        invalidateCopyFallback();
+        applyURLStateFromLocation(false);
+    });
 
     // 切换单位（英寸/厘米）
-    function switchUnit(unit, skipUrlUpdate) {
+    function switchUnit(unit, skipUrlUpdate, pushHistory) {
         if (unit !== 'inches' && unit !== 'cm') return;
-        currentUnit = unit;
-
-        // 更新UI
-        if (unit === 'inches') {
-            unitInches.classList.add('active');
-            unitCm.classList.remove('active');
-        } else {
-            unitInches.classList.remove('active');
-            unitCm.classList.add('active');
-        }
-        updateOutputUnitButtons();
+        if (unit === currentUnit) return;
+        setOutputUnitUI(unit);
 
         // 如果已有比较结果，重新计算
-        if (comparisonResults.classList.contains('visible')) {
+        if (comparisonResults && comparisonResults.classList.contains('visible')) {
             compareDisplays();
+            lastSyncedSignature = getCurrentComparisonSignature();
             if (!skipUrlUpdate) {
-                updateURLWithCurrentState(true);
+                trackSharedReceiverEditIfNeeded();
+                updateURLWithCurrentState(true, !!pushHistory);
             }
         }
     }
@@ -431,24 +756,27 @@ function initializeComparison() {
         return Array.prototype.some.call(select.options || [], function(option) { return option.value === value; });
     }
 
-    function validPositiveInput(input, max) {
+    function validPositiveInput(input, min, max) {
         if (!input) return false;
         if (typeof input.checkValidity === 'function' && !input.checkValidity()) return false;
-        var value = Number(input.value);
-        return input.value !== '' && Number.isFinite(value) && value > 0 && (!max || value <= max);
+        var raw = String(input.value || '').trim();
+        if (!raw) return false;
+        var value = Number(raw);
+        var minVal = typeof min === 'number' ? min : 1;
+        return Number.isFinite(value) && value >= minVal && (!max || value <= max);
     }
 
     function validateComparisonInputs(showNativeError) {
-        var valid = validPositiveInput(size1Input) && validPositiveInput(size2Input);
+        var valid = validPositiveInput(size1Input, 1, 200) && validPositiveInput(size2Input, 1, 200);
         valid = valid && selectHasValue(aspect1Select, aspect1Select && aspect1Select.value);
         valid = valid && selectHasValue(aspect2Select, aspect2Select && aspect2Select.value);
         valid = valid && selectHasValue(unit1Select, unit1Select && unit1Select.value);
         valid = valid && selectHasValue(unit2Select, unit2Select && unit2Select.value);
         if (aspect1Select && aspect1Select.value === 'custom') {
-            valid = valid && validPositiveInput(customWidth1, 100) && validPositiveInput(customHeight1, 100);
+            valid = valid && validPositiveInput(customWidth1, 1, 100) && validPositiveInput(customHeight1, 1, 100);
         }
         if (aspect2Select && aspect2Select.value === 'custom') {
-            valid = valid && validPositiveInput(customWidth2, 100) && validPositiveInput(customHeight2, 100);
+            valid = valid && validPositiveInput(customWidth2, 1, 100) && validPositiveInput(customHeight2, 1, 100);
         }
         if (!valid && showNativeError) {
             [size1Input, size2Input, customWidth1, customHeight1, customWidth2, customHeight2].some(function(input) {
@@ -460,16 +788,24 @@ function initializeComparison() {
         return valid;
     }
 
-    // debounce函数，防止窗口大小变化时频繁更新
+    // debounce函数，支持 cancel 防止过时定时器覆盖 popstate/离散操作
     function debounce(func, wait) {
         var timeout;
-        return function() {
+        var debounced = function() {
             var context = this, args = arguments;
             clearTimeout(timeout);
             timeout = setTimeout(function() {
+                timeout = null;
                 func.apply(context, args);
             }, wait);
         };
+        debounced.cancel = function() {
+            if (timeout) {
+                clearTimeout(timeout);
+                timeout = null;
+            }
+        };
+        return debounced;
     }
 
     function resolveOfflineFallback(defaultText) {
@@ -1158,106 +1494,506 @@ function initializeComparison() {
         ctx.restore();
     }
 
-    // 更新URL参数以反映当前状态
-    function updateURLWithCurrentState(setCompareTrue) {
-        if (!validateComparisonInputs(false)) return;
-        if (!window.history || !window.location) {
-            return; // 如果不支持history API，则不执行操作
-        }
-        
+    function formatCanonicalDecimal(rawValue, min, max) {
+        var num = Number(String(rawValue || '').trim());
+        if (!Number.isFinite(num) || num < min || num > max) return String(rawValue || '').trim();
+        return String(num);
+    }
+
+    function buildStateSearchParams(setCompareTrue) {
         var params = new URLSearchParams();
-        
-        // 显示器1参数
+
+        // 显示器1参数（统一序列化为规范十进制，避免 3e1/1e2 破坏往返）
         params.set('a1', aspect1Select.value);
         if (aspect1Select.value === 'custom') {
-            params.set('cw1', customWidth1.value);
-            params.set('ch1', customHeight1.value);
+            params.set('cw1', formatCanonicalDecimal(customWidth1.value, 1, 100));
+            params.set('ch1', formatCanonicalDecimal(customHeight1.value, 1, 100));
         }
-        params.set('s1', size1Input.value);
+        params.set('s1', formatCanonicalDecimal(size1Input.value, 1, 200));
         params.set('u1', unit1Select.value);
-        
+
         // 显示器2参数
         params.set('a2', aspect2Select.value);
         if (aspect2Select.value === 'custom') {
-            params.set('cw2', customWidth2.value);
-            params.set('ch2', customHeight2.value);
+            params.set('cw2', formatCanonicalDecimal(customWidth2.value, 1, 100));
+            params.set('ch2', formatCanonicalDecimal(customHeight2.value, 1, 100));
         }
-        params.set('s2', size2Input.value);
+        params.set('s2', formatCanonicalDecimal(size2Input.value, 1, 200));
         params.set('u2', unit2Select.value);
-        
+
         // 当前单位
         params.set('unit', currentUnit);
-        
+
         // 添加一个参数表示是否应该显示比较结果
         if (setCompareTrue) {
             params.set('compare', 'true');
         }
-        
-        // 构建URL
-        var url = window.location.pathname + '?' + params.toString();
-        
-        // 更新浏览器历史，不刷新页面
-        window.history.replaceState({}, document.title, url);
+
+        return params;
     }
-    
-    // 从URL参数初始化页面
-    function initializeFromURLParams() {
-        if (!window.location || !window.location.search) {
-            return; // 如果URL中没有参数，则不执行操作
+
+    function getCurrentComparisonSignature() {
+        if (!validateComparisonInputs(false)) return '';
+        return buildStateSearchParams(false).toString();
+    }
+
+    function generateSharedSessionId() {
+        return 's_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+    }
+
+    function readSharedSessionsMap() {
+        try {
+            if (!window.sessionStorage) return {};
+            var raw = window.sessionStorage.getItem(SHARED_SESSIONS_STORAGE_KEY);
+            if (!raw) return {};
+            var parsed = JSON.parse(raw);
+            return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch (err) {
+            return {};
         }
-        
-        var params = new URLSearchParams(window.location.search);
-        var invalidURLState = false;
-        
-        // 检查是否有参数
-        if (params.toString() === '') {
+    }
+
+    function saveSharedSessionRecord(id, record) {
+        if (!id || !record) return;
+        try {
+            if (!window.sessionStorage) return;
+            var map = readSharedSessionsMap();
+            map[id] = record;
+            var keys = Object.keys(map);
+            if (keys.length > 20) {
+                keys.slice(0, keys.length - 20).forEach(function(oldKey) {
+                    delete map[oldKey];
+                });
+            }
+            window.sessionStorage.setItem(SHARED_SESSIONS_STORAGE_KEY, JSON.stringify(map));
+        } catch (err) {
+            // ignore sessionStorage restrictions
+        }
+    }
+
+    function loadSharedSessionRecord(id) {
+        if (!id) return null;
+        var map = readSharedSessionsMap();
+        var rec = map[id];
+        return rec && typeof rec === 'object' ? rec : null;
+    }
+
+    function buildHistoryState(nextSearch) {
+        var prev = (window.history && window.history.state && typeof window.history.state === 'object')
+            ? window.history.state
+            : {};
+        return Object.assign({}, prev, {
+            compareSearch: nextSearch,
+            sscSharedSessionId: sharedSessionId,
+            sscSharedEntry: hasValidSharedEntry,
+            sscSharedEntrySource: sharedEntrySource,
+            sscSharedInitialSig: initialSharedSignature,
+            sscSharedOpenStatus: hasTrackedSharedOpen ? 'sent' : (pendingSharedOpen ? 'pending' : 'none'),
+            sscSharedEditStatus: hasTrackedSharedEdit ? 'sent' : (pendingSharedEdit ? 'pending' : 'none')
+        });
+    }
+
+    function persistSharedSessionState() {
+        if (sharedSessionId && hasValidSharedEntry) {
+            saveSharedSessionRecord(sharedSessionId, {
+                entrySource: sharedEntrySource,
+                initialSig: initialSharedSignature,
+                openStatus: hasTrackedSharedOpen ? 'sent' : (pendingSharedOpen ? 'pending' : 'none'),
+                editStatus: hasTrackedSharedEdit ? 'sent' : (pendingSharedEdit ? 'pending' : 'none')
+            });
+        }
+        if (!window.history || typeof window.history.replaceState !== 'function' || !window.location) {
             return;
         }
-        
-        // 设置显示器1参数
-        if (params.has('a1') && !selectHasValue(aspect1Select, params.get('a1'))) invalidURLState = true;
-        if (params.has('a1') && selectHasValue(aspect1Select, params.get('a1'))) {
-            aspect1Select.value = params.get('a1');
-            if (params.get('a1') === 'custom' && customRatio1) {
-                customRatio1.style.display = 'flex';
-                if (params.has('cw1')) customWidth1.value = params.get('cw1');
-                if (params.has('ch1')) customHeight1.value = params.get('ch1');
+        try {
+            window.history.replaceState(
+                buildHistoryState(window.location.search || ''),
+                document.title,
+                window.location.pathname + (window.location.search || '') + (window.location.hash || '')
+            );
+        } catch (err) {
+            // ignore history restrictions
+        }
+    }
+
+    // 更新URL参数以反映当前状态
+    function updateURLWithCurrentState(setCompareTrue, pushHistory) {
+        if (!validateComparisonInputs(false)) return;
+        if (!window.history || !window.location) {
+            return; // 如果不支持history API，则不执行操作
+        }
+
+        var params = buildStateSearchParams(setCompareTrue);
+        var nextSearch = '?' + params.toString();
+        if (window.location.search === nextSearch) {
+            return;
+        }
+
+        // 构建URL
+        var url = window.location.pathname + nextSearch + (window.location.hash || '');
+
+        // URL 已变化，立即取消旧复制回调并关闭可能残留旧链接的手动复制框
+        invalidateCopyFallback();
+
+        var stateObj = buildHistoryState(nextSearch);
+        // 离散切换支持浏览器前进/后退，连续输入用 replaceState 避免刷爆历史栈
+        if (pushHistory && typeof window.history.pushState === 'function') {
+            window.history.pushState(stateObj, document.title, url);
+        } else {
+            window.history.replaceState(stateObj, document.title, url);
+        }
+    }
+
+    function parseStrictParamNumber(rawValue, min, max) {
+        if (rawValue === null || rawValue === undefined) return null;
+        var raw = String(rawValue);
+        // 接受 HTML number 规范的十进制与旧版指数写法（含 3e1、.3e2），同时拒绝前置 '+'、空格、尾点(27.)与十六进制
+        if (!/^(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(raw)) return null;
+        var num = Number(raw);
+        if (!Number.isFinite(num) || num < min || num > max) return null;
+        return String(num);
+    }
+
+    function parseComparisonURLParams(searchString) {
+        var params = new URLSearchParams(searchString || '');
+        var hasCompareParams = COMPARE_PARAM_KEYS.some(function(key) {
+            return params.has(key);
+        });
+        if (!hasCompareParams) {
+            return {
+                hasCompareParams: false,
+                isValid: true,
+                hasScreenValues: false,
+                state: null
+            };
+        }
+
+        var invalid = false;
+        var state = {
+            a1: DEFAULT_COMPARE_STATE.a1,
+            cw1: DEFAULT_COMPARE_STATE.cw1,
+            ch1: DEFAULT_COMPARE_STATE.ch1,
+            s1: DEFAULT_COMPARE_STATE.s1,
+            u1: DEFAULT_COMPARE_STATE.u1,
+            a2: DEFAULT_COMPARE_STATE.a2,
+            cw2: DEFAULT_COMPARE_STATE.cw2,
+            ch2: DEFAULT_COMPARE_STATE.ch2,
+            s2: DEFAULT_COMPARE_STATE.s2,
+            u2: DEFAULT_COMPARE_STATE.u2,
+            unit: getDefaultOutputUnit()
+        };
+
+        var hasScreenValues = ['a1', 'a2', 'cw1', 'ch1', 'cw2', 'ch2', 's1', 's2', 'u1', 'u2'].some(function(key) {
+            return params.has(key);
+        });
+
+        // 显示器1参数校验
+        if (params.has('a1')) {
+            var a1Val = params.get('a1');
+            if (!selectHasValue(aspect1Select, a1Val)) {
+                invalid = true;
+            } else {
+                state.a1 = a1Val;
             }
         }
-        if (params.has('s1')) size1Input.value = params.get('s1');
-        if (params.has('u1') && !selectHasValue(unit1Select, params.get('u1'))) invalidURLState = true;
-        if (params.has('u1') && selectHasValue(unit1Select, params.get('u1'))) unit1Select.value = params.get('u1');
-        
-        // 设置显示器2参数
-        if (params.has('a2') && !selectHasValue(aspect2Select, params.get('a2'))) invalidURLState = true;
-        if (params.has('a2') && selectHasValue(aspect2Select, params.get('a2'))) {
-            aspect2Select.value = params.get('a2');
-            if (params.get('a2') === 'custom' && customRatio2) {
-                customRatio2.style.display = 'flex';
-                if (params.has('cw2')) customWidth2.value = params.get('cw2');
-                if (params.has('ch2')) customHeight2.value = params.get('ch2');
+        if (state.a1 === 'custom') {
+            var parsedCw1 = params.has('cw1') ? parseStrictParamNumber(params.get('cw1'), 1, 100) : null;
+            var parsedCh1 = params.has('ch1') ? parseStrictParamNumber(params.get('ch1'), 1, 100) : null;
+            if (parsedCw1 === null || parsedCh1 === null) {
+                invalid = true;
+            } else {
+                state.cw1 = parsedCw1;
+                state.ch1 = parsedCh1;
             }
         }
-        if (params.has('s2')) size2Input.value = params.get('s2');
-        if (params.has('u2') && !selectHasValue(unit2Select, params.get('u2'))) invalidURLState = true;
-        if (params.has('u2') && selectHasValue(unit2Select, params.get('u2'))) unit2Select.value = params.get('u2');
-        
-        // 设置单位
-        if (params.has('unit') && params.get('unit') !== 'inches' && params.get('unit') !== 'cm') invalidURLState = true;
-        if (params.has('unit') && (params.get('unit') === 'inches' || params.get('unit') === 'cm')) {
-            switchUnit(params.get('unit'), true);
+        if (params.has('s1')) {
+            var parsedS1 = parseStrictParamNumber(params.get('s1'), 1, 200);
+            if (parsedS1 === null) {
+                invalid = true;
+            } else {
+                state.s1 = parsedS1;
+            }
         }
-        
-        // 检查是否应该显示比较结果
-        if (!invalidURLState && params.has('compare') && params.get('compare') === 'true') {
-            shouldShowComparisonOnLoad = true;
+        if (params.has('u1')) {
+            var u1Val = params.get('u1');
+            if (!selectHasValue(unit1Select, u1Val)) {
+                invalid = true;
+            } else {
+                state.u1 = u1Val;
+            }
+        }
+
+        // 显示器2参数校验
+        if (params.has('a2')) {
+            var a2Val = params.get('a2');
+            if (!selectHasValue(aspect2Select, a2Val)) {
+                invalid = true;
+            } else {
+                state.a2 = a2Val;
+            }
+        }
+        if (state.a2 === 'custom') {
+            var parsedCw2 = params.has('cw2') ? parseStrictParamNumber(params.get('cw2'), 1, 100) : null;
+            var parsedCh2 = params.has('ch2') ? parseStrictParamNumber(params.get('ch2'), 1, 100) : null;
+            if (parsedCw2 === null || parsedCh2 === null) {
+                invalid = true;
+            } else {
+                state.cw2 = parsedCw2;
+                state.ch2 = parsedCh2;
+            }
+        }
+        if (params.has('s2')) {
+            var parsedS2 = parseStrictParamNumber(params.get('s2'), 1, 200);
+            if (parsedS2 === null) {
+                invalid = true;
+            } else {
+                state.s2 = parsedS2;
+            }
+        }
+        if (params.has('u2')) {
+            var u2Val = params.get('u2');
+            if (!selectHasValue(unit2Select, u2Val)) {
+                invalid = true;
+            } else {
+                state.u2 = u2Val;
+            }
+        }
+
+        // 输出单位校验
+        if (params.has('unit')) {
+            var unitVal = params.get('unit');
+            if (unitVal !== 'inches' && unitVal !== 'cm') {
+                invalid = true;
+            } else {
+                state.unit = unitVal;
+            }
+        }
+
+        return {
+            hasCompareParams: true,
+            isValid: !invalid,
+            hasScreenValues: hasScreenValues || params.get('compare') === 'true',
+            state: state
+        };
+    }
+
+    function applyParsedStateToControls(state) {
+        if (aspect1Select) aspect1Select.value = state.a1;
+        if (customRatio1) {
+            customRatio1.style.display = state.a1 === 'custom' ? 'flex' : 'none';
+        }
+        if (customWidth1) customWidth1.value = state.cw1;
+        if (customHeight1) customHeight1.value = state.ch1;
+        if (size1Input) size1Input.value = state.s1;
+        if (unit1Select) unit1Select.value = state.u1;
+
+        if (aspect2Select) aspect2Select.value = state.a2;
+        if (customRatio2) {
+            customRatio2.style.display = state.a2 === 'custom' ? 'flex' : 'none';
+        }
+        if (customWidth2) customWidth2.value = state.cw2;
+        if (customHeight2) customHeight2.value = state.ch2;
+        if (size2Input) size2Input.value = state.s2;
+        if (unit2Select) unit2Select.value = state.u2;
+
+        setOutputUnitUI(state.unit);
+    }
+
+    function getNavigationType() {
+        try {
+            var navEntries = window.performance && typeof window.performance.getEntriesByType === 'function'
+                ? window.performance.getEntriesByType('navigation')
+                : null;
+            if (navEntries && navEntries.length > 0 && navEntries[0].type) {
+                return navEntries[0].type;
+            }
+        } catch (err) {
+            // ignore performance API restrictions
+        }
+        return 'navigate';
+    }
+
+    function detectSharedVisitMeta() {
+        var navType = getNavigationType();
+        var isReloadOrBackForward = navType === 'reload' || navType === 'back_forward';
+        var histState = (window.history && window.history.state && typeof window.history.state === 'object')
+            ? window.history.state
+            : null;
+        var hasHistoryFlag = !!(histState && typeof histState.sscSharedEntry === 'boolean');
+        var existingSessionId = (histState && typeof histState.sscSharedSessionId === 'string' && histState.sscSharedSessionId)
+            ? histState.sscSharedSessionId
+            : null;
+        var storedRecord = existingSessionId ? loadSharedSessionRecord(existingSessionId) : null;
+
+        var isInternalReferrer = false;
+        try {
+            if (document.referrer) {
+                var refUrl = new URL(document.referrer);
+                isInternalReferrer = refUrl.origin === window.location.origin;
+            }
+        } catch (err) {
+            isInternalReferrer = false;
+        }
+
+        var entrySource = (storedRecord && storedRecord.entrySource)
+            || (hasHistoryFlag && histState.sscSharedEntrySource)
+            || (isInternalReferrer ? 'internal' : 'external');
+
+        if (isReloadOrBackForward || hasHistoryFlag) {
+            var isShared = hasHistoryFlag ? histState.sscSharedEntry : false;
+            var openStatus = (storedRecord && storedRecord.openStatus)
+                || (histState && histState.sscSharedOpenStatus)
+                || 'none';
+            var editStatus = (storedRecord && storedRecord.editStatus)
+                || (histState && histState.sscSharedEditStatus)
+                || 'none';
+            var initialSig = (storedRecord && storedRecord.initialSig)
+                || (histState && histState.sscSharedInitialSig)
+                || '';
+            return {
+                sessionId: isShared ? (existingSessionId || generateSharedSessionId()) : null,
+                isSharedSession: isShared,
+                openStatus: isShared ? openStatus : 'none',
+                editStatus: isShared ? editStatus : 'none',
+                initialSig: initialSig,
+                entrySource: entrySource
+            };
+        }
+
+        return {
+            sessionId: generateSharedSessionId(),
+            isSharedSession: true,
+            openStatus: 'pending',
+            editStatus: 'none',
+            initialSig: '',
+            entrySource: entrySource
+        };
+    }
+
+    function attemptTrackSharedLinkOpen() {
+        if (hasTrackedSharedOpen || !pendingSharedOpen) return false;
+        if (!window.ScreenSizeAnalytics || typeof window.ScreenSizeAnalytics.trackToolResult !== 'function') {
+            return false;
+        }
+        var sent = window.ScreenSizeAnalytics.trackToolResult({
+            page_id: 'compare',
+            tool_name: 'screen_compare',
+            tool_action: 'shared_link_open',
+            result_type: 'comparison',
+            entry_source: sharedEntrySource
+        }, {
+            onceKey: 'compare:shared_link_open'
+        });
+        if (sent === true) {
+            hasTrackedSharedOpen = true;
+            pendingSharedOpen = false;
+            persistSharedSessionState();
+            return true;
+        }
+        return false;
+    }
+
+    function attemptTrackSharedReceiverEdit() {
+        if (!hasValidSharedEntry || hasTrackedSharedEdit || !pendingSharedEdit) return false;
+        if (!window.ScreenSizeAnalytics || typeof window.ScreenSizeAnalytics.trackComparison !== 'function') {
+            return false;
+        }
+        var sent = window.ScreenSizeAnalytics.trackComparison({
+            page_id: 'compare',
+            tool_name: 'screen_compare',
+            tool_action: 'shared_link_edit',
+            result_type: 'comparison',
+            entry_source: sharedEntrySource
+        }, {
+            onceKey: 'compare:shared_link_edit'
+        });
+        if (sent === true) {
+            hasTrackedSharedEdit = true;
+            pendingSharedEdit = false;
+            persistSharedSessionState();
+            return true;
+        }
+        return false;
+    }
+
+    function flushPendingShareAnalytics() {
+        attemptTrackSharedLinkOpen();
+        attemptTrackSharedReceiverEdit();
+    }
+
+    function trackSharedReceiverEditIfNeeded() {
+        if (!hasValidSharedEntry || hasTrackedSharedEdit) return;
+        var currentSig = getCurrentComparisonSignature();
+        if (!currentSig || currentSig === initialSharedSignature) return;
+        pendingSharedEdit = true;
+        persistSharedSessionState();
+        attemptTrackSharedReceiverEdit();
+    }
+
+    // 从URL参数初始化或还原页面（支持首次加载与浏览器前进/后退）
+    function applyURLStateFromLocation(isInitialLoad) {
+        var search = (window.location && window.location.search) || '';
+        var parsed = parseComparisonURLParams(search);
+
+        if (!parsed.hasCompareParams) {
+            clearInvalidNotice();
+            resetControlsToDefaults();
+            if (quickEditBtn) quickEditBtn.hidden = true;
+            compareDisplays();
+            lastSyncedSignature = getCurrentComparisonSignature();
+            return;
+        }
+
+        if (!parsed.isValid) {
+            resetControlsToDefaults();
+            if (quickEditBtn) quickEditBtn.hidden = true;
+            showInvalidNotice();
+            compareDisplays();
+            lastSyncedSignature = getCurrentComparisonSignature();
+            return;
+        }
+
+        clearInvalidNotice();
+        applyParsedStateToControls(parsed.state);
+        if (!compareDisplays()) {
+            resetControlsToDefaults();
+            if (quickEditBtn) quickEditBtn.hidden = true;
+            showInvalidNotice();
+            compareDisplays();
+            lastSyncedSignature = getCurrentComparisonSignature();
+            return;
+        }
+
+        lastSyncedSignature = getCurrentComparisonSignature();
+
+        if (isInitialLoad && parsed.hasScreenValues) {
+            var visitMeta = detectSharedVisitMeta();
+            sharedSessionId = visitMeta.sessionId;
+            hasValidSharedEntry = visitMeta.isSharedSession;
+            sharedEntrySource = visitMeta.entrySource;
+            hasTrackedSharedOpen = visitMeta.openStatus === 'sent';
+            pendingSharedOpen = visitMeta.openStatus === 'pending';
+            hasTrackedSharedEdit = visitMeta.editStatus === 'sent';
+            pendingSharedEdit = visitMeta.editStatus === 'pending';
+            initialSharedSignature = visitMeta.initialSig || lastSyncedSignature;
+            if (hasValidSharedEntry) {
+                persistSharedSessionState();
+                flushPendingShareAnalytics();
+            }
+        } else if (!isInitialLoad && hasValidSharedEntry && parsed.hasScreenValues) {
+            // 同会话内 popstate 回到早期条目时，将当前会话已推进的去重/待发状态回写到该历史条目（不依赖 sessionStorage）
+            persistSharedSessionState();
+        }
+
+        if (quickEditBtn) {
+            quickEditBtn.hidden = !(hasValidSharedEntry && parsed.hasScreenValues);
         }
     }
     
     // 社交媒体分享
     function shareToSocialMedia(platform) {
         if (!validateComparisonInputs(true)) return;
-        updateURLWithCurrentState(true); // 确保URL包含最新状态并设置compare=true
+        updateURLWithCurrentState(true, false); // 确保URL包含最新状态并设置compare=true
         
         var currentUrl = encodeURIComponent(window.location.href);
         var title = encodeURIComponent(document.title);
@@ -1295,53 +2031,65 @@ function initializeComparison() {
     }
 
     // 复制当前URL到剪贴板
-    function copyCurrentUrlToClipboard() {
+    function copyCurrentUrlToClipboard(triggerBtn) {
         if (!validateComparisonInputs(true)) return;
-        updateURLWithCurrentState(true); // 确保URL包含最新状态
-        
+        scheduleLiveCompare.cancel();
+        updateURLWithCurrentState(true, false); // 确保URL包含最新状态
+        lastSyncedSignature = getCurrentComparisonSignature();
+        invalidateCopyFallback();
+
+        var reqToken = copyRequestToken;
         var currentUrl = window.location.href;
-        
+        var targetBtn = triggerBtn || document.getElementById('share-url-btn');
+
         // 尝试使用Clipboard API
-        if (navigator.clipboard && navigator.clipboard.writeText) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
             navigator.clipboard.writeText(currentUrl).then(function() {
+                if (reqToken !== copyRequestToken) return;
                 trackShareUrlCopy();
-                showCopySuccessMessage();
+                showCopySuccessMessage(targetBtn);
             }).catch(function(err) {
+                if (reqToken !== copyRequestToken) return;
                 console.error('Failed to copy: ', err);
-                fallbackCopyMethod(currentUrl);
+                fallbackCopyMethod(currentUrl, targetBtn, reqToken);
             });
         } else {
-            fallbackCopyMethod(currentUrl);
+            fallbackCopyMethod(currentUrl, targetBtn, reqToken);
         }
     }
 
     // 后备复制方法
-    function fallbackCopyMethod(text) {
-        var textArea = document.createElement("textarea");
+    function fallbackCopyMethod(text, triggerBtn, reqToken) {
+        if (typeof reqToken === 'number' && reqToken !== copyRequestToken) return;
+        var textArea = document.createElement('textarea');
         textArea.value = text;
-        
-        // 避免滚动到底部
-        textArea.style.top = "0";
-        textArea.style.left = "0";
-        textArea.style.position = "fixed";
-        
+        textArea.setAttribute('readonly', '');
+        textArea.style.top = '0';
+        textArea.style.left = '0';
+        textArea.style.position = 'fixed';
+        textArea.style.opacity = '0';
+
         document.body.appendChild(textArea);
         textArea.focus();
         textArea.select();
-        
+
+        var successful = false;
         try {
-            var successful = document.execCommand('copy');
-            if (successful) {
-                trackShareUrlCopy();
-                showCopySuccessMessage();
-            } else {
-                console.error('Fallback: Unable to copy');
-            }
+            successful = typeof document.execCommand === 'function' && !!document.execCommand('copy');
         } catch (err) {
             console.error('Fallback: Unable to copy', err);
+            successful = false;
         }
-        
+
         document.body.removeChild(textArea);
+
+        if (typeof reqToken === 'number' && reqToken !== copyRequestToken) return;
+        if (successful) {
+            trackShareUrlCopy();
+            showCopySuccessMessage(triggerBtn);
+        } else {
+            showManualCopyFallback(text, triggerBtn);
+        }
     }
 
     function inversePercentage(value) {
@@ -1355,22 +2103,31 @@ function initializeComparison() {
                 page_id: 'compare',
                 tool_name: 'screen_compare',
                 tool_action: 'copy_share_url',
-                result_type: 'comparison'
+                result_type: 'comparison',
+                entry_source: hasValidSharedEntry ? sharedEntrySource : 'direct'
             });
         }
     }
 
-    // 显示复制成功消息
-    function showCopySuccessMessage() {
-        var shareUrlBtn = document.getElementById('share-url-btn');
-        if (shareUrlBtn) {
-            var originalText = shareUrlBtn.textContent;
-            shareUrlBtn.textContent = getLocalizedText('copied_link', '已复制链接!');
-            
-            setTimeout(function() {
-                shareUrlBtn.textContent = originalText;
-            }, 2000);
+    // 显示复制成功消息（防连点把已复制文本覆盖为默认标签）
+    function showCopySuccessMessage(triggerBtn) {
+        var btn = triggerBtn || document.getElementById('share-url-btn');
+        if (!btn) return;
+        if (!btn.dataset.originalLabel) {
+            btn.dataset.originalLabel = btn.textContent;
         }
+        var existingTimer = copyFeedbackTimers.get(btn);
+        if (existingTimer) {
+            clearTimeout(existingTimer);
+        }
+        btn.textContent = getLocalizedText('copied_link', getUiString('copiedLink'));
+        var timerId = setTimeout(function() {
+            copyFeedbackTimers.delete(btn);
+            btn.textContent = btn.id === 'compare-quick-copy-btn'
+                ? getLocalizedText('share_copy_link', getUiString('copyLink'))
+                : btn.dataset.originalLabel;
+        }, 2000);
+        copyFeedbackTimers.set(btn, timerId);
     }
 
     // 默认对比已在初始化时直接渲染

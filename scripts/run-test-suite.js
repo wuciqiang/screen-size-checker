@@ -13,6 +13,7 @@ const TESTS = {
     languageSwitchMenu: 'test/language-switch-mega-menu-test.js',
     homeCopy: 'test/home-copy-interaction-test.js',
     comparisonLocalization: 'test/screen-comparison-localization-test.js',
+    compareShareRoundtrip: 'test/compare-share-roundtrip-test.js',
     lcdScreenTester: 'test/lcd-screen-tester-interaction-test.js',
     styleSystem: 'test/style-system-regression-test.js',
     resolutionTest: 'test/resolution-test-interaction-test.js',
@@ -31,7 +32,7 @@ const TESTS = {
 
 function resolveSelectedTests(args) {
     if (args.includes('--smoke')) {
-        return ['validation', 'seo', 'links', 'cleanUrls', 'languageUrls', 'canonicalLinks', 'blogLanguageModal', 'languageSwitchMenu', 'homeCopy', 'comparisonLocalization', 'lcdScreenTester', 'styleSystem', 'resolutionTest', 'responsiveTester', 'pureColorPages', 'pureColorInteraction', 'consentRuntime', 'monetizationContract', 'manualAdsInteraction', 'refreshRateAndHub', 'compareAccuracyAndSchema', 'aspectRatioDisplay', 'seoHomeAndOgGuard'];
+        return ['validation', 'seo', 'links', 'cleanUrls', 'languageUrls', 'canonicalLinks', 'blogLanguageModal', 'languageSwitchMenu', 'homeCopy', 'comparisonLocalization', 'compareShareRoundtrip', 'lcdScreenTester', 'styleSystem', 'resolutionTest', 'responsiveTester', 'pureColorPages', 'pureColorInteraction', 'consentRuntime', 'monetizationContract', 'manualAdsInteraction', 'refreshRateAndHub', 'compareAccuracyAndSchema', 'aspectRatioDisplay', 'seoHomeAndOgGuard'];
     }
 
     const namedArgs = args
