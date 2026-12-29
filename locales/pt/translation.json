@@ -706,8 +706,9 @@
   "aspectRatioCalculator": {
     "title": "Calculadora de Proporção de Tela",
     "intro": "Calcule novas dimensões mantendo uma proporção específica. Insira as dimensões originais e obtenha novas dimensões proporcionalmente escalonadas.",
-    "pageTitle": "Calculadora de Proporção de Tela | Redimensionar Largura e Altura",
+    "pageTitle": "Calculadora de Proporção de Tela: 16:9, 4:3, 9:16 e 21:9",
     "pageDescription": "Use esta calculadora de proporção de tela para redimensionar largura ou altura sem distorção. Ideal para escalonamento de imagens, edição de vídeo, layouts CSS e design responsivo.",
+    "seoDescription": "Descubra a proporção de qualquer resolução (16:9, 4:3, 9:16, 21:9, 1:1) e calcule a nova largura ou altura para tela, imagem ou vídeo sem distorção.",
     "pageHeading": "Calculadora de Proporção de Tela",
     "pageIntro": "Calcule a largura ou altura faltante mantendo uma proporção-alvo. Perfeita para verificações de proporção de tela, redimensionamento de imagens e planejamento de dimensões de vídeo.",
     "originalRatio": "Proporção Original",

@@ -706,8 +706,9 @@
   "aspectRatioCalculator": {
     "title": "Calculateur de rapport d'aspect",
     "intro": "Calculez de nouvelles dimensions en conservant un rapport d'aspect spécifique. Entrez les dimensions d'origine et obtenez des dimensions proportionnellement redimensionnées.",
-    "pageTitle": "Calculateur de rapport d'aspect et proportions d'écran | Redimensionner largeur et hauteur",
+    "pageTitle": "Calculateur de rapport d'aspect : ratio d'écran, 16:9 et 4:3",
     "pageDescription": "Utilisez ce calculateur de rapport d'aspect et de proportions d'écran pour redimensionner largeur ou hauteur sans distorsion. Idéal pour le redimensionnement d'images, le montage vidéo, les mises en page CSS et le design réactif.",
+    "seoDescription": "Calculateur gratuit de rapport d'aspect (16:9, 4:3, 21:9, 1:1) : calculez largeur, hauteur et ratio d'écran, d'image ou de vidéo sans distorsion.",
     "pageHeading": "Calculateur de rapport d'aspect et proportions d'écran",
     "pageIntro": "Calculez la largeur ou la hauteur manquante en conservant un rapport d'aspect cible. Parfait pour vérifier les proportions d'écran, redimensionner des images et planifier les dimensions vidéo.",
     "originalRatio": "Rapport d'origine",

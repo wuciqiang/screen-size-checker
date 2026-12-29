@@ -830,8 +830,9 @@
   "aspectRatioCalculator": {
     "title": "Calculadora de Relación de Aspecto",
     "intro": "Calcula nuevas dimensiones manteniendo una relación de aspecto específica. Ingresa las dimensiones originales y obtén nuevas dimensiones escaladas proporcionalmente.",
-    "pageTitle": "Calculadora de Relación de Aspecto - Calcula Dimensiones Proporcionales | Screen Size Checker",
+    "pageTitle": "Calculadora de Relación de Aspecto: Pantalla 16:9, 4:3, 21:9",
     "pageDescription": "Calculadora gratuita de relación de aspecto para mantener proporciones al redimensionar imágenes, videos o diseños. Calcula nuevas dimensiones preservando la relación de aspecto original.",
+    "seoDescription": "Calcula la relación de aspecto y proporciones de pantalla, imagen o video (16:9, 4:3, 21:9, 1:1) y obtén el nuevo ancho o alto sin distorsión.",
     "pageHeading": "Calculadora de Relación de Aspecto",
     "pageIntro": "Calcula nuevas dimensiones manteniendo una relación de aspecto específica. Ingresa las dimensiones originales y obtén nuevas dimensiones escaladas proporcionalmente.",
     "originalRatio": "Relación Original",
