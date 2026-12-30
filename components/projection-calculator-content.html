@@ -26,25 +26,32 @@
             <div class="calculator-container projection-layout">
                 <!-- Input Form -->
                 <div class="calculator-form">
-                    <!-- Calculation Mode Toggle -->
-                    <div class="mode-toggle olab-workbench" style="padding: 6px;">
-                        <button type="button" class="olab-chip mode-btn active is-active" id="mode-distance" data-mode="distance" data-i18n="projectionCalculator.modeDistance">Calculate Screen Size</button>
-                        <button type="button" class="olab-chip mode-btn" id="mode-screen" data-mode="screen" data-i18n="projectionCalculator.modeScreen">Calculate Distance</button>
+                    <!-- Calculation Mode & Distance Unit Toolbar -->
+                    <div class="projection-toolbar">
+                        <div class="mode-toggle olab-workbench" style="padding: 6px;">
+                            <button type="button" class="olab-chip mode-btn active is-active" id="mode-distance" data-mode="distance" data-i18n="projectionCalculator.modeDistance">Calculate Screen Size</button>
+                            <button type="button" class="olab-chip mode-btn" id="mode-screen" data-mode="screen" data-i18n="projectionCalculator.modeScreen">Calculate Distance</button>
+                        </div>
+                        <select id="distance-unit" class="calculator-input unit-select projection-unit-select" aria-labelledby="projector-distance-label">
+                            <option value="m" data-i18n="projectionCalculator.meters">meters</option>
+                            <option value="ft" data-i18n="projectionCalculator.feet">feet</option>
+                        </select>
                     </div>
 
                     <!-- Throw Ratio Input -->
                     <div class="input-group">
                         <label for="throw-ratio" id="throw-ratio-label" class="input-label" data-i18n="projectionCalculator.throwRatio">Throw Ratio</label>
                         <div class="input-with-preset">
-                            <input 
-                                type="number" 
-                                id="throw-ratio" 
-                                class="calculator-input" 
-                                placeholder="1.5" 
-                                min="0.1" 
+                            <input
+                                type="number"
+                                id="throw-ratio"
+                                class="calculator-input"
+                                placeholder="1.5"
+                                min="0.1"
                                 max="5"
                                 step="0.01"
                                 value="1.5"
+                                aria-describedby="throw-ratio-error"
                             >
                             <select id="throw-ratio-preset" class="calculator-input preset-select" aria-labelledby="throw-ratio-label">
                                 <option value="" data-i18n="projectionCalculator.customRatio">Custom</option>
@@ -57,50 +64,46 @@
                             </select>
                         </div>
                         <small class="input-help" data-i18n="projectionCalculator.throwRatioHelp">Throw ratio = Distance / Screen Width. Check your projector specs.</small>
-                        <div class="error-message" id="throw-ratio-error"></div>
+                        <div class="error-message" id="throw-ratio-error" role="alert" aria-live="polite"></div>
                     </div>
 
                     <!-- Distance Input (Mode 1) -->
                     <div class="input-group" id="distance-input-group">
                         <label for="projector-distance" id="projector-distance-label" class="input-label" data-i18n="projectionCalculator.distance">Projector Distance</label>
-                        <div class="input-with-unit">
-                            <input 
-                                type="number" 
-                                id="projector-distance" 
-                                class="calculator-input" 
-                                placeholder="3" 
-                                min="0.1" 
-                                max="30"
-                                step="0.1"
-                                value="3"
-                            >
-                            <select id="distance-unit" class="calculator-input unit-select" aria-labelledby="projector-distance-label">
-                                <option value="m" data-i18n="projectionCalculator.meters">meters</option>
-                                <option value="ft" data-i18n="projectionCalculator.feet">feet</option>
-                            </select>
-                        </div>
+                        <input
+                            type="number"
+                            id="projector-distance"
+                            class="calculator-input"
+                            placeholder="3"
+                            min="0.1"
+                            max="30"
+                            step="0.1"
+                            value="3"
+                            aria-describedby="distance-error"
+                        >
                         <small class="input-help" data-i18n="projectionCalculator.distanceHelp">Distance from projector lens to screen</small>
-                        <div class="error-message" id="distance-error"></div>
+                        <div class="error-message" id="distance-error" role="alert" aria-live="polite"></div>
                     </div>
 
                     <!-- Screen Size Input (Mode 2) -->
                     <div class="input-group" id="screen-input-group" style="display: none;">
                         <label for="screen-size" class="input-label" data-i18n="projectionCalculator.screenSize">Desired Screen Size</label>
                         <div class="input-with-unit">
-                            <input 
-                                type="number" 
-                                id="screen-size" 
-                                class="calculator-input" 
-                                placeholder="100" 
-                                min="20" 
+                            <input
+                                type="number"
+                                id="screen-size"
+                                class="calculator-input"
+                                placeholder="100"
+                                min="20"
                                 max="300"
                                 step="1"
                                 value="100"
+                                aria-describedby="screen-size-error"
                             >
                             <span class="unit-label" data-i18n="projectionCalculator.inches">inches (diagonal)</span>
                         </div>
                         <small class="input-help" data-i18n="projectionCalculator.screenSizeHelp">Desired screen diagonal size in inches</small>
-                        <div class="error-message" id="screen-size-error"></div>
+                        <div class="error-message" id="screen-size-error" role="alert" aria-live="polite"></div>
                     </div>
 
                     <!-- Aspect Ratio -->
@@ -120,7 +123,8 @@
                     <div class="olab-grid-2" style="gap: 10px;">
                         <div class="input-group" style="margin-bottom: 0;">
                             <label for="projector-lumens" class="input-label" data-i18n="olabCalcB.projLumensLabel">ANSI Lumens</label>
-                            <input type="number" id="projector-lumens" class="calculator-input" value="2500" min="200" max="20000" step="100">
+                            <input type="number" id="projector-lumens" class="calculator-input" value="2500" min="200" max="20000" step="100" aria-describedby="lumens-error">
+                            <div class="error-message" id="lumens-error" role="alert" aria-live="polite"></div>
                         </div>
                         <div class="input-group" style="margin-bottom: 0;">
                             <label for="screen-gain" class="input-label" data-i18n="olabCalcB.projGainLabel">Screen Gain</label>
@@ -143,7 +147,7 @@
                         <div class="result-primary" id="result-primary">
                             <span class="olab-metric-label result-label" id="result-label" data-i18n="projectionCalculator.screenSizeResult">Screen Size</span>
                             <div class="result-value-container">
-                                <span class="result-value" id="main-result">--</span>
+                                <span class="result-value" id="main-result">90</span>
                                 <span class="result-unit" id="result-unit" data-i18n="projectionCalculator.inchesUnit">inches</span>
                             </div>
                         </div>
@@ -154,23 +158,23 @@
                         <div class="olab-telemetry-strip">
                             <div class="olab-metric-well detail-card">
                                 <span class="olab-metric-label" data-i18n="projectionCalculator.screenWidth">Screen Width</span>
-                                <strong class="olab-metric-value" id="screen-width">--</strong>
+                                <strong class="olab-metric-value" id="screen-width">79" / 200cm</strong>
                             </div>
                             <div class="olab-metric-well detail-card">
                                 <span class="olab-metric-label" data-i18n="projectionCalculator.screenHeight">Screen Height</span>
-                                <strong class="olab-metric-value" id="screen-height">--</strong>
+                                <strong class="olab-metric-value" id="screen-height">44" / 113cm</strong>
                             </div>
                             <div class="olab-metric-well detail-card">
                                 <span class="olab-metric-label" data-i18n="projectionCalculator.screenArea">Screen Area</span>
-                                <strong class="olab-metric-value" id="screen-area">--</strong>
+                                <strong class="olab-metric-value" id="screen-area">2.3 m² / 24.2 ft²</strong>
                             </div>
                             <div class="olab-metric-well detail-card">
                                 <span class="olab-metric-label" data-i18n="projectionCalculator.viewingDistance">Optimal Viewing</span>
-                                <strong class="olab-metric-value" id="viewing-distance">--</strong>
+                                <strong class="olab-metric-value" id="viewing-distance">3.4-5.7m</strong>
                             </div>
                             <div class="olab-metric-well detail-card" style="grid-column: 1 / -1;">
                                 <span class="olab-metric-label" data-i18n="olabCalcB.projFlLabel">Ambient Brightness (Target: 16–22 fL dark, 40+ fL bright)</span>
-                                <strong class="olab-metric-value" id="foot-lamberts">--</strong>
+                                <strong class="olab-metric-value" id="foot-lamberts">103.2 fL</strong>
                             </div>
                         </div>
                     </div>
@@ -186,11 +190,11 @@
                             </defs>
                             <rect x="10" y="80" width="30" height="40" rx="4" fill="var(--olab-text-secondary, #475569)" class="projector-icon"/>
                             <circle cx="25" cy="100" r="8" fill="var(--olab-accent, #0f52ba)" class="projector-lens"/>
-                            <polygon id="light-cone" points="40,90 40,110 360,40 360,160" fill="url(#projectorGrad)" class="light-cone"/>
-                            <rect id="screen-rect" x="360" y="40" width="8" height="120" rx="2" fill="var(--olab-text, #0b1220)" class="screen-icon"/>
+                            <polygon id="light-cone" points="40,90 40,110 360,57 360,143" fill="url(#projectorGrad)" class="light-cone"/>
+                            <rect id="screen-rect" x="360" y="57" width="8" height="86" rx="2" fill="var(--olab-text, #0b1220)" class="screen-icon"/>
                             <line x1="40" y1="170" x2="360" y2="170" stroke="var(--olab-border-strong, #b9c7dc)" stroke-width="1.5" stroke-dasharray="5,5"/>
                             <text x="200" y="190" text-anchor="middle" fill="var(--olab-text-muted, #526075)" font-family="var(--olab-font-sans, inherit)" style="font-variant-numeric: tabular-nums;" font-size="12" font-weight="600" id="distance-label">3.0m</text>
-                            <text x="374" y="104" text-anchor="start" fill="var(--olab-accent, #0f52ba)" font-family="var(--olab-font-sans, inherit)" style="font-variant-numeric: tabular-nums;" font-size="11" font-weight="700" id="screen-label">100"</text>
+                            <text x="374" y="104" text-anchor="start" fill="var(--olab-accent, #0f52ba)" font-family="var(--olab-font-sans, inherit)" style="font-variant-numeric: tabular-nums;" font-size="11" font-weight="700" id="screen-label">90"</text>
                         </svg>
                     </div>
                 </div>
@@ -624,11 +628,24 @@ initializeProjectionCalculator();
     gap: 24px;
 }
 
+.projection-toolbar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
 .mode-toggle {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 6px;
-    margin-bottom: 16px;
+    margin-bottom: 0;
+}
+
+.projection-unit-select {
+    width: auto;
+    min-width: 108px;
 }
 
 .mode-btn {
@@ -781,6 +798,7 @@ initializeProjectionCalculator();
 
 @media (max-width: 768px) {
     .projection-layout,
+    .projection-toolbar,
     .input-with-preset,
     .input-with-unit {
         grid-template-columns: 1fr;

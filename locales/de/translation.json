@@ -523,8 +523,9 @@
   "projectionCalculator": {
     "title": "Projektions-Rechner",
     "intro": "Berechnen Sie den optimalen Projektionsabstand und die Bildschirmgröße. Geben Sie das Projektionsverhältnis und den Abstand ein, um präzise Installationsparameter zu erhalten.",
-    "pageTitle": "Projektions-Rechner - Berechnen Sie Bildschirmgröße und Projektionsabstand | Screen Size Checker",
+    "pageTitle": "Beamer-Abstand berechnen: Leinwandgröße & Sitzabstand",
     "pageDescription": "Berechnen Sie den optimalen Projektionsabstand und die Bildschirmgröße für Heimkino oder Konferenzräume. Geben Sie das Projektionsverhältnis ein und erhalten Sie präzise Installationsparameter.",
+    "seoDescription": "Beamer-Abstand und Leinwandgröße (Zoll, Breite/Höhe in cm) berechnen: mit Projektionsverhältnis (16:9, 4:3, 21:9), Sitzabstand & fL-Helligkeit.",
     "pageHeading": "Projektions-Rechner",
     "pageIntro": "Berechnen Sie den optimalen Projektionsabstand und die Bildschirmgröße.",
     "inputTitle": "Projektor-Einstellungen",

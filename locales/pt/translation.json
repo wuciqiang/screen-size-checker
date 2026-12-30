@@ -814,8 +814,9 @@
   "projectionCalculator": {
     "title": "Calculadora de Distância do Projetor",
     "intro": "Calcule a distância ideal do projetor e o tamanho da tela para sua sala. Insira a taxa de projeção do seu projetor e o tamanho de tela desejado para obter medidas precisas de instalação.",
-    "pageTitle": "Calculadora de Distância do Projetor | Taxa de Projeção, Tamanho de Tela e Distância de Visualização",
+    "pageTitle": "Calculadora de Distância do Projetor: Tela em Polegadas",
     "pageDescription": "Planeje o posicionamento do projetor com taxa de projeção, distância da sala e tamanho de tela desejado. Útil para home theater, escritório e salas de aula.",
+    "seoDescription": "Calcule a distância do projetor e o tamanho da tela em polegadas pela taxa de projeção (16:9, 4:3, 21:9), com largura, altura e brilho em fL.",
     "pageHeading": "Calculadora de Distância do Projetor",
     "pageIntro": "Calcule a distância ideal do projetor e o tamanho da tela para sua sala.",
     "inputTitle": "Configurações do Projetor",

@@ -814,8 +814,9 @@
   "projectionCalculator": {
     "title": "Calculateur de distance de projection",
     "intro": "Calculez la distance optimale du projecteur et la taille d'écran pour votre pièce. Entrez le rapport de projection et la taille d'écran souhaitée pour obtenir des mesures d'installation précises.",
-    "pageTitle": "Calculateur de distance de projection | Rapport de projection, taille d'écran et distance de visionnage",
+    "pageTitle": "Calculateur de distance vidéoprojecteur et taille d'écran",
     "pageDescription": "Planifiez le placement de votre projecteur avec le rapport de projection, la distance de la pièce et la taille d'écran cible. Utile pour le home cinéma, le bureau et la salle de classe.",
+    "seoDescription": "Calculez la distance d'un vidéoprojecteur et la taille d'écran selon le rapport de projection (16:9, 4:3, 21:9), avec recul optimal et luminosité en fL.",
     "pageHeading": "Calculateur de distance de projection",
     "pageIntro": "Calculez la distance optimale du projecteur et la taille d'écran pour votre pièce.",
     "inputTitle": "Paramètres du projecteur",

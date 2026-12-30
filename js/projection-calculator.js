@@ -1,5 +1,44 @@
 // projection-calculator.js - Projector Distance Calculator functionality
 
+const LOCALIZED_FALLBACKS = {
+    en: {
+        distanceResult: 'Distance Required',
+        errorInvalidNumber: 'Please enter a valid number',
+        errorNegativeValue: 'Value must be greater than 0',
+        errorOutOfRange: 'Value must be between {{min}} and {{max}}'
+    },
+    zh: {
+        distanceResult: '所需距离',
+        errorInvalidNumber: '请输入有效的数字',
+        errorNegativeValue: '值必须大于 0',
+        errorOutOfRange: '值必须在 {{min}} 到 {{max}} 之间'
+    },
+    de: {
+        distanceResult: 'Erforderlicher Abstand',
+        errorInvalidNumber: 'Bitte gib eine gültige Zahl ein',
+        errorNegativeValue: 'Wert muss größer als 0 sein',
+        errorOutOfRange: 'Wert muss zwischen {{min}} und {{max}} liegen'
+    },
+    es: {
+        distanceResult: 'Distancia Requerida',
+        errorInvalidNumber: 'Por favor ingresa un número válido',
+        errorNegativeValue: 'El valor debe ser mayor que 0',
+        errorOutOfRange: 'El valor debe estar entre {{min}} y {{max}}'
+    },
+    pt: {
+        distanceResult: 'Distância Necessária',
+        errorInvalidNumber: 'Por favor, insira um número válido',
+        errorNegativeValue: 'O valor deve ser maior que 0',
+        errorOutOfRange: 'O valor deve estar entre {{min}} e {{max}}'
+    },
+    fr: {
+        distanceResult: 'Distance requise',
+        errorInvalidNumber: 'Veuillez entrer un nombre valide',
+        errorNegativeValue: 'La valeur doit être supérieure à 0',
+        errorOutOfRange: 'La valeur doit être entre {{min}} et {{max}}'
+    }
+};
+
 /**
  * Projection Calculator Class
  * Handles projector distance and screen size calculations
@@ -17,14 +56,21 @@ export class ProjectionCalculator {
         // DOM elements
         this.elements = {};
         
-        // Aspect ratio multipliers (width/diagonal)
-        this.aspectRatios = {
-            '16:9': { widthRatio: 0.8716, heightRatio: 0.4903, name: 'Widescreen' },
-            '16:10': { widthRatio: 0.8480, heightRatio: 0.5300, name: 'WUXGA' },
-            '4:3': { widthRatio: 0.8000, heightRatio: 0.6000, name: 'Standard' },
-            '21:9': { widthRatio: 0.9210, heightRatio: 0.3946, name: 'Ultrawide' },
-            '2.35:1': { widthRatio: 0.9210, heightRatio: 0.3919, name: 'Cinemascope' }
+        // Aspect ratio multipliers (exact width/diagonal and height/diagonal)
+        const makeRatio = (w, h, name) => {
+            const diag = Math.hypot(w, h);
+            return { widthRatio: w / diag, heightRatio: h / diag, name };
         };
+        this.aspectRatios = {
+            '16:9': makeRatio(16, 9, 'Widescreen'),
+            '16:10': makeRatio(16, 10, 'WUXGA'),
+            '4:3': makeRatio(4, 3, 'Standard'),
+            '21:9': makeRatio(21, 9, 'Ultrawide'),
+            '2.35:1': makeRatio(2.35, 1, 'Cinemascope')
+        };
+
+        // SSR-localized fallback strings captured before runtime updates
+        this.ssrFallbacks = {};
         
         // Conversion factors
         this.conversions = {
@@ -83,6 +129,7 @@ export class ProjectionCalculator {
         this.elements.throwRatioError = document.getElementById('throw-ratio-error');
         this.elements.distanceError = document.getElementById('distance-error');
         this.elements.screenSizeError = document.getElementById('screen-size-error');
+        this.elements.lumensError = document.getElementById('lumens-error');
         
         // Results
         this.elements.mainResult = document.getElementById('main-result');
@@ -99,6 +146,15 @@ export class ProjectionCalculator {
         this.elements.screenRect = document.getElementById('screen-rect');
         this.elements.distanceLabel = document.getElementById('distance-label');
         this.elements.screenLabel = document.getElementById('screen-label');
+
+        // Capture SSR-localized labels as safe fallbacks when i18next is not ready yet
+        this.ssrFallbacks = {
+            screenSizeResult: this.elements.resultLabel?.textContent?.trim() || 'Screen Size',
+            inchesUnit: this.elements.resultUnit?.textContent?.trim() || 'inches',
+            metersUnit: this.elements.distanceUnit?.querySelector('option[value="m"]')?.textContent?.trim() || 'meters',
+            feetUnit: this.elements.distanceUnit?.querySelector('option[value="ft"]')?.textContent?.trim() || 'feet',
+            distanceResult: this.getLocalizedFallback('distanceResult', 'Distance Required')
+        };
     }
     
     /**
@@ -220,6 +276,7 @@ export class ProjectionCalculator {
                 : this.screenSize;
             
             if (throwRatio === null || distance === null || screenSize === null) {
+                this.syncResultLabelAndUnit();
                 this.showPlaceholders();
                 return;
             }
@@ -291,29 +348,84 @@ export class ProjectionCalculator {
         
         let message = null;
         if (!isFinite(value)) {
-            message = this.getTranslation('ppiCalculator.errorInvalidNumber', 'Please enter a valid number');
+            message = this.getTranslation(
+                'ppiCalculator.errorInvalidNumber',
+                this.getLocalizedFallback('errorInvalidNumber', 'Please enter a valid number')
+            );
         } else if (value <= 0) {
-            message = this.getTranslation('ppiCalculator.errorNegativeValue', 'Value must be greater than 0');
+            message = this.getTranslation(
+                'ppiCalculator.errorNegativeValue',
+                this.getLocalizedFallback('errorNegativeValue', 'Value must be greater than 0')
+            );
         } else if ((isFinite(min) && value < min) || (isFinite(max) && value > max)) {
             message = this.getRangeMessage(min, max);
         }
-        
+
         if (message) {
             input.classList.add('error');
+            input.setAttribute('aria-invalid', 'true');
             if (errorElement) errorElement.textContent = message;
             return null;
         }
         return value;
     }
-    
-    getRangeMessage(min, max) {
-        if (window.i18next && window.i18next.t) {
-            const translated = window.i18next.t('ppiCalculator.errorOutOfRange', { min, max });
-            if (translated && translated !== 'ppiCalculator.errorOutOfRange') return translated;
+
+    /**
+     * Re-render current calculation when translations arrive or language changes
+     * without emitting a synthetic user analytics event.
+     */
+    recalculateForLocaleUpdate() {
+        const previousInteraction = this.hasUserInteraction;
+        this.hasUserInteraction = false;
+        try {
+            this.calculate();
+        } finally {
+            this.hasUserInteraction = previousInteraction;
         }
-        return `Value must be between ${min} and ${max}`;
     }
-    
+
+    getLocalizedFallback(key, defaultValue) {
+        const lang = this.getPageLanguage();
+        const table = LOCALIZED_FALLBACKS[lang] || LOCALIZED_FALLBACKS.en;
+        return table[key] || defaultValue;
+    }
+
+    syncResultLabelAndUnit() {
+        if (this.mode === 'distance') {
+            if (this.elements.resultLabel) {
+                this.elements.resultLabel.textContent = this.getTranslation(
+                    'projectionCalculator.screenSizeResult',
+                    this.ssrFallbacks.screenSizeResult || 'Screen Size'
+                );
+            }
+            if (this.elements.resultUnit) {
+                this.elements.resultUnit.textContent = this.getTranslation(
+                    'projectionCalculator.inchesUnit',
+                    this.ssrFallbacks.inchesUnit || 'inches'
+                );
+            }
+        } else {
+            if (this.elements.resultLabel) {
+                this.elements.resultLabel.textContent = this.getTranslation(
+                    'projectionCalculator.distanceResult',
+                    this.ssrFallbacks.distanceResult || this.getLocalizedFallback('distanceResult', 'Distance Required')
+                );
+            }
+            if (this.elements.resultUnit) {
+                this.elements.resultUnit.textContent = this.distanceUnit === 'ft'
+                    ? this.getTranslation('projectionCalculator.feetUnit', this.ssrFallbacks.feetUnit || 'feet')
+                    : this.getTranslation('projectionCalculator.metersUnit', this.ssrFallbacks.metersUnit || 'meters');
+            }
+        }
+    }
+
+    getRangeMessage(min, max) {
+        const translated = this.getTranslation('ppiCalculator.errorOutOfRange', '', { min, max });
+        if (translated) return translated;
+        const template = this.getLocalizedFallback('errorOutOfRange', 'Value must be between {{min}} and {{max}}');
+        return template.replace('{{min}}', String(min)).replace('{{max}}', String(max));
+    }
+
     /**
      * Clear all field errors
      */
@@ -321,9 +433,11 @@ export class ProjectionCalculator {
         [
             [this.elements.throwRatioInput, this.elements.throwRatioError],
             [this.elements.distanceInput, this.elements.distanceError],
-            [this.elements.screenSizeInput, this.elements.screenSizeError]
+            [this.elements.screenSizeInput, this.elements.screenSizeError],
+            [this.elements.lumensInput, this.elements.lumensError]
         ].forEach(([input, errorElement]) => {
             input?.classList.remove('error');
+            input?.removeAttribute('aria-invalid');
             if (errorElement && errorElement.textContent) errorElement.textContent = '';
         });
     }
@@ -332,7 +446,7 @@ export class ProjectionCalculator {
      * Show placeholder results while inputs are invalid
      */
     showPlaceholders() {
-        ['mainResult', 'screenWidth', 'screenHeight', 'screenArea', 'viewingDistance', 'distanceLabel', 'screenLabel'].forEach(key => {
+        ['mainResult', 'screenWidth', 'screenHeight', 'screenArea', 'viewingDistance', 'footLamberts', 'distanceLabel', 'screenLabel'].forEach(key => {
             if (this.elements[key]) {
                 this.elements[key].textContent = '--';
             }
@@ -347,10 +461,16 @@ export class ProjectionCalculator {
             this.elements.mainResult.textContent = Math.round(screenDiagonal);
         }
         if (this.elements.resultLabel) {
-            this.elements.resultLabel.textContent = this.getTranslation('projectionCalculator.screenSizeResult', 'Screen Size');
+            this.elements.resultLabel.textContent = this.getTranslation(
+                'projectionCalculator.screenSizeResult',
+                this.ssrFallbacks.screenSizeResult || 'Screen Size'
+            );
         }
         if (this.elements.resultUnit) {
-            this.elements.resultUnit.textContent = this.getTranslation('projectionCalculator.inchesUnit', 'inches');
+            this.elements.resultUnit.textContent = this.getTranslation(
+                'projectionCalculator.inchesUnit',
+                this.ssrFallbacks.inchesUnit || 'inches'
+            );
         }
     }
 
@@ -375,17 +495,20 @@ export class ProjectionCalculator {
         
         if (this.distanceUnit === 'ft') {
             displayValue = (distanceMeters * this.conversions.mToFt).toFixed(1);
-            unitText = this.getTranslation('projectionCalculator.feetUnit', 'feet');
+            unitText = this.getTranslation('projectionCalculator.feetUnit', this.ssrFallbacks.feetUnit || 'feet');
         } else {
             displayValue = distanceMeters.toFixed(2);
-            unitText = this.getTranslation('projectionCalculator.metersUnit', 'meters');
+            unitText = this.getTranslation('projectionCalculator.metersUnit', this.ssrFallbacks.metersUnit || 'meters');
         }
         
         if (this.elements.mainResult) {
             this.elements.mainResult.textContent = displayValue;
         }
         if (this.elements.resultLabel) {
-            this.elements.resultLabel.textContent = this.getTranslation('projectionCalculator.distanceResult', 'Distance Required');
+            this.elements.resultLabel.textContent = this.getTranslation(
+                'projectionCalculator.distanceResult',
+                this.ssrFallbacks.distanceResult || 'Distance Required'
+            );
         }
         if (this.elements.resultUnit) {
             this.elements.resultUnit.textContent = unitText;
@@ -411,7 +534,9 @@ export class ProjectionCalculator {
         // Screen area
         if (this.elements.screenArea) {
             const areaSqFt = (widthInches * heightInches) / 144;
-            const areaSqM = areaSqFt * 0.0929;
+            const widthM = (widthInches * this.conversions.inToCm) / 100;
+            const heightM = (heightInches * this.conversions.inToCm) / 100;
+            const areaSqM = widthM * heightM;
             this.elements.screenArea.textContent = `${areaSqM.toFixed(1)} m² / ${areaSqFt.toFixed(1)} ft²`;
         }
         
@@ -426,18 +551,28 @@ export class ProjectionCalculator {
 
         // Ambient Foot-Lamberts (fL = Lumens * Gain / Area_ft2)
         if (this.elements.footLamberts) {
+            const lumens = this.elements.lumensInput
+                ? this.readField(this.elements.lumensInput, this.elements.lumensError)
+                : 2500;
+            if (lumens === null) {
+                this.elements.footLamberts.textContent = '--';
+                return;
+            }
             const areaSqFt = (widthInches * heightInches) / 144;
-            const lumens = parseFloat(this.elements.lumensInput?.value) || 2500;
-            const gain = parseFloat(this.elements.gainSelect?.value) || 1.0;
+            const parsedGain = parseFloat(this.elements.gainSelect?.value);
+            const gain = Number.isFinite(parsedGain) && parsedGain > 0 ? parsedGain : 1.0;
             const fl = areaSqFt > 0 ? (lumens * gain) / areaSqFt : 0;
+            const isEnglishPage = this.getPageLanguage() === 'en';
             const rating = fl >= 40
-                ? this.getTranslation('olabCalcB.projFlBright', 'Bright Room')
+                ? this.getTranslation('olabCalcB.projFlBright', isEnglishPage ? 'Bright Room' : '')
                 : (fl >= 22
-                    ? this.getTranslation('olabCalcB.projFlDim', 'Dim Room')
+                    ? this.getTranslation('olabCalcB.projFlDim', isEnglishPage ? 'Dim Room' : '')
                     : (fl >= 14
-                        ? this.getTranslation('olabCalcB.projFlThx', 'THX Cinema')
-                        : this.getTranslation('olabCalcB.projFlDark', 'Dark Room Only')));
-            this.elements.footLamberts.textContent = `${fl.toFixed(1)} fL (${rating})`;
+                        ? this.getTranslation('olabCalcB.projFlThx', isEnglishPage ? 'THX Cinema' : '')
+                        : this.getTranslation('olabCalcB.projFlDark', isEnglishPage ? 'Dark Room Only' : '')));
+            this.elements.footLamberts.textContent = rating
+                ? `${fl.toFixed(1)} fL (${rating})`
+                : `${fl.toFixed(1)} fL`;
         }
     }
     
@@ -479,13 +614,41 @@ export class ProjectionCalculator {
         }
     }
     
+    getPageLanguage() {
+        const htmlLang = (document.documentElement?.getAttribute('lang') || '').trim().toLowerCase();
+        return htmlLang ? htmlLang.split('-')[0] : 'en';
+    }
+
     /**
-     * Get translation or fallback
+     * Get translation or fallback safely without leaking undefined or English into non-EN pages
      */
-    getTranslation(key, fallback) {
-        if (window.i18next && window.i18next.t) {
-            const translated = window.i18next.t(key);
-            return translated !== key ? translated : fallback;
+    getTranslation(key, fallback, options = undefined) {
+        const i18n = window.i18next;
+        if (!i18n || typeof i18n.t !== 'function') {
+            return fallback;
+        }
+        const pageLang = this.getPageLanguage();
+        const activeLang = (typeof i18n.language === 'string' && i18n.language.trim())
+            ? i18n.language.trim().split('-')[0].toLowerCase()
+            : pageLang;
+        const hasBundleCheck = typeof i18n.hasResourceBundle === 'function';
+        const tryLang = (lng) => {
+            if (hasBundleCheck && !i18n.hasResourceBundle(lng, 'translation')) {
+                return null;
+            }
+            const opts = Object.assign({ lng, fallbackLng: false }, options || {});
+            const translated = i18n.t(key, opts);
+            if (typeof translated === 'string' && translated.trim() !== '' && translated !== key) {
+                return translated;
+            }
+            return null;
+        };
+
+        const primary = tryLang(activeLang);
+        if (primary !== null) return primary;
+        if (activeLang !== pageLang) {
+            const byPage = tryLang(pageLang);
+            if (byPage !== null) return byPage;
         }
         return fallback;
     }
@@ -517,23 +680,37 @@ export class ProjectionCalculator {
 export function updateProjectionCalculatorTranslations() {
     console.log('🌍 Updating Projection Calculator translations...');
     
-    if (!window.i18next || !window.i18next.isInitialized) {
+    const i18n = window.i18next;
+    if (!i18n || !i18n.isInitialized || typeof i18n.t !== 'function') {
         console.warn('⚠️ i18next not initialized yet');
         return;
     }
     
     try {
-        // Update all elements with data-i18n attribute
-        const elements = document.querySelectorAll('[data-i18n]');
-        elements.forEach(element => {
-            const key = element.getAttribute('data-i18n');
-            if (key && (key.startsWith('projectionCalculator.') || key.startsWith('olabCalcB.'))) {
-                const translation = window.i18next.t(key);
-                if (translation && translation !== key) {
-                    element.textContent = translation;
+        const htmlLang = (document.documentElement?.getAttribute('lang') || '').trim().toLowerCase();
+        const pageLang = htmlLang ? htmlLang.split('-')[0] : 'en';
+        const activeLang = (typeof i18n.language === 'string' && i18n.language.trim())
+            ? i18n.language.trim().split('-')[0].toLowerCase()
+            : pageLang;
+        const hasBundle = typeof i18n.hasResourceBundle !== 'function' || i18n.hasResourceBundle(activeLang, 'translation');
+
+        if (hasBundle) {
+            // Update all elements with data-i18n attribute
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (key && (key.startsWith('projectionCalculator.') || key.startsWith('olabCalcB.'))) {
+                    const translation = i18n.t(key, { lng: activeLang, fallbackLng: false });
+                    if (typeof translation === 'string' && translation.trim() !== '' && translation !== key) {
+                        element.textContent = translation;
+                    }
                 }
-            }
-        });
+            });
+        }
+
+        if (window.__projectionCalculatorInstance) {
+            window.__projectionCalculatorInstance.recalculateForLocaleUpdate();
+        }
         
         console.log('✅ Projection Calculator translations updated');
     } catch (error) {
@@ -556,18 +733,20 @@ export function initializeProjectionCalculator() {
     // Listen for translation updates
     window.addEventListener('translationsUpdated', updateProjectionCalculatorTranslations);
     window.addEventListener('languageChanged', updateProjectionCalculatorTranslations);
+    document.addEventListener('i18nextInitialized', updateProjectionCalculatorTranslations);
     
-    // Wait for DOM
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => {
-            const calculator = new ProjectionCalculator();
-            calculator.init();
-            updateProjectionCalculatorTranslations();
-        });
-    } else {
+    const boot = () => {
         const calculator = new ProjectionCalculator();
+        window.__projectionCalculatorInstance = calculator;
         calculator.init();
         updateProjectionCalculatorTranslations();
+    };
+
+    // Wait for DOM
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+    } else {
+        boot();
     }
 }
 
