@@ -40,7 +40,7 @@
                             aria-describedby="horizontal-pixels-help"
                         >
                         <small class="input-help" id="horizontal-pixels-help" data-i18n="ppiCalculator.horizontalPixelsHelp">屏幕宽度的像素数量</small>
-                        <div class="error-message" id="horizontal-pixels-error"></div>
+                        <div class="error-message" id="horizontal-pixels-error" role="alert" aria-live="polite"></div>
                     </div>
 
                     <div class="input-group">
@@ -57,7 +57,7 @@
                             aria-describedby="vertical-pixels-help"
                         >
                         <small class="input-help" id="vertical-pixels-help" data-i18n="ppiCalculator.verticalPixelsHelp">屏幕高度的像素数量</small>
-                        <div class="error-message" id="vertical-pixels-error"></div>
+                        <div class="error-message" id="vertical-pixels-error" role="alert" aria-live="polite"></div>
                     </div>
 
                     <div class="input-group">
@@ -75,20 +75,20 @@
                             aria-describedby="diagonal-inches-help"
                         >
                         <small class="input-help" id="diagonal-inches-help" data-i18n="ppiCalculator.diagonalInchesHelp">屏幕对角线的长度（英寸）</small>
-                        <div class="error-message" id="diagonal-inches-error"></div>
+                        <div class="error-message" id="diagonal-inches-error" role="alert" aria-live="polite"></div>
                     </div>
 
                     <div class="ppi-presets" aria-label="Common PPI presets">
                         <h3 class="preset-title" data-i18n="ppiCalculator.presets.title">Quick presets</h3>
                         <div class="preset-grid">
-                            <button type="button" class="olab-chip ppi-preset-btn" data-width="1920" data-height="1080" data-diagonal="24" data-i18n="ppiCalculator.presets.fhd24">24&quot; 1080p monitor</button>
-                            <button type="button" class="olab-chip ppi-preset-btn" data-width="2560" data-height="1440" data-diagonal="27" data-i18n="ppiCalculator.presets.qhd27">27&quot; 1440p monitor</button>
-                            <button type="button" class="olab-chip ppi-preset-btn" data-width="3840" data-height="2160" data-diagonal="32" data-i18n="ppiCalculator.presets.uhd32">32&quot; 4K monitor</button>
-                            <button type="button" class="olab-chip ppi-preset-btn" data-width="2556" data-height="1179" data-diagonal="6.1" data-i18n="ppiCalculator.presets.phone61">6.1&quot; flagship phone</button>
-                            <button type="button" class="olab-chip ppi-preset-btn" data-width="3024" data-height="1964" data-diagonal="14.2" data-i18n="ppiCalculator.presets.laptop14">14&quot; high-density laptop</button>
+                            <button type="button" class="olab-chip ppi-preset-btn" data-width="1920" data-height="1080" data-diagonal="24" aria-pressed="false" data-i18n="ppiCalculator.presets.fhd24">24&quot; 1080p monitor</button>
+                            <button type="button" class="olab-chip ppi-preset-btn is-active" data-width="2560" data-height="1440" data-diagonal="27" aria-pressed="true" data-i18n="ppiCalculator.presets.qhd27">27&quot; 1440p monitor</button>
+                            <button type="button" class="olab-chip ppi-preset-btn" data-width="3840" data-height="2160" data-diagonal="32" aria-pressed="false" data-i18n="ppiCalculator.presets.uhd32">32&quot; 4K monitor</button>
+                            <button type="button" class="olab-chip ppi-preset-btn" data-width="2556" data-height="1179" data-diagonal="6.1" aria-pressed="false" data-i18n="ppiCalculator.presets.phone61">6.1&quot; flagship phone</button>
+                            <button type="button" class="olab-chip ppi-preset-btn" data-width="3024" data-height="1964" data-diagonal="14.2" aria-pressed="false" data-i18n="ppiCalculator.presets.laptop14">14&quot; high-density laptop</button>
                         </div>
                     </div>
-                    <div class="ppi-live-result" aria-hidden="true"><span class="ppi-live-value" id="ppi-live-value">--</span> <span class="ppi-live-unit" data-i18n="ppiCalculator.ppiUnit">PPI</span> <span class="ppi-live-density" id="ppi-live-density"></span></div>
+                    <div class="ppi-live-result" aria-hidden="true"><span class="ppi-live-value" id="ppi-live-value">108.79</span> <span class="ppi-live-unit" data-i18n="ppiCalculator.ppiUnit">PPI</span> <span class="ppi-live-density" id="ppi-live-density" data-i18n="ppiCalculator.lowDensity">低密度</span></div>
                 </div>
 
                 <!-- Result Display -->
@@ -97,7 +97,7 @@
                     
                     <div class="olab-metric-well result-display">
                         <div class="result-value-container">
-                            <span class="result-value" id="ppi-result">--</span>
+                            <span class="result-value" id="ppi-result">108.79</span>
                             <span class="result-unit" data-i18n="ppiCalculator.ppiUnit">PPI</span>
                         </div>
                         <p class="result-description" data-i18n="ppiCalculator.resultDescription">每英寸像素数</p>
@@ -106,11 +106,11 @@
                     <div class="olab-telemetry-strip" style="margin-top: 12px;">
                         <div class="olab-metric-well">
                             <span class="olab-metric-label" data-i18n="olabCalcA.ppiDotPitchLabel">Subpixel Dot Pitch</span>
-                            <strong class="olab-metric-value" id="ppi-dot-pitch">--</strong>
+                            <strong class="olab-metric-value" id="ppi-dot-pitch">0.233 mm</strong>
                         </div>
                         <div class="olab-metric-well">
                             <span class="olab-metric-label" data-i18n="olabCalcA.ppiRetinaDistLabel">Retina Distance (60 PPD)</span>
-                            <strong class="olab-metric-value" id="ppi-retina-distance">--</strong>
+                            <strong class="olab-metric-value" id="ppi-retina-distance">80 cm</strong>
                         </div>
                     </div>
 
@@ -122,24 +122,24 @@
                         <input type="range" id="ppi-viewing-distance" min="20" max="300" step="5" value="65" class="olab-range-slider">
                         <div class="ppd-readout-row">
                             <span class="olab-metric-label" data-i18n="olabCalcA.ppiAngularDensityLabel">Angular Density</span>
-                            <strong class="ppd-value-text" id="ppi-ppd-value">--</strong>
+                            <strong class="ppd-value-text" id="ppi-ppd-value">48.6 PPD</strong>
                         </div>
                         <div class="ppd-meter-track" aria-hidden="true">
-                            <div class="ppd-meter-fill" id="ppi-ppd-bar" style="width: 0%;"></div>
+                            <div class="ppd-meter-fill" id="ppi-ppd-bar" style="width: 54%;"></div>
                         </div>
                     </div>
 
-                    <div class="result-details" id="result-details" style="display: none;">
+                    <div class="result-details" id="result-details" style="display: block;">
                         <div class="detail-item">
                             <span class="detail-label" data-i18n="ppiCalculator.pixelDiagonal">像素对角线：</span>
-                            <span class="detail-value" id="pixel-diagonal">--</span>
+                            <span class="detail-value" id="pixel-diagonal">2,937</span>
                             <span class="detail-unit" data-i18n="ppiCalculator.pixelsUnit">像素</span>
                         </div>
                         <div class="detail-item">
                             <span class="detail-label" data-i18n="ppiCalculator.screenDensity">屏幕密度：</span>
-                            <span class="detail-value" id="screen-density">--</span>
+                            <span class="detail-value" id="screen-density" data-i18n="ppiCalculator.lowDensity">低密度</span>
                         </div>
-                        <div class="context-comment" id="context-comment" style="display: none;"></div>
+                        <div class="context-comment" id="context-comment" style="display: block;" data-i18n="ppiCalculator.context.standard">标准分辨率显示器。</div>
                     </div>
 
                     <div class="ppi-result-guide olab-callout">

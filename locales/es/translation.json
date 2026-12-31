@@ -413,7 +413,7 @@
     "title": "Calculadora PPI",
     "optimizedTitle": "Calculadora de Densidad de Píxeles (PPI)",
     "intro": "Calcula la densidad de píxeles (píxeles por pulgada) de dispositivos de pantalla. Ingresa la resolución de pantalla y el tamaño diagonal para obtener valores PPI precisos.",
-    "pageTitle": "Calculadora PPI - Densidad de Píxeles & Resolución de Pantalla | Screen Size Checker",
+    "pageTitle": "Calculadora PPI: Densidad de Píxeles, Resolución y Pantalla",
     "pageDescription": "Calcula PPI con resolución y tamaño de pantalla. Usa presets para monitores, laptops, móviles y TVs, e interpreta nitidez y distancia.",
     "pageHeading": "Calculadora PPI",
     "pageIntro": "Calcula la densidad de píxeles (píxeles por pulgada) de dispositivos de pantalla. Ingresa la resolución de pantalla y el tamaño diagonal para obtener valores PPI precisos.",
@@ -516,6 +516,11 @@
         "monitor": "Monitor",
         "tv": "TV"
       }
+    },
+    "context": {
+      "standard": "Pantalla de resolución estándar.",
+      "retina": "Pantalla de alta resolución «Retina», ideal para texto e imágenes nítidos.",
+      "professional": "Pantalla de densidad muy alta, excelente para trabajo creativo profesional."
     },
     "whatIsGoodPPI": "¿Qué PPI es bueno?",
     "goodPPIText": "Un buen PPI depende de la distancia de visión. Un teléfono de 6,1 pulgadas a 2556×1179 llega a 460. Los portátiles rondan 141 en 15,6 pulgadas 1080p, 166 en 13,3 pulgadas 1080p y 189 en 16 pulgadas 2560×1600. Los monitores van de 82 (27 pulgadas 1080p) a 163 (27 pulgadas 4K). Los televisores son los más bajos: 80 en 55 pulgadas 4K y 68 en 65 pulgadas 4K."

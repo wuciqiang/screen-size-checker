@@ -517,6 +517,11 @@
         "tv": "Fernseher"
       }
     },
+    "context": {
+      "standard": "Display mit Standardauflösung.",
+      "retina": "Hochauflösendes Retina-Display für scharfe Texte und klare Bilder.",
+      "professional": "Display mit sehr hoher Pixeldichte für präzise Kreativarbeit."
+    },
     "whatIsGoodPPI": "Was ist ein guter PPI-Wert?",
     "goodPPIText": "Ein guter PPI-Wert hängt vom Betrachtungsabstand ab. Ein 6,1-Zoll-Smartphone mit 2556×1179 erreicht 460. Laptops liegen bei 141 (15,6 Zoll, 1080p), 166 (13,3 Zoll, 1080p) und 189 (16 Zoll, 2560×1600). Monitore reichen von 82 (27 Zoll, 1080p) bis 163 (27 Zoll, 4K). Fernseher liegen am niedrigsten: 80 bei 55 Zoll 4K, 68 bei 65 Zoll 4K."
   },
