@@ -211,6 +211,45 @@ async function checkLayout(page, width) {
     return layout;
 }
 
+const STUB_PNG_BYTES = Buffer.from(
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=',
+    'base64'
+);
+const STUB_SVG_BODY = '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"></svg>';
+
+async function isolateThirdPartyRequests(page, origin) {
+    await page.route('**/*', route => {
+        const request = route.request();
+        const url = request.url();
+        if (
+            url.startsWith(origin) ||
+            url.startsWith('data:') ||
+            url.startsWith('blob:') ||
+            url.startsWith('about:') ||
+            url.startsWith('https://cdn.jsdelivr.net/')
+        ) {
+            return route.continue();
+        }
+
+        const type = request.resourceType();
+        if (type === 'image') {
+            let pathname = '';
+            try { pathname = new URL(url).pathname.toLowerCase(); } catch { pathname = ''; }
+            if (pathname.endsWith('.svg')) {
+                return route.fulfill({ status: 200, contentType: 'image/svg+xml', body: STUB_SVG_BODY });
+            }
+            return route.fulfill({ status: 200, contentType: 'image/png', body: STUB_PNG_BYTES });
+        }
+        if (type === 'stylesheet') {
+            return route.fulfill({ status: 200, contentType: 'text/css; charset=utf-8', body: '' });
+        }
+        if (type === 'script') {
+            return route.fulfill({ status: 200, contentType: 'application/javascript; charset=utf-8', body: '' });
+        }
+        return route.fulfill({ status: 204, body: '' });
+    });
+}
+
 async function checkFullRuntimeLocale(browser, origin, locale) {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await context.newPage();
@@ -220,6 +259,7 @@ async function checkFullRuntimeLocale(browser, origin, locale) {
         if (message.type() === 'error') errors.push(message.text());
     });
     try {
+        await isolateThirdPartyRequests(page, origin);
         const pathname = locale === 'en' ? '/resolution-test.html' : `/${locale}/resolution-test.html`;
         await page.goto(`${origin}${pathname}`, { waitUntil: 'networkidle' });
         await page.waitForFunction(expectedLocale => {

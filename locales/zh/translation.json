@@ -785,8 +785,9 @@
   "lcdTester": {
     "title": "LCD屏幕测试工具",
     "intro": "用全屏图案检查坏点、背光漏光、渐变、清晰度和运动拖影。",
-    "pageTitle": "LCD屏幕测试工具 - 坏点检测与显示质量测试 | Screen Size Checker",
+    "pageTitle": "在线 LCD 屏幕测试工具：显示器坏点、漏光与拖影检测",
     "pageDescription": "免费在线LCD屏幕测试工具。检测显示器坏点、色彩准确性、背光漏光等显示质量问题。",
+    "seoDescription": "免费在线全屏 LCD 屏幕测试工具，支持 12 步约一分钟引导检测及纯色、暗部、灰阶渐变、运动拖影与清晰度图案，无需下载即可排查显示器坏点、亮点与背光漏光。",
     "pageHeading": "LCD屏幕测试工具",
     "pageIntro": "检测显示器坏点、色彩准确性和显示质量。",
     "selectTest": "选择测试项目",

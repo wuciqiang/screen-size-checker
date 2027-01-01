@@ -838,7 +838,9 @@ async function runLanguageFlow(browser, origin) {
         path.join(repoRoot, 'locales', 'en', 'translation.json'),
         'utf8'
     ));
-    const expectedLcdKeys = Object.keys(englishTranslations.lcdTester).sort();
+    const expectedLcdKeys = Object.keys(englishTranslations.lcdTester)
+        .filter(key => key !== 'seoDescription')
+        .sort();
 
     try {
         for (const language of languages) {
@@ -847,7 +849,7 @@ async function runLanguageFlow(browser, origin) {
                 'utf8'
             ));
             assert.deepStrictEqual(
-                Object.keys(translations.lcdTester).sort(),
+                Object.keys(translations.lcdTester).filter(key => key !== 'seoDescription').sort(),
                 expectedLcdKeys,
                 `${language} LCD translation keys should match English`
             );

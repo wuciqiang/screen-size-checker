@@ -912,7 +912,7 @@
   "lcdTester": {
     "title": "Testador de Tela LCD",
     "intro": "Use padrões em tela cheia para verificar pixels mortos, vazamento de luz de fundo, gradientes, nitidez e ghosting.",
-    "pageTitle": "Testador de Tela LCD | Teste de Pixel Morto, Cor, Uniformidade e Ghosting",
+    "pageTitle": "Teste LCD Online: Testador de Tela, Pixel Morto e Ghosting",
     "pageDescription": "Execute testes de monitor em tela cheia para detectar pixels mortos, pixels presos, sangramento de backlight, bandas de cor e ghosting de movimento.",
     "pageHeading": "Testador de Tela LCD",
     "pageIntro": "Teste seu monitor para pixels mortos, precisão de cores e qualidade de exibição.",

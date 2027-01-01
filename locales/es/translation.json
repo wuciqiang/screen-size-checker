@@ -626,8 +626,9 @@
   "lcdTester": {
     "title": "Test de Pantalla LCD",
     "intro": "Usa patrones a pantalla completa para revisar píxeles muertos, sangrado de retroiluminación, degradados, nitidez y ghosting.",
-    "pageTitle": "Test de Pantalla LCD - Prueba de Píxeles Muertos y Calidad | Screen Size Checker",
+    "pageTitle": "Test LCD: Prueba de Pantalla, Píxeles Muertos y Ghosting",
     "pageDescription": "Test gratuito de pantalla LCD en línea. Verifica tu monitor en busca de píxeles muertos, precisión de color, sangrado de retroiluminación y problemas de calidad.",
+    "seoDescription": "Test LCD online gratis en pantalla completa: revisa píxeles muertos o atascados, uniformidad de color, fugas de retroiluminación y ghosting en 12 pasos.",
     "pageHeading": "Test de Pantalla LCD",
     "pageIntro": "Prueba tu monitor en busca de píxeles muertos, precisión de color y calidad de visualización.",
     "selectTest": "Seleccionar Prueba",

@@ -912,7 +912,7 @@
   "lcdTester": {
     "title": "Testeur d'écran LCD",
     "intro": "Utilisez des mires plein écran pour vérifier les pixels morts, les fuites de rétroéclairage, les dégradés, la netteté et le ghosting.",
-    "pageTitle": "Testeur d'écran LCD | Test de pixels morts, couleurs, uniformité et ghosting",
+    "pageTitle": "Test d'écran LCD : pixels morts, couleurs et ghosting",
     "pageDescription": "Lancez des tests plein écran pour détecter les pixels morts, pixels bloqués, fuites de rétroéclairage, banding de couleurs et ghosting.",
     "pageHeading": "Testeur d'écran LCD",
     "pageIntro": "Testez votre moniteur pour détecter les pixels morts, la fidélité des couleurs et la qualité d'affichage.",

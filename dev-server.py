@@ -119,7 +119,7 @@ class CleanURLHandler(http.server.SimpleHTTPRequestHandler):
             "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; "
             "connect-src 'self' https://cdn.jsdelivr.net; "
             "frame-src 'self'; "
-            "img-src 'self' data: blob: https://cdn.jsdelivr.net https://www.tinylaunch.com https://fazier.com https://turbo0.com https://img.turbo0.com https://indie.deals https://quickchart.io; "
+            "img-src 'self' data: blob: https://cdn.jsdelivr.net https://www.tinylaunch.com https://fazier.com https://turbo0.com https://img.turbo0.com https://quickchart.io; "
             "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; "
             "font-src 'self' data: https://cdn.jsdelivr.net https://fonts.gstatic.com;",
         )
