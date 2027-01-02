@@ -124,6 +124,26 @@ async function runDesktopFlow(browser, origin) {
         );
         assert.strictEqual(await page.evaluate(() => window.__responsiveEvents?.length || 0), 0, 'initial render must not count as a test start');
 
+        // Verify preset button #2 includes viewport dimensions and repeated init is idempotent
+        assert.strictEqual(
+            (await page.locator('.device-buttons button[data-width="390"]').textContent()).trim(),
+            'iPhone 12/13/14 (390×844)'
+        );
+        await page.evaluate(() => window.initializeSimulator());
+        assert.strictEqual(await page.locator('.resize-handle').count(), 3, 'resize handles must not duplicate on re-init');
+
+        // Empty and non-http(s) URLs must not load recursive homepage or bypass protocol guard, and must not fire start analytics
+        await page.fill('#website-url', '   ');
+        await page.click('#load-website');
+        assert.strictEqual(await page.$eval('#simulator-frame', node => node.getAttribute('src')), null);
+        assert.strictEqual(await page.$eval('#simulator-frame', node => Boolean(node.getAttribute('srcdoc'))), true);
+        assert.strictEqual(await page.evaluate(() => window.__responsiveEvents?.length || 0), 0, 'empty URL must not emit start event');
+
+        await page.fill('#website-url', 'javascript:alert(1)');
+        await page.click('#load-website');
+        assert.strictEqual(await page.$eval('#simulator-frame', node => node.getAttribute('src')), null);
+        assert.strictEqual(await page.evaluate(() => window.__responsiveEvents?.length || 0), 0, 'javascript: URL must not emit start event');
+
         await page.click('.device-buttons button[data-width="375"]');
         assert.strictEqual(await page.$eval('#simulator-size-display', node => node.textContent.includes('375 × 667')), true);
         assert.strictEqual(await page.$eval('#simulator-frame', node => `${node.style.width}|${node.style.height}`), '375px|667px');
@@ -136,7 +156,7 @@ async function runDesktopFlow(browser, origin) {
         await page.click('#rotate-device');
         assert.strictEqual(await page.$eval('#simulator-frame', node => `${node.style.width}|${node.style.height}`), '800px|600px');
 
-        await page.fill('#website-url', `${origin}/`);
+        await page.fill('#website-url', `  ${origin}/  `);
         await page.click('#load-website');
         assert.strictEqual(await page.$eval('#simulator-frame', node => node.getAttribute('src')), `${origin}/`);
 
@@ -155,26 +175,84 @@ async function runDesktopFlow(browser, origin) {
     }
 }
 
-async function runMobileFlow(browser, origin) {
-    const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
-    const { page, pageErrors } = await preparePage(context, origin, 'mobile');
+async function runLocaleGuards(browser, origin) {
+    const specs = [
+        { lang: 'en', route: '/devices/responsive-tester', minDesc: 100, maxTitle: 60, expectPrefix: 'Current Size:' },
+        { lang: 'zh', route: '/zh/devices/responsive-tester', minDesc: 50, maxTitle: 60, expectPrefix: '当前尺寸：' },
+        { lang: 'de', route: '/de/devices/responsive-tester', minDesc: 100, maxTitle: 60, expectPrefix: 'Aktuelle Größe:' },
+        { lang: 'es', route: '/es/devices/responsive-tester', minDesc: 100, maxTitle: 60, expectPrefix: 'Tamaño Actual:' },
+        { lang: 'pt', route: '/pt/devices/responsive-tester', minDesc: 100, maxTitle: 60, expectPrefix: 'Tamanho Atual:' },
+        { lang: 'fr', route: '/fr/devices/responsive-tester', minDesc: 100, maxTitle: 60, expectPrefix: 'Taille actuelle :' }
+    ];
+
+    // Static SSR verification
+    for (const s of specs) {
+        const rel = s.lang === 'en' ? path.join('devices', 'responsive-tester.html') : path.join(s.lang, 'devices', 'responsive-tester.html');
+        const html = fs.readFileSync(path.join(buildRoot, rel), 'utf8');
+        const title = (html.match(/<title[^>]*>([^<]+)<\/title>/i) || [])[1]?.trim() || '';
+        const desc = (html.match(/<meta\s+name="description"\s+content="([^"]+)"/i) || [])[1]?.trim() || '';
+        const ogTitle = (html.match(/<meta\s+property="og:title"\s+content="([^"]+)"/i) || [])[1]?.trim() || '';
+        const ogDesc = (html.match(/<meta\s+property="og:description"\s+content="([^"]+)"/i) || [])[1]?.trim() || '';
+        assert.ok(title.length > 0 && title.length <= s.maxTitle, `${s.lang} title out of bounds (${title.length}): ${title}`);
+        assert.ok(desc.length >= s.minDesc && desc.length <= 165, `${s.lang} desc out of bounds (${desc.length}): ${desc}`);
+        assert.strictEqual(ogTitle, title, `${s.lang} og:title mismatch`);
+        assert.strictEqual(ogDesc, desc, `${s.lang} og:description mismatch`);
+        assert.ok(html.includes('id="simulator-size-value">1366 × 768<'), `${s.lang} missing SSR default dimensions`);
+        assert.ok(html.includes('iPhone 12/13/14 (390×844)'), `${s.lang} missing preset #2 dimensions`);
+    }
+
+    // Runtime verification across all non-EN locales + 320px narrow mobile check
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const page = await context.newPage();
+    const pageErrors = [];
+    page.on('pageerror', error => pageErrors.push(error.message));
+    await page.route('**/*', route => {
+        const hostname = new URL(route.request().url()).hostname;
+        return hostname === '127.0.0.1' || hostname === 'localhost' ? route.continue() : route.abort();
+    });
 
     try {
-        const geometry = await page.evaluate(() => ({
-            clientWidth: document.documentElement.clientWidth,
-            scrollWidth: document.documentElement.scrollWidth,
-            checklistWidth: document.querySelector('.responsive-checklist-card').getBoundingClientRect().width
-        }));
-        assert.ok(geometry.scrollWidth <= geometry.clientWidth, `mobile page overflows: ${JSON.stringify(geometry)}`);
-        assert.ok(geometry.checklistWidth <= geometry.clientWidth, `checklist overflows: ${JSON.stringify(geometry)}`);
-
-        await page.fill('#custom-width', '360');
-        await page.fill('#custom-height', '720');
-        await page.click('#apply-custom-size');
-        assert.strictEqual(await page.$eval('#simulator-size-display', node => node.textContent.includes('360 × 720')), true);
-        assert.deepStrictEqual(pageErrors, [], `mobile page errors: ${pageErrors.join(' | ')}`);
+        for (const s of specs) {
+            await page.goto(`${origin}${s.route}`, { waitUntil: 'domcontentloaded' });
+            await page.waitForSelector('#simulator-size-value');
+            await page.waitForFunction(() => document.getElementById('simulator-frame')?.style.width === '1366px');
+            const initialText = (await page.locator('#simulator-size-display').textContent()).trim();
+            assert.ok(initialText.includes(s.expectPrefix), `${s.lang} missing localized prefix: ${initialText}`);
+            assert.ok(initialText.includes('1366 × 768'), `${s.lang} missing initial dimensions: ${initialText}`);
+            assert.ok(!/::|：：/.test(initialText), `${s.lang} double colon regression: ${initialText}`);
+            await page.click('.device-buttons button[data-width="390"]');
+            const afterClick = (await page.locator('#simulator-size-display').textContent()).trim();
+            assert.ok(afterClick.includes(s.expectPrefix) && afterClick.includes('390 × 844'), `${s.lang} preset click mismatch: ${afterClick}`);
+            assert.strictEqual(await page.locator('.resize-handle').count(), 3, `${s.lang} resize handle count`);
+        }
+        assert.deepStrictEqual(pageErrors, [], `locale page errors: ${pageErrors.join(' | ')}`);
     } finally {
         await context.close();
+    }
+}
+
+async function runMobileFlow(browser, origin) {
+    for (const width of [390, 320]) {
+        const context = await browser.newContext({ viewport: { width, height: 844 } });
+        const { page, pageErrors } = await preparePage(context, origin, `mobile-${width}`);
+
+        try {
+            const geometry = await page.evaluate(() => ({
+                clientWidth: document.documentElement.clientWidth,
+                scrollWidth: document.documentElement.scrollWidth,
+                checklistWidth: document.querySelector('.responsive-checklist-card').getBoundingClientRect().width
+            }));
+            assert.ok(geometry.scrollWidth <= geometry.clientWidth, `mobile-${width} page overflows: ${JSON.stringify(geometry)}`);
+            assert.ok(geometry.checklistWidth <= geometry.clientWidth, `mobile-${width} checklist overflows: ${JSON.stringify(geometry)}`);
+
+            await page.fill('#custom-width', '360');
+            await page.fill('#custom-height', '720');
+            await page.click('#apply-custom-size');
+            assert.strictEqual(await page.$eval('#simulator-size-display', node => node.textContent.includes('360 × 720')), true);
+            assert.deepStrictEqual(pageErrors, [], `mobile-${width} page errors: ${pageErrors.join(' | ')}`);
+        } finally {
+            await context.close();
+        }
     }
 }
 
@@ -186,13 +264,14 @@ async function run() {
 
     try {
         await runDesktopFlow(browser, origin);
+        await runLocaleGuards(browser, origin);
         await runMobileFlow(browser, origin);
     } finally {
         await browser.close();
         await new Promise(resolve => server.close(resolve));
     }
 
-    console.log('Responsive tester checklist, desktop/mobile interactions, iframe loading, low-cardinality analytics, and internal links passed.');
+    console.log('Responsive tester 6-locale SSR/SEO/runtime, URL validation, desktop/mobile (390/320) interactions, and internal links passed.');
 }
 
 run().catch(error => {

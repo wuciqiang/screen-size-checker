@@ -1,6 +1,64 @@
 // simulator.js - Device simulator module
 
 let responsiveTestStarted = false;
+let simulatorInitialized = false;
+
+function getPageLang() {
+    return (document.documentElement.lang || 'en').toLowerCase().split('-')[0];
+}
+
+function getInvalidUrlMessage() {
+    const lang = getPageLang();
+    const fallbackByLang = {
+        en: 'Please enter a valid http:// or https:// website URL.',
+        zh: '请输入有效的 http:// 或 https:// 网站地址。',
+        de: 'Bitte gib eine gültige http://- oder https://-URL ein.',
+        es: 'Introduce una URL de sitio web válida (http:// o https://).',
+        pt: 'Digite uma URL de site válida (http:// ou https://).',
+        fr: 'Veuillez saisir une URL de site web valide (http:// ou https://).'
+    };
+    if (window.i18next && window.i18next.isInitialized && window.i18next.t) {
+        const translated = window.i18next.t('invalid_url_alert');
+        if (translated && translated !== 'invalid_url_alert') {
+            return translated;
+        }
+    }
+    return fallbackByLang[lang] || fallbackByLang.en;
+}
+
+function renderSizeDisplay(width, height) {
+    const sizeDisplay = document.getElementById('simulator-size-display');
+    if (!sizeDisplay) return;
+
+    const valueEl = document.getElementById('simulator-size-value');
+    if (valueEl) {
+        valueEl.textContent = `${width} × ${height}`;
+        return;
+    }
+
+    sizeDisplay.removeAttribute('data-i18n');
+    const currentText = sizeDisplay.textContent || '';
+    const colonIndex = Math.max(
+        currentText.lastIndexOf(':'),
+        currentText.lastIndexOf('：')
+    );
+
+    let prefix = '';
+    if (colonIndex > 0) {
+        prefix = currentText.substring(0, colonIndex + 1) + ' ';
+    } else if (window.i18next && window.i18next.isInitialized && window.i18next.t) {
+        const translated = window.i18next.t('current_size');
+        if (translated && translated !== 'current_size' && !translated.includes('undefined')) {
+            prefix = /[:：]\s*$/.test(translated) ? `${translated.trim()} ` : `${translated.trim()}: `;
+        }
+    }
+
+    if (!prefix) {
+        prefix = getPageLang() === 'zh' ? '当前尺寸： ' : 'Current Size: ';
+    }
+
+    sizeDisplay.textContent = `${prefix}${width} × ${height}`;
+}
 
 function getResponsiveViewportBucket(width, source) {
     if (source === 'custom' || source === 'drag') return 'custom';
@@ -67,35 +125,7 @@ function setPreviewSize(width, height) {
     frame.style.width = `${validWidth}px`;
     frame.style.height = `${validHeight}px`;
 
-    // 更新尺寸显示，使用安全的方法避免undefined
-    sizeDisplay.removeAttribute('data-i18n'); // 移除可能导致翻译覆盖的属性
-
-    // 获取当前文本并提取前缀部分（可能包含"当前尺寸："或"Current Size:"）
-    const currentText = sizeDisplay.textContent || '';
-    let prefix = '';
-
-    // 尝试提取前缀部分（任何冒号之前的内容）
-    const colonIndex = Math.max(
-        currentText.lastIndexOf(':'),
-        currentText.lastIndexOf('：')
-    );
-
-    if (colonIndex > 0) {
-        prefix = currentText.substring(0, colonIndex + 1) + ' ';
-    } else {
-        // 如果没有找到前缀，使用默认值
-        prefix = window.i18next && window.i18next.isInitialized && window.i18next.t ?
-            (window.i18next.t('current_size') + ': ') :
-            '当前尺寸: ';
-    }
-
-    // 确保前缀不包含"undefined"
-    if (prefix.includes('undefined')) {
-        prefix = '当前尺寸: ';
-    }
-
-    // 设置完整的文本
-    sizeDisplay.textContent = `${prefix}${validWidth} × ${validHeight}`;
+    renderSizeDisplay(validWidth, validHeight);
 
     // Update active state on device buttons
     updateActiveDeviceButton(validWidth, validHeight);
@@ -232,28 +262,39 @@ function rotateDevice() {
  * @param {string} url - URL to load
  */
 function loadWebsite(url) {
-    console.log(`Loading website: ${url || 'default site'}`);
+    const rawUrl = typeof url === 'string' ? url.trim() : '';
+    console.log(`Loading website: ${rawUrl || '(empty)'}`);
 
     const frame = document.getElementById('simulator-frame');
 
     if (!frame) {
         console.warn("Simulator frame not found");
-        return;
+        return false;
     }
 
-    if (!url) {
-        // Default to current site if no URL provided
-        frame.src = window.location.origin;
-        console.log(`Loading default site: ${window.location.origin}`);
-        return;
+    if (!rawUrl) {
+        setWelcomePage();
+        showToast(getInvalidUrlMessage());
+        return false;
     }
 
-    // Ensure URL has protocol
-    let formattedUrl = url;
-    if (!url.startsWith('http://') && !url.startsWith('https://')) {
-        formattedUrl = 'https://' + url;
-        console.log(`Added https:// protocol: ${formattedUrl}`);
+    // Ensure bare domains default to https://, while rejecting non-http(s) schemes
+    const hasScheme = /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(rawUrl);
+    const candidateUrl = hasScheme ? rawUrl : `https://${rawUrl}`;
+    let parsedUrl;
+    try {
+        parsedUrl = new URL(candidateUrl);
+    } catch (_) {
+        showToast(getInvalidUrlMessage());
+        return false;
     }
+
+    if ((parsedUrl.protocol !== 'http:' && parsedUrl.protocol !== 'https:') || !parsedUrl.hostname) {
+        showToast(getInvalidUrlMessage());
+        return false;
+    }
+
+    const formattedUrl = parsedUrl.href;
 
     try {
         // Clear srcdoc attribute first to allow src to work
@@ -276,9 +317,11 @@ function loadWebsite(url) {
             frame.classList.remove('loading');
             showToast(window.i18next && window.i18next.t ? window.i18next.t('website_load_error') : 'Failed to load website. It may be blocked by security policies.');
         };
+        return true;
     } catch (error) {
         console.error("Error loading website:", error);
         showToast(window.i18next && window.i18next.t ? window.i18next.t('website_load_error') : 'Failed to load website. It may be blocked by security policies.');
+        return false;
     }
 }
 
@@ -338,28 +381,19 @@ function makeIframeResizable() {
         return;
     }
 
+    // Avoid duplicating resize handles on repeated init calls
+    if (frameWrapper.querySelector('.resize-handle')) {
+        return;
+    }
+
     // Ensure iframe has initial dimensions
     if (!frame.style.width || !frame.style.height) {
         frame.style.width = '1366px';
         frame.style.height = '768px';
     }
 
-    // Make frame wrapper position relative and ensure it's properly styled
-    frameWrapper.style.cssText = `
-        position: relative;
-        display: inline-block;
-        border: 2px solid #ddd;
-        border-radius: 8px;
-        overflow-x: auto;
-        overflow-y: hidden;
-        background: #fff;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        max-width: 100%;
-        box-sizing: border-box;
-    `;
-
+    // Preserve Optical Display Lab ruler bezel & dark-theme CSS defined in simulator.css
     // Cache DOM elements for performance
-    const sizeDisplay = document.getElementById('simulator-size-display');
     const widthInput = document.getElementById('custom-width');
     const heightInput = document.getElementById('custom-height');
 
@@ -403,19 +437,7 @@ function makeIframeResizable() {
             const roundedH = Math.round(newH);
 
             // Update size display
-            if (sizeDisplay) {
-                if (!globalMouseMove.cachedPrefix) {
-                    const currentText = sizeDisplay.textContent || '';
-                    const colonIndex = Math.max(
-                        currentText.lastIndexOf(':'),
-                        currentText.lastIndexOf('：')
-                    );
-                    globalMouseMove.cachedPrefix = colonIndex > 0 ?
-                        currentText.substring(0, colonIndex + 1) + ' ' :
-                        'Current Size: ';
-                }
-                sizeDisplay.textContent = `${globalMouseMove.cachedPrefix}${roundedW} × ${roundedH}`;
-            }
+            renderSizeDisplay(roundedW, roundedH);
 
             // Update inputs
             if (widthInput) widthInput.value = roundedW;
@@ -537,27 +559,7 @@ function makeIframeResizable() {
  * Update size display with new dimensions
  */
 function updateSizeDisplay(width, height) {
-    const sizeDisplay = document.getElementById('simulator-size-display');
-    if (!sizeDisplay) return;
-
-    // Cache the prefix to avoid repeated calculations during drag
-    if (!updateSizeDisplay.cachedPrefix) {
-        const currentText = sizeDisplay.textContent || '';
-        const colonIndex = Math.max(
-            currentText.lastIndexOf(':'),
-            currentText.lastIndexOf('：')
-        );
-
-        if (colonIndex > 0) {
-            updateSizeDisplay.cachedPrefix = currentText.substring(0, colonIndex + 1) + ' ';
-        } else {
-            updateSizeDisplay.cachedPrefix = window.i18next && window.i18next.isInitialized && window.i18next.t ?
-                (window.i18next.t('current_size') + ': ') :
-                'Current Size: ';
-        }
-    }
-
-    sizeDisplay.textContent = `${updateSizeDisplay.cachedPrefix}${width} × ${height}`;
+    renderSizeDisplay(width, height);
 }
 
 /**
@@ -629,18 +631,19 @@ function setupSimulatorListeners() {
 
     if (loadButton && urlInput) {
         console.log("Setting up URL input and load button");
-        loadButton.addEventListener('click', () => {
-            console.log(`Load button clicked with URL: ${urlInput.value}`);
-            trackResponsiveStart('url');
-            loadWebsite(urlInput.value);
-        });
+        const submitUrl = () => {
+            console.log(`Submitting URL: ${urlInput.value}`);
+            if (loadWebsite(urlInput.value)) {
+                trackResponsiveStart('url');
+            }
+        };
+        loadButton.addEventListener('click', submitUrl);
 
         // Also allow Enter key to load website
-        urlInput.addEventListener('keypress', (event) => {
+        urlInput.addEventListener('keydown', (event) => {
             if (event.key === 'Enter') {
-                console.log(`Enter pressed with URL: ${urlInput.value}`);
-                trackResponsiveStart('url');
-                loadWebsite(urlInput.value);
+                event.preventDefault();
+                submitUrl();
             }
         });
     } else {
@@ -780,26 +783,7 @@ function initializeFrameSize() {
     frame.style.width = `${defaultWidth}px`;
     frame.style.height = `${defaultHeight}px`;
 
-    // Update size display directly without depending on i18next
-    sizeDisplay.removeAttribute('data-i18n'); // 移除可能导致翻译覆盖的属性
-
-    // 获取文本内容（可能是"当前尺寸:"或"Current Size:"）
-    const currentText = sizeDisplay.textContent || '';
-
-    // 检查是否已经包含尺寸数字
-    if (currentText.includes('×')) {
-        // 已经有尺寸值，不需要更改
-        return;
-    }
-
-    // 如果是空的或者只有翻译文本，添加尺寸
-    if (currentText.endsWith(':') || currentText.endsWith('：')) {
-        // 已经有冒号，直接加尺寸
-        sizeDisplay.textContent = `${currentText} ${defaultWidth} × ${defaultHeight}`;
-    } else {
-        // 没有冒号，添加冒号和尺寸
-        sizeDisplay.textContent = `${currentText || '当前尺寸'}: ${defaultWidth} × ${defaultHeight}`;
-    }
+    renderSizeDisplay(defaultWidth, defaultHeight);
 
     // 更新自定义尺寸输入框
     const widthInput = document.getElementById('custom-width');
@@ -815,6 +799,10 @@ function initializeFrameSize() {
  * Initialize simulator with proper error handling
  */
 function initializeSimulator() {
+    if (simulatorInitialized) {
+        console.log("Simulator already initialized; skipping duplicate setup");
+        return;
+    }
     console.log("Starting simulator initialization...");
 
     // Check if simulator elements exist
@@ -825,6 +813,8 @@ function initializeSimulator() {
         console.log("DOM Content:", document.body.innerHTML);
         return;
     }
+
+    simulatorInitialized = true;
 
     console.log("✓ Found simulator section");
 
